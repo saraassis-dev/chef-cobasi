@@ -78,7 +78,7 @@
 \# | Requisito  
 --- | ---
 1 | O jogo deve informar o tutor médio sobre os produto Cobasi
-2 | O jogo deve funcionar opção de selecionar se é gato ou cachorro o animal de extimação
+2 | No inicio o usuário deve adicionar as informações do seu pet
 3 | O personagem terá que explorar corredores de uma loja da Cobasi a fim de escolher os itens corretos para seu pet e "passar de nivel"
 4 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e diálogo (bem informativo)
 5 | A representação do mapa deverá ser feita em 2D 
