@@ -91,29 +91,33 @@
 11| O escopo será explorar maior variedade dos produtos Cobasi, com finalidade de aumentar a quantidade de vendas desses produtos
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
-*Posicione aqui uma descrição justificada do público-alvo do jogo, em termos demográficos e de preferências/gostos pessoais.*
+Turores de cães e gatos desinformados, com baixa experiencia no ramo ou em intuito de aprender
+mais sobre produtos como rações, higiene e limpeza e acessorios (variados).
 
 # <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
 
 ## 2.1. Objetivos do Jogo (sprint 2)
 
-*Descreva o que o jogador deve cumprir para avançar ou concluir o jogo*
+Concluir as tarefas de cada um dos 3 corredores do game, sendo eles rações, higiene e limpeza
+ e acessorios (variados), a tarefa em si é a conquista das chaves (recompensas) ao completar 
+ cada um dos atchivements, no toltal serão 3, após conquistalas, o jogo é finalizado e recompensa
+ com um cupom TERMINAR MAIS TARDE AS RECOMPENSAS FINAIS 
 
 ## 2.2. Características do Jogo (sprint 2)
 
 ### 2.2.1. Gênero do Jogo (sprint 2)
 
-*simulação, RPG, corrida, estratégia, esportes, ação, aventura etc.*  
+Jogo didático. 
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
-*quanto ao dispositivo: desktop, smartphones, tablets, TV etc.*
+Web, ou seja para quaisquer tipos de dispositivos que acessem a internet.
 
 *quanto ao sistema: navegadores compatíveis*
 
 ### 2.2.3. Número de jogadores (sprint 2)
 
-*1 jogador, 2 jogadores versus, 2 jogadores cooperação, multiplayer etc.*
+Single Player
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
