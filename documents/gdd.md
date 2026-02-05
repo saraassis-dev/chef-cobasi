@@ -78,15 +78,17 @@
 \# | Requisito  
 --- | ---
 1 | O jogo deve informar o tutor médio sobre os produto Cobasi
-2 | O personagem terá que explorar corredores de uma loja da Cobasi buscando o vendedor que fará uma pergunta ao jogador (NPC)
-3 | As mecânicas principais serão, movimenteção (teclas WASD e mouse) e diálogo (bem informativo)
-4 | A respresentação do mapa deverá ser feita em 2D 
-5 | Cada corredor deverá ter um vendedor
-6 | Cada pergunta deverá possuir tres alternativas, apenas uma certa entre estrelas
-7 | Se o jogador responder corretamente receberá uma chave
-8 | Se o jogador pegar as tres chaves, ganhará uma recompensa (promoção ou brinde)
-9 | A movimentação e o diálogo serão simples (a princio) 
-10| O escopo será explorar maior variedade dos produtos Cobasi, com finalidade de aumentar a quantidade de vendas desses produtos
+2 | O jogo deve funcionar opção de selecionar se é gato ou cachorro o animal de extimação
+3 | O personagem terá que explorar corredores de uma loja da Cobasi a fim de escolher os itens corretos para seu pet e "passar de nivel"
+4 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e diálogo (bem informativo)
+5 | A representação do mapa deverá ser feita em 2D 
+6 | Caso o usuário erre a seleção do item aparecerá um vendedor/atendente explicando o erro cometido
+7 | Cada pergunta deverá possuir três alternativas, apenas uma certa entre elas
+8 | Serão três corredores de categorias distintas, a cada corredor haverá uma "chave" acumulativa
+8 | Se o jogador responder corretamente receberá a chave
+9 | Se o jogador pegar as três chaves de cada corredor, ganhará uma recompensa (promoção ou brinde)
+10| A movimentação e o diálogo serão de linguagem simples e didático.
+11| O escopo será explorar maior variedade dos produtos Cobasi, com finalidade de aumentar a quantidade de vendas desses produtos
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
 *Posicione aqui uma descrição justificada do público-alvo do jogo, em termos demográficos e de preferências/gostos pessoais.*
