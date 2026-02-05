@@ -88,7 +88,7 @@
 8 | Se o jogador responder corretamente receberá a chave
 9 | Se o jogador pegar as três chaves de cada corredor, ganhará uma recompensa (promoção ou brinde)
 10| A movimentação e o diálogo serão de linguagem simples e didático.
-11| O escopo será explorar maior variedade dos produtos premium da Cobasi, com finalidade de aumentar a quantidade de vendas desses produtos e o ticket médio consequentemente
+11| O escopo será explorar maior variedade dos produtos premium da Cobasi, com finalidade de aumentar a quantidade de vendas desses produtos e o ticket médio por cliente consequentemente
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
 Turores de cães e gatos desinformados, com baixa experiencia no ramo ou em intuito de aprender
