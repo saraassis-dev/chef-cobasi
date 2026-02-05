@@ -77,11 +77,16 @@
 *Exemplo de tabela de requisitos*
 \# | Requisito  
 --- | ---
-1 | O controle do personagem será realizado usando as teclas WASD para navegação pelas fases
-2 | O personagem perde uma vida toda vez que tocar em um inimigo ou em algum projétil inimigo
-3 | O jogo deve possuir uma tela de abertura para o jogador selecionar se quer jogar sozinho ou em dupla
-4 | ...
-
+1 | O jogo deve informar o tutor médio sobre os produto Cobasi
+2 | O personagem terá que explorar corredores de uma loja da Cobasi buscando o vendedor que fará uma pergunta ao jogador (NPC)
+3 | As mecânicas principais serão, movimenteção (teclas WASD e mouse) e diálogo (bem informativo)
+4 | A respresentação do mapa deverá ser feita em 2D 
+5 | Cada corredor deverá ter um vendedor
+6 | Cada pergunta deverá possuir tres alternativas, apenas uma certa entre estrelas
+7 | Se o jogador responder corretamente receberá uma chave
+8 | Se o jogador pegar as tres chaves, ganhará uma recompensa (promoção ou brinde)
+9 | A movimentação e o diálogo serão simples (a princio) 
+10| O escopo será explorar maior variedade dos produtos Cobasi, com finalidade de aumentar a quantidade de vendas desses produtos
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
 *Posicione aqui uma descrição justificada do público-alvo do jogo, em termos demográficos e de preferências/gostos pessoais.*
