@@ -77,18 +77,14 @@
 *Exemplo de tabela de requisitos*
 \# | Requisito  
 --- | ---
-1 | O jogo deve informar o tutor médio sobre os produto Cobasi
-2 | No inicio o usuário deve adicionar as informações do seu pet
-3 | O personagem terá que explorar corredores de uma loja da Cobasi a fim de escolher os itens corretos para seu pet e "passar de nivel"
-4 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e diálogo (bem informativo)
-5 | A representação do mapa deverá ser feita em 2D 
-6 | Caso o usuário erre a seleção do item aparecerá um vendedor/atendente explicando o erro cometido
-7 | Cada pergunta deverá possuir três alternativas, apenas uma certa entre elas
-8 | Serão três corredores de categorias distintas, a cada corredor haverá uma "chave" acumulativa
-8 | Se o jogador responder corretamente receberá a chave
-9 | Se o jogador pegar as três chaves de cada corredor, ganhará uma recompensa (promoção ou brinde)
-10| A movimentação e o diálogo serão de linguagem simples e didático.
-11| O escopo será explorar maior variedade dos produtos premium da Cobasi, com finalidade de aumentar a quantidade de vendas desses produtos e o ticket médio por cliente consequentemente
+1 | O jogo deve informar o tutor médio sobre os tipos de ração (de entrada, premium e super premium) 
+2 | O jogo deve ter uma narrativa coerente com motivação inicial, meio e conclusão da jornada
+3 | O jogo deve gerar conexão emocional com o jogador de forma afetuosa
+4 | O jogo deve instruir sobre a importância de oferecer uma alimentação super premium de forma didática
+5 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e diálogo (bem informativo)
+6 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
+7 |O jogo deve apresentar caixas de diálogo com um NPC (Atendente Cobasi) que explica, de forma resumida e acolhedora, os prós e contras da refeição preparada após cada etapa.
+
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
 Turores de cães e gatos desinformados, com baixa experiencia no ramo ou em intuito de aprender
