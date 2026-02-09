@@ -77,13 +77,14 @@
 *Exemplo de tabela de requisitos*
 \# | Requisito  
 --- | ---
-1 | O jogo deve informar o tutor médio sobre os tipos de ração (de entrada, premium e super premium) 
+1 | O jogo deve informar o tutor médio de cão e gato sobre os tipos de ração (de entrada, premium e super premium) 
 2 | O jogo deve ter uma narrativa coerente com motivação inicial, meio e conclusão da jornada
-3 | O jogo deve gerar conexão emocional com o jogador de forma afetuosa
-4 | O jogo deve instruir sobre a importância de oferecer uma alimentação super premium de forma didática
-5 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e diálogo (bem informativo)
-6 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
-7 |O jogo deve apresentar caixas de diálogo com um NPC (Atendente Cobasi) que explica, de forma resumida e acolhedora, os prós e contras da refeição preparada após cada etapa.
+3 | O jogo deve gerar conexão emocional com o jogador de forma acolhedora e sábia, transmitindo a personalidade da Cobasi 
+4 | É essencial o jogo trabalhar com a emoção do jogador/tutor
+5 | O jogo tem como objetivo instruir de forma didática e divertida sobre os efeitos de uma alimentação super premium de forma
+6 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e serão bem claras
+7 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
+8 |O jogo deve apresentar caixas de diálogo e narração que explica, de forma resumida e acolhedora, os prós e contras da ração
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
