@@ -236,8 +236,9 @@ Figura 1: detalhe da cena da partida do herói para a missão, usando sua nave
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
 ## 4.1. Desenvolvimento preliminar do jogo (sprint 1)
-
-*Descreva e ilustre aqui o desenvolvimento da sua primeira versão do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
+Em primeiro momento foi feito a tela de início do nosso projeto Cobasi, desse modo colocamos um fundo
+compatível com as cores da mesma, além do botão de play. Já dentro do game irá abrir a tela de costomização
+do personagem e em seguida a escolha do tipo de pet, entre eles gato ou cachorro.
 
 ## 4.2. Desenvolvimento básico do jogo (sprint 2)
 
