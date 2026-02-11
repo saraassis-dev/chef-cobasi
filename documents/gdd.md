@@ -95,10 +95,6 @@ mais sobre produtos como rações, higiene e limpeza e acessorios (variados).
 
 ## 2.1. Objetivos do Jogo (sprint 2)
 
-Concluir as tarefas de cada um dos 3 corredores do game, sendo eles rações, higiene e limpeza
- e acessorios (variados), a tarefa em si é a conquista das chaves (recompensas) ao completar 
- cada um dos atchivements, no toltal serão 3, após conquistalas, o jogo é finalizado e recompensa
- com um cupom TERMINAR MAIS TARDE AS RECOMPENSAS FINAIS 
 
 ## 2.2. Características do Jogo (sprint 2)
 
