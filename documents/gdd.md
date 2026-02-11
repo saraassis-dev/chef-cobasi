@@ -100,7 +100,7 @@ mais sobre produtos como rações, higiene e limpeza e acessorios (variados).
 
 ### 2.2.1. Gênero do Jogo (sprint 2)
 
-Jogo didático. 
+ 
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
