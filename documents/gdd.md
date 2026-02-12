@@ -81,15 +81,18 @@
 2 | O jogo deve ter uma narrativa coerente com motivação inicial, meio e conclusão da jornada
 3 | O jogo deve gerar conexão emocional com o jogador de forma acolhedora e sábia, transmitindo a personalidade da Cobasi 
 4 | É essencial o jogo trabalhar com a emoção do jogador/tutor
-5 | O jogo tem como objetivo instruir de forma didática e divertida sobre os efeitos de uma alimentação super premium de forma
+5 | O jogo tem como objetivo instruir de forma didática e divertida sobre os efeitos de uma alimentação super premium
 6 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e serão bem claras
 7 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
-8 |O jogo deve apresentar caixas de diálogo e narração que explica, de forma resumida e acolhedora, os prós e contras da ração
+8 | O jogo deve apresentar caixas de diálogo e narração que explica, de forma resumida e acolhedora, os prós e contras da ração
+9 | O jogo vai ter três "fases" 
+10| A primeira fase o tutor irá "cozinhar" a ração de entrada, podendo visualizar quais ingredientes e suas qualidades que a compõe
+11| A segunda fase o tutor irá "cozinhar" a ração premium, podendo visualizar quais ingredientes e suas qualidades que a compõe
+12| A terceira fase o tutor irá "cozinhar" a ração super premium, podendo visualizar quais ingredientes e suas qualidades que a compõe
+
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
-Turores de cães e gatos desinformados, com baixa experiencia no ramo ou em intuito de aprender
-mais sobre produtos como rações, higiene e limpeza e acessorios (variados).
 
 # <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
 
