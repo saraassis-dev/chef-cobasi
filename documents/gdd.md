@@ -232,11 +232,12 @@ Figura 1: detalhe da cena da partida do herói para a missão, usando sua nave
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
 ## 4.1. Desenvolvimento preliminar do jogo (sprint 1)
-No desenvolvimento preliminar do jogo foram feitas a tela de início e a tela de personalização do pet.
-Na interface da tela de inicio desenvolvemos inicialmente somente a opção de iniciar o game. Esse comando leva 
-diretamente à tela de personalização do pet, onde poderá ser escolhido o tipo do animal, em seguida uma simples
-personalização de suas cores.
-
+Título do jogo: Cobasi chef: A receita do Afeto. Nesta etapa inicial do desenvolvimento foi implementada 
+a tela de abertura do jogo, representando a fachada da Cobasi, juntamente com o botão interativo “Iniciar Jogo”.
+Essa interface funciona como ponto de entrada da experiência e estabelece o primeiro contato do jogador com a proposta narrativa.
+A fachada da loja representa o início da jornada do tutor, marcando a motivação inicial da história: entrar na Cobasi para cuidar do seu pet.
+A ambientação acolhedora e a representação visual da loja reforçam a identidade da Cobasi como mediadora do cuidado e do afeto.
+Do ponto de vista técnico, a cena foi estruturada utilizando a engine Phaser 3, com organização em funções preload() e create(), garantindo o carregamento correto dos assets visuais e a implementação do botão interativo.
 
 ## 4.2. Desenvolvimento básico do jogo (sprint 2)
 
