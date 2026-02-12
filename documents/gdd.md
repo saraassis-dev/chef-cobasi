@@ -107,11 +107,8 @@
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
-Em navegadores para computadores
-
 ### 2.2.3. Número de jogadores (sprint 2)
 
-Single Player
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
@@ -170,18 +167,12 @@ Single Player
 
 <img src="../assets/concept1.jpg">
 
-Figura 1: detalhe da cena da partida do herói para a missão, usando sua nave
+
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
 
 
-*Exemplo de tabela*
-\# | titulo | ocorrência | autoria
---- | --- | --- | ---
-1 | tema de abertura | tela de início | própria
-2 | tema de combate | cena de combate com inimigos comuns | Hans Zimmer
-3 | ... 
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
