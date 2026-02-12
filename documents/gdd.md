@@ -176,20 +176,7 @@
 ### 3.4.1. Inventário
 
 
-*Exemplo de tabela*
-\# item|cod | 
-  |--- | 
-1 |madeira | 
-2   | |
 ### 3.4.2. Bestiário
-
-
-*Exemplo de tabela*
-\# |  |  |  |  |  | 
---- | --- | --- | --- | --- | --- | ---
-1 |  |  |   | | | 
-2 |  |  |  |  | | 
-3 | ... 
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
 
@@ -246,29 +233,9 @@ Do ponto de vista técnico, a cena foi estruturada utilizando a engine Phaser 3,
 ## 5.1. Casos de Teste (sprints 2 a 4)
 
 
-
-*Exemplo de tabela*
-\# |  |  |  
---- | --- | --- | --- 
-1 |  | | 
-2 |  |  | 
-3 | ...
-
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
 
 ### 5.2.1 Registros de testes
-
-
-Nome | João Jonas (use nomes fictícios)
---- | ---
-Já possuía experiência prévia com games? | sim, é um jogador casual
-Conseguiu iniciar o jogo? | sim
-Entendeu as regras e mecânicas do jogo? | entendeu as regras, mas sobre as mecânicas, apenas as essenciais, não explorou os comandos complexos
-Conseguiu progredir no jogo? | sim, sem dificuldades  
-Apresentou dificuldades? | Não, conseguiu jogar com facilidade e afirmou ser fácil
-Que nota deu ao jogo? | 9.0
-O que gostou no jogo? | Gostou  de como o jogo vai ficando mais difícil ao longo do tempo sem deixar de ser divertido
-O que poderia melhorar no jogo? | A responsividade do personagem aos controles, disse que havia um pouco de atraso desde o momento do comando até a resposta do personagem
 
 ### 5.2.2 Melhorias
 
