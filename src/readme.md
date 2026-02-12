@@ -1,1 +1,4 @@
-Posicione aqui os arquivos e pastas de código-fonte do game. A cada entrega de sprint, será considerado o último commit dentro do prazo. A partir dali, toda e qualquer alteração será considerada na próxima sprint. Apague este arquivo .md ao final do módulo.
+# Projeto Cobasi 
+### 1° ano - Turma 25 - Grupo 4
+
+# Repositório criado para organização de arquivos do projeto
