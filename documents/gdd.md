@@ -165,9 +165,6 @@
 
 
 
-<img src="../assets/concept1.jpg">
-
-
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
@@ -180,11 +177,10 @@
 
 
 *Exemplo de tabela*
-\# item|codigo  |  | |  | 
---- | --- | --- | --- | --- | ---
-1 |madeira |  |  | | 
-2 | |  |  |  | 
-
+\# item|cod | 
+  |--- | 
+1 |madeira | 
+2   | |
 ### 3.4.2. Bestiário
 
 
