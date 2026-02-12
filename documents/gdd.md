@@ -180,9 +180,9 @@
 
 
 *Exemplo de tabela*
-\# |  |  | |  | 
+\# item|codigo  |  | |  | 
 --- | --- | --- | --- | --- | ---
-1 | |  |  | | 
+1 |madeira |  |  | | 
 2 | |  |  |  | 
 
 ### 3.4.2. Bestiário
