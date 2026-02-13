@@ -45,7 +45,7 @@ const moveLeft = (character, pet, velocity = 5) => {
     character.setVelocityX(-defaultVelocity);
 };
 
-// sobe (usa velocidade padrão negativa)
+// sobe (usa velocidade padrão = y  negativa, pra subir)
 const moveUp = (character, velocity = 5) => {
     character.setVelocityY(-defaultVelocity);
 };

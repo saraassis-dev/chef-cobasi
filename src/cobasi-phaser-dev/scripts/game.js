@@ -23,9 +23,9 @@ class Scene extends Phaser.Scene {
     
     // cria os objetos e define as animações
     create() {
-        this.add.image(0, 0, "telaInicio").setDisplaySize(800, 600).setOrigin(0, 0); // carrega a tala d inicio setando tamanho e origem
+        this.add.image(0, 0, telaInicioName).setDisplaySize(800, 600).setOrigin(0, 0); // carrega a tala d inicio setando tamanho e origem
         
-        const botaoInicio = this.add.sprite(400, 500, "botaoInicio").setOrigin(0.5, 0.5).setScale(0.35); // cria o botão de iniciar
+        const botaoInicio = this.add.sprite(400, 500, botaoInicioName).setOrigin(0.5, 0.5).setScale(0.35); // cria o botão de iniciar
         this.tweens.add({       // Animação de flutuação do botão
             targets: botaoInicio,
             y: 492,  // move para cima 18 pixels
@@ -50,7 +50,7 @@ class Scene extends Phaser.Scene {
         });
         
 
-        const nuvem1 = this.add.sprite(-50, 25, "nuvem").setOrigin(0, 0).setScale(0.1); // cria e seta posição inicial e tamanho da nuvem
+        const nuvem1 = this.add.sprite(-50, 25, nuvemName).setOrigin(0, 0).setScale(0.1); // cria e seta posição inicial e tamanho da nuvem
         nuvem1.setFlip(false,false); // vai virar a imagem ou não (false=nbn
         this.tweens.add({
             targets: nuvem1,
@@ -60,7 +60,7 @@ class Scene extends Phaser.Scene {
             ease: 'Linear' // movimento constante
         });
         
-        const nuvem2 = this.add.sprite(-100, 10, "nuvem").setOrigin(0, 0).setScale(0.04);
+        const nuvem2 = this.add.sprite(-100, 10, nuvemName).setOrigin(0, 0).setScale(0.04);
         nuvem2.setFlip(true,false);
         this.tweens.add({
             targets: nuvem2,
@@ -70,7 +70,7 @@ class Scene extends Phaser.Scene {
             ease: 'Sine.easeInOut' // rapido no início e no final e mais lento no meio
         });
             
-        const nuvem3 = this.add.sprite(-350, 20, "nuvem").setOrigin(0, 0).setScale(0.06);
+        const nuvem3 = this.add.sprite(-350, 20, nuvemName).setOrigin(0, 0).setScale(0.06);
         nuvem3.setFlip(true,false);
         this.tweens.add({
             targets: nuvem3,
@@ -80,7 +80,7 @@ class Scene extends Phaser.Scene {
             ease: 'linear'
         });
                 
-        const nuvem4 = this.add.sprite(900, 15, "nuvem").setOrigin(0, 0).setScale(0.05);
+        const nuvem4 = this.add.sprite(900, 15, nuvemName).setOrigin(0, 0).setScale(0.05);
         nuvem4.setFlip(true,false);
         this.tweens.add({
             targets: nuvem4,
@@ -90,7 +90,7 @@ class Scene extends Phaser.Scene {
             ease: 'Sine.easeInOut'
         });
         
-        const nuvem5 = this.add.sprite(1200, 100, "nuvem").setOrigin(0, 0).setScale(0.075);
+        const nuvem5 = this.add.sprite(1200, 100, nuvemName).setOrigin(0, 0).setScale(0.075);
         nuvem5.setFlip(false,false);
         this.tweens.add({
             targets: nuvem5,
