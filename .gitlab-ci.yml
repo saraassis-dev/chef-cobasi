@@ -1,7 +1,7 @@
 pages:
 stage: deploy
 script:
-- echo "Publishing public/..."
+- cp -r src/public public
 artifacts:
 paths:
 - public
