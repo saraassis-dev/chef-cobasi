@@ -1,9 +1,9 @@
 pages:
-stage: deploy
-script:
-- cp -r src/public public
-artifacts:
-paths:
-- public
-rules:
-- if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  stage: deploy
+  script:
+    - cp -r src/public public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
