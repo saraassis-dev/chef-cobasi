@@ -93,10 +93,24 @@
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
+No cenário atual do varejo pet, o tutores de cães e gatos buscam muito mais do que apenas produtos, ele procura bem-estar e longevidade para seus companheiros. No entanto, a complexidade nutricional e a vasta gama de opções de dietas, que variam de rações standard a super premium, muitas vezes geram dúvidas e inseguranças no momento da compra. O jogo foi desenvolvido para o tutor médio da Cobasi, que possui um vínculo afetivo forte com seu pet, mas que ainda não sabe os critérios técnicos que diferenciam as categorias de ração.
+
+Destinado a clientes que frequentam tanto as lojas físicas quanto o ecossistema digital da marca, o jogo digital oferece uma experiência de aprendizado ativo. O público é convidado a entender, de forma lúdica e interativa, como cada componente nutricional impacta a saúde do animal a longo prazo. O jogo atua como um facilitador na jornada de compra, transformando a dúvida em uma escolha consciente e embasada pelo conhecimento transmitido atráves da gamificação.
+
+Dessa forma, a solução se estabelece como uma ponte educativa entre a Cobasi e seus clientes. Ao gamificar o conhecimento sobre nutrição de cães e gatos, a ferramenta não apenas informa, mas engaja o tutor emocionalmente, reforçando a imagem da Cobasi como uma autoridade que cuida e educa. Para o público-alvo, o jogo representa a oportunidade de oferecer o melhor cuidado possível, garantindo que a escolha da ração seja um ato de carinho e responsabilidade, elevando o padrão de saúde dos pets e a satisfação dos seus donos.
+
 
 # <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
 
 ## 2.1. Objetivos do Jogo (sprint 2)
+
+No mercado pet atual, a decisão de compra trata-se de um compromisso com a saúde e a longevidade dos animais de estimação. Em um cenário onde a variedade de opções nutricionais pode confundir o consumidor, a utilização de ferramentas gamificadas surge como uma estratégia essencial, eficaz e divertida para educar o tutor de cães e gatos, transformando a complexidade técnica em conhecimento prático e acessível.
+
+O projeto "Cobasi Chef: A Receita do Afeto" surge com o objetivo de educar o tutor através de uma experiência de simulação, onde as escolhas alimentares refletem diretamente e instantaneamente na saúde, na disposição e até na fisiologia do animal de estimação. Dessa forma, o jogo será um simulador de cuidado dividido em áreas temáticas (halls e cozinhas), onde o jogador deve preparar as rações para seu pet. O objetivo central é compreender cada alimento e seu impacto nas barras de status do animal: vitalidade, fome, energia e absorção (representada pelo indicador de fezes), utilizando diferentes categorias de ração: Standard, Premium e Super Premium. Através de mecânicas de exploração e interação (WASD e teclas de ação), o jogador aprenderá que certos ingredientes considerados nobres, como carnes frescas e ômega 3, não são apenas componentes de luxo, mas as chaves para uma maior longevidade e menor desperdício nutricional.
+
+O fluxo de gameplay foi projetado para que o jogador experimente o contraste entre as dietas. Nas salas iniciais, o desafio demonstra que rações de menor complexidade nutricional exigem maior volume de consumo e resultam em menor energia. Ao progredir para a cozinha Super Premium, o objetivo é atingir o nível máximo de performance do pet, observando visualmente que uma nutrição mais complexa e completa gera alta saciedade e longevidade. O jogo é concluído quando o tutor consegue equilibrar todas as necessidades do animal, recebendo um feedback que associa a marca Cobasi a cuidado e conhecimento para os tutores.
+
+Ao unir a ludicidade do "fazer a ração" com a ciência da nutrição, o jogo cumpre o propósito de transformar o tutor médio em um conhecedor dos diferentes tipos de ração e bem-estar do seu próprio pet. A experiência finaliza reforçando que, na Cobasi, o aprendizado sobre nutrição é o primeiro passo para garantir que o afeto se transforme em vida longa e saudável para cães e gatos.
 
 
 ## 2.2. Características do Jogo (sprint 2)
