@@ -145,7 +145,7 @@ Ao unir a ludicidade do "fazer a ração" com a ciência da nutrição, o jogo c
 ## 3.2. Personagens (sprints 2 e 3)
 
 ### 3.2.1. Controláveis
-
+Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e a movimentação do pet do personagem principal, que acompanha sempre os movimentos do tutor. Ademais, o pet também poderá ser controlado diretamente, entretanto, única e exclusivamente durante os mini-games de teste de efeitos das rações. Estes controláveis são efetivados por meio das teclas WASD, que permitem uma movimentação em todas as direções.
  
 
 
