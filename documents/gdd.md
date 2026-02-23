@@ -3,10 +3,9 @@
 
 # GDD - Game Design Document - Módulo 1 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
 ## Nome do Grupo
-Quatro Patas
+Quatro Patas - Jogo: Cobasi Chef
 
 #### Nomes dos integrantes do grupo
 Beatriz Queiroz
