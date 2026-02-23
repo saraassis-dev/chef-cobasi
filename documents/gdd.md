@@ -6,9 +6,17 @@
 **_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
 ## Nome do Grupo
+Quatro Patas
 
 #### Nomes dos integrantes do grupo
-
+Beatriz Queiroz
+Eduardo Totti
+Felipe Rabinovich
+Guilherme D`Elia
+Isabella Assis
+Lucas Bianchezzi
+Mateus Tognola
+Sara Nunes
 
 
 ## Sumário
@@ -91,7 +99,7 @@
 12| A terceira fase o tutor irá "cozinhar" a ração super premium, podendo visualizar quais ingredientes e suas qualidades 
 
 
-## 1.3. Público-alvo do Projeto (sprint 2)
+## 1.3. Público-alvo do Projeto 
 
 No cenário atual do varejo pet, o tutores de cães e gatos buscam muito mais do que apenas produtos, ele procura bem-estar e longevidade para seus companheiros. No entanto, a complexidade nutricional e a vasta gama de opções de dietas, que variam de rações standard a super premium, muitas vezes geram dúvidas e inseguranças no momento da compra. O jogo foi desenvolvido para o tutor médio da Cobasi, que possui um vínculo afetivo forte com seu pet, mas que ainda não sabe os critérios técnicos que diferenciam as categorias de ração.
 
@@ -100,9 +108,9 @@ Destinado a clientes que frequentam tanto as lojas físicas quanto o ecossistema
 Dessa forma, a solução se estabelece como uma ponte educativa entre a Cobasi e seus clientes. Ao gamificar o conhecimento sobre nutrição de cães e gatos, a ferramenta não apenas informa, mas engaja o tutor emocionalmente, reforçando a imagem da Cobasi como uma autoridade que cuida e educa. Para o público-alvo, o jogo representa a oportunidade de oferecer o melhor cuidado possível, garantindo que a escolha da ração seja um ato de carinho e responsabilidade, elevando o padrão de saúde dos pets e a satisfação dos seus donos.
 
 
-# <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
+# <a name="c2"></a>2. Visão Geral do Jogo 
 
-## 2.1. Objetivos do Jogo (sprint 2)
+## 2.1. Objetivos do Jogo
 
 No mercado pet atual, a decisão de compra trata-se de um compromisso com a saúde e a longevidade dos animais de estimação. Em um cenário onde a variedade de opções nutricionais pode confundir o consumidor, a utilização de ferramentas gamificadas surge como uma estratégia essencial, eficaz e divertida para educar o tutor de cães e gatos, transformando a complexidade técnica em conhecimento prático e acessível.
 
@@ -113,24 +121,38 @@ O fluxo de gameplay foi projetado para que o jogador experimente o contraste ent
 Ao unir a ludicidade do "fazer a ração" com a ciência da nutrição, o jogo cumpre o propósito de transformar o tutor médio em um conhecedor dos diferentes tipos de ração e bem-estar do seu próprio pet. A experiência finaliza reforçando que, na Cobasi, o aprendizado sobre nutrição é o primeiro passo para garantir que o afeto se transforme em vida longa e saudável para cães e gatos.
 
 
-## 2.2. Características do Jogo (sprint 2)
+## 2.2. Características do Jogo 
 
-### 2.2.1. Gênero do Jogo (sprint 2)
+### 2.2.1. Gênero do Jogo
+O jogo propõe uma experiência única e acolhedora ao combinar os gêneros Educativo (Serious Game), Simulação Interativa e Aventura. Essa integração busca ensinar, de maneira prática, visual e significativa, as diferenças entre os tipos de ração e seus impactos no bem-estar do pet, utilizando mecânicas lúdicas e mini-games para aumentar o engajamento do jogador.
 
  
+### 2.2.2. Plataforma do Jogo 
 
-### 2.2.2. Plataforma do Jogo (sprint 2)
+O jogo foi desenvolvido para ser acessível tanto em computadores desktop quanto em dispositivos móveis, como smartphones e tablets. Essa decisão busca ampliar o alcance do público, oferecendo maior flexibilidade para que o jogador acesse a experiência em diferentes contextos.
 
-### 2.2.3. Número de jogadores (sprint 2)
+Trata-se de um jogo de navegador, que necessita apenas do acesso à internet e a um navegador, facilitando a acessibilidade. 
 
 
-### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
+### 2.2.3. Número de jogadores 
+O jogo foi projetado para experiência single-player, permitindo que um único jogador vivencie toda a jornada de forma individual e imersiva. Dessa forma, além da imersão há uma conexão mais direta com o usuário.
+
+
+### 2.2.4. Títulos semelhantes e inspirações 
+
+O desenvolvimento do jogo foi guiado por referências consolidadas nos gêneros de simulação culinária e experiências interativas. Como principal inspiração, destaca-se Cooking Mama, que influenciou diretamente a mecânica de preparo passo a passo por meio de interações simples e lúdicas, servindo como base para a dinâmica de produção das rações.
+
+Além disso, Overcooked foi analisado como referência para a criação de atividades dinâmicas e envolventes relacionadas ao preparo de alimentos, contribuindo para tornar a experiência mais divertida e ritmada.
+
+O jogo Papa's Pizzeria também serviu como inspiração para a estrutura de montagem de receitas e feedback visual ao jogador, especialmente na clareza das etapas de produção e na resposta imediata às ações realizadas.
+
+Em conjunto, essas referências orientaram a criação de uma experiência que combina aprendizado e entretenimento por meio de mecânicas culinárias acessíveis, visuais e engajadoras.
 
 
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
-
+O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi definida para proporcionar uma experiência dinâmica e envolvente, permitindo que o jogador percorra todas as etapas propostas, absorva os conteúdos educativos e mantenha o engajamento do início ao fim, sem tornar a experiência excessivamente longa.
 
 
 
