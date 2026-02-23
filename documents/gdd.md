@@ -175,7 +175,6 @@ Por fim, chega o momento da ração super premium/natural. Os ingredientes são 
 
 Ao concluir a experiência, o tutor não apenas compreende as diferenças entre os tipos de ração, mas vivencia, de forma prática e emocional, como cada escolha impacta diretamente a saúde de seu companheiro. A visita termina com uma reflexão conduzida pelo guia: alimentar é também um ato de cuidado — e informação é parte essencial desse processo.
 
-O final pode culminar em uma decisão do jogador sobre qual ração adotar, um sistema de pontuação baseado em aprendizado ou até mesmo o desbloqueio de novas experiências dentro da loja, reforçando o vínculo entre tutor e pet e consolidando a mensagem educativa do jogo.
 
  
 
