@@ -170,7 +170,6 @@ Em conjunto, essas referências orientaram a criação de uma experiência que c
 
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
-
 O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi definida para proporcionar uma experiência dinâmica e envolvente, permitindo que o jogador percorra todas as etapas propostas, absorva os conteúdos educativos e mantenha o engajamento do início ao fim, sem tornar a experiência excessivamente longa.
 
 
@@ -207,7 +206,7 @@ Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e
 
 
 ### 3.2.2. Non-Playable Characters (NPC)
-
+O jogo contém um NPC que é importante para o desdobrar da história, sendo ele o atendente, que guiará o personagem principal por todo o processo de visitação dos processos produtivos das rações, de forma a conduzir o jogador a uma linha de raciocínio e melhor compreender os processos apresentados. Ademais, a figura do atendente visa mostrar a capacitação técnica, receptibilidade e disponibilidade dos profissionais da Cobasi a realizar um atendimento eficaz e efetivo.
 
 
 
@@ -228,7 +227,7 @@ Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e
 
 
 ### 3.3.3. Condições climáticas e temporais (sprint 2)
-
+O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período da tarde, por volta das 14 horas.
 
 
 ### 3.3.4. Concept Art (sprint 2)
