@@ -73,17 +73,27 @@ A entrada de novos competidores no varejo pet em escala nacional enfrenta barrei
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
+** Forças (Strenghts) **
+A Cobasi se destaca por unir muito bem suas lojas físicas as digitais, garantindo entregas rápidas e baratas direto da unidade mais próxima. Pioneira com o "shopping para pets", a marca é conhecida pela confiança e variedade, oferecendo também itens para casa e marcas próprias que aumentam o lucro. Além de usar tecnologia inteligente para não faltar produto, a empresa é premiada pelo ótimo clima de trabalho(GPTW).
+
+** Oportunidades (Oportunities) **
+A fusão com a Petz cria a maior rede pet do Brasil, garantindo compras mais baratas e logística melhorada. Como o mercado não para de crescer, a empresa pode lucrar mais agregando serviços como clínicas e banho e tosa nas lojas, resolvendo tudo para o cliente num só lugar. E as novas franquias também abrem as portas para o interior, dominando cidades menores que ainda não têm tanta concorrência.
+
+** Fraquezas (Weakness) **
+
+
+** Ameaças (Threads) **
 
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
-###### ** Missão **
+** Missão **
 Proporcionar aos apaixonados por animais uma experiência única de compras através da oferta de uma ampla linha de produtos de qualidade, atendimento solícito e especializado, ambiente confortável e descontraído, e preços extremamente competitivos.
 
-###### ** Visão **
+** Visão **
 A visão é centrada em ser o "shopping do seu animal", consolidando-se como o ecossistema mais completo para pets, casa e jardim no Brasil.
 
-###### ** Valores **
+** Valores **
 - Compromisso com o cliente
 - Ética
 - Transparência
