@@ -80,10 +80,17 @@ A Cobasi se destaca por unir muito bem suas lojas físicas as digitais, garantin
 A fusão com a Petz cria a maior rede pet do Brasil, garantindo compras mais baratas e logística melhorada. Como o mercado não para de crescer, a empresa pode lucrar mais agregando serviços como clínicas e banho e tosa nas lojas, resolvendo tudo para o cliente num só lugar. E as novas franquias também abrem as portas para o interior, dominando cidades menores que ainda não têm tanta concorrência.
 
 ** Fraquezas (Weakness) **
-
+De acordo com relatos, a empresa sofre com escalas cansativas que geram uma alta rotatividade de funcionários e um atendimento desigual nas lojas, causado por gerentes inexperientes devido ao rápido crescimento. Outra dor de cabeça é a entrega rápida, que exige tecnologia impecável para não errar no estoque físico e online. Para completar, o choque da fusão com a Petz traz o grande desafio de unir equipes sem que atritos internos afastem o cliente.
 
 ** Ameaças (Threads) **
+O perigo externo da Cobasi não é apenas o petshop de bairro, mas gigantes como Amazon e Mercado Livre, que competem agressivamente em preço e frete. Além disso, as regras do governo após a fusão com a Petz obrigam a venda de algumas lojas, o que pode atrapalhar seus planos. Por fim, a inflação afeta o bolso do cliente, que passa a buscar promoções e preços baixo, evitando gastos não essenciais e baixando o ticket médio.
 
+
+AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
+COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
+CÃES E GATOS. Setor Pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: https://caesegatos.com.br/setor-pet-encerra-2024-com-faturamento-de-r-754-bilhoes-e-crescimento-de-96/. Acesso em: 24 fev. 2026.
+ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
+INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
