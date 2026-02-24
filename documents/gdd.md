@@ -295,6 +295,26 @@ Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingredie
 
 
 ### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
+A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
+A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante as cutscenes e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
+
+O jogador se movimenta por meio dos controles:
+- ↑ Cima
+- ↓ Baixo
+- ← Esquerda
+- → Direita
+
+O personagem:
+- Não pode atravessar paredes ou objetos sólidos.
+- Interage com NPCs pressionando tecla de ação.
+- Pode entrar em construções por meio da porta.
+
+| Cena | Tipo | Requisitos de acesso |
+|----------|----------|----------|
+| Hall da Loja Cobasi | Área de história | Nenhum |
+| Cozinha | Área de interação | Nenhum |
+| Mini-games(3) | Área de interação | Produzir a ração na Cozinha e dar ao pet para comer |
+| Final | Área de história | Ter passado pela cozinha e consequentemente mini-games |
 
 
 
