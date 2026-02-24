@@ -38,7 +38,7 @@ class telaInicial extends Phaser.Scene {
 
         botaoInicio.on('pointerdown', () => {  // clicou no botão
             this.scene.stop('telaInicial'); // para a cena de início
-            this.scene.start('selecao')
+            this.scene.start('selecaoPersonagem')
         });
 
 

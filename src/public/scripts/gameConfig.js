@@ -17,6 +17,10 @@ const loadGame = () => {
         type: Phaser.AUTO,
         width: 800,
         height: 600,
+        parent: 'game-container', // Adicione um ID de container se desejar
+        dom: {
+            createContainer: true // ESSENCIAL: permite criar elementos HTML
+        },
         scale: {
             mode: Phaser.Scale.FIT,        // escala mantendo a proporção
             autoCenter: Phaser.Scale.CENTER_BOTH // centraliza na tela
@@ -25,10 +29,10 @@ const loadGame = () => {
             default: 'arcade',
             arcade: {
                 gravity: { y: 300 },
-                debug: false
+                debug: true
             }
         },
-        scene: [telaInicial, selecao] // define as cenas do jogo
+        scene: [telaInicial, selecaoPersonagem, selecaoPet] // define as cenas do jogo
     };
 
     const gameReturn = new Phaser.Game(config);
