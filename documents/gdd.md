@@ -8,14 +8,14 @@
 Quatro Patas - Jogo: Cobasi Chef
 
 #### Nomes dos integrantes do grupo
-Beatriz Queiroz
-Eduardo Totti
-Felipe Rabinovich
-Guilherme D`Elia
-Isabella Assis
-Lucas Bianchezzi
-Mateus Tognola
-Sara Nunes
+Beatriz Queiroz.
+Eduardo Totti.
+Felipe Rabinovich.
+Guilherme D`Elia.
+Isabella Assis.
+Lucas Bianchezzi.
+Mateus Tognola.
+Sara Nunes.
 
 
 ## Sumário
@@ -47,8 +47,28 @@ Sara Nunes
 
 
 
-#### 1.1.1.1. Modelo de 5 Forças de Porter (sprint 2)
+#### 1.1.1.1. Modelo de 5 Forças de Porter
 
+**Rivalidade entre Concorrentes Existentes**
+
+Mesmo com a fusão entre Petz e Cobasi, que resultou em um player com participação de mercado relevante. A concorrência se deslocou do varejo físico tradicional para o ecossistema digital, por meio de marketplaces generalistas como Mercado Livre e Amazon que utilizam sua malha logística para competir em preço e prazo de entrega. Além disso, há a fragmentação do mercado em pequenos pet shops de bairro e mercados que retém uma parcela significativa do consumo de conveniência e proximidade.
+
+
+**Poder de barganha dos fornecedores**
+
+No caso da Cobasi, observa-se um poder de negociação moderado por parte dos fornecedores. A empresa opera com uma base ampla e diversificada de parceiros comerciais, o que reduz a dependência de fabricantes específicos e amplia sua capacidade de negociação em termos de preço, prazos e condições comerciais. Entretanto, em categorias dominadas por marcas fortes, grandes multinacionais preservam elevada fidelidade do consumidor, o que lhes confere maior poder de barganha, devido ao forte reconhecimento de marca e à menor substituibilidade de seus produtos.
+
+**Poder de barganha dos clientes**
+
+Na Cobasi, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso.
+
+**Ameaça de produtos substitutos**
+
+A ameaça de produtos substitutos no setor pet e na Cobasi pode ser considerada moderada. Existem alternativas que atendem parcialmente às necessidades dos tutores, como a alimentação caseira, compras diretas em clínicas veterinárias e farmácias especializadas. Ainda assim, redes com amplo sortimento, como o caso da Cobasi, possuem maior capacidade de adaptação às tendências de consumo, o que contribui para mitigar parcialmente o impacto desses substitutos.
+
+**Ameaça de novos entrantes**
+
+A entrada de novos competidores no varejo pet em escala nacional enfrenta barreiras elevadas, como a necessidade de altos investimentos em infraestrutura logística, sistemas de tecnologia e consolidação de marca. Esses fatores dificultam o surgimento de novos players com porte semelhante ao das grandes redes. Por outro lado, a abertura de pet shops locais permanece acessível devido ao baixo custo inicial de operação regional. A Cobasi se posiciona com uma rede de lojas já consolidada em pontos estratégicos, o que torna a entrada de novos concorrentes de grande porte um processo lento e de alto risco financeiro.
 
 
 ### 1.1.2. Análise SWOT (sprint 2)
@@ -57,6 +77,23 @@ Sara Nunes
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
+###### ** Missão **
+Proporcionar aos apaixonados por animais uma experiência única de compras através da oferta de uma ampla linha de produtos de qualidade, atendimento solícito e especializado, ambiente confortável e descontraído, e preços extremamente competitivos.
+
+###### ** Visão **
+A visão é centrada em ser o "shopping do seu animal", consolidando-se como o ecossistema mais completo para pets, casa e jardim no Brasil.
+
+###### ** Valores **
+- Compromisso com o cliente
+- Ética
+- Transparência
+- Excelência
+- Responsabilidade
+- Trabalho em equipe
+
+COBASI PET SHOP. Institucional – Cobasi. Disponível em: <https://www.cobasi.com.br/institucional/missao?srsltid=AfmBOooV2Qc9aJ89fQ4BfWarq9LLbMMfz45R5Woaoe7kjROY3IH3f7DP>. Acesso em: 24 fev. 2026.
+
+‌
 
 
 ### 1.1.4. Proposta de Valor (sprint 4)
@@ -150,7 +187,6 @@ Em conjunto, essas referências orientaram a criação de uma experiência que c
 
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
-
 O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi definida para proporcionar uma experiência dinâmica e envolvente, permitindo que o jogador percorra todas as etapas propostas, absorva os conteúdos educativos e mantenha o engajamento do início ao fim, sem tornar a experiência excessivamente longa.
 
 
@@ -187,7 +223,7 @@ Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e
 
 
 ### 3.2.2. Non-Playable Characters (NPC)
-
+O jogo contém um NPC que é importante para o desdobrar da história, sendo ele o atendente, que guiará o personagem principal por todo o processo de visitação dos processos produtivos das rações, de forma a conduzir o jogador a uma linha de raciocínio e melhor compreender os processos apresentados. Ademais, a figura do atendente visa mostrar a capacitação técnica, receptibilidade e disponibilidade dos profissionais da Cobasi a realizar um atendimento eficaz e efetivo.
 
 
 
@@ -200,6 +236,51 @@ Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e
 
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
+O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
+#### 1. Entrada da cobasi:
+Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
+| Item | Ilustração | Cena |
+|----------|----------|----------|
+| Loja Cobasi    | (imagem)     | Entrada Cobasi     |
+| Coleira - pet    | (imagem)     | Entrada Cobasi     |
+
+#### 2. Hall Cobasi
+Onde o tutor (personagem principal) e seu pet serão recepcionados pelo antendente da loja e serão informados sobre como será a visitação aos processos produtivos de rações e uma breve introdução ás diferenças e importâncias.
+| Item | Ilustração |
+|----------|----------|
+| Balcão | (imagem) |
+| Porta entrada | (imagem) |
+| Porta cozinha | (imagem) |
+| Armários | (imagem) |
+
+#### 3. Cozinha Cobasi
+Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingrediente na Caldeira, produzindo e fornecendo ao pet para a ingestão da ração produzida.
+| Item | Ilustração |
+|----------|----------|
+| Caldeira | (imagem) |
+| Pote de ração | (imagem) |
+| Armários | (imagem) |
+| Farelos | (imagem) |
+| Gordura | (imagem) |
+| Corantes | (imagem) |
+| Carboidratos | (imagem) |
+| Proteínas de alto valor biológico | (imagem) |
+| Gorduras | (imagem) |
+| Vitaminas | (imagem) |
+| Carne fresca | (imagem) |
+| Frutas | (imagem) |
+| Ômega 3 | (imagem) |
+
+#### 4. Mini-games
+| Item | Ilustração | Cena |
+|----------|----------|----------|
+|  |  |  |
+
+
+#### 5. Fim
+| Item | Ilustração | Cena |
+|----------|----------|----------|
+|  |  |  |
 
 
 
@@ -208,7 +289,7 @@ Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e
 
 
 ### 3.3.3. Condições climáticas e temporais (sprint 2)
-
+O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período da tarde, por volta das 14 horas.
 
 
 ### 3.3.4. Concept Art (sprint 2)
