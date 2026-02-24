@@ -59,7 +59,7 @@ No setor pet, observa-se um poder de negociação moderado por parte dos fornece
 
 **Poder de barganha dos clientes**
 
-Neste setor, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso.
+Neste setor, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso.
 
 **Ameaça de produtos substitutos**
 
