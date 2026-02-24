@@ -8,14 +8,14 @@
 Quatro Patas - Jogo: Cobasi Chef
 
 #### Nomes dos integrantes do grupo
-Beatriz Queiroz.
-Eduardo Totti.
-Felipe Rabinovich.
-Guilherme D`Elia.
-Isabella Assis.
-Lucas Bianchezzi.
-Mateus Tognola.
-Sara Nunes.
+- Beatriz Queiroz.
+- Eduardo Totti.
+- Felipe Rabinovich.
+- Guilherme D`Elia.
+- Isabella Assis.
+- Lucas Bianchezzi.
+- Mateus Tognola.
+- Sara Nunes.
 
 
 ## Sumário
