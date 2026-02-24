@@ -77,6 +77,23 @@ A entrada de novos competidores no varejo pet em escala nacional enfrenta barrei
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
+###### ** Missão **
+Proporcionar aos apaixonados por animais uma experiência única de compras através da oferta de uma ampla linha de produtos de qualidade, atendimento solícito e especializado, ambiente confortável e descontraído, e preços extremamente competitivos.
+
+###### ** Visão **
+A visão é centrada em ser o "shopping do seu animal", consolidando-se como o ecossistema mais completo para pets, casa e jardim no Brasil.
+
+###### ** Valores **
+- Compromisso com o cliente
+- Ética
+- Transparência
+- Excelência
+- Responsabilidade
+- Trabalho em equipe
+
+COBASI PET SHOP. Institucional – Cobasi. Disponível em: <https://www.cobasi.com.br/institucional/missao?srsltid=AfmBOooV2Qc9aJ89fQ4BfWarq9LLbMMfz45R5Woaoe7kjROY3IH3f7DP>. Acesso em: 24 fev. 2026.
+
+‌
 
 
 ### 1.1.4. Proposta de Valor (sprint 4)
