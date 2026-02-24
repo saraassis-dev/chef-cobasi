@@ -54,15 +54,19 @@ Sara Nunes.
 A rivalidade no varejo pet brasileiro é elevada, mesmo considerando que a fusão entre Petz e Cobasi tenha criado um gigante com participação de mercado dominante (market share), a rivalidade permanece intensa. A concorrência se deslocou do varejo físico tradicional para o ecossistema digital, por meio de marketplaces generalistas como Mercado Livre e Amazon que utilizam sua malha logística para competir em preço e prazo de entrega. Além disso, há a fragmentação do mercado em pequenos pet shops de bairro e mercados que retém uma parcela significativa do consumo de conveniência e proximidade.
 
 **Poder de barganha dos fornecedores**
+
 No setor pet, observa-se um poder de negociação moderado por parte dos fornecedores. O varejo costuma trabalhar com uma base diversificada de parceiros, o que reduz a dependência de fornecedores específicos e amplia a capacidade de negociação das redes. Entretanto, em categorias dominadas por marcas fortes, grandes multinacionais preservam elevada fidelidade do consumidor, o que lhes confere maior poder de barganha, devido ao forte reconhecimento de marca e à menor substituibilidade de seus produtos.
 
 **Poder de barganha dos clientes**
+
 Neste setor, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso.
 
 **Ameaça de produtos substitutos**
+
 A ameaça de produtos substitutos no setor pet pode ser considerada moderada. Existem alternativas que atendem parcialmente às necessidades dos tutores, como a alimentação caseira, compras diretas em clínicas veterinárias e farmácias especializadas. Ainda assim, redes com amplo sortimento, como o caso da Cobasi, possuem maior capacidade de adaptação às tendências de consumo, o que contribui para mitigar parcialmente o impacto desses substitutos.
 
 **Ameaça de novos entrantes**
+
 A entrada de novos competidores no varejo pet em escala nacional enfrenta barreiras elevadas, como a necessidade de altos investimentos em infraestrutura logística, sistemas de tecnologia e consolidação de marca. Esses fatores dificultam o surgimento de novos players com porte semelhante ao das grandes redes. Por outro lado, a abertura de pet shops locais permanece acessível devido ao baixo custo inicial de operação regional. A Cobasi se posiciona com uma rede de lojas já consolidada em pontos estratégicos, o que torna a entrada de novos concorrentes de grande porte um processo lento e de alto risco financeiro.
 
 
