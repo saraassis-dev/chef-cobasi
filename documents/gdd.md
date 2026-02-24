@@ -50,8 +50,8 @@ Sara Nunes.
 #### 1.1.1.1. Modelo de 5 Forças de Porter
 
 **Rivalidade entre Concorrentes Existentes**
-
 A rivalidade no varejo pet brasileiro é elevada, mesmo considerando que a fusão entre Petz e Cobasi tenha criado um gigante com participação de mercado dominante (market share), a rivalidade permanece intensa. A concorrência se deslocou do varejo físico tradicional para o ecossistema digital, por meio de marketplaces generalistas como Mercado Livre e Amazon que utilizam sua malha logística para competir em preço e prazo de entrega. Além disso, há a fragmentação do mercado em pequenos pet shops de bairro e mercados que retém uma parcela significativa do consumo de conveniência e proximidade.
+
 
 **Poder de barganha dos fornecedores**
 
