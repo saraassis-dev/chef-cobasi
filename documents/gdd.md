@@ -219,6 +219,51 @@ O jogo contém um NPC que é importante para o desdobrar da história, sendo ele
 
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
+O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
+#### 1. Entrada da cobasi:
+Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
+| Item | Ilustração | Cena |
+|----------|----------|----------|
+| Loja Cobasi    | (imagem)     | Entrada Cobasi     |
+| Coleira - pet    | (imagem)     | Entrada Cobasi     |
+
+#### 2. Hall Cobasi
+Onde o tutor (personagem principal) e seu pet serão recepcionados pelo antendente da loja e serão informados sobre como será a visitação aos processos produtivos de rações e uma breve introdução ás diferenças e importâncias.
+| Item | Ilustração |
+|----------|----------|
+| Balcão | (imagem) |
+| Porta entrada | (imagem) |
+| Porta cozinha | (imagem) |
+| Armários | (imagem) |
+
+#### 3. Cozinha Cobasi
+Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingrediente na Caldeira, produzindo e fornecendo ao pet para a ingestão da ração produzida.
+| Item | Ilustração |
+|----------|----------|
+| Caldeira | (imagem) |
+| Pote de ração | (imagem) |
+| Armários | (imagem) |
+| Farelos | (imagem) |
+| Gordura | (imagem) |
+| Corantes | (imagem) |
+| Carboidratos | (imagem) |
+| Proteínas de alto valor biológico | (imagem) |
+| Gorduras | (imagem) |
+| Vitaminas | (imagem) |
+| Carne fresca | (imagem) |
+| Frutas | (imagem) |
+| Ômega 3 | (imagem) |
+
+#### 4. Mini-games
+| Item | Ilustração | Cena |
+|----------|----------|----------|
+|  |  |  |
+
+
+#### 5. Fim
+| Item | Ilustração | Cena |
+|----------|----------|----------|
+|  |  |  |
 
 
 
