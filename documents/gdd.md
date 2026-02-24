@@ -342,6 +342,21 @@ O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
 ### 3.4.1. Inventário
+Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
+
+| Item | Ilustração | Meios de obtenção | Função |
+|----------|----------|----------|----------|
+| Farelos | (imagem) | adentrando a cozinha | produzir ração |
+| Gordura | (imagem) | adentrando a cozinha | produzir ração |
+| Corantes | (imagem) | adentrando a cozinha | produzir ração |
+| Carboidratos | (imagem) | adentrando a cozinha | produzir ração |
+| Proteínas de alto valor biológico | (imagem) | adentrando a cozinha | produzir ração |
+| Gorduras | (imagem) | adentrando a cozinha | produzir ração |
+| Vitaminas | (imagem) | adentrando a cozinha | produzir ração |
+| Carne fresca | (imagem) | adentrando a cozinha | produzir ração |
+| Frutas | (imagem) | adentrando a cozinha | produzir ração |
+| Ômega 3 | (imagem) | adentrando a cozinha | produzir ração |
+
 
 
 ### 3.4.2. Bestiário
