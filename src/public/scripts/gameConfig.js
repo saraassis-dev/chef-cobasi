@@ -28,7 +28,7 @@ const loadGame = () => {
                 debug: false
             }
         },
-        scene: [telaInicial] // define as cenas do jogo
+        scene: [telaInicial, selecao] // define as cenas do jogo
     };
 
     const gameReturn = new Phaser.Game(config);
