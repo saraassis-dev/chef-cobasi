@@ -50,15 +50,19 @@ Sara Nunes
 #### 1.1.1.1. Modelo de 5 Forças de Porter (sprint 2)
 1- Rivalidade entre concorrentes:
 Após a fusão Petz/Cobasi a concorrência com outros grandes varejistas diminuiu muito, porém existem alguns como a Petlove, ou concorrentes que participam também desse nicho como o Mercado Livre, além da alta fração de concorrência que são os outro pet shops locais.
+---
 2- Poder de negociação dos fornecedores:
 A Cobasi tem uma grande quantidade de fornecedores, portanto existem fornecedores que mandam em áreas de alta compra de produtos, tornando seu poder de barganha maior, enquanto outros já não tem tanto. 
+---
 3- Poder de negociação dos clientes:
 O poder de negociação do cliente não é alto uma vez que a empresa trabalha com muitos deles, e assim não se trata de nada exclusivo, dificultando o impacto de mudança de um cliente só na empresa.
+---
 4- Ameaça de produtos substitutos
 Como a Cobasi abrange um número muito grande de variedade de produtos, a Cobasi tem muita flexibilidade em se adaptar a tendências de produtos substitutos no mercado.
+---
 5- Ameaça de novos concorrentes
 Com a fusão da Petz/Cobasi, o impacto no mercado Pet foi gigante, e existe uma brecha muito pequena para que um novo concorrente apareça a nível de varejo dessas duas marcas, porém se o competidor for um pet shop novo local, não existe muito que a Cobasi possa fazer.
-
+---
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
