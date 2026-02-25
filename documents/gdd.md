@@ -214,7 +214,7 @@ Após uma breve introdução sobre os três principais tipos de ração — stan
 
 A experiência começa pela ração standard. Sob orientação do guia, o tutor seleciona os ingredientes indicados, combina-os corretamente e os adiciona à caldeira, acompanhando o preparo até a finalização. Assim que a ração fica pronta, seu pet a experimenta.
 
-Em seguida, eles vão a uma sala de testes interativa, onde ocorre um mini-game. A dinâmica simula os efeitos da alimentação no organismo do animal, sendo eles a variação da energia, fome e longevidade. Ao final da atividade, o pet realiza suas necessidades, permitindo que o tutor observe, de forma leve e didática, os resultados da ração consumida.
+Em seguida, inicia-se um mini-game. A dinâmica simula os efeitos da alimentação no organismo do animal, sendo eles a variação da energia, fome e longevidade. Ao final da atividade, o pet realiza suas necessidades, permitindo que o tutor observe, de forma leve e didática, os resultados da ração consumida.
 
 De volta à cozinha, o processo se repete com a ração premium, agora com ingredientes de maior qualidade e uma formulação mais balanceada. O mini-game seguinte apresenta novos desafios e indicadores, destacando melhorias perceptíveis na disposição e na digestão do animal.
 
