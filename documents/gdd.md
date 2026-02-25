@@ -248,6 +248,19 @@ O jogo contém um NPC que é importante para o desdobrar da história, sendo ele
 
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
+##### Visão Geral
+1. O jogo utiliza um visual estilo indie em 2d, com um clima aconchegante e estética familiar do cotidiano.
+
+2. Locações Principais
+
+| Local | Descrição Narrativa | Função no jogo |
+|----------|----------|----------|
+| Fachada da Loja Cobasi | Local que contextualiza a história, onde o personagem e pet entra na loja | Contextualiza a história |
+| Hall da Loja Cobasi | Onde o atendente e o tutor têm o primeiro contato | Diálogo inicial |
+| Cozinha | É realizado a produção de cada tipo de ração | Fase interativa |
+| Mini games(3) | Os efeitos das rações são testados por meio de mini games | Mini game  |
+| Final | É realizado a finalização da história de forma reflexiva e emocional | Conclusão da história |
+
 O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
 #### 1. Entrada da cobasi:
 Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
@@ -284,15 +297,15 @@ Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingredie
 | Ômega 3 | (imagem) |
 
 #### 4. Mini-games
-| Item | Ilustração | Cena |
-|----------|----------|----------|
-|  |  |  |
+| Item | Ilustração |
+|----------|----------|
+|  |  |
 
 
 #### 5. Fim
-| Item | Ilustração | Cena |
-|----------|----------|----------|
-|  |  |  |
+| Item | Ilustração |
+|----------|----------|
+|  |  |
 
 
 
