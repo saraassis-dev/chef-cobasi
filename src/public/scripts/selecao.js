@@ -1,78 +1,76 @@
-
-
 class selecaoPersonagem extends Phaser.Scene {
     constructor() {
         super({ key: 'selecaoPersonagem' });
     }
     
-
+    // Precarrega os assets
     preload() {
-        this.load.image('subs', 'assets/ambient/fun.png');
+        this.load.image('subs', 'assets/ambient/fundo_escolha_personagens.png');
         this.load.image('blue', 'assets/ambient/azul.png');
         this.load.image('green', 'assets/ambient/green.png');
         this.load.image('red', 'assets/ambient/red.png');
         this.load.image('yel', 'assets/ambient/yellow.png');
     }
 
+    // Cria os objetos e define as animações
     create() {
-        this.add.image(400, 300, 'subs').setScale(5);
+        this.add.image(958, 473, 'subs').setScale(1);// carrega a tela de fundo centralizada
 
-        const personagens = [
+        const personagens = [ // Configurações dos personagens com IDs e chaves de textura
             { id: 'knight_blue', key: 'blue' },
             { id: 'knight_red',  key: 'red' },
             { id: 'knight_yel',  key: 'yel' },
-            { id: 'knight_green', key: 'green' }
+            { id: 'knight_green', key: 'green'}
         ];
         
-        this.indiceAtual = 0;
+        this.indiceAtual = 0; // Controla qual personagem está no centro (selecionado)
 
-        // --- Título e Input ---
-        this.add.text(400, 100, 'Seleção de personagens', {
-            fontSize: '32px',
-            fill: '#fff',
-            fontFamily: 'Arial'
+        // Título da tela
+        this.add.text(958, 100, 'Seleção de personagens', {
+            fontSize: '64px', //tamanho da frase
+            fill: '#ffffff', //cor da frase
+            fontFamily: 'Arial' //fonte da frase 
         }).setOrigin(0.5);
 
-        this.inputNome = this.add.dom(400, 60).createFromHTML(`
+        // Chat mandou colocar isso pois meu codigo nao estava rodando 
+        this.inputNome = this.add.dom(958, 800).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do personagem" 
-            style="width: 200px; height: 30px; padding: 5px; font-size: 18px; 
-            border: 2px solid #000; text-align: center; font-family: 'Arial';">
+            style="width: 600px; height: 50px; padding: 5px; font-size: 32px; 
+            border: 2px solid #ffffff; text-align: center; font-family: 'Arial';">
         `);
 
-        // --- Sprites dos Personagens (A Fila) ---
-        // Personagem que vem da esquerda (fundo) - usar physics para mostrar hitbox
-        this.spriteEsq = this.physics.add.sprite(250, 300, '').setScale(1.2).setAlpha(0.4);
-        this.spriteEsq.body.allowGravity = false;
-        this.spriteEsq.setImmovable(true);
+        // Personagem que vem da esquerda (fundo)
+        this.spriteEsq = this.physics.add.sprite(350, 473, 'green').setScale(1.2).setAlpha(0.4); // posicionamento, proporcao e transparencia do personagem da esquerda
+        this.spriteEsq.body.allowGravity = false; // impede que seja afetado pela gravidade
         
-        // Personagem selecionado (frente)
-        this.spriteCentro = this.physics.add.sprite(400, 300, '').setScale(2);
-        this.spriteCentro.body.allowGravity = false;
-        this.spriteCentro.setImmovable(true);
+        // Personagem central (selecionado)
+        this.spriteCentro = this.physics.add.sprite(958, 473, 'blue').setScale(2); // posicionamento e proporcao do personagem central
+        this.spriteCentro.body.allowGravity = false; // impede que seja afetado pela gravidade
 
         // Personagem que vem da direita (fundo)
-        this.spriteDir = this.physics.add.sprite(550, 300, '').setScale(1.2).setAlpha(0.4);
-        this.spriteDir.body.allowGravity = false;
-        this.spriteDir.setImmovable(true);
+        this.spriteDir = this.physics.add.sprite(1550, 473, 'red').setScale(1.2).setAlpha(0.4); // posicionamento, proporcao e transparencia do personagem da direita
+        this.spriteDir.body.allowGravity = false; // impede que seja afetado pela gravidade
 
-        // --- Controles Visuais (Setas) ---
-        const btnEsquerda = this.add.text(150, 300, '◄', { fontSize: '64px', fill: '#b042ff' })
+        // Configuracoes da seta da esquerda (◄) 
+        const btnEsquerda = this.add.text(600, 473, '◄', { fontSize: '80px', fill: '#ffffff' })
+            .setOrigin(0.5) 
+            .setInteractive({ useHandCursor: true });
+
+        // Configuracoes da seta da direita (►)
+        const btnDireita = this.add.text(1300, 473, '►', { fontSize: '80px', fill: '#ffffff' })
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true });
 
-        const btnDireita = this.add.text(650, 300, '►', { fontSize: '64px', fill: '#b042ff' })
-            .setOrigin(0.5)
-            .setInteractive({ useHandCursor: true });
-
-        // --- Controles de Teclado ---
+        // Configurações do teclado para setas esquerda e direita
         this.teclado = this.input.keyboard.createCursorKeys();
 
-        // --- Lógica de Rotação ---
+        // Funcao para rodar os personagens para a direita (próximo)
         const rodarDireita = () => {
             this.indiceAtual = (this.indiceAtual + 1) % personagens.length;
             this.atualizarCarrossel(personagens);
         };
 
+        // Funcao para rodar os personagens para a esquerda (anterior)
         const rodarEsquerda = () => {
             this.indiceAtual = (this.indiceAtual - 1 + personagens.length) % personagens.length;
             this.atualizarCarrossel(personagens);
@@ -86,26 +84,31 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-LEFT', rodarEsquerda);
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
-        // --- Botão Next ---
-        const btnNext = this.add.text(650, 530, 'NEXT', { fontSize: '28px', fill: '#fff' })
+        // Botão NEXT para confirmar a escolha do personagem
+        const btnNext = this.add.text(1700, 800, 'PRÓXIMO', { fontSize: '64px', fill: '#ffffff' })
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true });
 
+        // Evento de clique no botão NEXT
         btnNext.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;
+            
+            // Validação para garantir que o nome não esteja vazio
             if (nomeDigitado.trim() === "") {
                 alert("Por favor, digite um nome!");
                 return;
             }
+
+            // Salva o personagem escolhido e o nome digitado no localStorage para usar na próxima cena
             localStorage.setItem('personagemEscolhido', personagens[this.indiceAtual].id);
             localStorage.setItem('nomePersonagem', nomeDigitado);
-            this.scene.start('selecaoPet');
+            this.scene.start('selecaoPet'); // Vai para a próxima cena (seleção de pet)
         });
 
-        // Efeito visual no botão
+        // Efeito de piscar no botão NEXT
         this.tweens.add({ targets: btnNext, alpha: 0, duration: 1500, yoyo: true, repeat: -1 });
 
-        // Inicializa a posição inicial
+        // Executa a atualização inicial para mostrar o personagem correto no centro
         this.atualizarCarrossel(personagens);
     }
 
@@ -139,78 +142,80 @@ class selecaoPet extends Phaser.Scene {
         super({ key: 'selecaoPet' });
     }
 
+    //Precarrega os assets
     preload() {
-        this.load.image('subs', 'assets/ambient/fun.png');
+        this.load.image('subs', 'assets/ambient/fundo_escolha_personagens.png');
         this.load.image('dragao', 'assets/ambient/dragao.png');
         this.load.image('monstro', 'assets/ambient/monstro].png');
     }
 
+    // Cria os objetos e define as animações
     create() {
-        this.add.image(400, 300, 'subs').setScale(5);
+        this.add.image(958, 473, 'subs'); // carrega a tela de fundo centralizada
 
         // Configuração dos Pets com posições fixas
         const dadosPets = [
-            { id: 'knight_dragao', key: 'dragao', x: 280 },
-            { id: 'knight_monstro', key: 'monstro', x: 520 }
+            { id: 'knight_dragao', key: 'dragao', x: 520 },
+            { id: 'knight_monstro', key: 'monstro', x: 1300 }
         ];
         
         this.indiceAtual = 0; // Começa com o Dragão selecionado
-        this.petsSprites = [];
+        this.petsSprites = []; // Armazena os sprites dos pets para fácil acesso
 
-        // Título da tela
-        this.add.text(400, 100, 'Seleção de pets', {
-            fontSize: '32px',
+        // Título da tela (e suas configurações)
+        this.add.text(958, 100, 'Seleção de pets', {
+            fontSize: '64px',
             fill: '#fff',
             fontFamily: 'Arial'
         }).setOrigin(0.5);
 
-        // Input de Nome
-        this.inputNome = this.add.dom(400, 60).createFromHTML(`
+        // MESMA COISA DA PRIMEIRA COISA, COLOQUEI PORQUE O CHAT MANDOU 
+        this.inputNome = this.add.dom(958, 800).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do pet" 
-            style="width: 200px; height: 30px; padding: 5px; font-size: 18px; 
-            border: 2px solid #000; text-align: center; font-family: 'Arial';">
+            style="width: 600px; height: 50px; padding: 5px; font-size: 32px; 
+            border: 2px solid #ffffff; text-align: center; font-family: 'Arial';">
         `);
 
-        // Criar os sprites
+        // Cria os sprites dos pets e adiciona interatividade
         dadosPets.forEach((pet, index) => {
-            let sprite = this.physics.add.sprite(pet.x, 300, pet.key);
+            let sprite = this.physics.add.sprite(pet.x, 473, pet.key);
             sprite.setInteractive({ useHandCursor: true });
             sprite.body.allowGravity = false;
-            sprite.setImmovable(true);
-            // Ajusta o corpo para seguir o contorno do sprite (centralizado)
-            // inicializa uma escala de hitbox (1 = igual ao display)
             
-            // Armazenamos o índice dentro do próprio sprite para não haver erro de referência
-            sprite.petIndex = index;
+            sprite.petIndex = index; // NAO SEI PORQUE TEM ISSO TBM, MAS O CHAT MANDOU COLOCAR ENTÃO DEIXEI AQUI
 
+            // Evento de clique para selecionar o pet
             sprite.on('pointerdown', () => {
                 this.indiceAtual = sprite.petIndex; // Atualiza para o índice deste sprite específico
                 this.atualizarDestaque();
             });
 
-            this.petsSprites.push(sprite);
+            this.petsSprites.push(sprite); 
         });
 
-        // Botão NEXT
-        const btnStart = this.add.text(650, 530, 'NEXT', { fontSize: '28px', fill: '#fff' })
+        // Botão NEXT para confirmar a escolha do pet
+        const btnStart = this.add.text(1700, 800, 'PRÓXIMO', { fontSize: '64px', fill: '#fff' })
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true });
 
+        // Evento de clique no botão NEXT
         btnStart.on('pointerdown', () => {
             const campoInput = this.inputNome.getChildByName('nameField');
             const nomeDigitado = campoInput.value.trim();
             
+            // Validação para garantir que o nome do pet não esteja vazio
             if (nomeDigitado === "") {
                 alert("Por favor, digite um nome para seu pet!");
                 return;
             }
 
+            // Salva o pet escolhido e o nome digitado no localStorage para usar na próxima cena
             const selecionado = dadosPets[this.indiceAtual];
             localStorage.setItem('petEscolhido', selecionado.id);
             localStorage.setItem('nomePet', nomeDigitado);
+            this.scene.start('instrucoes'); // Vai para a próxima cena (instruções)
             
             console.log(`Pet Escolhido: ${selecionado.id}`);
-            // this.scene.start('fase1'); 
         });
 
         // Efeito de piscar no NEXT
@@ -226,32 +231,27 @@ class selecaoPet extends Phaser.Scene {
         this.atualizarDestaque();
     }
 
+    // Função para atualizar o destaque visual dos pets (selecionado vs não selecionado)
     atualizarDestaque() {
         this.petsSprites.forEach((sprite, index) => {
             if (index === this.indiceAtual) {
-                // Pet Selecionado: Maior e com cor normal
+
                 sprite.setScale(1.0); 
                 sprite.clearTint();
                 
-                // Animação de "pulo" ao selecionar (teu modelo de feedback)
+                // Animação de "pulo" ao selecionar 
                 this.tweens.add({
                     targets: sprite,
                     scale: 1.1,
                     duration: 100,
                     yoyo: true
-                });
-                // Atualiza o tamanho do corpo após mudança de escala
-                if (sprite.body && sprite.displayWidth && sprite.displayHeight) {
-                    sprite.body.setSize(sprite.displayWidth, sprite.displayHeight, true);
-                }
+                })
+
             } else {
+                
                 // Pet não selecionado: Menor e escurecido
                 sprite.setScale(0.7);
-                sprite.setTint(0x444444); // Fica cinza escuro
-                // Atualiza o corpo para nova escala menor
-                if (sprite.body && sprite.displayWidth && sprite.displayHeight) {
-                    sprite.body.setSize(sprite.displayWidth, sprite.displayHeight, true);
-                }
+                sprite.setTint(0x444444); 
             }
         });
     }
@@ -259,4 +259,26 @@ class selecaoPet extends Phaser.Scene {
     update() {
 
     }
+}
+
+class instrucoes extends Phaser.Scene {
+     constructor() {
+        super({ key: 'instrucoes' });
+    }
+    
+    // Precarrega os assets
+    preload() {
+        this.load.image('inst', 'assets/ambient/mecânica_certa.png');       
+    }
+
+    // Cria os objetos e define as animações
+    create() {
+        this.add.image(958, 473, 'inst'); // carrega a tela de instruções centralizada
+
+
+    }
+
+    update() {
+    }
+
 }

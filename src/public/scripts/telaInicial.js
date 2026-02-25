@@ -12,14 +12,14 @@ class telaInicial extends Phaser.Scene {
 
     // cria os objetos e define as animações
     create() {
-        this.add.image(0, 0, telaInicioName).setDisplaySize(800, 600).setOrigin(0, 0); // carrega a tala d inicio setando tamanho e origem
+        this.add.image(0, 0, telaInicioName).setDisplaySize(1916, 946).setOrigin(0, 0); // carrega a tala d inicio setando tamanho e origem
 
 
 
-        const botaoInicio = this.add.sprite(400, 500, botaoInicioName).setOrigin(0.5, 0.5).setScale(0.35); // cria o botão de iniciar
+        const botaoInicio = this.add.sprite(1015, 800, botaoInicioName).setOrigin(0.5, 0.5).setScale(0.6); // cria o botão de iniciar
         this.tweens.add({       // Animação de flutuação do botão
             targets: botaoInicio,
-            y: 492,  // move para cima 18 pixels
+            y: 732,  // move o botão para cima
             duration: 1500,  // 1.5 segundos
             repeat: -1,  // repetir infinitas vezes
             yoyo: true,  // volta para a posição original 

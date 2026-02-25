@@ -6,7 +6,7 @@ const nuvemName = "nuvem";
 const nuvemPath = "assets/ambient/nuvem.png";
 
 const telaInicioName = "telaInicio";
-const telaInicioPath = "assets/ambient/Cobasi.jpeg";
+const telaInicioPath = "assets/ambient/cobasi_expandida.png";
 
 const botaoInicioName = "botaoInicio";
 const botaoInicioPath = "assets/ambient/botaoinicio.png";
@@ -15,8 +15,8 @@ const botaoInicioPath = "assets/ambient/botaoinicio.png";
 const loadGame = () => {
     const config = {
         type: Phaser.AUTO,
-        width: 800,
-        height: 600,
+        width: 1916,
+        height: 946,
         parent: 'game-container', // Adicione um ID de container se desejar
         dom: {
             createContainer: true // ESSENCIAL: permite criar elementos HTML
@@ -32,7 +32,7 @@ const loadGame = () => {
                 debug: true
             }
         },
-        scene: [telaInicial, selecaoPersonagem, selecaoPet] // define as cenas do jogo
+        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes] // define as cenas do jogo
     };
 
     const gameReturn = new Phaser.Game(config);
