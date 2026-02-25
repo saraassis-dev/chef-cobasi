@@ -74,28 +74,28 @@ A entrada de novos competidores no varejo pet em escala nacional enfrenta barrei
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
-** Forças (Strenghts) **
+**Forças (Strenghts)**
 A Cobasi possui como principal diferencial a forte integração entre seus canais físicos e digitais, o que favorece uma logística mais ágil, melhor controle de estoques e prazos de entrega reduzidos. Esse modelo contribui para elevar a satisfação dos clientes e reforçar sua competitividade no varejo pet. Além disso, a empresa apresenta uma marca consolidada, ampla diversidade de produtos e marcas próprias, que ampliam sua rentabilidade. O reconhecimento como Great Place to Work evidencia práticas eficientes de gestão de pessoas, fortalecendo sua imagem institucional e capacidade de atrair profissionais qualificados (COBASI, 2024).
 
-** Oportunidades (Oportunities) **
+**Oportunidades (Oportunities)**
 A fusão entre Cobasi e Petz, aprovada com restrições pelo Cade, representa uma oportunidade estratégica relevante, ao possibilitar ganhos de escala, maior eficiência logística e fortalecimento da operação nacional, ampliando o poder de negociação com fornecedores (AGÊNCIA BRASIL, 2025; INFOMONEY, 2025). Paralelamente, o crescimento consistente do setor pet, que alcançou faturamento de R$ 75,4 bilhões em 2024, indica um cenário favorável para expansão territorial e diversificação de serviços, como clínicas veterinárias e centros de estética animal, ampliando o portfólio da empresa (CÃES E GATOS, 2025).
 
-** Fraquezas (Weakness) **
+**Fraquezas (Weakness)**
 Entre os principais desafios internos da Cobasi, destacam-se questões relacionadas à gestão de pessoas, especialmente a alta rotatividade de funcionários e as escalas intensas de trabalho, fatores que podem comprometer a qualidade do atendimento e a estabilidade operacional (ACELERA VAREJO, 2026). Soma-se a isso a dependência crescente de sistemas tecnológicos para integrar os estoques físicos e digitais, aumentando a vulnerabilidade a falhas logísticas. Além disso, o processo de integração organizacional decorrente da fusão com a Petz exige alinhamento estratégico, cultural e operacional, representando um desafio relevante para a eficiência administrativa (AGÊNCIA BRASIL, 2025).
 
-** Ameaças (Threads) **
+**Ameaças (Threads)**
 O ambiente competitivo do varejo pet é fortemente influenciado pela atuação de grandes plataformas digitais, como Amazon e Mercado Livre, que se destacam por políticas agressivas de preços e prazos reduzidos de entrega, intensificando a pressão sobre as margens das redes especializadas. Ademais, as exigências regulatórias impostas pelo Cade após a fusão com a Petz, incluindo medidas de desinvestimento, podem limitar o ritmo de expansão da empresa (AGÊNCIA BRASIL, 2025; INFOMONEY, 2025). Por fim, a elevação da inflação tende a reduzir o poder de compra do consumidor, impactando diretamente o ticket médio do setor.
 
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
-** Missão **
+**Missão**
 Oferecer aos tutores de animais uma experiência de compra diferenciada, por meio de um portfólio diversificado de produtos de qualidade, atendimento especializado, ambiente acolhedor e política de preços competitiva, garantindo conveniência, conforto e satisfação ao cliente.
 
-** Visão **
+**Visão**
 Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, sendo referência em inovação, experiência de compra e eficiência logística.
 
-** Valores **
+**Valores**
 - Compromisso com o cliente
 - Ética
 - Transparência
