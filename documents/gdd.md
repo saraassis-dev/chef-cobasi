@@ -44,6 +44,7 @@ Quatro Patas - Jogo: Cobasi Chef
 ## 1.1. Plano Estratégico do Projeto
 
 ### 1.1.1. Contexto da indústria (sprint 2)
+A indústria pet no Brasil é a terceira maior do mundo e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de muitos pet shops independentes e indústrias de ração e medicamentos. As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
 
 
 
