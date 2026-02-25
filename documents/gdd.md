@@ -8,14 +8,14 @@
 Quatro Patas - Jogo: Cobasi Chef
 
 #### Nomes dos integrantes do grupo
-Beatriz Queiroz.
-Eduardo Totti.
-Felipe Rabinovich.
-Guilherme D`Elia.
-Isabella Assis.
-Lucas Bianchezzi.
-Mateus Tognola.
-Sara Nunes.
+- Beatriz Queiroz.
+- Eduardo Totti.
+- Felipe Rabinovich.
+- Guilherme D`Elia.
+- Isabella Assis.
+- Lucas Bianchezzi.
+- Mateus Tognola.
+- Sara Nunes.
 
 
 ## Sumário
@@ -44,6 +44,7 @@ Sara Nunes.
 ## 1.1. Plano Estratégico do Projeto
 
 ### 1.1.1. Contexto da indústria (sprint 2)
+A indústria pet no Brasil é a terceira maior do mundo e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de muitos pet shops independentes e indústrias de ração e medicamentos. As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
 
 
 
@@ -73,17 +74,28 @@ A entrada de novos competidores no varejo pet em escala nacional enfrenta barrei
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
+** Forças (Strenghts) **
+A Cobasi se destaca por unir muito bem suas lojas físicas as digitais, garantindo entregas rápidas e baratas direto da unidade mais próxima. Pioneira com o "shopping para pets", a marca é conhecida pela confiança e variedade, oferecendo também itens para casa e marcas próprias que aumentam o lucro. Além de usar tecnologia inteligente para não faltar produto, a empresa é premiada pelo ótimo clima de trabalho(GPTW).
+
+** Oportunidades (Oportunities) **
+A fusão com a Petz cria a maior rede pet do Brasil, garantindo compras mais baratas e logística melhorada. Como o mercado não para de crescer, a empresa pode lucrar mais agregando serviços como clínicas e banho e tosa nas lojas, resolvendo tudo para o cliente num só lugar. E as novas franquias também abrem as portas para o interior, dominando cidades menores que ainda não têm tanta concorrência.
+
+** Fraquezas (Weakness) **
+De acordo com relatos, a empresa sofre com escalas cansativas que geram uma alta rotatividade de funcionários e um atendimento desigual nas lojas, causado por gerentes inexperientes devido ao rápido crescimento. Outra dor de cabeça é a entrega rápida, que exige tecnologia impecável para não errar no estoque físico e online. Para completar, o choque da fusão com a Petz traz o grande desafio de unir equipes sem que atritos internos afastem o cliente.
+
+** Ameaças (Threads) **
+O perigo externo da Cobasi não é apenas o petshop de bairro, mas gigantes como Amazon e Mercado Livre, que competem agressivamente em preço e frete. Além disso, as regras do governo após a fusão com a Petz obrigam a venda de algumas lojas, o que pode atrapalhar seus planos. Por fim, a inflação afeta o bolso do cliente, que passa a buscar promoções e preços baixo, evitando gastos não essenciais e baixando o ticket médio.
 
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
-###### ** Missão **
+** Missão **
 Proporcionar aos apaixonados por animais uma experiência única de compras através da oferta de uma ampla linha de produtos de qualidade, atendimento solícito e especializado, ambiente confortável e descontraído, e preços extremamente competitivos.
 
-###### ** Visão **
+** Visão **
 A visão é centrada em ser o "shopping do seu animal", consolidando-se como o ecossistema mais completo para pets, casa e jardim no Brasil.
 
-###### ** Valores **
+** Valores **
 - Compromisso com o cliente
 - Ética
 - Transparência
@@ -91,7 +103,7 @@ A visão é centrada em ser o "shopping do seu animal", consolidando-se como o e
 - Responsabilidade
 - Trabalho em equipe
 
-COBASI PET SHOP. Institucional – Cobasi. Disponível em: <https://www.cobasi.com.br/institucional/missao?srsltid=AfmBOooV2Qc9aJ89fQ4BfWarq9LLbMMfz45R5Woaoe7kjROY3IH3f7DP>. Acesso em: 24 fev. 2026.
+
 
 ‌
 
@@ -236,6 +248,19 @@ O jogo contém um NPC que é importante para o desdobrar da história, sendo ele
 
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
+##### Visão Geral
+1. O jogo utiliza um visual estilo indie em 2d, com um clima aconchegante e estética familiar do cotidiano.
+
+2. Locações Principais
+
+| Local | Descrição Narrativa | Função no jogo |
+|----------|----------|----------|
+| Fachada da Loja Cobasi | Local que contextualiza a história, onde o personagem e pet entra na loja | Contextualiza a história |
+| Hall da Loja Cobasi | Onde o atendente e o tutor têm o primeiro contato | Diálogo inicial |
+| Cozinha | É realizado a produção de cada tipo de ração | Fase interativa |
+| Mini games(3) | Os efeitos das rações são testados por meio de mini games | Mini game  |
+| Final | É realizado a finalização da história de forma reflexiva e emocional | Conclusão da história |
+
 O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
 #### 1. Entrada da cobasi:
 Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
@@ -272,19 +297,39 @@ Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingredie
 | Ômega 3 | (imagem) |
 
 #### 4. Mini-games
-| Item | Ilustração | Cena |
-|----------|----------|----------|
-|  |  |  |
+| Item | Ilustração |
+|----------|----------|
+|  |  |
 
 
 #### 5. Fim
-| Item | Ilustração | Cena |
-|----------|----------|----------|
-|  |  |  |
+| Item | Ilustração |
+|----------|----------|
+|  |  |
 
 
 
 ### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
+A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
+A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante as cutscenes e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
+
+O jogador se movimenta por meio dos controles:
+- ↑ Cima
+- ↓ Baixo
+- ← Esquerda
+- → Direita
+
+O personagem:
+- Não pode atravessar paredes ou objetos sólidos.
+- Interage com NPCs pressionando tecla de ação.
+- Pode entrar em construções por meio da porta.
+
+| Cena | Tipo | Requisitos de acesso |
+|----------|----------|----------|
+| Hall da Loja Cobasi | Área de história | Nenhum |
+| Cozinha | Área de interação | Nenhum |
+| Mini-games(3) | Área de interação | Produzir a ração na Cozinha e dar ao pet para comer |
+| Final | Área de história | Ter passado pela cozinha e consequentemente mini-games |
 
 
 
@@ -305,6 +350,21 @@ O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
 ### 3.4.1. Inventário
+Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
+
+| Item | Ilustração | Meios de obtenção | Função |
+|----------|----------|----------|----------|
+| Farelos | (imagem) | adentrando a cozinha | produzir ração |
+| Gordura | (imagem) | adentrando a cozinha | produzir ração |
+| Corantes | (imagem) | adentrando a cozinha | produzir ração |
+| Carboidratos | (imagem) | adentrando a cozinha | produzir ração |
+| Proteínas de alto valor biológico | (imagem) | adentrando a cozinha | produzir ração |
+| Gorduras | (imagem) | adentrando a cozinha | produzir ração |
+| Vitaminas | (imagem) | adentrando a cozinha | produzir ração |
+| Carne fresca | (imagem) | adentrando a cozinha | produzir ração |
+| Frutas | (imagem) | adentrando a cozinha | produzir ração |
+| Ômega 3 | (imagem) | adentrando a cozinha | produzir ração |
+
 
 
 ### 3.4.2. Bestiário
@@ -377,6 +437,12 @@ Do ponto de vista técnico, a cena foi estruturada utilizando a engine Phaser 3,
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
+
+- AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
+- COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
+- CÃES E GATOS. Setor Pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: https://caesegatos.com.br/setor-pet-encerra-2024-com-faturamento-de-r-754-bilhoes-e-crescimento-de-96/. Acesso em: 24 fev. 2026.
+- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
+- INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
 
 
 # <a name="c8"></a>Anexos
