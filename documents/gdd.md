@@ -156,7 +156,7 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 ## 1.3. Público-alvo do Projeto 
 
-No cenário atual do varejo pet, o tutores de cães e gatos buscam muito mais do que apenas produtos, ele procura bem-estar e longevidade para seus companheiros. No entanto, a complexidade nutricional e a vasta gama de opções de dietas, que variam de rações standard a super premium, muitas vezes geram dúvidas e inseguranças no momento da compra. O jogo foi desenvolvido para o tutor médio da Cobasi, que possui um vínculo afetivo forte com seu pet, mas que ainda não sabe os critérios técnicos que diferenciam as categorias de ração.
+No cenário atual do varejo pet, o tutores de cães e gatos buscam muito mais do que apenas produtos, eles procura bem-estar e longevidade para seus companheiros. No entanto, a complexidade nutricional e a vasta gama de opções de dietas, que variam de rações standard a super premium, muitas vezes geram dúvidas e inseguranças no momento da compra. O jogo foi desenvolvido para o tutor médio da Cobasi, que possui um vínculo afetivo forte com seu pet, mas que ainda não sabe os critérios técnicos que diferenciam as categorias de ração.
 
 Destinado a clientes que frequentam tanto as lojas físicas quanto o ecossistema digital da marca, o jogo digital oferece uma experiência de aprendizado ativo. O público é convidado a entender, de forma lúdica e interativa, como cada componente nutricional impacta a saúde do animal a longo prazo. O jogo atua como um facilitador na jornada de compra, transformando a dúvida em uma escolha consciente e embasada pelo conhecimento transmitido atráves da gamificação.
 
