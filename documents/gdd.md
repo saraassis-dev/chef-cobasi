@@ -379,7 +379,7 @@ Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário
 ### 3.4.2. Bestiário
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
-
+![GAMEFLOW_JOGO](T25_G04_-_Cobasi.jpg)
 
 
 ## 3.6. Regras do jogo (sprint 3)
