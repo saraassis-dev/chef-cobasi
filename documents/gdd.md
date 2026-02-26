@@ -145,7 +145,7 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 3 | O jogo deve gerar conexão emocional com o jogador de forma acolhedora e sábia, transmitindo a personalidade da Cobasi 
 4 | É essencial o jogo trabalhar com a emoção do jogador/tutor
 5 | O jogo tem como objetivo instruir de forma didática e divertida sobre os efeitos de uma alimentação super premium
-6 | As mecânicas principais serão, movimentação (teclas WASD e mouse) e serão bem claras
+6 | As mecânicas principais serão a movimentação (teclas WASD e mouse) e serão bem claras
 7 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
 8 | O jogo deve apresentar caixas de diálogo e narração que explica, de forma resumida e acolhedora, os prós e contras da ração
 9 | O jogo vai ter três "fases" 
