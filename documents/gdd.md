@@ -90,6 +90,9 @@ Entre os principais desafios internos da Cobasi, destacam-se questões relaciona
 
 O ambiente competitivo do varejo pet é fortemente influenciado pela atuação de grandes plataformas digitais, como Amazon e Mercado Livre, que se destacam por políticas agressivas de preços e prazos reduzidos de entrega, intensificando a pressão sobre as margens das redes especializadas. Ademais, as exigências regulatórias impostas pelo Cade após a fusão com a Petz, incluindo medidas de desinvestimento, podem limitar o ritmo de expansão da empresa (AGÊNCIA BRASIL, 2025; INFOMONEY, 2025). Por fim, a elevação da inflação tende a reduzir o poder de compra do consumidor, impactando diretamente o ticket médio do setor.
 
+**Situação em frente a concorrencia**
+
+Frente à concorrência agressiva de gigantes digitais, a Cobasi destaca-se internamente pela forte integração físico-digital, logística ágil e marca consolidada. Contudo, para sustentar essa vantagem, a empresa precisa solucionar fragilidades internas urgentes: a alta rotatividade de funcionários e o complexo desafio de unificar operações e culturas após a fusão com a Petz, evitando que falhas no atendimento afastem os clientes para os rivais.
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
