@@ -149,8 +149,8 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 7 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
 8 | O jogo deve apresentar caixas de diálogo e narração que explica, de forma resumida e acolhedora, os prós e contras da ração
 9 | O jogo vai ter três "fases" 
-10| A primeira fase o tutor irá "cozinhar" a ração de entrada, podendo visualizar quais ingredientes e suas qualidades que a compõe
-11| A segunda fase o tutor irá "cozinhar" a ração premium, podendo visualizar quais ingredientes e suas qualidades 
+10| A a primeira fase o tutor irá "cozinhar" a ração de entrada, podendo visualizar quais ingredientes e suas qualidades que a compõe
+11| A a segunda fase o tutor irá "cozinhar" a ração premium, podendo visualizar quais ingredientes e suas qualidades 
 12| A terceira fase o tutor irá "cozinhar" a ração super premium, podendo visualizar quais ingredientes e suas qualidades 
 
 
