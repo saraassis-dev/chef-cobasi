@@ -5,50 +5,45 @@ class selecaoPersonagem extends Phaser.Scene {
     
     // Precarrega os assets
     preload() {
-        this.load.image('subs', 'assets/ambient/fundo_escolha_personagens.png');
-        this.load.image('blue', 'assets/ambient/azul.png');
-        this.load.image('green', 'assets/ambient/green.png');
-        this.load.image('red', 'assets/ambient/red.png');
-        this.load.image('yel', 'assets/ambient/yellow.png');
+        this.load.image('fundo', 'assets/ambient/fundo_escolha_personagens.png');
+        this.load.image('MuPr', 'assets/ambient/mulher.preta.png');
+        this.load.image('HomPr', 'assets/ambient/homem.preto.png');
+        this.load.image('MuBr', 'assets/ambient/mulher.branca.png');
+        this.load.image('HomBr', 'assets/ambient/homem.branco.png');
+        this.load.image('persona', 'assets/ambient/selecione_personagem.png'); 
     }
 
     // Cria os objetos e define as animações
     create() {
-        this.add.image(958, 473, 'subs').setScale(1);// carrega a tela de fundo centralizada
+        this.add.image(958, 473, 'fundo').setScale(1);// carrega a tela de fundo centralizada
+        this.add.image(958, 100, 'persona').setOrigin(0.5, 0.5).setScale(2); // carrega o título da tela de seleção de personagens
 
         const personagens = [ // Configurações dos personagens com IDs e chaves de textura
-            { id: 'knight_blue', key: 'blue' },
-            { id: 'knight_red',  key: 'red' },
-            { id: 'knight_yel',  key: 'yel' },
-            { id: 'knight_green', key: 'green'}
+            { id: 'knight_MuPr', key: 'MuPr' },
+            { id: 'knight_HomPr',  key: 'HomPr' },
+            { id: 'knight_MuBr',  key: 'MuBr' },
+            { id: 'knight_HomBr', key: 'HomBr'}
         ];
         
         this.indiceAtual = 0; // Controla qual personagem está no centro (selecionado)
-
-        // Título da tela
-        this.add.text(958, 100, 'Seleção de personagens', {
-            fontSize: '64px', //tamanho da frase
-            fill: '#ffffff', //cor da frase
-            fontFamily: 'Arial' //fonte da frase 
-        }).setOrigin(0.5);
 
         // Chat mandou colocar isso pois meu codigo nao estava rodando 
         this.inputNome = this.add.dom(958, 800).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do personagem" 
             style="width: 600px; height: 50px; padding: 5px; font-size: 32px; 
-            border: 2px solid #ffffff; text-align: center; font-family: 'Arial';">
+            border: 2px solid #ffffff; text-align: center; font-family: 'Arcade game';">
         `);
 
         // Personagem que vem da esquerda (fundo)
-        this.spriteEsq = this.physics.add.sprite(350, 473, 'green').setScale(1.2).setAlpha(0.4); // posicionamento, proporcao e transparencia do personagem da esquerda
+        this.spriteEsq = this.physics.add.sprite(350, 473, 'HomPr').setScale(0.3).setAlpha(0.4); // posicionamento, proporcao e transparencia do personagem da esquerda
         this.spriteEsq.body.allowGravity = false; // impede que seja afetado pela gravidade
         
         // Personagem central (selecionado)
-        this.spriteCentro = this.physics.add.sprite(958, 473, 'blue').setScale(2); // posicionamento e proporcao do personagem central
+        this.spriteCentro = this.physics.add.sprite(958, 473, 'MuPr').setScale(0.5); // posicionamento e proporcao do personagem central
         this.spriteCentro.body.allowGravity = false; // impede que seja afetado pela gravidade
 
         // Personagem que vem da direita (fundo)
-        this.spriteDir = this.physics.add.sprite(1550, 473, 'red').setScale(1.2).setAlpha(0.4); // posicionamento, proporcao e transparencia do personagem da direita
+        this.spriteDir = this.physics.add.sprite(1550, 473, 'HomBr').setScale(0.3).setAlpha(0.4); // posicionamento, proporcao e transparencia do personagem da direita
         this.spriteDir.body.allowGravity = false; // impede que seja afetado pela gravidade
 
         // Configuracoes da seta da esquerda (◄) 
@@ -123,10 +118,10 @@ class selecaoPersonagem extends Phaser.Scene {
         this.spriteCentro.setTexture(lista[this.indiceAtual].key);
         this.spriteDir.setTexture(lista[idxDir].key);
 
-        // Animação suave de escala para o personagem que entra no centro
+        // Animação de "pulo" no personagem central ao atualizar o carrossel
         this.tweens.add({
             targets: this.spriteCentro,
-            scale: 2.2,
+            scale: 0.6,
             duration: 100,
             yoyo: true
         });
@@ -144,36 +139,31 @@ class selecaoPet extends Phaser.Scene {
 
     //Precarrega os assets
     preload() {
-        this.load.image('subs', 'assets/ambient/fundo_escolha_personagens.png');
-        this.load.image('dragao', 'assets/ambient/dragao.png');
-        this.load.image('monstro', 'assets/ambient/monstro].png');
+        this.load.image('fundo', 'assets/ambient/fundo_escolha_personagens.png');
+        this.load.image('dog', 'assets/ambient/dog.png');
+        this.load.image('cat', 'assets/ambient/cat.png');
+        this.load.image('pet', 'assets/ambient/selecionepet.png');
     }
 
     // Cria os objetos e define as animações
     create() {
-        this.add.image(958, 473, 'subs'); // carrega a tela de fundo centralizada
+        this.add.image(958, 473, 'fundo'); // carrega a tela de fundo centralizada
+        this.add.image(958, 100, 'pet').setOrigin(0.5, 0.5).setScale(2); // carrega o título da tela de seleção de pets
 
-        // Configuração dos Pets com posições fixas
+        // Configuracao dos Pets com posições fixas
         const dadosPets = [
-            { id: 'knight_dragao', key: 'dragao', x: 520 },
-            { id: 'knight_monstro', key: 'monstro', x: 1300 }
+            { id: 'knight_dog', key: 'dog', x: 646 },
+            { id: 'knight_cat', key: 'cat', x: 1270 }
         ];
         
-        this.indiceAtual = 0; // Começa com o Dragão selecionado
+        this.indiceAtual = 0; // Começa com o Dog selecionado
         this.petsSprites = []; // Armazena os sprites dos pets para fácil acesso
-
-        // Título da tela (e suas configurações)
-        this.add.text(958, 100, 'Seleção de pets', {
-            fontSize: '64px',
-            fill: '#fff',
-            fontFamily: 'Arial'
-        }).setOrigin(0.5);
 
         // MESMA COISA DA PRIMEIRA COISA, COLOQUEI PORQUE O CHAT MANDOU 
         this.inputNome = this.add.dom(958, 800).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do pet" 
             style="width: 600px; height: 50px; padding: 5px; font-size: 32px; 
-            border: 2px solid #ffffff; text-align: center; font-family: 'Arial';">
+            border: 2px solid #ffffff; text-align: center; font-family: 'Arcade game';">
         `);
 
         // Cria os sprites dos pets e adiciona interatividade
@@ -236,13 +226,13 @@ class selecaoPet extends Phaser.Scene {
         this.petsSprites.forEach((sprite, index) => {
             if (index === this.indiceAtual) {
 
-                sprite.setScale(1.0); 
+                sprite.setScale(2.9); 
                 sprite.clearTint();
                 
                 // Animação de "pulo" ao selecionar 
                 this.tweens.add({
                     targets: sprite,
-                    scale: 1.1,
+                    scale: 1.4,
                     duration: 100,
                     yoyo: true
                 })
@@ -250,7 +240,7 @@ class selecaoPet extends Phaser.Scene {
             } else {
                 
                 // Pet não selecionado: Menor e escurecido
-                sprite.setScale(0.7);
+                sprite.setScale(2.4);
                 sprite.setTint(0x444444); 
             }
         });
@@ -268,12 +258,38 @@ class instrucoes extends Phaser.Scene {
     
     // Precarrega os assets
     preload() {
-        this.load.image('inst', 'assets/ambient/mecânica_certa.png');       
+        this.load.image('inst', 'assets/ambient/mecânica_certa.png');    
+        this.load.image('seta', 'assets/ambient/seta.png');   
     }
 
     // Cria os objetos e define as animações
     create() {
         this.add.image(958, 473, 'inst'); // carrega a tela de instruções centralizada
+
+        const seta = this.add.sprite(1650, 700, 'seta').setOrigin(0.5, 0.5).setScale(0.7); // cria o botão de iniciar
+        this.tweens.add({       // Animação de flutuação do botão
+            targets: seta,
+            y: 720,  // move o botão para cima
+            duration: 1000,  // 1.5 segundos
+            repeat: -1,  // repetir infinitas vezes
+            yoyo: true,  // volta para a posição original 
+            ease: 'Sine.inOut'  // movimento suave
+        });
+        // tornar o botão "clicável" com hitbox que respeita cantos arredondados
+        seta.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 16 });
+
+        seta.on('pointerover', () => { // mouse passou por cima do botão
+            seta.setTint(0x999999); // aplica tom cinza ao passar o mouse
+        });
+
+        seta.on('pointerout', () => { // mouse saiu de cima
+            seta.clearTint(); // volta ao normal
+        });
+
+        seta.on('pointerdown', () => {  // clicou no botão
+            this.scene.stop('telaInicial'); // para a cena de início
+            this.scene.start('loading')
+        });
 
 
     }
@@ -281,4 +297,30 @@ class instrucoes extends Phaser.Scene {
     update() {
     }
 
+}
+
+class loading extends Phaser.Scene {
+     constructor() {
+        super({ key: 'loading' });
+    }
+
+    preload() {
+        this.load.image('tela', 'assets/ambient/logodojogo.png');
+
+    }
+
+    create() {
+        this.add.image(958, 473, 'tela');// carrega a tela de fundo centralizada
+
+        this.add.text(958, 850, 'Loading...', {
+            fontSize: '64px',
+            fill: '#000000',
+            fontFamily: 'Arial'
+        }).setOrigin(0.5);
+
+    }
+
+    update() {
+
+    }
 }

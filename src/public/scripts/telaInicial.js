@@ -19,7 +19,7 @@ class telaInicial extends Phaser.Scene {
         const botaoInicio = this.add.sprite(1015, 800, botaoInicioName).setOrigin(0.5, 0.5).setScale(0.6); // cria o botão de iniciar
         this.tweens.add({       // Animação de flutuação do botão
             targets: botaoInicio,
-            y: 732,  // move o botão para cima
+            y: 820,  // move o botão para cima
             duration: 1500,  // 1.5 segundos
             repeat: -1,  // repetir infinitas vezes
             yoyo: true,  // volta para a posição original 
