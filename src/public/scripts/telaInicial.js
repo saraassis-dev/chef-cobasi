@@ -5,18 +5,22 @@ class telaInicial extends Phaser.Scene {
 
     // precarrega os assets
     preload() {
-        this.load.image(telaInicioName, telaInicioPath);
-        this.load.image(nuvemName, nuvemPath);
-        this.load.image(botaoInicioName, botaoInicioPath);
+        this.load.image("telaInicio", "assets/ambient/parados/cobasiSemNuvens.png");
+        this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
+        this.load.image("nuvem2", "assets/ambient/moveis/nuvem2.png");
+        this.load.image("nuvem3", "assets/ambient/moveis/nuvem3.png");
+        this.load.image("botaoInicio", "assets/ambient/moveis/botaoinicio.png");
     }
 
     // cria os objetos e define as animações
     create() {
-        this.add.image(0, 0, telaInicioName).setDisplaySize(1916, 946).setOrigin(0, 0); // carrega a tala d inicio setando tamanho e origem
+
+        gameState.tamanhoTelaX = 1916;
+        gameState.tamanhoTelaY = 946;
+        this.add.image(0, 0, 'telaInicio').setDisplaySize(gameState.tamanhoTelaX, gameState.tamanhoTelaY).setOrigin(0, 0); // carrega a tala d inicio setando tamanho e origem
 
 
-
-        const botaoInicio = this.add.sprite(1015, 800, botaoInicioName).setOrigin(0.5, 0.5).setScale(0.6); // cria o botão de iniciar
+        const botaoInicio = this.add.sprite(1015, 800, 'botaoInicio').setOrigin(0.5, 0.5).setScale(0.6); // cria o botão de iniciar
         this.tweens.add({       // Animação de flutuação do botão
             targets: botaoInicio,
             y: 820,  // move o botão para cima
@@ -45,18 +49,25 @@ class telaInicial extends Phaser.Scene {
 
         // lista com as configurações das animações das nuvens
         const configsNuvens = [
-            { x: -50, y: 25, scale: 0.1, flipX: false, destinoX: 850, duration: 40000, ease: 'Linear' },
-            { x: -100, y: 10, scale: 0.04, flipX: true, destinoX: 850, duration: 25000, ease: 'Sine.easeInOut' },
-            { x: -350, y: 20, scale: 0.06, flipX: true, destinoX: 850, duration: 30000, ease: 'Linear' },
-            { x: 900, y: 15, scale: 0.05, flipX: true, destinoX: -50, duration: 28000, ease: 'Sine.easeInOut' },
-            { x: 1200, y: 100, scale: 0.075, flipX: false, destinoX: -50, duration: 35000, ease: 'Linear' }
+            // === Nuvens indo da ESQUERDA para DIREITA ===
+            { x: -350, y: 20, scale: 0.60, flipX: false, destinoX: gameState.tamanhoTelaX + 50, duration: 42000, delay: 0, ease: 'Linear', nuvemName: 'nuvem1' },
+            { x: -350, y: 120, scale: 0.40, flipX: false, destinoX: gameState.tamanhoTelaX + 50, duration: 28000, delay: 9000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
+            { x: -350, y: 190, scale: 0.75, flipX: false, destinoX: gameState.tamanhoTelaX + 50, duration: 50000, delay: 18000, ease: 'Linear', nuvemName: 'nuvem3' },
+            { x: -350, y: 70, scale: 0.35, flipX: false, destinoX: gameState.tamanhoTelaX + 50, duration: 23000, delay: 4000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
+            { x: -350, y: 155, scale: 0.50, flipX: false, destinoX: gameState.tamanhoTelaX + 50, duration: 36000, delay: 27000, ease: 'Linear', nuvemName: 'nuvem1' },
+            // === Nuvens indo da DIREITA para ESQUERDA ===
+            { x: gameState.tamanhoTelaX + 350, y: 45, scale: 0.45, flipX: true, destinoX: -50, duration: 33000, delay: 13000, ease: 'Linear', nuvemName: 'nuvem3' },
+            { x: gameState.tamanhoTelaX + 350, y: 170, scale: 0.70, flipX: true, destinoX: -50, duration: 46000, delay: 2000, ease: 'Sine.easeInOut', nuvemName: 'nuvem1' },
+            { x: gameState.tamanhoTelaX + 350, y: 200, scale: 0.30, flipX: true, destinoX: -50, duration: 21000, delay: 22000, ease: 'Linear', nuvemName: 'nuvem2' },
+            { x: gameState.tamanhoTelaX + 350, y: 95, scale: 0.55, flipX: true, destinoX: -50, duration: 38000, delay: 7000, ease: 'Sine.easeInOut', nuvemName: 'nuvem3' },
+            { x: gameState.tamanhoTelaX + 350, y: 15, scale: 0.40, flipX: true, destinoX: -50, duration: 30000, delay: 31000, ease: 'Linear', nuvemName: 'nuvem1' },
         ];
 
         // Usa o forEach (um tipo de loop) para ler cada linha da lista acima
         configsNuvens.forEach(config => {
 
             // Cria a nuvem com os dados da lista
-            const nuvem = this.add.sprite(config.x, config.y, nuvemName)
+            const nuvem = this.add.sprite(config.x, config.y, config.nuvemName)
                 .setOrigin(0, 0)
                 .setScale(config.scale)
                 .setFlip(config.flipX, false);
@@ -66,6 +77,7 @@ class telaInicial extends Phaser.Scene {
                 targets: nuvem,
                 x: config.destinoX,
                 duration: config.duration,
+                delay: config.delay,   // escalonamento para distribuição inicial
                 repeat: -1,
                 ease: config.ease
             });

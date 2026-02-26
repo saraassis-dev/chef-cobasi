@@ -2,15 +2,15 @@ class selecaoPersonagem extends Phaser.Scene {
     constructor() {
         super({ key: 'selecaoPersonagem' });
     }
-    
+
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/fundo_escolha_personagens.png');
-        this.load.image('MuPr', 'assets/ambient/mulher.preta.png');
-        this.load.image('HomPr', 'assets/ambient/homem.preto.png');
-        this.load.image('MuBr', 'assets/ambient/mulher.branca.png');
-        this.load.image('HomBr', 'assets/ambient/homem.branco.png');
-        this.load.image('persona', 'assets/ambient/selecione_personagem.png'); 
+        this.load.image('fundo', 'assets/ambient/parados/fundo_escolha_personagens.png');
+        this.load.image('MuPr', 'assets/Personagens/mulher.preta.png');
+        this.load.image('HomPr', 'assets/Personagens/homem.preto.png');
+        this.load.image('MuBr', 'assets/Personagens/mulher.branca.png');
+        this.load.image('HomBr', 'assets/Personagens/homem.branco.png');
+        this.load.image('persona', 'assets/ambient/parados/selecione_personagem.png');
     }
 
     // Cria os objetos e define as animações
@@ -20,11 +20,11 @@ class selecaoPersonagem extends Phaser.Scene {
 
         const personagens = [ // Configurações dos personagens com IDs e chaves de textura
             { id: 'knight_MuPr', key: 'MuPr' },
-            { id: 'knight_HomPr',  key: 'HomPr' },
-            { id: 'knight_MuBr',  key: 'MuBr' },
-            { id: 'knight_HomBr', key: 'HomBr'}
+            { id: 'knight_HomPr', key: 'HomPr' },
+            { id: 'knight_MuBr', key: 'MuBr' },
+            { id: 'knight_HomBr', key: 'HomBr' }
         ];
-        
+
         this.indiceAtual = 0; // Controla qual personagem está no centro (selecionado)
 
         this.inputNome = this.add.dom(958, 800).createFromHTML(`
@@ -34,20 +34,20 @@ class selecaoPersonagem extends Phaser.Scene {
         `);
 
         // Personagem que vem da esquerda (fundo)
-        this.spriteEsq = this.physics.add.sprite(350, 473, 'HomPr').setScale(0.3).setAlpha(0.4); 
-        this.spriteEsq.body.allowGravity = false; 
-        
+        this.spriteEsq = this.physics.add.sprite(350, 473, 'HomPr').setScale(0.3).setAlpha(0.4);
+        this.spriteEsq.body.allowGravity = false;
+
         // Personagem central (selecionado)
-        this.spriteCentro = this.physics.add.sprite(958, 473, 'MuPr').setScale(0.5); 
-        this.spriteCentro.body.allowGravity = false; 
+        this.spriteCentro = this.physics.add.sprite(958, 473, 'MuPr').setScale(0.5);
+        this.spriteCentro.body.allowGravity = false;
 
         // Personagem que vem da direita (fundo)
-        this.spriteDir = this.physics.add.sprite(1550, 473, 'HomBr').setScale(0.3).setAlpha(0.4); 
-        this.spriteDir.body.allowGravity = false; 
+        this.spriteDir = this.physics.add.sprite(1550, 473, 'HomBr').setScale(0.3).setAlpha(0.4);
+        this.spriteDir.body.allowGravity = false;
 
         // Configuracoes da seta da esquerda (◄) 
         const btnEsquerda = this.add.text(600, 473, '◄', { fontSize: '80px', fill: '#ffffff' })
-            .setOrigin(0.5) 
+            .setOrigin(0.5)
             .setInteractive({ useHandCursor: true });
 
         // Configuracoes da seta da direita (►)
@@ -86,7 +86,7 @@ class selecaoPersonagem extends Phaser.Scene {
         // Evento de clique no botão NEXT
         btnNext.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;
-            
+
             // Validação para garantir que o nome não esteja vazio
             if (nomeDigitado.trim() === "") {
                 alert("Por favor, digite um nome!");
@@ -126,7 +126,7 @@ class selecaoPersonagem extends Phaser.Scene {
         });
     }
 
-    update() {}
+    update() { }
 }
 
 class selecaoPet extends Phaser.Scene {
@@ -136,25 +136,25 @@ class selecaoPet extends Phaser.Scene {
 
     //Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/fundo_escolha_personagens.png');
-        this.load.image('dog', 'assets/ambient/dog.png');
-        this.load.image('cat', 'assets/ambient/cat.png');
-        this.load.image('pet', 'assets/ambient/selecionepet.png');
+        this.load.image('fundo', 'assets/ambient/parados/fundo_escolha_personagens.png');
+        this.load.image('dog', 'assets/ambient/parados/dog.png');
+        this.load.image('cat', 'assets/ambient/parados/cat.png');
+        this.load.image('pet', 'assets/ambient/parados/selecionepet.png');
     }
 
     // Cria os objetos e define as animações
     create() {
-        this.add.image(958, 473, 'fundo'); 
-        this.add.image(958, 100, 'pet').setOrigin(0.5, 0.5).setScale(2); 
+        this.add.image(958, 473, 'fundo');
+        this.add.image(958, 100, 'pet').setOrigin(0.5, 0.5).setScale(2);
 
         // Configuracao dos Pets com posições fixas
         const dadosPets = [
             { id: 'knight_dog', key: 'dog', x: 646 },
             { id: 'knight_cat', key: 'cat', x: 1270 }
         ];
-        
+
         this.indiceAtual = 0; // Começa com o Dog selecionado
-        this.petsSprites = []; 
+        this.petsSprites = [];
 
         this.inputNome = this.add.dom(958, 800).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do pet" 
@@ -167,16 +167,16 @@ class selecaoPet extends Phaser.Scene {
             let sprite = this.physics.add.sprite(pet.x, 473, pet.key);
             sprite.setInteractive({ useHandCursor: true });
             sprite.body.allowGravity = false;
-            
-            sprite.petIndex = index; 
+
+            sprite.petIndex = index;
 
             // Evento de clique para selecionar o pet
             sprite.on('pointerdown', () => {
-                this.indiceAtual = sprite.petIndex; 
+                this.indiceAtual = sprite.petIndex;
                 this.atualizarDestaque();
             });
 
-            this.petsSprites.push(sprite); 
+            this.petsSprites.push(sprite);
         });
 
         // Botão NEXT para confirmar a escolha do pet
@@ -188,7 +188,7 @@ class selecaoPet extends Phaser.Scene {
         btnStart.on('pointerdown', () => {
             const campoInput = this.inputNome.getChildByName('nameField');
             const nomeDigitado = campoInput.value.trim();
-            
+
             // Validação
             if (nomeDigitado === "") {
                 alert("Por favor, digite um nome para seu pet!");
@@ -199,8 +199,8 @@ class selecaoPet extends Phaser.Scene {
             const selecionado = dadosPets[this.indiceAtual];
             localStorage.setItem('petEscolhido', selecionado.id);
             localStorage.setItem('nomePet', nomeDigitado);
-            this.scene.start('instrucoes'); 
-            
+            this.scene.start('instrucoes');
+
             console.log(`Pet Escolhido: ${selecionado.id}`);
         });
 
@@ -217,9 +217,9 @@ class selecaoPet extends Phaser.Scene {
     atualizarDestaque() {
         this.petsSprites.forEach((sprite, index) => {
             if (index === this.indiceAtual) {
-                sprite.setScale(2.9); 
+                sprite.setScale(2.9);
                 sprite.clearTint();
-                
+
                 // Animação de "pulo" ao selecionar 
                 this.tweens.add({
                     targets: sprite, scale: 1.4, duration: 100, yoyo: true
@@ -227,66 +227,66 @@ class selecaoPet extends Phaser.Scene {
             } else {
                 // Pet não selecionado: Menor e escurecido
                 sprite.setScale(2.4);
-                sprite.setTint(0x444444); 
+                sprite.setTint(0x444444);
             }
         });
     }
 
-    update() {}
+    update() { }
 }
 
 class instrucoes extends Phaser.Scene {
-     constructor() {
+    constructor() {
         super({ key: 'instrucoes' });
     }
-    
+
     // Precarrega os assets
     preload() {
-        this.load.image('inst', 'assets/ambient/mecânica_certa.png');    
-        this.load.image('seta', 'assets/ambient/seta.png');   
+        this.load.image('inst', 'assets/ambient/parados/mecânica_certa.png');
+        this.load.image('seta', 'assets/ambient/moveis/seta.png');
     }
 
     // Cria os objetos e define as animações
     create() {
-        this.add.image(958, 473, 'inst'); 
+        this.add.image(958, 473, 'inst');
 
-        const seta = this.add.sprite(1650, 700, 'seta').setOrigin(0.5, 0.5).setScale(0.7); 
-        this.tweens.add({       
+        const seta = this.add.sprite(1650, 700, 'seta').setOrigin(0.5, 0.5).setScale(0.7);
+        this.tweens.add({
             targets: seta,
-            y: 720,  
-            duration: 1000,  
-            repeat: -1,  
-            yoyo: true,  
-            ease: 'Sine.inOut'  
+            y: 720,
+            duration: 1000,
+            repeat: -1,
+            yoyo: true,
+            ease: 'Sine.inOut'
         });
-        
+
         seta.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 16 });
 
-        seta.on('pointerover', () => { 
-            seta.setTint(0x999999); 
+        seta.on('pointerover', () => {
+            seta.setTint(0x999999);
         });
 
-        seta.on('pointerout', () => { 
-            seta.clearTint(); 
+        seta.on('pointerout', () => {
+            seta.clearTint();
         });
 
-        seta.on('pointerdown', () => {  
+        seta.on('pointerdown', () => {
             // Se 'telaInicial' for uma cena antiga sua rodando no fundo, ok parar ela.
-            this.scene.stop('telaInicial'); 
+            this.scene.stop('telaInicial');
             this.scene.start('loading'); // Vai para o Loading!
         });
     }
 
-    update() {}
+    update() { }
 }
 
 class loading extends Phaser.Scene {
-     constructor() {
+    constructor() {
         super({ key: 'loading' });
     }
 
     preload() {
-        this.load.image('tela', 'assets/ambient/logodojogo.png');
+        this.load.image('tela', 'assets/ambient/parados/logodojogo.png');
     }
 
     create() {
@@ -307,106 +307,5 @@ class loading extends Phaser.Scene {
         });
     }
 
-    update() {}
-}
-
-// ==========================================
-// A NOVA CENA (INSERIDA LOGO APÓS O LOADING)
-// ==========================================
-class hallCobasi extends Phaser.Scene {
-    constructor() {
-        super({ key: 'hallCobasi' });
-    }
-
-    preload() {
-        // ATENÇÃO: Coloquei o caminho das imagens como texto para não dar erro de variável.
-        // Ajuste 'assets/ambient/fundo_hall.png' para o local correto das suas imagens!
-        this.load.image('fundoHall', 'assets/ambient/fundo_hall.png');
-        this.load.image('npcAtendente', 'assets/ambient/atendente.png');
-    }
-
-    create() {
-        // 1. FUNDO DA LOJA (Ajustei para as coordenadas 958, 473 para ficar igual às suas outras telas!)
-        this.add.image(958, 473, 'fundoHall').setOrigin(0.5, 0.5);
-
-        // 2. O NPC (A Atendente) - Ajuste a posição X e Y dela como preferir
-        this.npc = this.add.image(958, 473, 'npcAtendente'); 
-
-        // 3. O ROTEIRO DE DIÁLOGO
-        this.dialogo = [
-            { nome: "Atendente", texto: "Bem vindos à primeira loja Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre rações?" },
-            { nome: "Você", texto: "Com certeza! Estávamos ansiosos para vir conhecer mais sobre, afinal, não é todo dia que temos essa oportunidade." },
-            { nome: "Atendente", texto: "Vejo que o pet de vocês parece faminto e cansado. Fique tranquila que vocês vão poder experimentar muita ração ainda." },
-            { nome: "Pet", texto: "Au!" },
-            { nome: "Atendente", texto: "Você já deve ter percebido a quantidade de rações diferentes que são ofertadas nas lojas, né? Mas você sabe dizer a diferença delas?", acao: "irParaMesa" },
-            { nome: "Você", texto: "Creio que o sabor, não?" },
-            { nome: "Atendente", texto: "Também, mas devido ao sistema biológico diferente dos gatos e cachorros, a composição das rações afeta diretamente na palatabilidade, digestibilidade e absorção de energia." },
-            { nome: "Atendente", texto: "Venha, vamos ver este processo na prática!!" },
-            { nome: "Pet", texto: "Au au!" },
-            { nome: "Atendente", texto: "Pois bem, sigam-me, por favor." },
-            { nome: "Sistema", texto: "(Você acompanha o atendente até a cozinha...)", acao: "irParaCozinha" }
-        ];
-        this.linhaAtual = 0;
-
-        // Caixa de texto preta com letras brancas (Centralizada na parte inferior)
-        this.caixaTexto = this.add.text(958, 850, '', {
-            fontSize: '32px', fill: '#ffffff', backgroundColor: '#000000',
-            padding: { x: 20, y: 20 }, align: 'left', wordWrap: { width: 1200 }
-        }).setOrigin(0.5);
-        this.caixaTexto.setVisible(false);
-
-        // 4. LÓGICA: CURSOR É O JOGADOR + TECLA E
-        let mouseNoNPC = false;
-
-        this.npc.setInteractive({ useHandCursor: true });
-
-        this.npc.on('pointerover', () => { 
-            this.npc.setTint(0x999999); 
-            mouseNoNPC = true; 
-        });
-
-        this.npc.on('pointerout', () => { 
-            this.npc.clearTint(); 
-            mouseNoNPC = false; 
-        });
-
-        let teclaInteracao = this.input.keyboard.addKey('E');
-
-        teclaInteracao.on('down', () => { 
-            if (mouseNoNPC === true) {
-                
-                if (!this.caixaTexto.visible) {
-                    this.linhaAtual = 0; 
-                    this.atualizarTextoEChecarAcoes(); 
-                    this.caixaTexto.setVisible(true); 
-                } 
-                else {
-                    this.linhaAtual++; 
-                    
-                    if (this.linhaAtual < this.dialogo.length) {
-                        this.atualizarTextoEChecarAcoes();
-                    } else {
-                        this.caixaTexto.setVisible(false); 
-                    }
-                }
-            }
-        });
-    }
-
-    // 5. FUNÇÃO PARA ATUALIZAR O TEXTO E RODAR AÇÕES PENDENTES
-    atualizarTextoEChecarAcoes() {
-        let fala = this.dialogo[this.linhaAtual];
-        this.caixaTexto.setText(fala.nome + ": " + fala.texto);
-
-        if (fala.acao === "irParaMesa") {
-            console.log("AÇÃO PENDENTE: A atendente foi para trás da mesa.");
-            // FUTURO: this.npc.setPosition(x, y); 
-        } 
-        else if (fala.acao === "irParaCozinha") {
-            console.log("AÇÃO PENDENTE: Carregando a cena da Cozinha...");
-            // FUTURO: this.scene.start('cenaCozinha'); 
-        }
-    }
-
-    update() {}
+    update() { }
 }

@@ -50,24 +50,24 @@ A indústria pet no Brasil é a terceira maior do mundo e cresce de forma consta
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter
 
-**Rivalidade entre Concorrentes Existentes**
+**Rivalidade entre Concorrentes Existentes - Média**
 
 Mesmo com a fusão entre Petz e Cobasi, que resultou em um player com participação de mercado relevante. A concorrência se deslocou do varejo físico tradicional para o ecossistema digital, por meio de marketplaces generalistas como Mercado Livre e Amazon que utilizam sua malha logística para competir em preço e prazo de entrega. Além disso, há a fragmentação do mercado em pequenos pet shops de bairro e mercados que retém uma parcela significativa do consumo de conveniência e proximidade.
 
 
-**Poder de barganha dos fornecedores**
+**Poder de barganha dos fornecedores - Média**
 
 No caso da Cobasi, observa-se um poder de negociação moderado por parte dos fornecedores. A empresa opera com uma base ampla e diversificada de parceiros comerciais, o que reduz a dependência de fabricantes específicos e amplia sua capacidade de negociação em termos de preço, prazos e condições comerciais. Entretanto, em categorias dominadas por marcas fortes, grandes multinacionais preservam elevada fidelidade do consumidor, o que lhes confere maior poder de barganha, devido ao forte reconhecimento de marca e à menor substituibilidade de seus produtos.
 
-**Poder de barganha dos clientes**
+**Poder de barganha dos clientes - Baixo**
 
 Na Cobasi, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso.
 
-**Ameaça de produtos substitutos**
+**Ameaça de produtos substitutos - Baixa**
 
-A ameaça de produtos substitutos no setor pet e na Cobasi pode ser considerada moderada. Existem alternativas que atendem parcialmente às necessidades dos tutores, como a alimentação caseira, compras diretas em clínicas veterinárias e farmácias especializadas. Ainda assim, redes com amplo sortimento, como o caso da Cobasi, possuem maior capacidade de adaptação às tendências de consumo, o que contribui para mitigar parcialmente o impacto desses substitutos.
+A ameaça de produtos substitutos no setor pet e na Cobasi pode ser considerada baixa. Existem alternativas que atendem parcialmente às necessidades dos tutores, como a alimentação caseira, compras diretas em clínicas veterinárias e farmácias especializadas. Ainda assim, redes com amplo sortimento, como o caso da Cobasi, possuem maior capacidade de adaptação às tendências de consumo, o que contribui para mitigar parcialmente o impacto desses substitutos.
 
-**Ameaça de novos entrantes**
+**Ameaça de novos entrantes - Média**
 
 A entrada de novos competidores no varejo pet em escala nacional enfrenta barreiras elevadas, como a necessidade de altos investimentos em infraestrutura logística, sistemas de tecnologia e consolidação de marca. Esses fatores dificultam o surgimento de novos players com porte semelhante ao das grandes redes. Por outro lado, a abertura de pet shops locais permanece acessível devido ao baixo custo inicial de operação regional. A Cobasi se posiciona com uma rede de lojas já consolidada em pontos estratégicos, o que torna a entrada de novos concorrentes de grande porte um processo lento e de alto risco financeiro.
 
@@ -109,10 +109,6 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 - Excelência
 - Responsabilidade
 - Trabalho em equipe
-
-
-
-‌
 
 
 ### 1.1.4. Proposta de Valor (sprint 4)

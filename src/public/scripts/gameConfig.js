@@ -2,15 +2,6 @@ const gameState = {
 
 };
 
-const nuvemName = "nuvem";
-const nuvemPath = "assets/ambient/nuvem.png";
-
-const telaInicioName = "telaInicio";
-const telaInicioPath = "assets/ambient/cobasi_expandida.png";
-
-const botaoInicioName = "botaoInicio";
-const botaoInicioPath = "assets/ambient/botaoinicio.png";
-
 // carregar as configs do jogo
 const loadGame = () => {
     const config = {
@@ -32,7 +23,7 @@ const loadGame = () => {
                 debug: false
             }
         },
-        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading ] // define as cenas do jogo
+        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading] // define as cenas do jogo
     };
 
     const gameReturn = new Phaser.Game(config);
@@ -40,3 +31,4 @@ const loadGame = () => {
 };
 
 // loadGame() é chamado pelo index.html após telaInicial.js ser carregado
+const gameScene = loadGame();
