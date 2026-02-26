@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+.input-container {
+    width: 600px;
+    height: 50px;
+    padding: 5px;
+    text-align: center;
+    font: bold 32px 'pixel-font';
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: white;
+    border-bottom: 2px solid rgb(193, 193, 193);
+}
+
+.input-container::placeholder {
+    color: white;
+    opacity: 0.5;
+}
+
+@font-face {
+    font-family: 'pixel-font';
+    src: url(assets/fonts/pixel-font/PixelOperator.ttf) format('truetype');
+}

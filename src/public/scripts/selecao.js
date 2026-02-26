@@ -11,6 +11,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.load.image('MuBr', 'assets/Personagens/mulher.branca.png');
         this.load.image('HomBr', 'assets/Personagens/homem.branco.png');
         this.load.image('persona', 'assets/ambient/parados/selecione_personagem.png');
+        this.load.image('arrow-right', 'assets/icons/arrow-right.png');
     }
 
     // Cria os objetos e define as animações
@@ -28,9 +29,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.indiceAtual = 0; // Controla qual personagem está no centro (selecionado)
 
         this.inputNome = this.add.dom(958, 800).createFromHTML(`
-            <input type="text" name="nameField" placeholder="Nome do personagem" 
-            style="width: 600px; height: 50px; padding: 5px; font-size: 32px; 
-            border: 2px solid #ffffff; text-align: center; font-family: 'Arcade game';">
+            <input type="text" name="nameField" placeholder="Nome do personagem..." class="input-container">
         `);
 
         // Personagem que vem da esquerda (fundo)
@@ -79,9 +78,9 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha do personagem
-        const btnNext = this.add.text(1700, 800, 'PRÓXIMO', { fontSize: '64px', fill: '#ffffff' })
-            .setOrigin(0.5)
-            .setInteractive({ useHandCursor: true });
+        const btnNext = this.add.image(1550, 800, 'arrow-right')
+            .setInteractive({ cursor: 'pointer' })
+            .setScale(0.2); // Habilita o clique e o cursor de mão
 
         // Evento de clique no botão NEXT
         btnNext.on('pointerdown', () => {
@@ -140,6 +139,7 @@ class selecaoPet extends Phaser.Scene {
         this.load.image('dog', 'assets/ambient/parados/dog.png');
         this.load.image('cat', 'assets/ambient/parados/cat.png');
         this.load.image('pet', 'assets/ambient/parados/selecionepet.png');
+        this.load.image('arrow-right', 'assets/icons/arrow-right.png');
     }
 
     // Cria os objetos e define as animações
@@ -157,9 +157,7 @@ class selecaoPet extends Phaser.Scene {
         this.petsSprites = [];
 
         this.inputNome = this.add.dom(958, 800).createFromHTML(`
-            <input type="text" name="nameField" placeholder="Nome do pet" 
-            style="width: 600px; height: 50px; padding: 5px; font-size: 32px; 
-            border: 2px solid #ffffff; text-align: center; font-family: 'Arcade game';">
+            <input type="text" name="nameField" placeholder="Nome do pet..." class="input-container">
         `);
 
         // Cria os sprites dos pets e adiciona interatividade
@@ -180,12 +178,12 @@ class selecaoPet extends Phaser.Scene {
         });
 
         // Botão NEXT para confirmar a escolha do pet
-        const btnStart = this.add.text(1700, 800, 'PRÓXIMO', { fontSize: '64px', fill: '#fff' })
-            .setOrigin(0.5)
-            .setInteractive({ useHandCursor: true });
+        const btnNext = this.add.image(1550, 800, 'arrow-right')
+            .setInteractive({ cursor: 'pointer' })
+            .setScale(0.2); // Habilita o clique e o cursor de mão
 
         // Evento de clique no botão NEXT
-        btnStart.on('pointerdown', () => {
+        btnNext.on('pointerdown', () => {
             const campoInput = this.inputNome.getChildByName('nameField');
             const nomeDigitado = campoInput.value.trim();
 
@@ -206,7 +204,7 @@ class selecaoPet extends Phaser.Scene {
 
         // Efeito de piscar no NEXT
         this.tweens.add({
-            targets: btnStart, alpha: 0, duration: 1500, yoyo: true, repeat: -1
+            targets: btnNext, alpha: 0, duration: 1500, yoyo: true, repeat: -1
         });
 
         // Executa o destaque inicial
@@ -250,27 +248,26 @@ class instrucoes extends Phaser.Scene {
     create() {
         this.add.image(958, 473, 'inst');
 
-        const seta = this.add.sprite(1650, 700, 'seta').setOrigin(0.5, 0.5).setScale(0.7);
+        const btnNext = this.add.image(1650, 770, 'arrow-right')
+            .setInteractive({ cursor: 'pointer' })
+            .setScale(0.2); // Habilita o clique e o cursor de mão
+
+        // efeito de piscar no NEXT
         this.tweens.add({
-            targets: seta,
-            y: 720,
-            duration: 1000,
-            repeat: -1,
-            yoyo: true,
-            ease: 'Sine.inOut'
+            targets: btnNext, alpha: 0, duration: 1500, yoyo: true, repeat: -1
         });
 
-        seta.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 16 });
+        btnNext.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 16 });
 
-        seta.on('pointerover', () => {
-            seta.setTint(0x999999);
+        btnNext.on('pointerover', () => {
+            btnNext.setTint(0x999999);
         });
 
-        seta.on('pointerout', () => {
-            seta.clearTint();
+        btnNext.on('pointerout', () => {
+            btnNext.clearTint();
         });
 
-        seta.on('pointerdown', () => {
+        btnNext.on('pointerdown', () => {
             // Se 'telaInicial' for uma cena antiga sua rodando no fundo, ok parar ela.
             this.scene.stop('telaInicial');
             this.scene.start('loading'); // Vai para o Loading!
@@ -292,10 +289,10 @@ class loading extends Phaser.Scene {
     create() {
         this.add.image(958, 473, 'tela');
 
-        this.add.text(958, 850, 'Loading...', {
-            fontSize: '64px',
-            fill: '#000000',
-            fontFamily: 'Arial'
+        this.add.text(958, 850, 'Carregando...', {
+            fontSize: '46px',
+            fill: '#ffffff',
+            fontFamily: 'pixel-font'
         }).setOrigin(0.5);
 
         // ==========================================
