@@ -349,8 +349,8 @@ O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período 
 
 ### 3.3.4. Concept Art (sprint 2)
 
-Conceptualização geral do fluxo visual do jogo
-![GENERAL_INTRO_CONCEPT_ART](documents/conceptualArtGeneralIdea.jpeg)
+Conceptualização geral do fluxo visual do jogo.
+![GENERAL_INTRO_CONCEPT_ART](documents/other/conceptualArtGeneralIdea.jpeg)
 
 
 
@@ -382,7 +382,7 @@ Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário
 ### 3.4.2. Bestiário
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
-![GAMEFLOW_JOGO](T25_G04_-_Cobasi.jpg)
+![GAMEFLOW_JOGO](documents/other/diagramaDeCenas.jpg)
 
 
 ## 3.6. Regras do jogo (sprint 3)
