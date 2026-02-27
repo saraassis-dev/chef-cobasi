@@ -435,6 +435,16 @@ Foram desenvolvidas as cenas: seleção de personagens (tutores), seleção de p
 # <a name="c5"></a>5. Testes
 
 ## 5.1. Casos de Teste (sprints 2 a 4)
+####Cenários
+1. Menu
+2. Seleção de personagem e pet
+    Entrada: - valor vazio no input e clique para prosseguir
+    Saída:   - mensagem de alerta (alert) indicando falha por tentar prosseguir com input vazio
+    Resultado: nome salvo com sucesso
+
+    Entrada: - valor vazio no input e clique para prosseguir
+    Saída:   - mensagem de alerta (alert) indicando falha por tentar prosseguir com input vazio
+    Resultado: nome salvo com sucesso
 
 
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
