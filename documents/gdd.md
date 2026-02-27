@@ -135,11 +135,12 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 
 
+| ------ | ------ |
+|        |        |
+|        |        |
 
-
-\# | Requisito  
+\# | Requisito funcionais
 ---|---
-#  | REQUISITOS FUNCIONAIS
 1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas A e D para deslocamento.
 2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais.
 3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal.
@@ -149,10 +150,11 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 7 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
 8 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes).
 9 | O jogo deverá ter três fases correspondentes aos tipos de ração
-10| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração
+10| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração.
 
+
+\# | Requisito não funcionais
 ---|---
-# | REQUISITOS NÃO FUNCIONAIS
 1 | As cores devem estar alinhadas à identidade visual da Cobasi, transmitindo acolhimento e autoridade no setor pet.
 2 | O jogo será otimizado para rodar em diferentes tamanhos de tela sem comprometer a jogabilidade ou a qualidade visual.
 3 | Não haverá um sistema de dificuldade progressiva, ou seja, a Fase 1 não será necessariamente mais fácil que a Fase 2 (é apenas um modo de numeração).
