@@ -139,19 +139,23 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 \# | Requisito  
 ---|---
-1 | O jogo deve informar o tutor médio de cão e gato sobre os tipos de ração (de entrada, premium e super premium) 
-2 | O jogo deve ter uma narrativa coerente com motivação inicial, meio e conclusão da jornada
-3 | O jogo deve gerar conexão emocional com o jogador de forma acolhedora e sábia, transmitindo a personalidade da Cobasi 
-4 | É essencial o jogo trabalhar com a emoção do jogador/tutor
-5 | O jogo tem como objetivo instruir de forma didática e divertida sobre os efeitos de uma alimentação super premium
-6 | As mecânicas principais serão a movimentação (teclas WASD e mouse) e serão bem claras
-7 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
-8 | O jogo deve apresentar caixas de diálogo e narração que explica, de forma resumida e acolhedora, os prós e contras da ração
-9 | O jogo vai ter três "fases" 
-10| A primeira fase o tutor irá "cozinhar" a ração de entrada, podendo visualizar quais ingredientes e suas qualidades que a compõe
-11| A segunda fase o tutor irá "cozinhar" a ração premium, podendo visualizar quais ingredientes e suas qualidades 
-12| A terceira fase o tutor irá "cozinhar" a ração super premium, podendo visualizar quais ingredientes e suas qualidades 
+#  | REQUISITOS FUNCIONAIS
+1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas A e D para deslocamento.
+2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais.
+3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal.
+4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão.
+5 | O jogo deverá informar sobre tipos de ração: entrada, premium e super premium.
+6 | O jogo deverá gerar conexão emocional e acolhedora com a personalidade da Cobasi
+7 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
+8 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes).
+9 | O jogo deverá ter três fases correspondentes aos tipos de ração
+10| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração
 
+---|---
+# | REQUISITOS NÃO FUNCIONAIS
+1 | As cores devem estar alinhadas à identidade visual da Cobasi, transmitindo acolhimento e autoridade no setor pet.
+2 | O jogo será otimizado para rodar em diferentes tamanhos de tela sem comprometer a jogabilidade ou a qualidade visual.
+3 | Não haverá um sistema de dificuldade progressiva, ou seja, a Fase 1 não será necessariamente mais fácil que a Fase 2 (é apenas um modo de numeração).
 
 ## 1.3. Público-alvo do Projeto 
 
