@@ -130,14 +130,7 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 
 
-## 1.2. Requisitos do Projeto (sprints 1 e 2)
-
-
-
-
-| ------ | ------ |
-|        |        |
-|        |        |
+## 1.2. Requisitos do Projeto 
 
 \# | Requisito funcionais
 ---|---
