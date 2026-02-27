@@ -134,7 +134,7 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 \# | Requisito funcionais
 ---|---
-1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas A e D para deslocamento.
+1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas WASD para deslocamento.
 2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais.
 3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal.
 4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão.
