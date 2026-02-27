@@ -245,6 +245,11 @@ O jogo contém um NPC que é importante para o desdobrar da história, sendo ele
 
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
+A criação dos personagens em Cobasi Chef: a cozinha do afeto, refletem o cenário nacional da diversidade física e étnica da população brasileira. Por meio da abertura a seleção de avatares com diferentes tons de pele e traços físicos, cria-se a ampliação da identificação dos jogadores com o próprio personagem escolhido.
+
+Segundo o IBGE (Censo 2022), cerca de 56,8% da população brasileira se declara preta ou parda, e existe ampla diversidade de características físicas no território nacional. Incorporar essas variações nos avatares contribui para que uma maior gama de pessoas se reconheçam no jogo e sintam-se mais bem representadas e contentes com a proposta do jogo.
+
+Ademais, a inclusão abrange áreas além da representação dos personagens. A forma utilizada para explicar os processos busca atender todas as camadas do nosso público-alvo, fornecendo conhecimento suficiente de maneira simples, eficaz e alinhada com o desejo constante de cuidado físico e emocional com os pets, em especial, os Pet Lovers, público que representa mais da metade dos tutores no Brasil segundo a pesquisa da COMAC pelo grupo Radar Pet.
 
 
 
@@ -451,7 +456,9 @@ Foram desenvolvidas as cenas: seleção de personagens (tutores), seleção de p
 - CÃES E GATOS. Setor Pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: https://caesegatos.com.br/setor-pet-encerra-2024-com-faturamento-de-r-754-bilhoes-e-crescimento-de-96/. Acesso em: 24 fev. 2026.
 - ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 - INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
-
+- SINDAN. SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
+- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html
+. Acesso em: 25 fev. 2026.
 
 # <a name="c8"></a>Anexos
 
