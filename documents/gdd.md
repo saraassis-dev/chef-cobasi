@@ -130,28 +130,27 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 
 
-## 1.2. Requisitos do Projeto (sprints 1 e 2)
+## 1.2. Requisitos do Projeto 
 
-
-
-
-
-
-\# | Requisito  
+\# | Requisito funcionais
 ---|---
-1 | O jogo deve informar o tutor médio de cão e gato sobre os tipos de ração (de entrada, premium e super premium) 
-2 | O jogo deve ter uma narrativa coerente com motivação inicial, meio e conclusão da jornada
-3 | O jogo deve gerar conexão emocional com o jogador de forma acolhedora e sábia, transmitindo a personalidade da Cobasi 
-4 | É essencial o jogo trabalhar com a emoção do jogador/tutor
-5 | O jogo tem como objetivo instruir de forma didática e divertida sobre os efeitos de uma alimentação super premium
-6 | As mecânicas principais serão a movimentação (teclas WASD e mouse) e serão bem claras
-7 | O sistema deve exibir uma interface fixa (HUD) de vitalidade, energia (disposição) e fome
-8 | O jogo deve apresentar caixas de diálogo e narração que explica, de forma resumida e acolhedora, os prós e contras da ração
-9 | O jogo vai ter três "fases" 
-10| A primeira fase o tutor irá "cozinhar" a ração de entrada, podendo visualizar quais ingredientes e suas qualidades que a compõe
-11| A segunda fase o tutor irá "cozinhar" a ração premium, podendo visualizar quais ingredientes e suas qualidades 
-12| A terceira fase o tutor irá "cozinhar" a ração super premium, podendo visualizar quais ingredientes e suas qualidades 
+1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas A e D para deslocamento.
+2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais.
+3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal.
+4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão.
+5 | O jogo deverá informar sobre tipos de ração: entrada, premium e super premium.
+6 | O jogo deverá gerar conexão emocional e acolhedora com a personalidade da Cobasi
+7 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
+8 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes).
+9 | O jogo deverá ter três fases correspondentes aos tipos de ração
+10| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração.
 
+
+\# | Requisito não funcionais
+---|---
+1 | As cores devem estar alinhadas à identidade visual da Cobasi, transmitindo acolhimento e autoridade no setor pet.
+2 | O jogo será otimizado para rodar em diferentes tamanhos de tela sem comprometer a jogabilidade ou a qualidade visual.
+3 | Não haverá um sistema de dificuldade progressiva, ou seja, a Fase 1 não será necessariamente mais fácil que a Fase 2 (é apenas um modo de numeração).
 
 ## 1.3. Público-alvo do Projeto 
 
@@ -246,6 +245,11 @@ O jogo contém um NPC que é importante para o desdobrar da história, sendo ele
 
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
+A criação dos personagens em Cobasi Chef: a cozinha do afeto, refletem o cenário nacional da diversidade física e étnica da população brasileira. Por meio da abertura a seleção de avatares com diferentes tons de pele e traços físicos, cria-se a ampliação da identificação dos jogadores com o próprio personagem escolhido.
+
+Segundo o IBGE (Censo 2022), cerca de 56,8% da população brasileira se declara preta ou parda, e existe ampla diversidade de características físicas no território nacional. Incorporar essas variações nos avatares contribui para que uma maior gama de pessoas se reconheçam no jogo e sintam-se mais bem representadas e contentes com a proposta do jogo.
+
+Ademais, a inclusão abrange áreas além da representação dos personagens. A forma utilizada para explicar os processos busca atender todas as camadas do nosso público-alvo, fornecendo conhecimento suficiente de maneira simples, eficaz e alinhada com o desejo constante de cuidado físico e emocional com os pets, em especial, os Pet Lovers, público que representa mais da metade dos tutores no Brasil segundo a pesquisa da COMAC pelo grupo Radar Pet.
 
 
 
@@ -345,8 +349,8 @@ O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período 
 
 ### 3.3.4. Concept Art (sprint 2)
 
-Conceptualização geral do fluxo visual do jogo
-![GENERAL_INTRO_CONCEPT_ART](documents/conceptualArtGeneralIdea.jpeg)
+Conceptualização geral do fluxo visual do jogo.
+![GENERAL_INTRO_CONCEPT_ART](documents/other/conceptualArtGeneralIdea.jpeg)
 
 
 
@@ -378,7 +382,7 @@ Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário
 ### 3.4.2. Bestiário
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
-![GAMEFLOW_JOGO](T25_G04_-_Cobasi.jpg)
+![GAMEFLOW_JOGO](documents/other/diagramaDeCenas.jpg)
 
 
 ## 3.6. Regras do jogo (sprint 3)
@@ -431,6 +435,16 @@ Foram desenvolvidas as cenas: seleção de personagens (tutores), seleção de p
 # <a name="c5"></a>5. Testes
 
 ## 5.1. Casos de Teste (sprints 2 a 4)
+####Cenários
+1. Menu
+2. Seleção de personagem e pet
+    Entrada: - valor vazio no input e clique para prosseguir
+    Saída:   - mensagem de alerta (alert) indicando falha por tentar prosseguir com input vazio
+    Resultado: nome salvo com sucesso
+
+    Entrada: - valor vazio no input e clique para prosseguir
+    Saída:   - mensagem de alerta (alert) indicando falha por tentar prosseguir com input vazio
+    Resultado: nome salvo com sucesso
 
 
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
@@ -452,7 +466,9 @@ Foram desenvolvidas as cenas: seleção de personagens (tutores), seleção de p
 - CÃES E GATOS. Setor Pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: https://caesegatos.com.br/setor-pet-encerra-2024-com-faturamento-de-r-754-bilhoes-e-crescimento-de-96/. Acesso em: 24 fev. 2026.
 - ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 - INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
-
+- SINDAN. SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
+- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html
+. Acesso em: 25 fev. 2026.
 
 # <a name="c8"></a>Anexos
 
