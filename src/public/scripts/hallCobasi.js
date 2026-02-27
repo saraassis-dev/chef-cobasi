@@ -1,11 +1,15 @@
+// Código TESTE - não é necessário para o jogo no momento -- feito na sprint 2
+
+
 class hallCobasi extends Phaser.Scene {
     constructor() {
         super({ key: 'hallCobasi' });
     }
 
     preload() {
-        this.load.image('fundoHall', 'assets/ambient/fundo_hall.png');
-        this.load.image('npcAtendente', 'assets/ambient/atendente.png');
+        // Nao temos os assets para essa cena ainda, mas quando tivermos é só descomentar
+        // this.load.image('fundoHall', 'assets/ambient/fundo_hall.png');
+        // this.load.image('npcAtendente', 'assets/ambient/atendente.png');
     }
 
     create() {
@@ -17,12 +21,12 @@ class hallCobasi extends Phaser.Scene {
         // 2. LÓGICA DO TIPO DE PET (Cão ou Gato?)
         let somPet1 = "";
         let somPet2 = "";
-        
+
         // Se escolheu o gato
         if (tipoPet === 'knight_cat') {
             somPet1 = "Miau!";
             somPet2 = "Miau miau!";
-        } 
+        }
         // Se escolheu o cachorro.
         else {
             somPet1 = "Au!";
@@ -30,8 +34,8 @@ class hallCobasi extends Phaser.Scene {
         }
 
         //DESENHANDO A TELA
-        this.add.image(958, 473, 'fundoHall').setOrigin(0.5, 0.5);
-        this.npc = this.add.image(958, 473, 'npcAtendente'); 
+        // this.add.image(958, 473, 'fundoHall').setOrigin(0.5, 0.5);
+        // this.npc = this.add.image(958, 473, 'npcAtendente');
 
         //ROTEIRO 
         this.dialogo = [
@@ -73,33 +77,33 @@ class hallCobasi extends Phaser.Scene {
 
         this.npc.setInteractive({ useHandCursor: true });
 
-        this.npc.on('pointerover', () => { 
-            this.npc.setTint(0x999999); 
-            mouseNoNPC = true; 
+        this.npc.on('pointerover', () => {
+            this.npc.setTint(0x999999);
+            mouseNoNPC = true;
         });
 
-        this.npc.on('pointerout', () => { 
-            this.npc.clearTint(); 
-            mouseNoNPC = false; 
+        this.npc.on('pointerout', () => {
+            this.npc.clearTint();
+            mouseNoNPC = false;
         });
 
         let teclaInteracao = this.input.keyboard.addKey('E');
 
-        teclaInteracao.on('down', () => { 
+        teclaInteracao.on('down', () => {
             if (mouseNoNPC === true) {
-                
+
                 if (!this.caixaTexto.visible) {
-                    this.linhaAtual = 0; 
-                    this.atualizarTextoEChecarAcoes(); 
-                    this.caixaTexto.setVisible(true); 
-                } 
+                    this.linhaAtual = 0;
+                    this.atualizarTextoEChecarAcoes();
+                    this.caixaTexto.setVisible(true);
+                }
                 else {
-                    this.linhaAtual++; 
-                    
+                    this.linhaAtual++;
+
                     if (this.linhaAtual < this.dialogo.length) {
                         this.atualizarTextoEChecarAcoes();
                     } else {
-                        this.caixaTexto.setVisible(false); 
+                        this.caixaTexto.setVisible(false);
                     }
                 }
             }
@@ -113,11 +117,11 @@ class hallCobasi extends Phaser.Scene {
 
         if (fala.acao === "irParaMesa") {
             console.log("AÇÃO PENDENTE: A atendente foi para trás da mesa.");
-        } 
+        }
         else if (fala.acao === "irParaCozinha") {
             console.log("AÇÃO PENDENTE: Carregando a cena da Cozinha...");
         }
     }
 
-    update() {}
+    update() { }
 }

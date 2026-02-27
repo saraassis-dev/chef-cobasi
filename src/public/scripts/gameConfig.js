@@ -2,13 +2,16 @@ const gameState = {
 
 };
 
+gameState.tamanhoTelaX = window.innerWidth;
+gameState.tamanhoTelaY = window.innerHeight;
+
 // carregar as configs do jogo
 const loadGame = () => {
     const config = {
         type: Phaser.AUTO,
-        width: 1916,
-        height: 946,
-        parent: 'game-container', // Adicione um ID de container se desejar
+        width: gameState.tamanhoTelaX,
+        height: gameState.tamanhoTelaY,
+        parent: 'game-container', // Adicione um ID de container
         dom: {
             createContainer: true // ESSENCIAL: permite criar elementos HTML
         },
@@ -24,7 +27,7 @@ const loadGame = () => {
             }
         },
         scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading] // define as cenas do jogo
-    };
+    };  // falta adicionar a cena hallCobasi ^
 
     const gameReturn = new Phaser.Game(config);
     return gameReturn;

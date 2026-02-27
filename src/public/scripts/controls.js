@@ -1,8 +1,11 @@
+// Código de controles TESTE - não é necessário para o jogo no momento
+
+
 // velocidade padrão dos movimentos
 const defaultVelocity = 200;
 
 // configura as teclas WASD e inicializa o objeto de controle
-export const configControls = (
+const configControls = (
     player,
     cursor
 ) => {
@@ -19,7 +22,7 @@ export const configControls = (
 }
 
 // checa o estado das teclas e chama as funções de movimento
-export const listeningControls = (player, pet, scene) => {
+const listeningControls = (player, pet, scene) => {
     // garante que velocidade comece zerada cada frame
     player.setVelocity(0);
 

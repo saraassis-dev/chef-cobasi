@@ -1,3 +1,6 @@
+// A base foi a entrega do art2 sprint 1
+// O código foi adaptado para a entrega do art2 sprint 2
+
 class telaInicial extends Phaser.Scene {
     constructor() {
         super({ key: 'telaInicial' });
@@ -14,16 +17,13 @@ class telaInicial extends Phaser.Scene {
 
     // cria os objetos e define as animações
     create() {
-
-        gameState.tamanhoTelaX = 1916;
-        gameState.tamanhoTelaY = 946;
         this.add.image(0, 0, 'telaInicio').setDisplaySize(gameState.tamanhoTelaX, gameState.tamanhoTelaY).setOrigin(0, 0); // carrega a tala d inicio setando tamanho e origem
 
 
-        const botaoInicio = this.add.sprite(1015, 800, 'botaoInicio').setOrigin(0.5, 0.5).setScale(0.6); // cria o botão de iniciar
+        const botaoInicio = this.add.sprite(gameState.tamanhoTelaX / 2, gameState.tamanhoTelaY / 2 + 245, 'botaoInicio').setOrigin(0.5, 0.5).setScale(0.4); // cria o botão de iniciar
         this.tweens.add({       // Animação de flutuação do botão
             targets: botaoInicio,
-            y: 820,  // move o botão para cima
+            y: gameState.tamanhoTelaY / 2 + 220,  // move o botão para cima
             duration: 1500,  // 1.5 segundos
             repeat: -1,  // repetir infinitas vezes
             yoyo: true,  // volta para a posição original 
