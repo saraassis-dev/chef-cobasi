@@ -8,14 +8,14 @@
 Quatro Patas - Jogo: Cobasi Chef
 
 #### Nomes dos integrantes do grupo
-- Beatriz Queiroz.
-- Eduardo Totti.
-- Felipe Rabinovich.
-- Guilherme D`Elia.
+- Beatriz Queiroz
+- Eduardo Tott
+- Felipe Rabinovich
+- Guilherme D`Elia
 - Isabella Assis.
-- Lucas Bianchezzi.
-- Mateus Tognola.
-- Sara Nunes.
+- Lucas Bianchezzi
+- Mateus Tognola
+- Sara Nunes
 
 
 ## Sumário
@@ -57,11 +57,11 @@ Mesmo com a fusão entre Petz e Cobasi, que resultou em um player com participa�
 
 **Poder de barganha dos fornecedores - Média**
 
-No caso da Cobasi, observa-se um poder de negociação moderado por parte dos fornecedores. A empresa opera com uma base ampla e diversificada de parceiros comerciais, o que reduz a dependência de fabricantes específicos e amplia sua capacidade de negociação em termos de preço, prazos e condições comerciais. Entretanto, em categorias dominadas por marcas fortes, grandes multinacionais preservam elevada fidelidade do consumidor, o que lhes confere maior poder de barganha, devido ao forte reconhecimento de marca e à menor substituibilidade de seus produtos.
+No caso da Cobasi, observa-se um poder de negociação moderado a alto por parte dos fornecedores. A empresa opera com uma base ampla e diversificada de parceiros comerciais, o que reduz a dependência de fabricantes específicos e amplia sua capacidade de negociação em termos de preço, prazos e condições comerciais. Entretanto, em categorias dominadas por marcas fortes, grandes multinacionais preservam elevada fidelidade do consumidor, o que lhes confere maior poder de barganha, devido ao forte reconhecimento de marca e à menor substituibilidade de seus produtos.
 
 **Poder de barganha dos clientes - Baixo**
 
-Na Cobasi, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso.
+Na Cobasi, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso. Entretanto, no setor de varejo pet o poder de barganha do cliente é relativamente alto, pois há uma diversidade de varejos, petshop e marketplace que oferecem produtos.
 
 **Ameaça de produtos substitutos - Baixa**
 
@@ -418,7 +418,9 @@ Do ponto de vista técnico, a cena foi estruturada utilizando a engine Phaser 3,
 ## 4.2. Desenvolvimento básico do jogo 
 
 Nesta segunda etapa, o desenvolvimento focou na expansão da interatividade e na personalização da experiência do usuário. A equipe de design e programação trabalhou em conjunto para criar um fluxo de pré-jogo completo, permitindo que o jogador estabeleça um vínculo inicial com a narrativa antes de entrar na mecânica principal.
-Foram desenvolvidas as cenas: seleção de personagens (tutores), seleção de pet, instrução da mecânica do jogo, logo do jogo (carregamento do jogo). 
+Foram desenvolvidas as cenas: seleção de personagens (tutores), seleção de pet, instrução da mecânica do jogo, logo do jogo (tela de carregamento do jogo). 
+Sendo assim, para os próximos passos, vamos continuar a desenvolver o restante dos cenários do jogo, de acordo com os requisitos (7,8,9 e 10) e consequentemente a programação das 
+mecânicas que estarão presentes neles. 
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
