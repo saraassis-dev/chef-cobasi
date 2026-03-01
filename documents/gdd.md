@@ -413,7 +413,13 @@ Nesta etapa inicial do desenvolvimento foi implementada a tela de abertura do jo
 Essa interface funciona como ponto de entrada da experiência e estabelece o primeiro contato do jogador com a proposta narrativa.
 A fachada da loja representa o início da jornada do tutor, marcando a motivação inicial da história: entrar na Cobasi para cuidar do seu pet. A cena tela inicial foi estruturada na engine Phaser 3 para materializar a fachada da loja Cobasi, cumprindo o Requisito Não Funcional 1 ao utilizar uma paleta de cores e assets em pixel art que reforçam o acolhimento e a autoridade da marca no setor pet, como mostrado a seguir:
 
-!(documents/other/iniciar_cobasi.jpeg)
+<p align="center"><strong>Tela Inicial</strong></p>
+
+<p align="center">
+  <img src="documents/other/tela_inicial.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
 
 ## 4.2. Desenvolvimento básico do jogo 
