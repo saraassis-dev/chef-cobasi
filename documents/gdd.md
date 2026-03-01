@@ -138,12 +138,13 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais.
 3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal.
 4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão.
-5 | O jogo deverá informar sobre tipos de ração: entrada, premium e super premium.
-6 | O jogo deverá gerar conexão emocional e acolhedora com a personalidade da Cobasi
-7 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
-8 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes).
-9 | O jogo deverá ter três fases correspondentes aos tipos de ração
-10| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração.
+5 | O jogo deverá ter uma cutscene inicial que introduzirá os personagens no hall da Cobasi
+6 | O jogo deverá ter uma atendente (NPC) que introduzirá a narrativa do jogo
+7 | O jogo deverá informar sobre tipos de ração: entrada, premium e super premium.
+8 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
+9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes).
+10| O jogo deverá ter três fases correspondentes aos tipos de ração
+11| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração.
 
 
 \# | Requisito não funcionais
@@ -381,7 +382,7 @@ Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário
 
 ### 3.4.2. Bestiário
 
-## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
+## 3.5. Gameflow (Diagrama de cenas) 
 ![GAMEFLOW_JOGO](documents/other/diagramaDeCenas.jpg)
 
 
@@ -421,13 +422,42 @@ A fachada da loja representa o início da jornada do tutor, marcando a motivaç�
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
+Tecnicamente, a cena utiliza as funções preload() para o carregamento otimizado de assets e create() para a montagem dinâmica do cenário.
+Para garantir o Requisito Não Funcional 2, a implementação utiliza as variáveis gameState.tamanhoTelaX e tamanhoTelaY no método 
+setDisplaySize, assegurando que a interface seja responsiva e mantenha a integridade visual em diferentes resoluções. A organização do código em lógica modular preparou o terreno para os próximos passos, que incluem a implementação do sistema de seleção de tutores e pets (RF #3) e o desenvolvimento da mecânica de "Cozinha" (RF #7), onde o jogador passará a interagir com os ingredientes e as qualidades nutricionais das rações.
 
 ## 4.2. Desenvolvimento básico do jogo 
 
-Nesta segunda etapa, o desenvolvimento focou na expansão da interatividade e na personalização da experiência do usuário. A equipe de design e programação trabalhou em conjunto para criar um fluxo de pré-jogo completo, permitindo que o jogador estabeleça um vínculo inicial com a narrativa antes de entrar na mecânica principal.
-Foram desenvolvidas as cenas: seleção de personagens (tutores), seleção de pet, instrução da mecânica do jogo, logo do jogo (tela de carregamento do jogo). 
-Sendo assim, para os próximos passos, vamos continuar a desenvolver o restante dos cenários do jogo, de acordo com os requisitos (7,8,9 e 10) e consequentemente a programação das 
-mecânicas que estarão presentes neles. 
+Nesta segunda etapa, o desenvolvimento focou na expansão da interatividade e na personalização da experiência do usuário no fluxo pré-jogo. A equipe integrou as cenas de seleção de personagens (tutores) e seleção de pets, cumprindo diretamente o Requisitos Funcional 3. Assim, permitindo que o jogador estabeleça o vínculo afetivo pretendido pela marca antes do início da jornada principal. Do ponto de vista técnico, foi desenvolvida a lógica de transição entre cenas via this.scene.start, além de uma tela de carregamento personalizada com a logomarca do jogo, que serve como transição suave e profissional para o ambiente de jogo.
+
+<p align="center"><strong>Seleção de Personagem</strong></p>
+
+<p align="center">
+  <img src="documents/other/escolha_personagens.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+<p align="center"><strong>Seleção do Pet</strong></p>
+
+<p align="center">
+  <img src="documents/other/escolha_pet.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+A cena de instruções das mecânicas foi estruturada para atender ao Requisito Funcional 2, garantindo que o jogador receba as orientações necessárias sobre os controles e mecânicas como uso de WASD e tecla E para interação. Para reforçar a identidade visual (RNF 1), os menus de seleção utilizam botões interativos, mantendo a harmonia estética da fachada apresentada na sprint anterior. Além disso, foi criado um "pré-código" e sprites dos pets como adiantamento dos próximos passos, que será o desenvolvimento das cenas de cutscene inicial, HALL de entrada da Cobasi e interação com a atendente onde o jogador irá receber as instruções do início da narrativa.
+
+<p align="center"><strong>Instruções de mecânica</strong></p>
+
+<p align="center">
+  <img src="documents/other/mecanicas.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o tempo de produção do design gráfico com a implementação do código de animação. Para os próximos passos, o desenvolvimento focará na construção dos cenários internos e nas mecânicas de "Cutscene" e "Hall" "interação com atendente", conforme os Requisitos Funcionais 5 e 6, consolidando a narrativa e dando avanços nos próximos cenários.
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
