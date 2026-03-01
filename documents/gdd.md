@@ -408,12 +408,13 @@ Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
 ## 4.1. Desenvolvimento preliminar do jogo 
-Título do jogo: Cobasi chef: A receita do Afeto. Nesta etapa inicial do desenvolvimento foi implementada 
-a tela de abertura do jogo, representando a fachada da Cobasi, juntamente com o botão interativo “Iniciar Jogo”.
+
+Nesta etapa inicial do desenvolvimento foi implementada a tela de abertura do jogo, representando a fachada da Cobasi, juntamente com o botão interativo “Iniciar Jogo”.
 Essa interface funciona como ponto de entrada da experiência e estabelece o primeiro contato do jogador com a proposta narrativa.
-A fachada da loja representa o início da jornada do tutor, marcando a motivação inicial da história: entrar na Cobasi para cuidar do seu pet.
-A ambientação acolhedora e a representação visual da loja reforçam a identidade da Cobasi como mediadora do cuidado e do afeto.
-Do ponto de vista técnico, a cena foi estruturada utilizando a engine Phaser 3, com organização em funções preload() e create(), garantindo o carregamento correto dos assets visuais e a implementação do botão interativo.
+A fachada da loja representa o início da jornada do tutor, marcando a motivação inicial da história: entrar na Cobasi para cuidar do seu pet. A cena tela inicial foi estruturada na engine Phaser 3 para materializar a fachada da loja Cobasi, cumprindo o Requisito Não Funcional 1 ao utilizar uma paleta de cores e assets em pixel art que reforçam o acolhimento e a autoridade da marca no setor pet, como mostrado a seguir:
+
+!(documents/other/iniciar_cobasi.jpeg)
+
 
 ## 4.2. Desenvolvimento básico do jogo 
 
