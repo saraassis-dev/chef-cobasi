@@ -212,22 +212,21 @@ O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi de
 # <a name="c3"></a>3. Game Design (sprints 2 e 3)
 
 ## 3.1. Enredo do Jogo (sprints 2 e 3)
-A história começa quando o protagonista dedicado e curioso recebe um convite especial da Cobasi para participar de uma visitação exclusiva. A proposta é a de vivenciar, na prática, como são produzidos os diferentes tipos de ração e compreender suas diferenças nutricionais e seus impactos reais na saúde dos pets.
+A história começa quando o protagonista, dedicado e curioso, recebe um convite especial da Cobasi para participar de uma visitação exclusiva. A proposta é vivenciar, na prática, como são produzidos os diferentes tipos de ração e compreender suas diferenças nutricionais e seus impactos reais na saúde dos pets.
 
-Animado com a oportunidade, ele vai até a loja acompanhado de seu fiel companheiro de quatro patas. Logo na entrada, os dois são recepcionados por um funcionário carismático da Cobasi, que se apresenta como guia da experiência. Ele explica que a visita não será apenas demonstrativa, pois o tutor participará ativamente da produção das rações, acompanhando cada etapa do processo e compreendendo que nutrir é mais que alimentar, é cuidado e amor.
+Animado com a oportunidade, ele vai até a loja acompanhado de seu fiel companheiro de quatro patas. Logo na entrada, os dois são recepcionados por um funcionário carismático da Cobasi, que se apresenta como guia da experiência. Ele explica que a visita não será apenas demonstrativa, pois o tutor participará ativamente da produção das rações, acompanhando cada etapa do processo e compreendendo que nutrir é mais do que alimentar: é cuidado e amor.
 
-Após uma breve introdução sobre os três principais tipos de ração — standard, premium e super premium/natural — o grupo segue para uma cozinha experimental localizada dentro do estabelecimento. O ambiente é organizado, com bancadas, ingredientes separados e uma caldeira.
+Durante o próprio processo de produção, o guia apresenta e explica, de forma gradual, os três principais tipos de ração — standard, premium e super premium/natural — contextualizando suas diferenças nutricionais conforme cada fase da experiência. Em seguida, o grupo segue para uma cozinha experimental localizada dentro do estabelecimento. O ambiente é organizado, com bancadas, ingredientes separados e uma caldeira.
 
 A experiência começa pela ração standard. Sob orientação do guia, o tutor seleciona os ingredientes indicados, combina-os corretamente e os adiciona à caldeira, acompanhando o preparo até a finalização. Assim que a ração fica pronta, seu pet a experimenta.
 
-Em seguida, inicia-se um mini-game. A dinâmica simula os efeitos da alimentação no organismo do animal, sendo eles a variação da energia, fome e longevidade. Ao final da atividade, o pet realiza suas necessidades, permitindo que o tutor observe, de forma leve e didática, os resultados da ração consumida.
+Em seguida, inicia-se um mini-game. A dinâmica simula os efeitos da alimentação no organismo do animal, como variação de energia, fome e longevidade. Ao final da atividade, o pet realiza suas necessidades, permitindo que o tutor observe, de forma leve e didática, os resultados da ração consumida.
 
-De volta à cozinha, o processo se repete com a ração premium, agora com ingredientes de maior qualidade e uma formulação mais balanceada. O mini-game seguinte apresenta novos desafios e indicadores, destacando melhorias perceptíveis na disposição e na digestão do animal.
+De volta à cozinha, o processo se repete com a ração premium, agora utilizando ingredientes de maior qualidade e uma formulação mais balanceada. O mini-game é o mesmo, porém apresenta vantagens claras nos resultados do pet, evidenciando melhorias perceptíveis em seus indicadores gerais, como maior disposição e melhor digestão.
 
-Por fim, chega o momento da ração super premium/natural. Os ingredientes são mais selecionados, com teor natural e nutricional elevado. A preparação exige mais atenção aos detalhes, reforçando a ideia de cuidado e qualidade. No teste final, os resultados são ainda mais evidentes: maior vitalidade, melhor aproveitamento dos nutrientes e indicadores positivos no bem-estar geral do pet.
+Por fim, chega o momento da ração super premium/natural. Os ingredientes são ainda mais selecionados, com alto teor nutricional e natural. A preparação exige mais atenção aos detalhes, reforçando a ideia de cuidado e qualidade. No teste final, utilizando novamente o mesmo mini-game, os resultados são ainda mais evidentes: maior vitalidade, melhor aproveitamento dos nutrientes e indicadores altamente positivos no bem-estar geral do pet.
 
-Ao concluir a experiência, o tutor não apenas compreende as diferenças entre os tipos de ração, mas vivencia, de forma prática e emocional, como cada escolha impacta diretamente a saúde de seu companheiro. A visita termina com uma reflexão conduzida pelo guia: alimentar é também um ato de cuidado (e informação é parte essencial desse processo).
-
+Ao concluir a experiência, o tutor não apenas compreende as diferenças entre os tipos de ração, mas vivencia, de forma prática e emocional, como cada escolha impacta diretamente a saúde de seu companheiro. A cena final acontece já na casa do tutor, apenas ao lado de seu pet, em um momento de tranquilidade, enquanto ele relembra a visita e reflete sobre a importância de cada ração que foi criada e de como suas escolhas influenciam a vida de quem ele ama.
 
 
 
