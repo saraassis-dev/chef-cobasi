@@ -8,6 +8,7 @@ gameState.tamanhoTelaY = window.innerHeight;
 // carregar as configs do jogo
 const loadGame = () => {
     const config = {
+        // 
         type: Phaser.AUTO,
         width: gameState.tamanhoTelaX,
         height: gameState.tamanhoTelaY,
