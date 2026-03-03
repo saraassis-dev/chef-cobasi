@@ -11,7 +11,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.load.image('MuBr', 'assets/Personagens/mulher.branca.png');
         this.load.image('HomBr', 'assets/Personagens/homem.branco.png');
         this.load.image('persona', 'assets/ambient/parados/selecione_personagem.png');
-        this.load.image('arrow-right', 'assets/icons/arrow-right.png');
+        this.load.image('seta', 'assets/parados/seta.png');
     }
 
     // Cria os objetos e define as animações
@@ -78,7 +78,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha do personagem
-        const btnNext = this.add.image(1550, 800, 'arrow-right')
+        const btnNext = this.add.image(1550, 800, 'seta')
             .setInteractive({ cursor: 'pointer' })
             .setScale(0.2); // Habilita o clique e o cursor de mão
 
@@ -139,7 +139,7 @@ class selecaoPet extends Phaser.Scene {
         this.load.image('dog', 'assets/ambient/parados/dog.png');
         this.load.image('cat', 'assets/ambient/parados/cat.png');
         this.load.image('pet', 'assets/ambient/parados/selecionepet.png');
-        this.load.image('arrow-right', 'assets/icons/arrow-right.png');
+        this.load.image('seta', 'assets/parados/seta.png');
     }
 
     // Cria os objetos e define as animações
@@ -178,7 +178,7 @@ class selecaoPet extends Phaser.Scene {
         });
 
         // Botão NEXT para confirmar a escolha do pet
-        const btnNext = this.add.image(1550, 800, 'arrow-right')
+        const btnNext = this.add.image(1550, 800, 'seta')
             .setInteractive({ cursor: 'pointer' })
             .setScale(0.2); // Habilita o clique e o cursor de mão
 
@@ -193,7 +193,7 @@ class selecaoPet extends Phaser.Scene {
                 return;
             }
 
-            // Salva o pet escolhido
+            // Salva e define o pet escolhido
             const selecionado = dadosPets[this.indiceAtual];
             localStorage.setItem('petEscolhido', selecionado.id);
             localStorage.setItem('nomePet', nomeDigitado);
@@ -241,14 +241,14 @@ class instrucoes extends Phaser.Scene {
     // Precarrega os assets
     preload() {
         this.load.image('inst', 'assets/ambient/parados/mecânica_certa.png');
-        this.load.image('seta', 'assets/ambient/moveis/seta.png');
+        this.load.image('seta', 'assets/ambient/parados/seta.png');
     }
 
     // Cria os objetos e define as animações
     create() {
         this.add.image(958, 473, 'inst');
 
-        const btnNext = this.add.image(1650, 770, 'arrow-right')
+        const btnNext = this.add.image(1650, 770, 'seta')
             .setInteractive({ cursor: 'pointer' })
             .setScale(0.2); // Habilita o clique e o cursor de mão
 
