@@ -1,7 +1,6 @@
 // Código TESTE - não é necessário para o jogo no momento -- feito na sprint 2
 //Codigo em desenvolvimento sprint 3
 
-
 class hallCobasi extends Phaser.Scene {
     constructor() {
         super({ key: 'hallCobasi' });
@@ -14,9 +13,7 @@ class hallCobasi extends Phaser.Scene {
         this.load.image('portaParaCozinha', 'assets/ambient/parados/dog.png');
         this.load.spritesheet('jogador', 'assets/Personagens/bird-green.png', { frameWidth: 75, frameHeight: 75});
         this.load.image('teclaE', 'assets/icons/teclaE.png');
-        this.load.image('casaGato', 'assets/ambient/parados/casaGato.png');
-        this.load.image('roseira', 'assets/ambient/parados/roseira.png');
-        this.load.image('sofa', 'assets/ambient/parados/sofa.png');
+        this.load.image('camaCao', 'assets/ambient/parados/camaCao.png');
     }
 
     create() {
@@ -50,6 +47,8 @@ class hallCobasi extends Phaser.Scene {
         //Tecla E
         this.letraE = this.add.image(1000, 170, 'teclaE').setVisible(false).setScale(0.3);
         
+        //caminha de cachorro
+        this.add.image(200, 600, 'camaCao');
         
         //jogador
         this.jogador = this.physics.add.sprite(900, 470, 'jogador').setScale(1);
@@ -57,32 +56,9 @@ class hallCobasi extends Phaser.Scene {
         this.jogador.setCollideWorldBounds(true);
 
 
-        //cria a animacao do jogador
-        this.anims.create({
-            key: 'fly', //nome da animacao
-            frames: this.anims.generateFrameNumbers('jogador', { start: 0, end: 7 }), //quantidade de frame que tem spritesheet do passaro
-            frameRate: 10, //velocidade da animacao
-            repeat: -1 //repete infinitamente
-        });
+        // pet
+        this.pet = null;
 
-        //=============== Captura as  WASD =====================
-        this.keys = this.input.keyboard.addKeys({
-            up: Phaser.Input.Keyboard.KeyCodes.W,
-            left: Phaser.Input.Keyboard.KeyCodes.A,
-            down: Phaser.Input.Keyboard.KeyCodes.S,
-            right: Phaser.Input.Keyboard.KeyCodes.D
-        });
-
-
-        this.sofa = this.add.image(280, 288, 'sofa').setScale(2.15);
-        this.sofa.setInteractive(
-            this.sofa.setInteractive({
-                useHandCursor: true,
-                pixelPerfect: true, //todos os pixels visiveis sao hitbox, os que sao invisiveis nao sao hitbox
-                alphaTolerance: 10
-            })
-        );
-        this.physics.add.collider(this.jogador, this.sofa);
 
 
         //============= Hitbox Invisiveis ==================
@@ -114,13 +90,47 @@ class hallCobasi extends Phaser.Scene {
             this.scene.start('instrucoes'); // trocar instrucoes por cozinha/hall2
         }, null, this);
 
+        //Cria uma hitbox invisível parede do fundo
+        this.hitboxParede = this.add.zone(960, 50, 1920, 100).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxParede, true);   //Dá física pra zona (static = true)
+        this.physics.add.collider(this.jogador, this.hitboxParede, () => {
+            //console.log("Jogador tocou na área invisível fundo!");
+        }, null, this);
+
         //Cria uma hitbox invisível bancada
         this.hitboxBancada = this.add.zone(930, 270, 300, 60).setOrigin(0.5);
         this.physics.add.existing(this.hitboxBancada, true);   //Dá física pra zona (static = true)
-        this.physics.add.collider(this.jogador, this.hitboxBancada, () => { //Overlap do jogador com a zona
-            console.log("Jogador entrou na área invisível bancada!");
+        this.physics.add.collider(this.jogador, this.hitboxBancada, () => {
+            //console.log("Jogador tocou na área invisível bancada!");
         }, null, this);
 
+        //Cria uma hitbox invisível sofa
+        this.hitboxSofa = this.add.zone(285, 288, 500, 300).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxSofa, true);   //Dá física pra zona (static = true)
+        this.physics.add.collider(this.jogador, this.hitboxSofa, () => {
+            //console.log("Jogador tocou na área invisível sofa!");
+        }, null, this);
+
+        //Cria uma hitbox invisível roseira
+        this.hitboxRoseira = this.add.zone(1250, 950, 1050, 230).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxRoseira, true);   //Dá física pra zona (static = true)
+        this.physics.add.collider(this.jogador, this.hitboxRoseira, () => {
+            //console.log("Jogador tocou na área invisível roseira!");
+        }, null, this);
+
+        //Cria uma hitbox invisível roseira
+        this.hitboxcasaGato = this.add.zone(1255, 150, 200, 260).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxcasaGato, true);   //Dá física pra zona (static = true)
+        this.physics.add.collider(this.jogador, this.hitboxcasaGato, () => {
+            //console.log("Jogador tocou na área invisível casa Gato!");
+        }, null, this);
+
+        //Cria uma hitbox invisível pote
+        this.hitboxpote = this.add.zone(1500, 170, 200, 85).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxpote, true);   //Dá física pra zona (static = true)
+        this.physics.add.collider(this.jogador, this.hitboxpote, () => {
+            //console.log("Jogador tocou na área invisível pote!");
+        }, null, this);
 
         //=============== ROTEIRO ======================
         this.dialogo = [
@@ -176,6 +186,8 @@ class hallCobasi extends Phaser.Scene {
                 }
             }
         });
+
+        this.keys = configControls(this);
     }
     
     // 7. CHECAGEM DE AÇÕES
@@ -200,40 +212,7 @@ class hallCobasi extends Phaser.Scene {
             this.npc.clearTint();
         }
 
-        //========== Movimento do Jogador =====================
-        const speed = 180; //velocidade
 
-        // zera a velocidade antes (fica mais simples)
-        this.jogador.setVelocity(0);
-
-        // horizontal (A/D)
-        if (this.keys.left.isDown) {
-            this.jogador.setVelocityX(-speed);
-            this.jogador.setFlipX(true);
-        } else if (this.keys.right.isDown) {
-            this.jogador.setVelocityX(speed);
-            this.jogador.setFlipX(false);
-        }
-
-        // vertical (W/S)
-        if (this.keys.up.isDown) {
-            this.jogador.setVelocityY(-speed);
-        } else if (this.keys.down.isDown) {
-            this.jogador.setVelocityY(speed);
-        }
-
-        // animação: toca quando tiver se movendo, para quando parar
-        const moving = this.jogador.body.velocity.x !== 0 || this.jogador.body.velocity.y !== 0;
-
-        if (moving) {
-            if (!this.jogador.anims.isPlaying) {
-                this.jogador.anims.play('fly', true);
-            }
-        } else {
-            this.jogador.anims.stop();
-            // (opcional) define um frame parado específico
-            // this.jogador.setFrame(0);
-        }
-       
+        listeningControls(this.jogador, this.pet, this.keys);
     }
 }

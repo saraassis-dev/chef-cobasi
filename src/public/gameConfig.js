@@ -12,6 +12,11 @@ const gameState = {
 const loadGame = () => {
     const config = {
         type: Phaser.AUTO,
+        pixelArt: true,
+        render: {
+            antialias: false,    // Garante bordas nítidas
+            roundPixels: true    // Evita que os sprites "tremam" em posições decimais
+        },
         parent: document.body,
         dom: {
             createContainer: true // ESSENCIAL: permite criar elementos HTML
