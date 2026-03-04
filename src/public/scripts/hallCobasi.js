@@ -1,4 +1,4 @@
-// Código TESTE - não é necessário para o jogo no momento -- feito na sprint 2
+// Código TESTE - não é necessário para o jogo no momento -- feito para a sprint 3
 
 
 class hallCobasi extends Phaser.Scene {
@@ -8,22 +8,24 @@ class hallCobasi extends Phaser.Scene {
 
     preload() {
         // Nao temos os assets para essa cena ainda, mas quando tivermos é só descomentar
-        // this.load.image('fundoHall', 'assets/ambient/fundo_hall.png');
-        // this.load.image('npcAtendente', 'assets/ambient/atendente.png');
     }
 
     create() {
+        const width = this.scale.width;
+        const height = this.scale.height;
+
         // Puxando da Cena 2
-        let nomeJogador = localStorage.getItem('nomePersonagem') || "Você";
+        let nomePlayer = localStorage.getItem('nomePlayer') || "Você";
+        // let player = localStorage.getItem('playerEscolhido') || "HomemPreto";
         let nomePet = localStorage.getItem('nomePet') || "Pet";
-        let tipoPet = localStorage.getItem('petEscolhido') || "knight_dog"; // Padrão é cachorro
+        let tipoPet = localStorage.getItem('petEscolhido') || "dog"; // Padrão é cachorro
 
         // 2. LÓGICA DO TIPO DE PET (Cão ou Gato?)
         let somPet1 = "";
         let somPet2 = "";
 
         // Se escolheu o gato
-        if (tipoPet === 'knight_cat') {
+        if (tipoPet === 'cat') {
             somPet1 = "Miau!";
             somPet2 = "Miau miau!";
         }
@@ -34,21 +36,21 @@ class hallCobasi extends Phaser.Scene {
         }
 
         //DESENHANDO A TELA
-        // this.add.image(958, 473, 'fundoHall').setOrigin(0.5, 0.5);
-        // this.npc = this.add.image(958, 473, 'npcAtendente');
+        // this.add.image(width / 2, height / 2, 'fundoHall').setOrigin(0.5, 0.5);
+        // this.npc = this.add.image(width / 2, height / 2, 'npcAtendente');
 
         //ROTEIRO 
         this.dialogo = [
             { nome: "Atendente", texto: "Bem vindos à primeira loja Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre rações?" },
-            { nome: nomeJogador, texto: "Com certeza! Estávamos ansiosos para vir conhecer mais sobre, afinal, não é todo dia que temos essa oportunidade." },
+            { nome: nomePlayer, texto: "Com certeza! Estávamos ansiosos para vir conhecer mais sobre, afinal, não é todo dia que temos essa oportunidade." },
             { nome: "Atendente", texto: `Vejo que o(a) ${nomePet} parece com fome e cansaço. Fique tranquila que vocês vão poder experimentar muita ração ainda.` },
             { nome: nomePet, texto: somPet1 }, // Aqui entra o som dinâmico!
             { nome: "Atendente", texto: "Você já deve ter percebido a quantidade de rações diferentes que são ofertadas nas lojas, né? Mas você sabe dizer a diferença delas?", acao: "irParaMesa" },
-            { nome: nomeJogador, texto: "Creio que o sabor, não?" }
+            { nome: nomePlayer, texto: "Creio que o sabor, não?" }
         ];
 
         //Dividindo a história de acordo com o pet!
-        if (tipoPet === 'knight_cat') {
+        if (tipoPet === 'cat') {
             this.dialogo.push({ nome: "Atendente", texto: "Na verdade não, gatos são muito seletivos ao paladar pelo fato de não sentirem a diferença entre os sabores com a mesma sensibilidade que nós humanos…" });
             this.dialogo.push({ nome: "Atendente", texto: "Devido ao sistema biológico diferente dos gatos e cachorros, a composição das rações afeta diretamente na palatabilidade, digestibilidade e absorção de energia." });
         } else {
@@ -60,15 +62,15 @@ class hallCobasi extends Phaser.Scene {
             { nome: "Atendente", texto: "Venha, vamos ver este processo na prática!!" },
             { nome: nomePet, texto: somPet2 }, // Segundo som dinâmico!
             { nome: "Atendente", texto: "Pois bem, sigam-me, por favor." },
-            { nome: "Sistema", texto: `(${nomeJogador} acompanha o atendente até a cozinha...)`, acao: "irParaCozinha" }
+            { nome: "Sistema", texto: `(${nomePlayer} acompanha o atendente até a cozinha...)`, acao: "irParaCozinha" }
         );
 
         this.linhaAtual = 0;
 
         //CAIXA DE TEXTO
-        this.caixaTexto = this.add.text(958, 850, '', {
+        this.caixaTexto = this.add.text(width / 2, height * 0.78, '', {
             fontSize: '32px', fill: '#ffffff', backgroundColor: '#000000',
-            padding: { x: 20, y: 20 }, align: 'left', wordWrap: { width: 1200 }
+            padding: { x: 20, y: 20 }, align: 'left', wordWrap: { width: width * 0.62 }
         }).setOrigin(0.5);
         this.caixaTexto.setVisible(false);
 
@@ -109,19 +111,4 @@ class hallCobasi extends Phaser.Scene {
             }
         });
     }
-
-    // 7. CHECAGEM DE AÇÕES
-    atualizarTextoEChecarAcoes() {
-        let fala = this.dialogo[this.linhaAtual];
-        this.caixaTexto.setText(fala.nome + ": " + fala.texto);
-
-        if (fala.acao === "irParaMesa") {
-            console.log("AÇÃO PENDENTE: A atendente foi para trás da mesa.");
-        }
-        else if (fala.acao === "irParaCozinha") {
-            console.log("AÇÃO PENDENTE: Carregando a cena da Cozinha...");
-        }
-    }
-
-    update() { }
 }
