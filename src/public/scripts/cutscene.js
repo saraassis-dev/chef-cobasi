@@ -1,4 +1,7 @@
-//CÓDIGO EM DESENVOLVIMENTO (SPRIT 3)
+//CÓDIGO EM DESENVOLVIMENTO (SPRINT 3) - CUTSCENE
+
+
+//Ajustes a serem feitos: Adicionar em assets as sprites sheets, fazer começar do lado esquerdo, testar com as assets corretas
 
 class cutscene extends Phaser.Scene {
     constructor() {
@@ -6,18 +9,17 @@ class cutscene extends Phaser.Scene {
     }
 
     preload() {
-        // 1. Carrega o fundo
+        // 1. Carrega o fundo (ajustar para o fundo correto quando Edu terminar)
         this.load.image('fundoCobasiExpandida', 'assets/ambient/parados/cobasi_expandida.png');
 
         // 2. Carrega as spritesheets de animação
-        // IMPORTANTE: Ajuste o caminho das imagens e o frameWidth/frameHeight 
-        // de acordo com o tamanho exato de cada "quadro" do seu desenho.
-        
-        // Aqui usamos o gameState para pegar dinamicamente o pet e player que o usuário escolheu!
+      
+
+        // GameState para "lembrar" o pet e player que o usuário escolheu
         const petEscolhido = gameState.pet;       // ex: 'dog' ou 'cat'
         const playerEscolhido = gameState.player; // ex: 'HomemPreto', 'MulherBranca', etc.
 
-           
+           //Condicionais para carregar a spritesheet correta do pet escolhido
             let petSpritePath;
             if (petEscolhido === 'dog') {
                 petSpritePath = 'assets/Personagens/cachorroAndandoLado.png';
@@ -37,43 +39,42 @@ class cutscene extends Phaser.Scene {
         });
     }
 
-    create() {
+    create() { 
         const width = this.scale.width;
         const height = this.scale.height;
 
-        // 3. Adiciona o fundo na tela
+        // 3. Adiciona o fundo na tela nos tamanhos corretos
         this.add.image(width / 2, height / 2, 'fundoCobasiExpandida').setDisplaySize(width, height);
 
-        // 4. Criação das animações (lendo os quadros da spritesheet)
+        // 4. Criação das animações
         this.anims.create({
-            key: 'runPet',
-            frames: this.anims.generateFrameNumbers('cachorroAndandoLado', { start: 0, end: 1 }), // 2x2 spritesheet, frames 0 a 3
-            frameRate: 8,
+            key: 'runPet', //Nome da animação do pet
+            frames: this.anims.generateFrameNumbers('cachorroAndandoLado', { start: 0, end: 2 }), // 2x2 spritesheet, frames 0 a 3
+            frameRate: 9,
             repeat: -1
         });
 
         this.anims.create({
-            key: 'runTutor',
-            frames: this.anims.generateFrameNumbers('tutorCorrendo', { start: 1, end: 5 }),
+            key: 'runTutor', //Nome da animação do tutor
+            frames: this.anims.generateFrameNumbers('tutorCorrendo', { start: 1, end: 4 }),
             frameRate: 9,
             repeat: -1
         }); 
 
-        // 5. Adiciona os personagens FORA da tela, do lado esquerdo
-        // O tutor fica em um "X" mais negativo para nascer atrás do pet
-        const alturaChao = height * 0.75; // Ajuste essa altura para os pés baterem no chão do seu fundo
+        // 5. Adiciona os personagens FORA da tela, do lado esquerdo (AJUSTAR PARA DIREITO)
+        const alturaChao = height * 0.75; // Ajuste essa altura para os pés baterem no "chão" do fundo
         
-        this.pet = this.add.sprite(-100, alturaChao, 'cachorroAndandoLado').setScale(2);
-        this.tutor = this.add.sprite(-350, alturaChao, 'tutorCorrendo').setScale(2);
+        this.pet = this.add.sprite(width * 1.1, alturaChao, 'cachorroAndandoLado').setScale(2).setFlipX(true); // Começa do lado direito e de costas para a direção que vai andar
+        this.tutor = this.add.sprite(width * 0.9, alturaChao, 'tutorCorrendo').setScale(2).setFlipX(true); // Começa do lado direito, um pouco atrás do pet, e de costas para a direção que vai andar
 
-        // Dá o play nas animações das perninhas
+        // Dá o play nas animações dos personagens
         this.pet.play('runPet');
         this.tutor.play('runTutor');
 
         
         // 6. Movimento até uma posição específica na tela
         
-        // Define onde eles vão parar (Ex: width * 0.6 é um pouco depois do meio da tela)
+        // Define onde eles vão parar
         const paradaPet = width * 0.6; 
         const paradaTutor = paradaPet - 250; // O tutor para 250 pixels atrás do pet
 
@@ -84,8 +85,8 @@ class cutscene extends Phaser.Scene {
             duration: 3000, // 3 segundos andando
             ease: 'Linear',
             onComplete: () => {
-                this.pet.stop(); // Para a animação das perninhas do pet
-                this.pet.setFrame(0); // (Opcional) Garante que ele pare com os pés juntos no frame 0
+                this.pet.stop(); // Para a animação das sprites do pet
+                this.pet.setFrame(0); // Garante que ele pare com os pés juntos no frame 0
             }
         });
 
@@ -93,17 +94,17 @@ class cutscene extends Phaser.Scene {
         this.tweens.add({
             targets: this.tutor,
             x: paradaTutor, 
-            duration: 1500, // 3 segundos andando
+            duration: 3000, // 3 segundos andando
             ease: 'Linear',
             onComplete: () => {
-                this.tutor.stop(); // Para a animação das perninhas do tutor
+                this.tutor.stop(); // Para a animação das sprites do tutor
                 this.tutor.setFrame(0); // Garante que pare no frame inicial
 
-                // Cria um pequeno suspense! 
+        
                 // Espera 1 segundo (1000ms) com eles parados antes de mudar de cena
-                this.time.delayedCall(1000, () => {
-                    this.scene.stop('cutscene');
-                    this.scene.start('hallCobasi'); 
+                this.time.delayedCall(1100, () => {
+                    this.scene.stop('cutscene'); //Para a cutscene
+                    this.scene.start('hallCobasi'); //Inicia a próxima cena (hallCobasi)
                 });
             }
         });
