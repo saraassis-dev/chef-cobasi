@@ -310,7 +310,8 @@ class loading extends Phaser.Scene {
         }).setOrigin(0.5);
 
         this.time.delayedCall(3000, () => {
-            this.scene.start('hallCobasi');
+            this.scene.stop('loading');
+            this.scene.start('cutscene');
         });
     }
 }

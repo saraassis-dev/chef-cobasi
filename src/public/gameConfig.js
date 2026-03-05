@@ -34,7 +34,7 @@ const loadGame = () => {
                 debug: true
             }
         },
-        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading, hallCobasi] // define as cenas do jogo
+        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading, cutscene, hallCobasi] // define as cenas do jogo
     };
 
     const game = new Phaser.Game(config);
