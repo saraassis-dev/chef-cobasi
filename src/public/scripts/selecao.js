@@ -307,8 +307,8 @@ class loading extends Phaser.Scene {
             fontFamily: 'pixel-font'
         }).setOrigin(0.5);
 
-        // this.time.delayedCall(3000, () => {
-        //     this.scene.start('');
-        // });
+        this.time.delayedCall(3000, () => {
+        this.scene.start('jardimCobasi');
+         });
     }
 }
