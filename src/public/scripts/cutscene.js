@@ -102,7 +102,7 @@ class cutscene extends Phaser.Scene {
 
         
                 // Espera 1 segundo (1000ms) com eles parados antes de mudar de cena
-                this.time.delayedCall(1100, () => {
+                this.time.delayedCall(1000, () => {
                     this.scene.stop('cutscene'); //Para a cutscene
                     this.scene.start('loja'); //Inicia a próxima cena (hallCobasi)
                 });
