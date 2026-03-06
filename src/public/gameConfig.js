@@ -12,6 +12,11 @@ const gameState = {
 const loadGame = () => {
     const config = {
         type: Phaser.AUTO,
+        pixelArt: true,
+        render: {
+            antialias: false,    // Garante bordas nítidas
+            roundPixels: true    // Evita que os sprites "tremam" em posições decimais
+        },
         parent: document.body,
         dom: {
             createContainer: true // ESSENCIAL: permite criar elementos HTML
@@ -26,10 +31,10 @@ const loadGame = () => {
             default: 'arcade',
             arcade: {
                 gravity: { y: 300 },
-                debug: false
+                debug: true
             }
         },
-        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading] // define as cenas do jogo
+        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading, cutscene, hallCobasi] // define as cenas do jogo
     };
 
     const game = new Phaser.Game(config);
