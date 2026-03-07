@@ -8,29 +8,29 @@ class loja extends Phaser.Scene {
         this.load.image('interiorLoja', 'assets/ambient/parados/interiorLoja.png');
         this.load.image('armariosLoja', 'assets/ambient/parados/armariosLoja.png');
 
+        const petEscolhido = gameState.pet; // ex: 'dog' ou 'cat'
+const playerEscolhido = gameState.player; // ex: 'HomemPreto', 'MulherBranca', etc.
 
-        const petEscolhido = localStorage.getItem('petEscolhido') || 'dog';
-        const playerEscolhido = localStorage.getItem('playerEscolhido') || 'HomemPreto';
 
-        // 3. Carregar Spritesheets dinâmicas para movimento
-        this.load.spritesheet('tutorAndando', `assets/Personagens/${playerEscolhido}AndandoLado.png`, { 
-            frameWidth: 130, 
-            frameHeight: 130 
-        });
+   //Condicionais para carregar a spritesheet correta do pet escolhido
+    let petSpritePath;
+    if (petEscolhido === 'dog') {
+        petSpritePath = 'assets/Personagens/cachorroAndandoLado.png';
+    } else if (petEscolhido === 'cat') {
+        petSpritePath = 'assets/Personagens/gatoAndandoLado.png'; // ajuste conforme o nome do arquivo do gato
+    } else {
+        petSpritePath = `assets/Personagens/${petEscolhido}AndandoLado.png`;
+    }
+    this.load.spritesheet('cachorroAndandoLado', petSpritePath, {
+        frameWidth: 130,
+        frameHeight: 130
+    });
 
-         let petSpritePath;
- if (petEscolhido === 'dog') {
-     petSpritePath = 'assets/Personagens/cachorroAndandoLado.png';
- } else if (petEscolhido === 'cat') {
-     petSpritePath = 'assets/Personagens/gatoAndandoLado.png'; // ajuste conforme o nome do arquivo do gato
- } else {
-     petSpritePath = `assets/Personagens/${petEscolhido}AndandoLado.png`;
- }
- this.load.spritesheet('cachorroAndandoLado', petSpritePath, {
-     frameWidth: 130,
-     frameHeight: 130
- });
-        
+this.load.spritesheet('tutorCorrendo', `assets/Personagens/${playerEscolhido}AndandoLado.png`, { 
+    frameWidth: 130, 
+    frameHeight: 130
+});
+
     }
 
     create() {
@@ -49,6 +49,8 @@ class loja extends Phaser.Scene {
         if (typeof configControls === 'function') {
             this.key = configControls(this);
         }
+
+        const alturaChao = height * 0.75; // Ajuste essa altura para os pés baterem no "chão" do fundo
 
         this.pet = this.add.sprite(width * 1.1, alturaChao, 'cachorroAndandoLado').setScale(2).setFlipX(true); // Começa do lado direito e de costas para a direção que vai andar
         this.tutor = this.add.sprite(width * 0.9, alturaChao, 'tutorCorrendo').setScale(2).setFlipX(true); // Começa do lado direito, um pouco atrás do pet, e de costas para a direção que vai andar
