@@ -1,6 +1,6 @@
 class jardim extends Phaser.Scene {
     constructor() {
-        super({ key: 'jardimCobasi' });
+        super({ key: 'jardim' });
     }
 
     // Carrega as imagens e sprites 
@@ -15,17 +15,17 @@ class jardim extends Phaser.Scene {
         this.keys = configControls(this);
 
         // Coloca o fundo
-        const width = this.scale.width;   
-        const height = this.scale.height;  
+        this.width = this.scale.width;   
+        this.height = this.scale.height;  
         this.fundo = this.add.image(0, 0, 'jardim')
-            .setDisplaySize(width, height)
+            .setDisplaySize(this.width, this.height)
             .setOrigin(0, 0);
 
         // Cria o Player e o Pet (Ajustei o setScale vazio para 1 por segurança)
-        this.pet = this.physics.add.sprite((width / 2) + 100, height / 2, 'homemBranco')
+        this.pet = this.physics.add.sprite((this.width / 2) + 100, this.height / 2, 'homemBranco')
                             .setScale(2)
                             .setCollideWorldBounds(true); // Impede que o pet saia da tela
-        this.player = this.physics.add.sprite(width / 2, height / 2, 'homemBranco')
+        this.player = this.physics.add.sprite(this.width / 2, this.height / 2, 'homemBranco')
                             .setScale(3)
                             .setCollideWorldBounds(true); // Impede que o player saia da tela
         
@@ -38,9 +38,10 @@ class jardim extends Phaser.Scene {
         // Configuração do Tutorial
         this.passoTutorial = -1; 
         this.temporizadorIniciado = false; 
+        this.mensagemModoLivreExibida = false;
 
         // Caixa de texto inicial
-        this.textoInstrucao = this.add.text(width/2, 900, "Olá! Agora você vai aprender como\n se movimentar pelo jogo.", {
+        this.textoInstrucao = this.add.text(this.width/2, 900, "Olá! Agora você vai aprender como\n se movimentar pelo jogo.", {
             fontSize: '40px', fill: '#ffffff', backgroundColor: '#00975b', padding: 15, align: 'center'
         }).setOrigin(0.5);
 
@@ -97,33 +98,42 @@ class jardim extends Phaser.Scene {
         } 
 
         // MODO LIVRE (Após o Tutorial)
-        else if (this.passoTutorial === 4) {
-            // Executa sua função externa de controle]
-            this.player.setVelocity(0);
-            // listeningControls(this.player, this.pet, this.keys);
 
-            // Animações do modo livre para o Player
+        else if (this.passoTutorial >= 4) {
+            
+            this.player.setVelocity(0);
+            
+            if (!this.mensagemModoLivreExibida) {
+                this.mensagemModoLivreExibida = true; // Trava para não repetir 60x por segundo
+                
+                this.time.delayedCall(5000, () => {
+                    this.textoInstrucao.setText("Siga a direita para continuar.");
+                    this.textoInstrucao.setVisible(true); // Faz o texto reaparecer
+                });
+            }
+
+            // Animações do modo livre APENAS para o Player (O Pet age sozinho lá embaixo)
             if (this.keys.up.isDown) {
-                 moveUp(this.player); 
+                moveUp(this.player); 
                 this.player.anims.play('andarCima', true);
-                this.pet.anims.play('andarCima', true);
             } else if (this.keys.down.isDown) {
-                 moveDown(this.player); 
+                moveDown(this.player); 
                 this.player.anims.play('andarBaixo', true);
-                this.pet.anims.play('andarBaixo', true);
             } else if (this.keys.left.isDown) {
-                 moveLeft(this.player); 
+                moveLeft(this.player); 
                 this.player.anims.play('andarEsquerda', true);
-                this.pet.anims.play('andarEsquerda', true);
             } else if (this.keys.right.isDown) {
-                 moveRight(this.player); 
+                moveRight(this.player); 
                 this.player.anims.play('andarDireita', true);
-                this.pet.anims.play('andarDireita', true);
             } else {
                 this.player.anims.stop();
                 this.player.setFrame(18);
-                this.pet.anims.stop();
-                this.pet.setFrame(18);
+            } 
+            
+            // TRANSIÇÃO DE CENA (Quando encostar na borda direita)
+            if(this.player.x >= this.width - 100){ 
+                this.scene.stop('jardim');
+                this.scene.start('cutscene');
             }
         }
 
