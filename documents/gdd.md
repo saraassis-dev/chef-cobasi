@@ -153,8 +153,8 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 1 | As cores do jogo devem estar alinhadas à identidade visual da Cobasi, transmitindo acolhimento e autoridade no setor pet.
 2 | A estética do jogo deve ser em pixel art, garantindo um visual acessível e acolhedor
 3 | O jogo deve ser otimizado para rodar em diferentes tamanhos de tela sem comprometer a jogabilidade ou a qualidade visual.
-4 | O jogo deve ter transições suaves entre cada cena
-5 | O sistema deve apresentar uma interface de seleção de personagens. O usuário deverá obrigatoriamente definir um nome
+4 | O sistema deve apresentar uma interface de seleção de personagens. O usuário deverá obrigatoriamente definir um nome
+5 | O jogo deve ter transições suaves entre cada cena
 6 | Não haverá um sistema de dificuldade progressiva
 
 ## 1.3. Público-alvo do Projeto 
