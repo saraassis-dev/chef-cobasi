@@ -4,8 +4,8 @@
 # GDD - Game Design Document - Módulo 1 - Inteli
 
 
-## Nome do Grupo
-Quatro Patas - Jogo: Cobasi Chef
+
+##Cobasi Chef
 
 #### Nomes dos integrantes do grupo
 - Beatriz Queiroz
@@ -50,26 +50,26 @@ A indústria pet no Brasil é a terceira maior do mundo e cresce de forma consta
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter
 
-**Rivalidade entre Concorrentes Existentes - Média**
+**Rivalidade entre Concorrentes Existentes**
 
-Mesmo com a fusão entre Petz e Cobasi, que resultou em um player com participação de mercado relevante. A concorrência se deslocou do varejo físico tradicional para o ecossistema digital, por meio de marketplaces generalistas como Mercado Livre e Amazon que utilizam sua malha logística para competir em preço e prazo de entrega. Além disso, há a fragmentação do mercado em pequenos pet shops de bairro e mercados que retém uma parcela significativa do consumo de conveniência e proximidade.
+Mesmo com a fusão entre Petz e Cobasi que resultou em um player com participação de mercado relevante a rivalidade entre concorrentes é moderada a alta. A concorrência se deslocou do varejo físico tradicional para o ecossistema digital, por meio de marketplaces generalistas como Mercado Livre e Amazon que utilizam sua malha logística para competir em preço e prazo de entrega. Além disso, há a fragmentação do mercado em pequenos pet shops de bairro e mercados que retém uma parcela significativa do consumo de conveniência e proximidade.
 
 
-**Poder de barganha dos fornecedores - Média**
+**Poder de barganha dos fornecedores**
 
-No caso da Cobasi, observa-se um poder de negociação moderado a alto por parte dos fornecedores. A empresa opera com uma base ampla e diversificada de parceiros comerciais, o que reduz a dependência de fabricantes específicos e amplia sua capacidade de negociação em termos de preço, prazos e condições comerciais. Entretanto, em categorias dominadas por marcas fortes, grandes multinacionais preservam elevada fidelidade do consumidor, o que lhes confere maior poder de barganha, devido ao forte reconhecimento de marca e à menor substituibilidade de seus produtos.
+No caso da Cobasi, observa-se um poder de negociação moderado a alto por parte dos fornecedores. A empresa opera com uma base ampla e diversificada de parceiros comerciais, o que reduz a dependência de fabricantes específicos e amplia sua capacidade de negociação em termos de preço, prazos e condições comerciais, principalmente por ser um varejo antigo no mercado. Entretanto, em categorias dominadas por marcas fortes, grandes multinacionais preservam elevada fidelidade do consumidor, o que lhes confere maior poder de barganha, devido ao forte reconhecimento de marca e à menor substituibilidade de seus produtos.
 
-**Poder de barganha dos clientes - Baixo**
+**Poder de barganha dos clientes**
 
 Na Cobasi, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso. Entretanto, no setor de varejo pet o poder de barganha do cliente é relativamente alto, pois há uma diversidade de varejos, petshop e marketplace que oferecem produtos.
 
-**Ameaça de produtos substitutos - Baixa**
+**Ameaça de produtos substitutos**
 
 A ameaça de produtos substitutos no setor pet e na Cobasi pode ser considerada baixa. Existem alternativas que atendem parcialmente às necessidades dos tutores, como a alimentação caseira, compras diretas em clínicas veterinárias e farmácias especializadas. Ainda assim, redes com amplo sortimento, como o caso da Cobasi, possuem maior capacidade de adaptação às tendências de consumo, o que contribui para mitigar parcialmente o impacto desses substitutos.
 
-**Ameaça de novos entrantes - Média**
+**Ameaça de novos entrantes**
 
-A entrada de novos competidores no varejo pet em escala nacional enfrenta barreiras elevadas, como a necessidade de altos investimentos em infraestrutura logística, sistemas de tecnologia e consolidação de marca. Esses fatores dificultam o surgimento de novos players com porte semelhante ao das grandes redes. Por outro lado, a abertura de pet shops locais permanece acessível devido ao baixo custo inicial de operação regional. A Cobasi se posiciona com uma rede de lojas já consolidada em pontos estratégicos, o que torna a entrada de novos concorrentes de grande porte um processo lento e de alto risco financeiro.
+A entrada de novos competidores no varejo pet em escala nacional enfrenta barreiras elevadas, como a necessidade de altos investimentos em infraestrutura logística, sistemas de tecnologia e consolidação de marca. Esses fatores dificultam o surgimento de novos players com porte semelhante ao das grandes redes, por isso a ameaça é baixa. Por outro lado, a abertura de pet shops locais permanece acessível devido ao baixo custo inicial de operação regional. A Cobasi se posiciona com uma rede de lojas já consolidada em pontos estratégicos, o que torna a entrada de novos concorrentes de grande porte um processo lento e de alto risco financeiro.
 
 
 ### 1.1.2. Análise SWOT (sprint 2)
@@ -134,24 +134,28 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 \# | Requisito funcionais
 ---|---
-1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas WASD para deslocamento.
-2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais.
-3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal.
-4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão.
+1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas WASD para deslocamento
+2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais
+3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal
+4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão
 5 | O jogo deverá ter uma cutscene inicial que introduzirá os personagens no hall da Cobasi
 6 | O jogo deverá ter uma atendente (NPC) que introduzirá a narrativa do jogo
-7 | O jogo deverá informar sobre tipos de ração: entrada, premium e super premium.
+7 | O jogo deverá informar e conscientizar o tutor sobre os tipos de rações: de entrada, premium e super premium
 8 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
-9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes).
-10| O jogo deverá ter três fases correspondentes aos tipos de ração
-11| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração.
-
+9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes)
+10| O jogo deverá ter três fases correspondentes aos tipos de ração, que será criada nas cozinhas
+11| O jogo deverá ter um mini game ao fim de cada fase para testar cada ração e visualizar o HUD
+12| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração
+13| O encerramento do jogo deve apresentar uma cena íntima onde o tutor  projeta um futuro longo e saudável para seu pet, baseando-se nas escolhas nutricionais feitas durante o jogo.
 
 \# | Requisito não funcionais
 ---|---
-1 | As cores devem estar alinhadas à identidade visual da Cobasi, transmitindo acolhimento e autoridade no setor pet.
-2 | O jogo será otimizado para rodar em diferentes tamanhos de tela sem comprometer a jogabilidade ou a qualidade visual.
-3 | Não haverá um sistema de dificuldade progressiva, ou seja, a Fase 1 não será necessariamente mais fácil que a Fase 2 (é apenas um modo de numeração).
+1 | As cores do jogo devem estar alinhadas à identidade visual da Cobasi, transmitindo acolhimento e autoridade no setor pet.
+2 | A estética do jogo deve ser em pixel art, garantindo um visual acessível e acolhedor
+3 | O jogo deve ser otimizado para rodar em diferentes tamanhos de tela sem comprometer a jogabilidade ou a qualidade visual.
+4 | O jogo deve ter transições suaves entre cada cena
+5 | O sistema deve apresentar uma interface de seleção de personagens. O usuário deverá obrigatoriamente definir um nome
+6 | Não haverá um sistema de dificuldade progressiva
 
 ## 1.3. Público-alvo do Projeto 
 

@@ -1,171 +1,165 @@
-class Jardim extends Phaser.Scene {
+class jardim extends Phaser.Scene {
     constructor() {
         super({ key: 'jardimCobasi' });
     }
 
-    //Carrega as imagens e sprites 
+    // Carrega as imagens e sprites 
     preload() {
         this.load.image("jardim", "./assets/ambient/parados/jardimTeste.png");
-        
-        this.load.spritesheet("HomenBranco", "./assets/Personagens/walk.png", { frameWidth: 64, frameHeight: 64 });       
+        this.load.spritesheet("homemBranco", "./assets/Personagens/walk.png", { frameWidth: 64, frameHeight: 64 });      
     }
 
-    //Coloca os objetos na tela
+    // Coloca os objetos na tela
     create() {
+        // Configura as teclas puxando a função do controls.js (certifique-se que existe)
+        this.keys = configControls(this);
 
         // Coloca o fundo
-        const width = this.scale.width;   // 1920
-        const height = this.scale.height;  // 1080 
+        const width = this.scale.width;   
+        const height = this.scale.height;  
+        this.fundo = this.add.image(0, 0, 'jardim')
+            .setDisplaySize(width, height)
+            .setOrigin(0, 0);
 
-        this.add.image(width/2, height/2, "jardim");
-
-        // Cria o HomemBranco
-        this.player = this.physics.add.sprite(400, 300, 'HomenBranco').setScale(0.5);
+        // Cria o Player e o Pet (Ajustei o setScale vazio para 1 por segurança)
+        this.player = this.physics.add.sprite(width / 2, height / 2, 'homemBranco').setScale(1);
+        this.pet = this.physics.add.sprite((width / 2) + 100, height / 2, 'homemBranco').setScale(3); 
         
-        // Cria o pet (temporariamente igual ao player - ajuste conforme necessário)
-        this.pet = this.physics.add.sprite(300, 300, 'HomenBranco').setScale(0.5);
+        // Animações
+        this.anims.create({ key: 'andarCima', frames: this.anims.generateFrameNumbers('homemBranco', { start: 0, end: 8 }), frameRate: 10, repeat: -1 });
+        this.anims.create({ key: 'andarDireita', frames: this.anims.generateFrameNumbers('homemBranco', { start: 27, end: 36 }), frameRate: 10, repeat: -1 });
+        this.anims.create({ key: 'andarBaixo', frames: this.anims.generateFrameNumbers('homemBranco', { start: 18, end: 26 }), frameRate: 10, repeat: -1 });
+        this.anims.create({ key: 'andarEsquerda', frames: this.anims.generateFrameNumbers('homemBranco', { start: 9, end: 17 }), frameRate: 10, repeat: -1 });
 
-        // Cria as animações simples
-        this.anims.create({
-         key: 'cima',
-         frames: this.anims.generateFrameNumbers('HomemBranco', { start: 0, end: 8 }),
-         frameRate: 10,
-         repeat: -1
-        });
+        // Configuração do Tutorial
+        this.passoTutorial = -1; 
+        this.temporizadorIniciado = false; 
 
-       this.anims.create({
-         key: 'baixo',
-         frames: this.anims.generateFrameNumbers('HomemBranco', { start: 18, end: 26 }),
-         frameRate: 10,
-         repeat: -1
-        });
-
-        this.anims.create({
-         key: 'direita',
-         frames: this.anims.generateFrameNumbers('HomemBranco', { start: 9, end: 17 }),
-         frameRate: 10,
-         repeat: -1
-        });
-
-        this.anims.create({
-         key: 'esquerda',
-         frames: this.anims.generateFrameNumbers('HomemBranco', { start: 27, end: 35 }),
-         frameRate: 10,
-         repeat: -1
-        });
-        
-        // Animações para o pet
-        this.anims.create({
-         key: 'andarPet',
-         frames: this.anims.generateFrameNumbers('HomenBranco', { start: 9, end: 17 }),
-         frameRate: 10,
-         repeat: -1
-        });
-        
-        this.anims.create({
-         key: 'andarPersonagem',
-         frames: this.anims.generateFrameNumbers('HomenBranco', { start: 9, end: 17 }),
-         frameRate: 10,
-         repeat: -1
-        });
-
-        // Configura as setas do teclado
-        this.cursors = this.input.keyboard.createCursorKeys();
-        
-        // Controle de qual passo do tutorial estamos (0 = cima, 1 = baixo, etc)
-        this.passoTutorial = 0;
-        this.esperandoProximoPasso = false; // Trava para não pular dois textos de uma vez
-
-        // Texto na tela
-        this.textoInstrucao = this.add.text(400, 100, "Pressione a SETA PARA CIMA para andar.", {
-            fontSize: '24px', fill: '#ffffff', backgroundColor: '#000000', padding: 10
+        // Caixa de texto inicial
+        this.textoInstrucao = this.add.text(400, 100, "Olá! Agora você vai aprender como se movimentar pelo jogo.", {
+            fontSize: '22px', fill: '#ffffff', backgroundColor: '#000000', padding: 15, align: 'center'
         }).setOrigin(0.5);
+
+        // Espera 5 segundos para o jogador ler a introdução
+        this.time.delayedCall(5000, () => {
+            this.textoInstrucao.setText("Pressione a tecla W para andar para cima.");
+            this.passoTutorial = 0; 
+        });
     }
 
-    //O que acontece a cada segundo no jogo
+    // O que acontece a cada frame no jogo
     update() {
-        // Personagens ficam parados a menos que uma tecla seja apertada
-        this.player.setVelocity(0);
+        // ==========================================
+        // LÓGICA DO TUTORIAL E MOVIMENTO DO PLAYER
+        // ==========================================
+        if (this.passoTutorial < 4) {
+            
+            this.player.setVelocity(0); // Para o player se não apertar a tecla certa
+            let estaAndando = false;
 
-        // Se estiver esperando o texto mudar, para a função por aqui
-        if (this.esperandoProximoPasso) {
-            this.player.anims.stop();
-            this.pet.anims.stop();
-            return; 
+            // PASSO 0: TECLA W (CIMA)
+            if (this.passoTutorial === 0 && this.keys.up.isDown) {
+                moveUp(this.player); 
+                this.player.anims.play('andarCima', true);
+                estaAndando = true;
+                this.mudarTextoEPasso("Muito bem! Agora pressione a tecla S.");
+            } 
+            // PASSO 1: TECLA S (BAIXO)
+            else if (this.passoTutorial === 1 && this.keys.down.isDown) {
+                moveDown(this.player);
+                this.player.anims.play('andarBaixo', true);
+                estaAndando = true;
+                this.mudarTextoEPasso("Ótimo! Pressione a tecla A.");
+            } 
+            // PASSO 2: TECLA A (ESQUERDA)
+            else if (this.passoTutorial === 2 && this.keys.left.isDown) {
+                moveLeft(this.player); // Removi o 'this.pet' daqui, ele segue sozinho agora
+                this.player.anims.play('andarEsquerda', true);
+                estaAndando = true;
+                this.mudarTextoEPasso("Quase lá! Pressione a tecla D.");
+            } 
+            // PASSO 3: TECLA D (DIREITA)
+            else if (this.passoTutorial === 3 && this.keys.right.isDown) {
+                moveRight(this.player); // Removi o 'this.pet' daqui
+                this.player.anims.play('andarDireita', true);
+                estaAndando = true;
+                this.mudarTextoEPasso("Tutorial Concluído! Pode explorar.", true);
+            } 
+            
+            // Controle de animação do Player no tutorial
+            if (!estaAndando) {
+                this.player.anims.stop();
+                this.player.setFrame(18); // Fica parado de frente
+            }
+
+        } 
+        // ==========================================
+        // MODO LIVRE (Após o Tutorial)
+        // ==========================================
+        else if (this.passoTutorial === 4) {
+            // Executa sua função externa de controle
+            listeningControls(this.player, this.pet, this.keys);
+
+            // Animações do modo livre para o Player
+            if (this.keys.up.isDown) {
+                this.player.anims.play('andarCima', true);
+            } else if (this.keys.down.isDown) {
+                this.player.anims.play('andarBaixo', true);
+            } else if (this.keys.left.isDown) {
+                this.player.anims.play('andarEsquerda', true);
+            } else if (this.keys.right.isDown) {
+                this.player.anims.play('andarDireita', true);
+            } else {
+                this.player.anims.stop();
+                this.player.setFrame(18);
+            }
         }
 
-        const velocidade = 200;
-        let estaAndando = false;
-
-        // Lógica dos passos (Cima -> Baixo -> Esquerda -> Direita)
-        if (this.passoTutorial === 0 && this.cursors.up.isDown) {
-            this.moverParaCima(velocidade);
-            estaAndando = true;
-            this.mudarTextoEPasso("Muito bem! Agora pressione a SETA PARA BAIXO.");
-
-        } else if (this.passoTutorial === 1 && this.cursors.down.isDown) {
-            this.moverParaBaixo(velocidade);
-            estaAndando = true;
-            this.mudarTextoEPasso("Ótimo! Pressione a SETA PARA A ESQUERDA.");
-
-        } else if (this.passoTutorial === 2 && this.cursors.left.isDown) {
-            this.moverParaEsquerda(velocidade);
-            estaAndando = true;
-            this.mudarTextoEPasso("Quase lá! Pressione a SETA PARA A DIREITA.");
-
-        } else if (this.passoTutorial === 3 && this.cursors.right.isDown) {
-            this.moverParaDireita(velocidade);
-            estaAndando = true;
-            this.mudarTextoEPasso("Tutorial Concluído!", true);
-        }
-
-        // Dá o play na animação de andar
-        if (estaAndando) {
-            this.player.anims.play('andarPersonagem', true);
-            this.pet.anims.play('andarPet', true);
-        } else {
-            this.player.anims.stop();
-            this.pet.anims.stop();
-        }
-    }
-
-    // --- FUNÇÕES SIMPLES DE MOVIMENTO E TEXTO ---
-
-    moverParaCima(vel) {
-        this.player.setVelocityY(-vel);
-        this.pet.setVelocityY(-vel);
-    }
-
-    moverParaBaixo(vel) {
-        this.player.setVelocityY(vel);
-        this.pet.setVelocityY(vel);
-    }
-
-    moverParaEsquerda(vel) {
-        this.player.setVelocityX(-vel);
-        this.pet.setVelocityX(-vel);
-        this.player.setFlipX(true); 
-        this.pet.setFlipX(true);
-    }
-
-    moverParaDireita(vel) {
-        this.player.setVelocityX(vel);
-        this.pet.setVelocityX(vel);
-        this.player.setFlipX(false); 
-        this.pet.setFlipX(false);
-    }
-
-    mudarTextoEPasso(novoTexto, finalizou = false) {
-        this.esperandoProximoPasso = true; // Pausa o jogo rapidinho
+        // ==========================================
+        // INTELIGÊNCIA DO PET (Segue o tutor sempre)
+        // ==========================================
         
-        // Espera 1 segundo para mudar o texto, pro jogador ver o que ele fez
-        this.time.delayedCall(1000, () => {
-            this.passoTutorial++;
-            this.textoInstrucao.setText(novoTexto);
-            this.esperandoProximoPasso = false; // Despausa o jogo
+        // Calcula a distância entre o tutor e o pet
+        const distancia = Phaser.Math.Distance.Between(this.player.x, this.player.y, this.pet.x, this.pet.y);
+
+        // Se o pet estiver a mais de 60 pixels de distância, ele anda até o player
+        if (distancia > 60) {
+            // Interpolação (Lerp) para movimento suave. (Note o uso do 'this.')
+            this.pet.x += (this.player.x - this.pet.x) * 0.03;
+            this.pet.y += (this.player.y - this.pet.y) * 0.03;
+
+            // Lógica para decidir qual animação do Pet tocar baseada na direção que ele está indo
+            if (Math.abs(this.player.x - this.pet.x) > Math.abs(this.player.y - this.pet.y)) {
+                // Movendo mais no eixo X
+                if (this.player.x > this.pet.x) this.pet.anims.play('andarDireita', true);
+                else this.pet.anims.play('andarEsquerda', true);
+            } else {
+                // Movendo mais no eixo Y
+                if (this.player.y > this.pet.y) this.pet.anims.play('andarBaixo', true);
+                else this.pet.anims.play('andarCima', true);
+            }
+        } else {
+            // Chegou perto do player, ele para e olha pra frente
+            this.pet.anims.stop();
+            this.pet.setFrame(18);
+        }
+    }
+
+    // --- FUNÇÃO DE TRANSIÇÃO DO TUTORIAL ---
+    mudarTextoEPasso(novoTexto, finalizou = false) {
+        if (this.temporizadorIniciado) return;
+
+        this.temporizadorIniciado = true; 
+        
+        this.time.delayedCall(3000, () => {
+            this.passoTutorial++; 
+            this.textoInstrucao.setText(novoTexto); 
+            this.temporizadorIniciado = false; 
 
             if (finalizou) {
-                console.log("Acabou o tutorial!");
+                this.time.delayedCall(3000, () => {
+                    this.textoInstrucao.setVisible(false);
+                });
             }
         });
     }
