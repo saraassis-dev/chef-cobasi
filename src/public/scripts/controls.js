@@ -21,6 +21,7 @@ function preloadCharacters(scene) {
     scene.load.spritesheet('petEsquerda', `assets/Personagens/${petEscolhido}AndandoEsquerda.png`, { frameWidth:130, frameHeight:130 });
     */
 
+    //Para teste. quando tiver as spritesheet, retira. e retira o comentario de cima
     // PLAYER
     scene.load.spritesheet('playerCima', `assets/Personagens/MulherPretaAndandoLado.png`, { frameWidth:130, frameHeight:130 });
     scene.load.spritesheet('playerBaixo', `assets/Personagens/MulherPretaAndandoLado.png`, { frameWidth:130, frameHeight:130 });
@@ -40,6 +41,7 @@ function preloadCharacters(scene) {
 function createCharacterAnimations(scene) {
 
     // PLAYER
+    //Animação para Cima
     if (!scene.anims.exists('playerAndandoLado')) {
         scene.anims.create({
             key:'playerAndandoCima',
@@ -49,6 +51,7 @@ function createCharacterAnimations(scene) {
         });
     }
 
+    //Animação para Baixo
     if (!scene.anims.exists('playerAndandoLado')) {
         scene.anims.create({
             key:'playerAndandoBaixo',
@@ -58,6 +61,7 @@ function createCharacterAnimations(scene) {
         });
     }
 
+    //Animação para Esquerda
     if (!scene.anims.exists('playerAndandoLado')) {
         scene.anims.create({
             key:'playerAndandoEsquerda',
@@ -68,6 +72,7 @@ function createCharacterAnimations(scene) {
     }
 
     // PET
+    //Animação para Cima
     if (!scene.anims.exists('petAndandoLado')) {
         scene.anims.create({
             key:'petAndandoCima',
@@ -77,6 +82,8 @@ function createCharacterAnimations(scene) {
         });
     }
 
+
+    //Animação para Baixo
     if (!scene.anims.exists('petAndandoLado')) {
         scene.anims.create({
             key:'petAndandoBaixo',
@@ -86,6 +93,7 @@ function createCharacterAnimations(scene) {
         });
     }
 
+    //Animação para Esquerda
     if (!scene.anims.exists('petAndandoLado')) {
         scene.anims.create({
             key:'petAndandoEsquerda',
@@ -118,6 +126,8 @@ function configControls(scene) {
 // =====================
 // MOVIMENTO + ANIMAÇÃO
 // =====================
+
+//o pet e o player ganham movimentação
 function listeningControls(player, pet, keys) {
     
     // Zera a velocidade do jogador. Isso garante que ele pare de andar 
@@ -125,6 +135,7 @@ function listeningControls(player, pet, keys) {
     player.setVelocity(0);
     if(pet) pet.setVelocity(0);
 
+    //Esquerda
     if(keys.left.isDown){
         moveLeft(player,pet)
         player.setFlipX(true)
@@ -134,6 +145,7 @@ function listeningControls(player, pet, keys) {
         if(pet) pet.anims.play('petAndandoEsquerda',true)
     }
 
+    //Direita
     else if(keys.right.isDown){
         moveRight(player,pet)
         player.setFlipX(false)
@@ -143,31 +155,116 @@ function listeningControls(player, pet, keys) {
         if(pet) pet.anims.play('petAndandoEsquerda',true)
     }
 
+    //Cima
     else if(keys.up.isDown){
         moveUp(player,pet)
         player.anims.play('playerAndandoCima',true)
         if(pet) pet.anims.play('petAndandoCima',true)
     }
 
+    //Baixo
     else if(keys.down.isDown){
         moveDown(player,pet)
         player.anims.play('playerAndandoBaixo',true)
         if(pet) pet.anims.play('petAndandoBaixo',true)
     }
 
+    //Parado
     else{
         player.anims.stop()
         if(pet) pet.anims.stop()
     }
 }
 
+//só o pet ganha movimentação
+function listeningControlsPet(pet, keys) {
+
+    pet.setVelocity(0);
+
+    //Esquerda
+    if(keys.left.isDown){
+        moveLeft(pet)
+        pet.setFlipX(true)
+
+        pet.anims.play('petAndandoEsquerda',true)
+    }
+
+    //Direita
+    else if(keys.right.isDown){
+        moveRight(pet)
+        pet.setFlipX(false)
+
+        pet.anims.play('petAndandoEsquerda',true)
+    }
+
+    //Cima
+    else if(keys.up.isDown){
+        moveUp(pet)
+        pet.anims.play('petAndandoCima',true)
+    }
+
+    //Baixo
+    else if(keys.down.isDown){
+        moveDown(pet)
+        pet.anims.play('petAndandoBaixo',true)
+    }
+
+    //Parado
+    else{
+        pet.anims.stop()
+    }
+}
 
 
+//só o player ganha movimentação
+function listeningControlsPlayer(player, keys) {
+
+    player.setVelocity(0);
+
+    //Esquerda
+    if(keys.left.isDown){
+        moveLeft(player)
+        player.setFlipX(true)
+
+        player.anims.play('playerAndandoEsquerda',true)
+    }
+
+    //Direita
+    else if(keys.right.isDown){
+        moveRight(player)
+        player.setFlipX(false)
+
+        player.anims.play('playerAndandoEsquerda',true)
+    }
+
+    //Cima
+    else if(keys.up.isDown){
+        moveUp(player)
+        player.anims.play('playerAndandoCima',true)
+    }
+
+    //Baixo
+    else if(keys.down.isDown){
+        moveDown(player)
+        player.anims.play('playerAndandoBaixo',true)
+    }
+
+    //Parado
+    else{
+        player.anims.stop()
+    }
+}
+
+//  ==========================
+//  Movimento para as Direções
+//  ==========================
+//Direita
 function moveRight(character,pet){
     character.setVelocityX(defaultVelocity)
     if(pet) pet.setVelocityX(defaultVelocity)
 }
 
+//Esquerda
 function moveLeft(character,pet){
     character.setFlipX(false)
     if(pet) pet.setFlipX(false)
@@ -176,19 +273,14 @@ function moveLeft(character,pet){
     if(pet) pet.setVelocityX(-defaultVelocity)
 }
 
+//Cima
 function moveUp(character,pet){
     character.setVelocityY(-defaultVelocity)
     if(pet) pet.setVelocityY(-defaultVelocity)
 }
 
-// Função para mover para baixo.
-function moveDown(character) {
-    // Aplica velocidade positiva no eixo Y (aumenta o Y para descer na tela).
-    character.setVelocityY(defaultVelocity);
-}
-
+//Baixo
 function moveDown(character,pet){
     character.setVelocityY(defaultVelocity)
     if(pet) pet.setVelocityY(defaultVelocity)
 }
-

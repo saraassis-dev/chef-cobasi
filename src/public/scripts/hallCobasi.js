@@ -1,4 +1,3 @@
-// Código TESTE - não é necessário para o jogo no momento -- feito na sprint 2
 //Codigo em desenvolvimento sprint 3
 
 class hallCobasi extends Phaser.Scene {
@@ -7,7 +6,6 @@ class hallCobasi extends Phaser.Scene {
     }
 
     preload() {
-        // Nao temos os assets para essa cena ainda, mas quando tivermos é só descomentar
         this.load.image('fundoHall', 'assets/ambient/parados/hallCobasi.png');
         this.load.image('npcAtendente', 'assets/Personagens/atendente.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png');
@@ -37,41 +35,41 @@ class hallCobasi extends Phaser.Scene {
             somPet2 = "Au au!";
         }
 
-        //===========Carregando Desenhos ====================
+        //===========Carregando as imagens ====================
 
         const width = this.scale.width;
         const height = this.scale.height;
 
-        //Desenho fixo
+        //Fundo
         this.add.image(width / 2, height / 2, 'fundoHall').setDisplaySize(width, height);
 
         //NPC
-        this.npc = this.add.image(width * 0.48, height * 0.18, 'npcAtendente').setScale(0.2); //930, 200
+        this.npc = this.add.image(width * 0.48, height * 0.18, 'npcAtendente').setScale(0.2);
         //Tecla E
-        this.letraE = this.add.image(width * 0.52, height * 0.16, 'teclaE').setVisible(false).setScale(0.3); //1000, 170
+        this.letraE = this.add.image(width * 0.52, height * 0.16, 'teclaE').setVisible(false).setScale(0.3);
         
         //caminha de cachorro
-        this.add.image(width * 0.1, height * 0.55, 'camaCao'); //200, 600
+        this.add.image(width * 0.1, height * 0.55, 'camaCao');
         
 
         // player (começa olhando para baixo)
-        this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1); //600, 970
+        this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1);
         this.player.body.setAllowGravity(false);
         this.player.setCollideWorldBounds(true);
 
         // pet (começa olhando para baixo)
-        this.pet = this.physics.add.sprite(width * 0.307, height * 0.9, 'petBaixo').setScale(1); //590, 970
+        this.pet = this.physics.add.sprite(width * 0.307, height * 0.9, 'petBaixo').setScale(1);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
 
-        // cria animações 1x
+        // cria animações 1 vez
         createCharacterAnimations(this);
 
         // começar já com frame parado
         this.player.setFrame(0);
         this.pet.setFrame(0);
 
-        // controles
+        // controles sendo chamado no controls.js
         this.keys = configControls(this);
 
 
@@ -87,7 +85,6 @@ class hallCobasi extends Phaser.Scene {
             this.pertoDoNPC = true;
             this.letraE.setVisible(true);
         }, null, this);
-        this.physics.add.overlap(this.pet, this.npcZona, () => {}, null, this);
 
         // Reset por frame (se não estiver sobrepondo, volta pra false)
         this.events.on('postupdate', () => {
@@ -99,45 +96,43 @@ class hallCobasi extends Phaser.Scene {
         });
 
         
-
-
         //Cria uma hitbox invisível porta
-        this.hitboxPorta = this.add.zone(width * 0.89, height * 0.07, 160, 150).setOrigin(0.5); //1715, 80
+        this.hitboxPorta = this.add.zone(width * 0.89, height * 0.07, 160, 150).setOrigin(0.5);
         this.physics.add.existing(this.hitboxPorta, true);   //Dá física pra zona (static = true)
         
         
         //Cria uma hitbox invisível parede do fundo
-        this.hitboxParede = this.add.zone(width * 0.5, height * 0.04, 1920, 100).setOrigin(0.5); //960, 50
+        this.hitboxParede = this.add.zone(width * 0.5, height * 0.04, 1920, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxParede, true);   //Dá física pra zona (static = true)
         this.physics.add.collider(this.player, this.hitboxParede, () => {}, null, this);
         this.physics.add.collider(this.pet, this.hitboxParede, () => {}, null, this);
 
         //Cria uma hitbox invisível bancada
-        this.hitboxBancada = this.add.zone(width * 0.48, height * 0.18, 300, 200).setOrigin(0.5); //930, 200
+        this.hitboxBancada = this.add.zone(width * 0.48, height * 0.18, 300, 200).setOrigin(0.5);
         this.physics.add.existing(this.hitboxBancada, true);   //Dá física pra zona (static = true)
         this.physics.add.collider(this.player, this.hitboxBancada, () => {}, null, this);
         this.physics.add.collider(this.pet, this.hitboxBancada, () => {}, null, this);
 
         //Cria uma hitbox invisível sofa
-        this.hitboxSofa = this.add.zone(width * 0.15, height * 0.26, 500, 300).setOrigin(0.5); //285, 288
+        this.hitboxSofa = this.add.zone(width * 0.15, height * 0.22, 500, 250).setOrigin(0.5);
         this.physics.add.existing(this.hitboxSofa, true);   //Dá física pra zona (static = true)
         this.physics.add.collider(this.player, this.hitboxSofa, () => {}, null, this);
         this.physics.add.collider(this.pet, this.hitboxSofa, () => {}, null, this);
 
         //Cria uma hitbox invisível roseira
-        this.hitboxRoseira = this.add.zone(width * 0.65, height * 0.88, 1050, 230).setOrigin(0.5); //1250, 950
+        this.hitboxRoseira = this.add.zone(width * 0.65, height * 0.88, 1050, 230).setOrigin(0.5);
         this.physics.add.existing(this.hitboxRoseira, true);   //Dá física pra zona (static = true)
         this.physics.add.collider(this.player, this.hitboxRoseira, () => {}, null, this);
         this.physics.add.collider(this.pet, this.hitboxRoseira, () => {}, null, this);
 
-        //Cria uma hitbox invisível roseira
-        this.hitboxcasaGato = this.add.zone(width * 0.65, height * 0.14, 200, 260).setOrigin(0.5); //1255,150
+        //Cria uma hitbox invisível casaGato
+        this.hitboxcasaGato = this.add.zone(width * 0.65, height * 0.13, 200, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxcasaGato, true);   //Dá física pra zona (static = true)
         this.physics.add.collider(this.player, this.hitboxcasaGato, () => {}, null, this);
         this.physics.add.collider(this.pet, this.hitboxcasaGato, () => {}, null, this);
 
         //Cria uma hitbox invisível pote
-        this.hitboxpote = this.add.zone(width * 0.78, height * 0.16, 200, 85).setOrigin(0.5); //1500, 170
+        this.hitboxpote = this.add.zone(width * 0.78, height * 0.16, 200, 85).setOrigin(0.5);
         this.physics.add.existing(this.hitboxpote, true);   //Dá física pra zona (static = true)
         this.physics.add.collider(this.player, this.hitboxpote, () => {}, null, this);
         this.physics.add.collider(this.pet, this.hitboxpote, () => {}, null, this);
@@ -222,7 +217,7 @@ class hallCobasi extends Phaser.Scene {
             this.npc.clearTint();
         }
 
+        // Chama os controles no controls.js
         listeningControls(this.player, this.pet, this.keys);
-
     }
 }
