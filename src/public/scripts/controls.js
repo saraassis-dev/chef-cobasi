@@ -1,8 +1,107 @@
-// Define uma constante com a velocidade padrão. 
-// O personagem vai se mover a 200 pixels por segundo.
-const defaultVelocity = 200;
+const defaultVelocity = 300;
 
-// Função para configurar as teclas que o jogador vai usar.
+
+// =====================
+// PRELOAD
+// =====================
+function preloadCharacters(scene) {
+
+    const playerEscolhido = localStorage.getItem('playerEscolhido') || "HomemBranco";
+    const petEscolhido = localStorage.getItem('petEscolhido') || "knight_dog";
+
+    /*
+    // PLAYER
+    scene.load.spritesheet('playerCima', `assets/Personagens/${playerEscolhido}AndandoCima.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('playerBaixo', `assets/Personagens/${playerEscolhido}AndandoBaixo.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('playerEsquerda', `assets/Personagens/${playerEscolhido}AndandoEsquerda.png`, { frameWidth:130, frameHeight:130 });
+
+    // PET
+    scene.load.spritesheet('petCima', `assets/Personagens/${petEscolhido}AndandoCima.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('petBaixo', `assets/Personagens/${petEscolhido}AndandoBaixo.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('petEsquerda', `assets/Personagens/${petEscolhido}AndandoEsquerda.png`, { frameWidth:130, frameHeight:130 });
+    */
+
+    // PLAYER
+    scene.load.spritesheet('playerCima', `assets/Personagens/MulherPretaAndandoLado.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('playerBaixo', `assets/Personagens/MulherPretaAndandoLado.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('playerEsquerda', `assets/Personagens/MulherPretaAndandoLado.png`, { frameWidth:130, frameHeight:130 });
+
+    // PET
+    scene.load.spritesheet('petCima', `assets/Personagens/cachorroAndandoLado.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('petBaixo', `assets/Personagens/cachorroAndandoLado.png`, { frameWidth:130, frameHeight:130 });
+    scene.load.spritesheet('petEsquerda', `assets/Personagens/cachorroAndandoLado.png`, { frameWidth:130, frameHeight:130 });
+
+}
+
+
+// =====================
+// ANIMAÇÕES
+// =====================
+function createCharacterAnimations(scene) {
+
+    // PLAYER
+    if (!scene.anims.exists('playerAndandoLado')) {
+        scene.anims.create({
+            key:'playerAndandoCima',
+            frames:scene.anims.generateFrameNumbers('playerCima',{start:0,end:1}),
+            frameRate:9,
+            repeat:-1
+        });
+    }
+
+    if (!scene.anims.exists('playerAndandoLado')) {
+        scene.anims.create({
+            key:'playerAndandoBaixo',
+            frames:scene.anims.generateFrameNumbers('playerBaixo',{start:0,end:1}),
+            frameRate:9,
+            repeat:-1
+        });
+    }
+
+    if (!scene.anims.exists('playerAndandoLado')) {
+        scene.anims.create({
+            key:'playerAndandoEsquerda',
+            frames:scene.anims.generateFrameNumbers('playerEsquerda',{start:0,end:1}),
+            frameRate:9,
+            repeat:-1
+        });
+    }
+
+    // PET
+    if (!scene.anims.exists('petAndandoLado')) {
+        scene.anims.create({
+            key:'petAndandoCima',
+            frames:scene.anims.generateFrameNumbers('petCima',{start:0,end:1}),
+            frameRate:9,
+            repeat:-1
+        });
+    }
+
+    if (!scene.anims.exists('petAndandoLado')) {
+        scene.anims.create({
+            key:'petAndandoBaixo',
+            frames:scene.anims.generateFrameNumbers('petBaixo',{start:0,end:1}),
+            frameRate:9,
+            repeat:-1
+        });
+    }
+
+    if (!scene.anims.exists('petAndandoLado')) {
+        scene.anims.create({
+            key:'petAndandoEsquerda',
+            frames:scene.anims.generateFrameNumbers('petEsquerda',{start:0,end:1}),
+            frameRate:9,
+            repeat:-1
+        });
+    }
+
+}
+
+
+
+// =====================
+// CONTROLES
+// =====================
 function configControls(scene) {
     // Retorna um objeto que mapeia as teclas W, A, S e D do teclado 
     // para as direções cima, baixo, esquerda e direita.
@@ -14,46 +113,72 @@ function configControls(scene) {
     });
 }
 
-// Função principal que "ouve" o teclado e deve ser chamada o tempo todo (no método update do Phaser). 
+
+
+// =====================
+// MOVIMENTO + ANIMAÇÃO
+// =====================
 function listeningControls(player, pet, keys) {
     
     // Zera a velocidade do jogador. Isso garante que ele pare de andar 
     // imediatamente assim que você soltar a tecla.
     player.setVelocity(0);
+    if(pet) pet.setVelocity(0);
 
-    // Checa qual tecla está pressionada (isDown) e chama a função de movimento correspondente.
-    if (keys.up.isDown) moveUp(player);
-    if (keys.down.isDown) moveDown(player);
-    if (keys.right.isDown) moveRight(player, pet);
-    if (keys.left.isDown) moveLeft(player, pet);
+    if(keys.left.isDown){
+        moveLeft(player,pet)
+        player.setFlipX(true)
+        if(pet) pet.setFlipX(true)
+
+        player.anims.play('playerAndandoEsquerda',true)
+        if(pet) pet.anims.play('petAndandoEsquerda',true)
+    }
+
+    else if(keys.right.isDown){
+        moveRight(player,pet)
+        player.setFlipX(false)
+        if(pet) pet.setFlipX(false)
+
+        player.anims.play('playerAndandoEsquerda',true)
+        if(pet) pet.anims.play('petAndandoEsquerda',true)
+    }
+
+    else if(keys.up.isDown){
+        moveUp(player,pet)
+        player.anims.play('playerAndandoCima',true)
+        if(pet) pet.anims.play('petAndandoCima',true)
+    }
+
+    else if(keys.down.isDown){
+        moveDown(player,pet)
+        player.anims.play('playerAndandoBaixo',true)
+        if(pet) pet.anims.play('petAndandoBaixo',true)
+    }
+
+    else{
+        player.anims.stop()
+        if(pet) pet.anims.stop()
+    }
 }
 
-// Função para mover para a direita.
-function moveRight(character, pet) {
-    // Garante que a imagem do personagem NÃO esteja invertida (olhando para a direita).
-    character.setFlipX(false);
-    // Se existir um pet, também garante que ele olhe para a direita.
-    if (pet) pet.setFlipX(false);
-    // Aplica a velocidade positiva no eixo X (anda para a direita).
-    character.setVelocityX(defaultVelocity);
+
+
+function moveRight(character,pet){
+    character.setVelocityX(defaultVelocity)
+    if(pet) pet.setVelocityX(defaultVelocity)
 }
 
-// Função para mover para a esquerda.
-function moveLeft(character, pet) {
-    // Inverte a imagem do personagem horizontalmente para ele "olhar" para a esquerda.
-    character.setFlipX(true);
-    // Se existir um pet, inverte ele também.
-    if (pet) pet.setFlipX(true);
-    // Aplica a velocidade negativa no eixo X (anda para a esquerda).
-    character.setVelocityX(-defaultVelocity);
+function moveLeft(character,pet){
+    character.setFlipX(false)
+    if(pet) pet.setFlipX(false)
+
+    character.setVelocityX(-defaultVelocity)
+    if(pet) pet.setVelocityX(-defaultVelocity)
 }
 
-// Função para mover para cima.
-function moveUp(character) {
-    // Aplica velocidade negativa no eixo Y. 
-    // Nota: Em desenvolvimento de jogos (como no Phaser), a coordenada Y=0 fica no topo da tela. 
-    // Para ir para cima, você precisa diminuir o Y (por isso é negativo).
-    character.setVelocityY(-defaultVelocity);
+function moveUp(character,pet){
+    character.setVelocityY(-defaultVelocity)
+    if(pet) pet.setVelocityY(-defaultVelocity)
 }
 
 // Função para mover para baixo.
@@ -61,3 +186,9 @@ function moveDown(character) {
     // Aplica velocidade positiva no eixo Y (aumenta o Y para descer na tela).
     character.setVelocityY(defaultVelocity);
 }
+
+function moveDown(character,pet){
+    character.setVelocityY(defaultVelocity)
+    if(pet) pet.setVelocityY(defaultVelocity)
+}
+

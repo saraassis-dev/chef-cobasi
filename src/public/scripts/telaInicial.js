@@ -8,7 +8,7 @@ class telaInicial extends Phaser.Scene {
 
     // precarrega os assets
     preload() {
-        this.load.image("telaInicio", "assets/ambient/parados/cobasiSemNuvens.png");
+        this.load.image("telaInicio", "assets/ambient/parados/cobasi_expandida.png");
         this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
         this.load.image("nuvem2", "assets/ambient/moveis/nuvem2.png");
         this.load.image("nuvem3", "assets/ambient/moveis/nuvem3.png");
