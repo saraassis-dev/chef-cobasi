@@ -111,6 +111,8 @@ function createCharacterAnimations(scene) {
 // CONTROLES
 // =====================
 function configControls(scene) {
+    // Retorna um objeto que mapeia as teclas W, A, S e D do teclado 
+    // para as direções cima, baixo, esquerda e direita.
     return scene.input.keyboard.addKeys({
         up: Phaser.Input.Keyboard.KeyCodes.W,
         down: Phaser.Input.Keyboard.KeyCodes.S,
@@ -127,7 +129,9 @@ function configControls(scene) {
 
 //o pet e o player ganham movimentação
 function listeningControls(player, pet, keys) {
-
+    
+    // Zera a velocidade do jogador. Isso garante que ele pare de andar 
+    // imediatamente assim que você soltar a tecla.
     player.setVelocity(0);
     if(pet) pet.setVelocity(0);
 

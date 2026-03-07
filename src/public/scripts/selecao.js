@@ -311,7 +311,7 @@ class loading extends Phaser.Scene {
 
         this.time.delayedCall(3000, () => {
             this.scene.stop('loading');
-            this.scene.start('cutscene');
+            this.scene.start('jardim');
         });
     }
 }
