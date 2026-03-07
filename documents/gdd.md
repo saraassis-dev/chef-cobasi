@@ -5,7 +5,7 @@
 
 
 
-##Cobasi Chef
+## Cobasi Chef
 
 #### Nomes dos integrantes do grupo
 - Beatriz Queiroz
@@ -386,6 +386,9 @@ Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário
 ### 3.4.2. Bestiário
 
 ## 3.5. Gameflow (Diagrama de cenas) 
+
+Gameflow das cenas já entregues, será atualizado a cada sprint.
+
 ![GAMEFLOW_JOGO](documents/other/diagramaDeCenas.jpg)
 
 
