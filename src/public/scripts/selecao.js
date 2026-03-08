@@ -23,10 +23,10 @@ class selecaoPersonagem extends Phaser.Scene {
         const height = this.scale.height;  // altura do jogo
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height);
+        this.add.image(10, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
 
         // Título da tela de seleção
-        this.add.image(width / 2, height * 0.09, 'textoPersonagem').setOrigin(0.5, 0.5).setScale(2);
+        this.add.image(width / 2, height * 0.09, 'textoPersonagem').setOrigin(0.5, 0.5).setScale(1);
 
         const personagens = [
             { id: 'MulherPreta', key: 'MulherPreta' },
@@ -40,7 +40,7 @@ class selecaoPersonagem extends Phaser.Scene {
         // Campo de texto para nome
         this.inputNome = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do personagem..." class="input-container">
-        `);
+        `).setScale(1.5);
 
         // Personagem da esquerda (fundo)
         this.spriteEsq = this.physics.add.sprite(width * 0.18, height * 0.44, 'HomemPreto').setScale(0.3).setAlpha(0.4);
@@ -57,11 +57,13 @@ class selecaoPersonagem extends Phaser.Scene {
         // Seta da esquerda (◄)
         const botaoEsquerda = this.add.text(width * 0.31, height * 0.44, '◄', { fontSize: '80px', fill: '#ffffff' })
             .setOrigin(0.5)
+            .setScale(2)
             .setInteractive({ useHandCursor: true });
 
         // Seta da direita (►)
         const botaoDireita = this.add.text(width * 0.68, height * 0.44, '►', { fontSize: '80px', fill: '#ffffff' })
             .setOrigin(0.5)
+            .setScale(2)
             .setInteractive({ useHandCursor: true });
 
         // Funcao para rodar os personagens para a direita (próximo)
@@ -87,7 +89,7 @@ class selecaoPersonagem extends Phaser.Scene {
         // Botão NEXT para confirmar a escolha
         const botaoNext = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
-            .setScale(0.2);
+            .setScale(0.7);
 
         botaoNext.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;
@@ -154,10 +156,10 @@ class selecaoPet extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height);
+        this.add.image(10, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
 
         // Título
-        this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(2);
+        this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
 
         // Configuracao dos Pets com posições proporcionais
         const dadosPets = [
@@ -171,7 +173,7 @@ class selecaoPet extends Phaser.Scene {
         // Campo de texto para nome do pet
         this.inputNome = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do pet..." class="input-container">
-        `);
+        `).setScale(1.5);
 
         // Cria os sprites dos pets
         dadosPets.forEach((pet, index) => {
@@ -192,7 +194,7 @@ class selecaoPet extends Phaser.Scene {
         // Botão NEXT
         const botaoNext = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
-            .setScale(0.2);
+            .setScale(0.7);
 
         botaoNext.on('pointerdown', () => {
             const campoInput = this.inputNome.getChildByName('nameField');
@@ -257,11 +259,11 @@ class instrucoes extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'fundoMecanica').setDisplaySize(width, height);
+        this.add.image(-10, 0, 'fundoMecanica').setDisplaySize(width, height).setOrigin(0, 0);
 
         // Botão NEXT
         const botaoNext = this.add.image(width * 0.86, height * 0.71, 'seta')
-            .setScale(0.2);
+            .setScale(0.7);
 
         // Efeito de piscar
         this.tweens.add({
@@ -299,7 +301,7 @@ class loading extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'tela').setDisplaySize(width, height);
+        this.add.image(10, 0, 'tela').setDisplaySize(width, height).setOrigin(0, 0);
 
         this.add.text(width / 2, height * 0.9, 'Carregando...', {
             fontSize: '46px',
@@ -307,8 +309,9 @@ class loading extends Phaser.Scene {
             fontFamily: 'pixel-font'
         }).setOrigin(0.5);
 
-        // this.time.delayedCall(3000, () => {
-        //     this.scene.start('');
-        // });
+        this.time.delayedCall(3000, () => {
+            this.scene.stop('loading');
+            this.scene.start('jardim');
+        });
     }
 }
