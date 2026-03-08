@@ -8,7 +8,7 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/fundo_escolha_personagens.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
         this.load.image('MulherPreta', 'assets/Personagens/mulher.preta.png');
         this.load.image('HomemPreto', 'assets/Personagens/homem.preto.png');
         this.load.image('MulherBranca', 'assets/Personagens/mulher.branca.png');
@@ -144,7 +144,7 @@ class selecaoPet extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/fundo_escolha_personagens.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
         this.load.image('dog', 'assets/ambient/parados/dog.png');
         this.load.image('cat', 'assets/ambient/parados/cat.png');
         this.load.image('textoPet', 'assets/ambient/parados/selecionepet.png');
@@ -293,23 +293,26 @@ class loading extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('tela', 'assets/ambient/parados/logodojogo.png');
+        this.load.image('tela', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('logo', 'assets/icons/logoCobasi.png');
     }
 
     create() {
-        const width = this.scale.width;
-        const height = this.scale.height;
 
-        // Fundo cobrindo toda a tela
-        this.add.image(10, 0, 'tela').setDisplaySize(width, height).setOrigin(0, 0);
+    const { width, height } = this.scale;
+
+        // 1. Salvamos a imagem na variável 'fundo'
+        const fundo = this.add.image(width / 2, height / 2, 'tela').setDisplaySize(width, height);
+        
+        const logo = this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
 
         this.add.text(width / 2, height * 0.9, 'Carregando...', {
-            fontSize: '46px',
+            fontSize: '50px',
             fill: '#ffffff',
             fontFamily: 'pixel-font'
         }).setOrigin(0.5);
 
-        this.time.delayedCall(3000, () => {
+        this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
             this.scene.start('cutscene');
         });

@@ -31,7 +31,7 @@ const loadGame = () => {
             default: 'arcade',
             arcade: {
                 gravity: { y: 300 },
-                debug: false
+                debug: true
             }
         },
         scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading, cutscene, hallCobasi, loja] // define as cenas do jogo
