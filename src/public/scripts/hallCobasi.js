@@ -63,12 +63,12 @@ class hallCobasi extends Phaser.Scene {
         this.add.image(width * 0.1, height * 0.55, 'camaCao');
 
         // Cria o jogador com física, começando virado para baixo
-        this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1);
+        this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'playerBaixo').setScale(1);
         this.player.body.setAllowGravity(false); // desativa gravidade
         this.player.setCollideWorldBounds(true); // impede sair da tela
 
         // Cria o pet com física, começando virado para baixo
-        this.pet = this.physics.add.sprite(width * 0.307, height * 0.9, 'petBaixo').setScale(1);
+        this.pet = this.physics.add.sprite(width * 0.22, height * 0.9, 'petBaixo').setScale(1);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
 
@@ -158,29 +158,19 @@ class hallCobasi extends Phaser.Scene {
 
         // Início do diálogo principal da cena
         this.dialogo = [
-            { nome: "Atendente", texto: "Bem vindos à primeira loja da Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre rações?" },
-            { nome: nomeplayer, texto: "Com certeza! Estávamos ansiosos para vir conhecer mais sobre, afinal, não é todo dia que temos essa oportunidade." },
-            { nome: "Atendente", texto: `Vejo que o(a) ${nomePet} parece com fome e cansaço. Fique tranquilo(a) que vocês vão poder experimentar muita ração ainda.` },
+            { nome: "Atendente", texto: `Bem vindos à primeira loja da Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre as rações?` },
+            { nome: nomeplayer, texto: `Com certeza! Eu e o(a) ${nomePet} estávamos curiosos para entender melhor sobre as rações. Afinal, existem tantas opções nas lojas.` },
             { nome: nomePet, texto: somPet1 },
-            { nome: "Atendente", texto: "Você já deve ter percebido a quantidade de rações diferentes que são ofertadas nas lojas, né? Mas você sabe dizer a diferença delas?", acao: "irParaMesa" },
-            { nome: nomeplayer, texto: "Creio que o sabor, não?" }
+            { nome: "Atendente", texto: `Pois é! Quando entramos em uma loja pet, encontramos várias marcas e tipos de ração. Mas você já reparou que elas geralmente se dividem em três categorias principais?` },
+            { nome: nomeplayer, texto: `Três categorias? Eu não sabia disso.` },
+            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.`},
+            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.`},
+            { nome: nomePet, texto: somPet2},
+            { nome: "Atendente", texto: `Mas não se preocupe, eu vou mostrar isso para vocês de forma prática.`},
+            { nome: "Atendente", texto: `Se quiserem continuar descobrindo mais sobre essas diferenças, vocês podem passar por aquela porta e seguir até as portas do fundo da loja.`},
+            { nome: "Atendente", texto: `Lá é onde mostramos um pouco mais de perto como todas rações funcionam.`},
+            { nome: nomePet, texto: somPet2, acao: "irParaCozinha"}
         ];
-
-        // Adiciona falas diferentes dependendo do tipo de pet
-        if (tipoPet === 'knight_cat') {
-            this.dialogo.push({ nome: "Atendente", texto: "Na verdade não, gatos são muito seletivos ao paladar pelo fato de não sentirem a diferença entre os sabores com a mesma sensibilidade que nós humanos…" });
-            this.dialogo.push({ nome: "Atendente", texto: "Devido ao sistema biológico diferente dos gatos e cachorros, a composição das rações afeta diretamente na palatabilidade, digestibilidade e absorção de energia." });
-        } else {
-            this.dialogo.push({ nome: "Atendente", texto: "Também, mas devido ao sistema biológico diferente dos gatos e cachorros, a composição das rações afeta diretamente na palatabilidade, digestibilidade e absorção de energia." });
-        }
-
-        // Finaliza o roteiro
-        this.dialogo.push(
-            { nome: "Atendente", texto: "Venha, vamos ver este processo na prática!!" },
-            { nome: nomePet, texto: somPet2 },
-            { nome: "Atendente", texto: "Pois bem, sigam-me, por favor." },
-            { nome: "Sistema", texto: `(${nomeplayer} acompanha o atendente até a cozinha...)`, acao: "irParaCozinha" }
-        );
 
         // Controla qual linha do diálogo está sendo exibida
         this.linhaAtual = 0;
@@ -226,16 +216,14 @@ class hallCobasi extends Phaser.Scene {
             // Só permite interação se estiver perto do NPC
             if (!this.pertoDoNPC) return;
 
-            // Se ainda estiver digitando, mostra todo o texto de uma vez
-            if (this.textoDigitando) {
-                this.mostrarTextoCompleto();
-                return;
-            }
-
             // Se o balão ainda não apareceu, inicia o diálogo do zero
             if (!this.balaoGrafico.visible) {
                 this.linhaAtual = 0;
                 this.atualizarTextoEChecarAcoes();
+                return;
+            }
+
+            if (this.textoDigitando) {
                 return;
             }
 
@@ -277,9 +265,7 @@ class hallCobasi extends Phaser.Scene {
         this.iniciarDigitacao(textoFinal, fala.nome);
 
         // Verifica se a fala atual possui alguma ação especial
-        if (fala.acao === "irParaMesa") {
-            console.log("AÇÃO PENDENTE: A atendente foi para trás da mesa.");
-        } else if (fala.acao === "irParaCozinha") {
+        if (fala.acao === "irParaCozinha") {
             // Quando chegar nessa parte, ativa a transição para a próxima cena ao tocar a porta
             this.physics.add.overlap(this.player, this.hitboxPorta, () => {
                 this.scene.stop('hallCobasi');
@@ -317,31 +303,14 @@ class hallCobasi extends Phaser.Scene {
 
                 // Quando terminar a digitação, libera o E piscando
                 if (i >= textoFinal.length) {
-                    this.textoDigitando = false;
-                    this.podePiscarE = true;
-                    this.timerDigitacao = null;
+                    this.time.delayedCall(500, () => {
+                        this.textoDigitando = false;
+                        this.podePiscarE = true;
+                        this.timerDigitacao = null;
+                    });
                 }
             }
         });
-    }
-
-    // Mostra imediatamente o texto inteiro
-    mostrarTextoCompleto() {
-        if (this.timerDigitacao) {
-            this.timerDigitacao.remove(false);
-            this.timerDigitacao = null;
-        }
-
-        this.textoBalao.setText(this.textoCompletoAtual);
-        this.textoBalao.setWordWrapWidth(380, true);
-
-        // Reposiciona o balão com base em quem está falando
-        if (this.dialogo[this.linhaAtual]) {
-            this.posicionarBalao(this.dialogo[this.linhaAtual].nome);
-        }
-
-        this.textoDigitando = false;
-        this.podePiscarE = true;
     }
 
     // Define a posição do balão de acordo com o personagem que está falando
