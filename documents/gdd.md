@@ -482,7 +482,7 @@ A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o temp
 ## 5.1. Casos de Testes
 
 <div align="center">
-  <p>Quadro de casos de teste</p>
+  <p>QEsta seção detalha os casos de teste elaborados para validar as funcionalidades do jogo. Nas tabelas a seguir, os principais cenários estão organizados passo a passo, descrevendo o estado inicial do sistema (pré-condições), as interações realizadas pelo jogador (ações) e as respostas esperadas (pós-condições). Essa estrutura permite verificar de forma objetiva como o jogo deve se comportar em diferentes situações.</p>
 </div>
 
 | pré-condição | descrição do teste | condição |
