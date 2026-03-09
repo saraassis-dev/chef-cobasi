@@ -479,8 +479,10 @@ A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o temp
 
 # <a name="c5"></a>5. Testes
 
-## 5.1. Casos de Teste (sprints 2 a 4)
-####Cenários
+## 5.1. Casos de Testes
+
+#### Cenários
+
 1. Menu
 2. Seleção de personagem e pet
     Entrada: - valor vazio no input e clique para prosseguir
