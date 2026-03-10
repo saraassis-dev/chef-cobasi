@@ -72,7 +72,7 @@ A ameaça de produtos substitutos no setor pet e na Cobasi pode ser considerada 
 A entrada de novos competidores no varejo pet em escala nacional enfrenta barreiras elevadas, como a necessidade de altos investimentos em infraestrutura logística, sistemas de tecnologia e consolidação de marca. Esses fatores dificultam o surgimento de novos players com porte semelhante ao das grandes redes, por isso a ameaça é baixa. Por outro lado, a abertura de pet shops locais permanece acessível devido ao baixo custo inicial de operação regional. A Cobasi se posiciona com uma rede de lojas já consolidada em pontos estratégicos, o que torna a entrada de novos concorrentes de grande porte um processo lento e de alto risco financeiro.
 
 
-### 1.1.2. Análise SWOT (sprint 2)
+### 1.1.2. Análise SWOT 
 
 **Forças (Strenghts)**
 
@@ -94,7 +94,7 @@ O ambiente competitivo do varejo pet é fortemente influenciado pela atuação d
 
 Frente à concorrência agressiva de gigantes digitais, a Cobasi destaca-se internamente pela forte integração físico-digital, logística ágil e marca consolidada. Contudo, para sustentar essa vantagem, a empresa precisa solucionar fragilidades internas urgentes: a alta rotatividade de funcionários e o complexo desafio de unificar operações e culturas após a fusão com a Petz, evitando que falhas no atendimento afastem os clientes para os rivais.
 
-### 1.1.3. Missão / Visão / Valores (sprint 2)
+### 1.1.3. Missão / Visão / Valores 
 
 **Missão**
 
@@ -208,14 +208,14 @@ Em conjunto, essas referências orientaram a criação de uma experiência que c
 
 
 
-### 2.2.5. Tempo estimado de jogo (sprint 5)
+### 2.2.5. Tempo estimado de jogo 
 O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi definida para proporcionar uma experiência dinâmica e envolvente, permitindo que o jogador percorra todas as etapas propostas, absorva os conteúdos educativos e mantenha o engajamento do início ao fim, sem tornar a experiência excessivamente longa.
 
 
 
-# <a name="c3"></a>3. Game Design (sprints 2 e 3)
+# <a name="c3"></a>3. Game Design 
 
-## 3.1. Enredo do Jogo (sprints 2 e 3)
+## 3.1. Enredo do Jogo 
 A história começa quando o protagonista, dedicado e curioso, recebe um convite especial da Cobasi para participar de uma visitação exclusiva. A proposta é vivenciar, na prática, como são produzidos os diferentes tipos de ração e compreender suas diferenças nutricionais e seus impactos reais na saúde dos pets.
 
 Animado com a oportunidade, ele vai até a loja acompanhado de seu fiel companheiro de quatro patas. Logo na entrada, os dois são recepcionados por um funcionário carismático da Cobasi, que se apresenta como guia da experiência. Ele explica que a visita não será apenas demonstrativa, pois o tutor participará ativamente da produção das rações, acompanhando cada etapa do processo e compreendendo que nutrir é mais do que alimentar: é cuidado e amor.
@@ -234,7 +234,7 @@ Ao concluir a experiência, o tutor não apenas compreende as diferenças entre 
 
 
 
-## 3.2. Personagens (sprints 2 e 3)
+## 3.2. Personagens 
 
 
 ### 3.2.1. Controláveis
@@ -257,11 +257,24 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 
 
 
-## 3.3. Mundo do jogo (sprints 2 e 3)
+## 3.3. Mundo do jogo 
+O mundo do jogo é ambientado principalmente no universo de uma loja da rede Cobasi, revelando um espaço lúdico e focado nos bastidores da alimentação pet. A progressão espacial guia o jogador desde um ambiente externo e familiar até o coração da produção artesanal das rações.
 
+Com isso, o mundo do jogo consiste em uma progressão de cinco macroambientes interligados, cada um com um propósito específico de gameplay e narrativa:
 
+O Jardim (Área de Tutorial): Uma área externa, vibrante e segura. Funciona como um espaço de calibração e teste, onde o jogador aprende os controles e as mecânicas básicas de movimentação antes do início oficial da narrativa.
 
-### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
+O Hall da Cobasi (Introdução Narrativa): Acessado após a cutscene de entrada. É um ambiente receptivo, espelhando a fachada e o caixa de uma loja real. É aqui que o jogador interage com a atendente, que atua como guia, dando o pontapé inicial na história do jogo.
+
+Os Corredores da Loja (Transição e Aprendizado): O interior comercial da loja. O jogador navega pelas prateleiras e produtos familiares em busca da misteriosa porta dos fundos. Este cenário serve para entregar os primeiros ensinamentos e ambientar o player na temática pet.
+
+A Cozinha dos Fundos (Core do Jogo): Acessada pela porta dos fundos, é o cenário principal onde a magia acontece. É um ambiente detalhado e interativo, focado no microgerenciamento, onde o jogador pode inspecionar de perto, processar e combinar cada ingrediente que compõe os diferentes tipos de ração.
+
+Espaços de Teste (Área de Minigames): Cenários que intercalam as sessões de criação na cozinha. São espaços lúdicos onde ocorrem os minigames práticos para avaliar os status e efeitos (como energia, brilho do pelo, agilidade, etc.) que a ração recém-criada causou no pet ao ser consumida.
+
+A Casa do Tutor (Desfecho e Reflexão): O ambiente final do jogo. Um cenário intimista, familiar e acolhedor, que contrasta com a agitação da loja. É o local de calmaria onde ocorre o desfecho da narrativa, servindo para o tutor relembrar e consolidar tudo o que aprendeu sobre a nutrição e os cuidados com seu pet durante a jornada.
+
+### 3.3.1. Locações Principais e/ou Mapas 
 ##### Visão Geral
 1. O jogo utiliza um visual estilo indie em 2d, com um clima aconchegante e estética familiar do cotidiano.
 
@@ -276,23 +289,26 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 | Final | É realizado a finalização da história de forma reflexiva e emocional | Conclusão da história |
 
 O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
+
 #### 1. Entrada da cobasi:
 Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
 | Item | Ilustração | Cena |
 |----------|----------|----------|
 | Loja Cobasi    | (imagem)     | Entrada Cobasi     |
-| Coleira - pet    | (imagem)     | Entrada Cobasi     |
 
-#### 2. Hall Cobasi
+
+#### 2. Hall Cobasi 
 Onde o tutor (personagem principal) e seu pet serão recepcionados pelo antendente da loja e serão informados sobre como será a visitação aos processos produtivos de rações e uma breve introdução ás diferenças e importâncias.
 | Item | Ilustração |
 |----------|----------|
 | Balcão | (imagem) |
 | Porta entrada | (imagem) |
+
+### 3. Interior da loja
 | Porta cozinha | (imagem) |
 | Armários | (imagem) |
 
-#### 3. Cozinha Cobasi
+#### 4. Cozinha Cobasi (ainda não desenvolvido)
 Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingrediente na Caldeira, produzindo e fornecendo ao pet para a ingestão da ração produzida.
 | Item | Ilustração |
 |----------|----------|
@@ -310,20 +326,20 @@ Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingredie
 | Frutas | (imagem) |
 | Ômega 3 | (imagem) |
 
-#### 4. Mini-games
+#### 4. Mini-games (ainda não desenvolvido)
 | Item | Ilustração |
 |----------|----------|
 |  |  |
 
 
-#### 5. Fim
+#### 5. Desfecho na casa do tutor (ainda não desenvolvido)
 | Item | Ilustração |
 |----------|----------|
 |  |  |
 
 
 
-### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
+### 3.3.2. Navegação pelo mundo 
 A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
 A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante as cutscenes e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
 
@@ -341,17 +357,17 @@ O personagem:
 | Cena | Tipo | Requisitos de acesso |
 |----------|----------|----------|
 | Hall da Loja Cobasi | Área de história | Nenhum |
-| Cozinha | Área de interação | Nenhum |
+| Cozinha | Área de interação | Passar pela porta dos fundos |
 | Mini-games(3) | Área de interação | Produzir a ração na Cozinha e dar ao pet para comer |
 | Final | Área de história | Ter passado pela cozinha e consequentemente mini-games |
 
 
 
-### 3.3.3. Condições climáticas e temporais (sprint 2)
+### 3.3.3. Condições climáticas e temporais 
 O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período da tarde, por volta das 14 horas.
 
 
-### 3.3.4. Concept Art (sprint 2)
+### 3.3.4. Concept Art 
 
 Conceptualização geral do fluxo visual do jogo.
 ![GENERAL_INTRO_CONCEPT_ART](documents/other/conceptualArtGeneralIdea.jpeg)
@@ -365,8 +381,8 @@ Conceptualização geral do fluxo visual do jogo.
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
-### 3.4.1. Inventário
-Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
+### 3.4.1. Inventário  (imagens serão inseridas assim que o design estiver pronto)
+Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
 
 | Item | Ilustração | Meios de obtenção | Função |
 |----------|----------|----------|----------|
