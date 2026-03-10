@@ -65,21 +65,21 @@ class jardim extends Phaser.Scene {
                 moveUp(this.player); 
                 this.player.anims.play('andarCima', true);
                 estaAndando = true;
-                this.mudarTextoEPasso("Muito bem! Agora pressione a tecla S.");
+                this.mudarTextoEPasso("Muito bem! Agora pressione a tecla S para andar para baixo.");
             } 
             // PASSO 1: TECLA S (BAIXO)
             else if (this.passoTutorial === 1 && this.keys.down.isDown) {
                 moveDown(this.player);
                 this.player.anims.play('andarBaixo', true);
                 estaAndando = true;
-                this.mudarTextoEPasso("Ótimo! Pressione a tecla A.");
+                this.mudarTextoEPasso("Ótimo! Pressione a tecla A para andar para esquerda.");
             } 
             // PASSO 2: TECLA A (ESQUERDA)
             else if (this.passoTutorial === 2 && this.keys.left.isDown) {
                 moveLeft(this.player); 
                 this.player.anims.play('andarEsquerda', true);
                 estaAndando = true;
-                this.mudarTextoEPasso("Quase lá! Pressione a tecla D.");
+                this.mudarTextoEPasso("Quase lá! Pressione a tecla D para andar para direita");
             } 
             // PASSO 3: TECLA D (DIREITA)
             else if (this.passoTutorial === 3 && this.keys.right.isDown) {
@@ -107,7 +107,7 @@ class jardim extends Phaser.Scene {
                 this.mensagemModoLivreExibida = true; // Trava para não repetir 60x por segundo
                 
                 this.time.delayedCall(5000, () => {
-                    this.textoInstrucao.setText("Siga a direita para continuar.");
+                    this.textoInstrucao.setText("Siga para direita para continuar.");
                     this.textoInstrucao.setVisible(true); // Faz o texto reaparecer
                 });
             }

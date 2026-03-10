@@ -7,7 +7,12 @@ class loja extends Phaser.Scene {
         preload() {
         // Assets carregados 
         this.load.image('interiorLoja', 'assets/ambient/parados/interiorLoja.png');
-        this.load.image('armariosLoja', 'assets/ambient/parados/armariosLoja.png');
+        this.load.image('armarioDeEntrada', 'assets/ambient/parados/armarioEntrada.png');
+        this.load.image('armarioPremium', 'assets/ambient/parados/armarioPremium.png');
+        this.load.image('armarioSuperPremium', 'assets/ambient/parados/armarioSuperPremium.png');
+        this.load.image('planta', 'assets/ambient/parados/planta.png');
+        this.load.image('carrinho', 'assets/ambient/parados/carrinho.png');
+        this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
         preloadCharacters(this); 
     }
 
@@ -19,7 +24,14 @@ class loja extends Phaser.Scene {
         this.add.image(width / 2, height / 2, 'interiorLoja').setDisplaySize(width, height);
 
         // Adiciona itens à loja
-        this.add.image(width * 0.17, height * 0.5, 'armariosLoja').setScale(0.2);
+        console.log(width);
+        this.add.image(width * 0.47, height * 0.5, 'armarioDeEntrada').setDisplaySize(500, 800);
+        this.add.image(width * 0.66, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.87, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.05, height * 0.85, 'planta').setDisplaySize(400, 400);
+        this.add.image(width * 0.15, height * 0.85, 'planta').setDisplaySize(400, 400);
+        this.add.image(width * 0.3, height * 0.18, 'carrinho').setDisplaySize(200, 200);
+        this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
 
         //Física do player
         this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1); 
@@ -39,28 +51,43 @@ class loja extends Phaser.Scene {
         this.pet.setFrame(0);
 
 
-        // Colisões armários
+        // Colisões
 
         this.obstaculos = this.physics.add.staticGroup();
 
         // Armário 1 (Esquerda)
-        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.5, 140, 450));
+        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.5, 200, 600));
 
         // Armário 2 (Meio)
-        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.5, 140, 450));
+        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.5, 200, 600));
 
         // Armário 3 (Direita)
-        this.obstaculos.add(this.add.zone(width * 0.87, height * 0.5, 140, 450));
+        this.obstaculos.add(this.add.zone(width * 0.87, height * 0.5, 200, 600));
 
-        // Aplicamos a física de colisão ao grupo
+        //Planta
+        this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 100, 100));
+        this.obstaculos.add(this.add.zone(width * 0.15, height * 0.85, 100, 100));
+
+        //Carrinho
+        this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100));
+
+        //Parede
+        this.obstaculos.add(this.add.zone(width * 0.70, height * 0.07, width, 50));
+
+        // Aplicamos a física de colisão ao pet e ao player com os obstáculos
         this.physics.add.collider(this.player, this.obstaculos);
         this.physics.add.collider(this.pet, this.obstaculos);
+
+
+        this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+        this.scene.stop('loja');
+        this.scene.start('Cozinha');  // Quando houver essa cena
+        }, null, this);
+
 
         // controles
         this.keys = configControls(this);
 
-
-        
     }
 
     update() {
@@ -68,7 +95,11 @@ class loja extends Phaser.Scene {
         
         listeningControls(this.player, this.pet, this.keys);
 
-            //this.scene.stop('loja');
-            //this.scene.start('cozinha');
+            
+            /*
+            this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+            this.scene.stop('loja');
+            this.scene.start('cozinha');
+         }, null, this); */
         
     } } 
