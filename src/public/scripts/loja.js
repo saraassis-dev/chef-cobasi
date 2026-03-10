@@ -1,0 +1,113 @@
+//CÓDIGO EM DESENVOLVIMENTO (SPRINT 3) - LOJA
+
+class loja extends Phaser.Scene {
+    constructor() {
+        super({ key: 'loja' }); }
+
+        preload() {
+        // Assets carregados 
+        this.load.image('interiorLoja', 'assets/ambient/parados/interiorLoja.png');
+        this.load.image('armarioDeEntrada', 'assets/ambient/parados/armarioEntrada.png');
+        this.load.image('armarioPremium', 'assets/ambient/parados/armarioPremium.png');
+        this.load.image('armarioSuperPremium', 'assets/ambient/parados/armarioSuperPremium.png');
+        this.load.image('planta', 'assets/ambient/parados/planta.png');
+        this.load.image('carrinho', 'assets/ambient/parados/carrinho.png');
+        this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
+        preloadCharacters(this); 
+    }
+
+    create() {
+        // Definição das dimensões facilitada
+        const { width, height } = this.scale;
+
+        // Fundo da loja (Renderizado na ordem: o primeiro fica atrás)
+        this.add.image(width / 2, height / 2, 'interiorLoja').setDisplaySize(width, height);
+
+        // Adiciona itens à loja
+        console.log(width);
+        this.add.image(width * 0.47, height * 0.5, 'armarioDeEntrada').setDisplaySize(500, 800);
+        this.add.image(width * 0.66, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.87, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.05, height * 0.85, 'planta').setDisplaySize(400, 400);
+        this.add.image(width * 0.15, height * 0.85, 'planta').setDisplaySize(400, 400);
+        this.add.image(width * 0.3, height * 0.18, 'carrinho').setDisplaySize(200, 200);
+        this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
+
+        //Física do player
+        this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1); 
+        this.player.body.setAllowGravity(false);
+        this.player.setCollideWorldBounds(true);
+
+        //posicao da hitbox do player
+        this.player.body.setSize(38, 20);
+        this.player.body.setOffset(46, 104);
+
+        //Física do pet (começa olhando para baixo)
+        this.pet = this.physics.add.sprite(width * 0.299, height * 0.8, 'petBaixo').setScale(1); 
+        this.pet.body.setAllowGravity(false);
+        this.pet.setCollideWorldBounds(true);
+
+        //posicao da hitbox do pet
+        this.pet.body.setSize(34, 18);
+        this.pet.body.setOffset(48, 106);
+
+        // cria animações 1x
+        createCharacterAnimations(this);
+
+        // começar já com frame parado
+        this.player.setFrame(0);
+        this.pet.setFrame(0);
+
+
+        // Colisões
+
+        this.obstaculos = this.physics.add.staticGroup();
+
+        // Armário 1 (Esquerda)
+        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.5, 200, 600));
+
+        // Armário 2 (Meio)
+        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.5, 200, 600));
+
+        // Armário 3 (Direita)
+        this.obstaculos.add(this.add.zone(width * 0.87, height * 0.5, 200, 600));
+
+        //Planta
+        this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 100, 150));
+        this.obstaculos.add(this.add.zone(width * 0.15, height * 0.85, 100, 150));
+
+        //Carrinho
+        this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100));
+
+        //Parede
+        this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50));
+
+        // Aplicamos a física de colisão ao pet e ao player com os obstáculos
+        this.physics.add.collider(this.player, this.obstaculos);
+        this.physics.add.collider(this.pet, this.obstaculos);
+
+
+        this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+        this.scene.stop('loja');
+        this.scene.start('Cozinha');  // Quando houver essa cena
+        }, null, this);
+
+
+        // controles
+        this.keys = configControls(this);
+
+    }
+
+    update() {
+        // Verifica se o player e os controles existem antes de chamar o update
+        
+        listeningControls(this.player, this.pet, this.keys);
+
+            
+            /*
+            this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+            this.scene.stop('loja');
+            this.scene.start('cozinha');
+         }, null, this); */
+        
+    } } 

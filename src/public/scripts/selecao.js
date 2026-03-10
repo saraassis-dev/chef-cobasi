@@ -8,7 +8,7 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/fundo_escolha_personagens.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
         this.load.image('MulherPreta', 'assets/Personagens/mulher.preta.png');
         this.load.image('HomemPreto', 'assets/Personagens/homem.preto.png');
         this.load.image('MulherBranca', 'assets/Personagens/mulher.branca.png');
@@ -23,10 +23,10 @@ class selecaoPersonagem extends Phaser.Scene {
         const height = this.scale.height;  // altura do jogo
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height);
+        this.add.image(10, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
 
         // Título da tela de seleção
-        this.add.image(width / 2, height * 0.09, 'textoPersonagem').setOrigin(0.5, 0.5).setScale(2);
+        this.add.image(width / 2, height * 0.09, 'textoPersonagem').setOrigin(0.5, 0.5).setScale(1);
 
         const personagens = [
             { id: 'MulherPreta', key: 'MulherPreta' },
@@ -40,7 +40,7 @@ class selecaoPersonagem extends Phaser.Scene {
         // Campo de texto para nome
         this.inputNome = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do personagem..." class="input-container">
-        `);
+        `).setScale(1.5);
 
         // Personagem da esquerda (fundo)
         this.spriteEsq = this.physics.add.sprite(width * 0.18, height * 0.44, 'HomemPreto').setScale(0.3).setAlpha(0.4);
@@ -57,11 +57,13 @@ class selecaoPersonagem extends Phaser.Scene {
         // Seta da esquerda (◄)
         const botaoEsquerda = this.add.text(width * 0.31, height * 0.44, '◄', { fontSize: '80px', fill: '#ffffff' })
             .setOrigin(0.5)
+            .setScale(2)
             .setInteractive({ useHandCursor: true });
 
         // Seta da direita (►)
         const botaoDireita = this.add.text(width * 0.68, height * 0.44, '►', { fontSize: '80px', fill: '#ffffff' })
             .setOrigin(0.5)
+            .setScale(2)
             .setInteractive({ useHandCursor: true });
 
         // Funcao para rodar os personagens para a direita (próximo)
@@ -87,7 +89,7 @@ class selecaoPersonagem extends Phaser.Scene {
         // Botão NEXT para confirmar a escolha
         const botaoNext = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
-            .setScale(0.2);
+            .setScale(0.7);
 
         botaoNext.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;
@@ -142,7 +144,7 @@ class selecaoPet extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/fundo_escolha_personagens.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
         this.load.image('dog', 'assets/ambient/parados/dog.png');
         this.load.image('cat', 'assets/ambient/parados/cat.png');
         this.load.image('textoPet', 'assets/ambient/parados/selecionepet.png');
@@ -154,10 +156,10 @@ class selecaoPet extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height);
+        this.add.image(10, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
 
         // Título
-        this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(2);
+        this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
 
         // Configuracao dos Pets com posições proporcionais
         const dadosPets = [
@@ -171,7 +173,7 @@ class selecaoPet extends Phaser.Scene {
         // Campo de texto para nome do pet
         this.inputNome = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input type="text" name="nameField" placeholder="Nome do pet..." class="input-container">
-        `);
+        `).setScale(1.5);
 
         // Cria os sprites dos pets
         dadosPets.forEach((pet, index) => {
@@ -192,7 +194,7 @@ class selecaoPet extends Phaser.Scene {
         // Botão NEXT
         const botaoNext = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
-            .setScale(0.2);
+            .setScale(0.7);
 
         botaoNext.on('pointerdown', () => {
             const campoInput = this.inputNome.getChildByName('nameField');
@@ -210,7 +212,7 @@ class selecaoPet extends Phaser.Scene {
             localStorage.setItem('nomePet', gameState.petName);
 
             this.scene.stop('selecaoPet');
-            this.scene.start('instrucoes');
+            this.scene.start('loading');
         });
 
         // Efeito de piscar no NEXT
@@ -240,7 +242,7 @@ class selecaoPet extends Phaser.Scene {
     }
 }
 
-class instrucoes extends Phaser.Scene {
+/* class instrucoes extends Phaser.Scene {
     constructor() {
         super({ key: 'instrucoes' });
     }
@@ -257,11 +259,11 @@ class instrucoes extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'fundoMecanica').setDisplaySize(width, height);
+        this.add.image(-10, 0, 'fundoMecanica').setDisplaySize(width, height).setOrigin(0, 0);
 
         // Botão NEXT
         const botaoNext = this.add.image(width * 0.86, height * 0.71, 'seta')
-            .setScale(0.2);
+            .setScale(0.7);
 
         // Efeito de piscar
         this.tweens.add({
@@ -283,7 +285,7 @@ class instrucoes extends Phaser.Scene {
             this.scene.start('loading');
         });
     }
-}
+} */
 
 class loading extends Phaser.Scene {
     constructor() {
@@ -291,24 +293,28 @@ class loading extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('tela', 'assets/ambient/parados/logodojogo.png');
+        this.load.image('tela', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('logo', 'assets/icons/logoCobasi.png');
     }
 
     create() {
-        const width = this.scale.width;
-        const height = this.scale.height;
 
-        // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'tela').setDisplaySize(width, height);
+    const { width, height } = this.scale;
+
+        // 1. Salvamos a imagem na variável 'fundo'
+        const fundo = this.add.image(width / 2, height / 2, 'tela').setDisplaySize(width, height);
+        
+        const logo = this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
 
         this.add.text(width / 2, height * 0.9, 'Carregando...', {
-            fontSize: '46px',
+            fontSize: '50px',
             fill: '#ffffff',
             fontFamily: 'pixel-font'
         }).setOrigin(0.5);
 
-        // this.time.delayedCall(3000, () => {
-        //     this.scene.start('');
-        // });
+        this.time.delayedCall(2000, () => {
+            this.scene.stop('loading');
+            this.scene.start('jardim');
+        });
     }
 }
