@@ -9,7 +9,7 @@ class cutscene extends Phaser.Scene {
 
     preload() {
         // Carrega o fundo (ajustar para o fundo correto quando Edu terminar)
-        this.load.image('fundoCobasiExpandida', 'assets/ambient/parados/cobasi_expandida.png');
+        this.load.image('fundoCobasiExpandida', 'assets/ambient/parados/telaCutscene.png');
         this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
         this.load.image("nuvem2", "assets/ambient/moveis/nuvem2.png");
         this.load.image("nuvem3", "assets/ambient/moveis/nuvem3.png");

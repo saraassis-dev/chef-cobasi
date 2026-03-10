@@ -212,7 +212,7 @@ class selecaoPet extends Phaser.Scene {
             localStorage.setItem('nomePet', gameState.petName);
 
             this.scene.stop('selecaoPet');
-            this.scene.start('instrucoes');
+            this.scene.start('loading');
         });
 
         // Efeito de piscar no NEXT
@@ -242,7 +242,7 @@ class selecaoPet extends Phaser.Scene {
     }
 }
 
-class instrucoes extends Phaser.Scene {
+/* class instrucoes extends Phaser.Scene {
     constructor() {
         super({ key: 'instrucoes' });
     }
@@ -285,7 +285,7 @@ class instrucoes extends Phaser.Scene {
             this.scene.start('loading');
         });
     }
-}
+} */
 
 class loading extends Phaser.Scene {
     constructor() {
