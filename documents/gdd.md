@@ -511,38 +511,30 @@ A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o temp
   <p>Esta seção detalha os casos de teste elaborados para validar as funcionalidades do jogo. Nas tabelas a seguir, os principais cenários estão organizados passo a passo, descrevendo o estado inicial do sistema (pré-condições), as interações realizadas pelo jogador (ações) e as respostas esperadas (pós-condições). Essa estrutura permite verificar de forma objetiva como o jogo deve se comportar em diferentes situações.</p>
 </div>
 
-| pré-condição | descrição do teste | condição |
-| :--- | :---: | ---: |
-| Abrir o jogo | Verificar se a tela de carregamento aparece com a logo do jogo | A tela de loading é exibida corretamente com a logo do jogo |
-| Tela de carregamento finalizada | Verificar se o jogo avança automaticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
-| Estar na tela inicial | Passar o cursor sobre o botão iniciar | O botão responde visualmente indicando que pode ser clicado |
-| Estar na tela inicial | Clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
-| Estar na tela de seleção de personagens | Verificar se os 4 personagens disponíveis aparecem corretamente na tela | Os quatro personagens são exibidos e podem ser visualizados pelo jogador |
-| Estar na tela de seleção de personagens | Selecionar um personagem | O personagem escolhido fica destacado ou marcado como selecionado |
-| Estar na tela de seleção de personagens sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem de erro solicitando que o jogador insira um nome |
-| Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado corretamente no campo de texto |
-| Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela de seleção de pets |
-| Estar na tela de seleção de pets | Verificar se os dois pets (cachorro e gato) aparecem na tela | Os dois pets são exibidos corretamente para escolha |
-| Estar na tela de seleção de pets | Selecionar um dos pets disponíveis | O pet escolhido fica destacado ou marcado como selecionado |
-| Estar na tela de seleção de pets sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem solicitando que o jogador insira o nome do pet |
-| Estar na tela de seleção de pets | Inserir um nome para o pet | O nome do pet é registrado corretamente no campo de texto |
-| Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela do tutorial |
-| Estar na tela do tutorial | Verificar se o personagem escolhido e o pet selecionado aparecem na tela | O personagem e o pet aparecem corretamente no cenário do jardim |
-| Estar no tutorial | Pressionar a tecla W quando solicitado | O personagem se move para cima conforme a instrução |
-| Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
-| Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
-| Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
-| Estar no modo livre do tutorial | Aguardar aproximadamente 5 segundos | Aparece um texto instruindo o jogador a se mover para a direita para continuar |
-| Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X | O jogo inicia automaticamente a cutscene |
-| Início da cutscene | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
-| Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida durante a cutscene |
-| Final da cutscene | Verificar se o jogo avança para a cena do hall | A cena do hall é carregada corretamente |
-| Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
-| Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
-| Estar no diálogo | Pressionar a tecla E | A próxima fala do diálogo é exibida |
-| Estar no diálogo | Continuar pressionando E até o final do diálogo | O diálogo termina corretamente |
-| Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
-| Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada |
+| Nº | pré-condição | descrição do teste | Pós condição |
+| :--- | :--- | :---: | ---: |
+| 1 | Abrir o jogo | Iniciar na tela de loading | A tela de loading é exibida corretamente com a logo do jogo |
+| 2 | Tela de carregamento finalizada | Redirecionar automáticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
+| 3 | Estar na tela inicial | Clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
+| 4 | Estar na tela de seleção de personagens | Selecionar um dos 4 personagens | O personagem escolhido é marcado como selecionado e fica salvo para uso posterior |
+| 5 | Estar na tela de seleção de personagens | Sem inserir o nome, clicar na seta para avançar | O jogo exibe uma mensagem de erro solicitando que o jogador insira um nome |
+| 6 | Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado corretamente no campo de texto |
+| 7 | Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela de seleção de pets |
+| 8 | Estar na tela de seleção de pets | Selecionar um dos pets disponíveis | O pet é marcado como selecionado e fica salvo para uso posterior |
+| 9 | Estar na tela de seleção de pets sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem solicitando que o jogador insira o nome do pet |
+| 10 | Estar na tela de seleção de pets | Inserir um nome para o pet | O nome do pet é registrado corretamente no campo de texto |
+| 11 | Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela do tutorial |
+| 12 | Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
+| 13 | Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
+| 14 | Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
+| 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a cutscene |
+| 16 | Início da cutscene | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
+| 17 | Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da cobasi |
+| 18 | Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
+| 19 | Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
+| 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente |
+| 21 | Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
+| 22 | Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada |
 
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
