@@ -411,17 +411,14 @@ navegar livremente pelos cenários, explorando o jardim, os corredores da Cobasi
 dos ambientes, será possível realizar ações diretas por meio da tecla "E", que funcionará como o 
 botão principal para interagir com os elementos desejados e iniciar conversas.
 
-Mecânicas       comandos                           Ação
-[ W ]           Tecla W         Permite que o jogador movimente o personagem para frente.
 
-[ S ]           Tecla S         Permite que o jogador movimente o personagem para trás.
-
-[ A ]           Tecla A         Permite que o jogador movimente o personagem para a esquerda.
-
-[ D ]           Tecla D         Permite que o jogador movimente o personagem para a direita.
-
-[ E ]           Tecla E         Permite que o jogador interaja com itens e objetos, além de iniciar diálogos
-                                com personagens.
+| Mecânicas | Comandos | Ação | 
+|----------|----------|----------|
+|[ W ]     |      Tecla W      |   Permite que o jogador movimente o personagem para frente.|
+|[ S ]     |      Tecla S    |     Permite que o jogador movimente o personagem para trás.|
+|[ A ]     |      Tecla A    |     Permite que o jogador movimente o personagem para a esquerda.|
+|[ D ]     |      Tecla D    |     Permite que o jogador movimente o personagem para a direita.|
+|[ E ]     |     Tecla E   |      Permite que o jogador interaja com itens e objetos, além de iniciar diálogos com personagens.|
 
 
 Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e 
