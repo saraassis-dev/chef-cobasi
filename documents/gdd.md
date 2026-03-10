@@ -401,15 +401,13 @@ Gameflow das cenas já entregues, será atualizado a cada sprint.
 
 
 ## 3.7. Mecânicas do jogo (sprint 3)
-Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades 
-responsáveis por assegurar seu funcionamento conforme o planejado pelos desenvolvedores. 
-Essas mecânicas englobam os comandos do jogador (por meio do uso do teclado) e as interações com o 
-ambiente da loja e da cozinha, incluindo objetos coletáveis, itens de fabricação da ração e 
-personagens que influenciam na jogabilidade.
-Nesse sentido, o jogador poderá utilizar as tradicionais teclas direcionais "W", "A", "S" e "D" para 
-navegar livremente pelos cenários, explorando o jardim, os corredores da Cobasi e a cozinha. Dentro 
-dos ambientes, será possível realizar ações diretas por meio da tecla "E", que funcionará como o 
-botão principal para interagir com os elementos desejados e iniciar conversas.
+
+Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar
+seu funcionamento conforme o planejado pelos desenvolvedores. Essas mecânicas englobam a movimentação do personagem e as interações com 
+o ambiente e objetos, além do diálogo com a atendente (NPC), elementos que influenciam diretamente a jogabilidade.
+Nesse sentido, o jogador poderá utilizar as clássicas teclas "W", "A", "S" e "D" para navegar livremente e explorar 
+os cenários: o jardim, o hall, os corredores da Cobasi, a cozinha e o minigame. Dentro desses ambientes, será possível realizar 
+ações diretas por meio da tecla "E", que funcionará como o botão principal para interagir com os elementos desejados e iniciar conversas.
 
 
 | Mecânicas | Comandos | Ação | 
@@ -421,11 +419,9 @@ botão principal para interagir com os elementos desejados e iniciar conversas.
 |[ E ]     |     Tecla E   |      Permite que o jogador interaja com itens e objetos, além de iniciar diálogos com personagens.|
 
 
-Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e 
-de fácil assimilação, baseada na livre exploração dos ambientes e na interação dinâmica com os mini-games 
-de criação e os NPCs da loja.
-
-
+Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e de fácil assimilação.
+A experiência é baseada na livre exploração dos ambientes e na interação dinâmica, focada especialmente na resolução dos minigames, 
+no uso da cozinha para a criação de ração e no atendimento feito pela NPC da loja.
 
 
 
