@@ -400,6 +400,7 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 
 
 ### 3.4.2. Bestiário
+Não se aplica
 
 ## 3.5. Gameflow (Diagrama de cenas) 
 
@@ -541,9 +542,9 @@ A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o temp
 | 17 | Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da cobasi |
 | 18 | Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
 | 19 | Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
-| 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente |
+| 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
 | 21 | Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
-| 22 | Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada |
+| 22 | Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada ao passar pela porta |
 
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
