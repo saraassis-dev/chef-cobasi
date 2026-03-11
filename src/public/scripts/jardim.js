@@ -27,9 +27,18 @@ class jardim extends Phaser.Scene {
         this.pet = this.physics.add.sprite((this.width / 2) + 100, this.height / 2, 'pet')
             .setScale(0.6)
             .setCollideWorldBounds(true); // Impede que o pet saia da tela
+
+        //posicao da hitbox do pet
+        this.pet.body.setSize(135, 18);
+        this.pet.body.setOffset(48, 145);
+
         this.player = this.physics.add.sprite(this.width / 2, this.height / 2, 'player')
             .setScale(1)
             .setCollideWorldBounds(true); // Impede que o player saia da tela
+
+        //posicao da hitbox do player
+        this.player.body.setSize(45, 20);
+        this.player.body.setOffset(80, 160);
         
         // Cria as animações do player e do pet a partir do controls.js
         createCharacterAnimations(this);

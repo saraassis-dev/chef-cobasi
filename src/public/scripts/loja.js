@@ -53,8 +53,8 @@ class loja extends Phaser.Scene {
         this.pet.setCollideWorldBounds(true);
 
         //posicao da hitbox do pet
-        this.pet.body.setSize(34, 18);
-        this.pet.body.setOffset(48, 106);
+        this.pet.body.setSize(135, 18);
+        this.pet.body.setOffset(48, 145);
 
         //Física do player usando a key nova carregada no controls.js
         this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'player').setScale(1); 
@@ -62,8 +62,8 @@ class loja extends Phaser.Scene {
         this.player.setCollideWorldBounds(true);
 
         //posicao da hitbox do player
-        this.player.body.setSize(38, 20);
-        this.player.body.setOffset(46, 104);
+        this.player.body.setSize(45, 20);
+        this.player.body.setOffset(80, 160);
 
 
         // cria animações 1x

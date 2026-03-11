@@ -100,8 +100,8 @@ class hallCobasi extends Phaser.Scene {
         this.pet.setCollideWorldBounds(true);
         
         //posicao da hitbox do pet
-        this.pet.body.setSize(34, 18);
-        this.pet.body.setOffset(48, 106);
+        this.pet.body.setSize(135, 18);
+        this.pet.body.setOffset(48, 145);
 
         // Cria o jogador com física usando a key nova carregada no controls.js
         this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'player').setScale(1);
@@ -109,8 +109,8 @@ class hallCobasi extends Phaser.Scene {
         this.player.setCollideWorldBounds(true); // impede sair da tela
 
         //posicao da hitbox do player
-        this.player.body.setSize(38, 20);
-        this.player.body.setOffset(46, 104);
+        this.player.body.setSize(45, 20);
+        this.player.body.setOffset(80, 160);
 
         // Cria as animações dos personagens apenas uma vez
         createCharacterAnimations(this);
