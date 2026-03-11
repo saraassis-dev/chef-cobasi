@@ -213,6 +213,9 @@ class selecaoPet extends Phaser.Scene {
         this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
         this.load.image('cachorro', 'assets/Personagens/cachorroFrente.png');
         this.load.image('gato', 'assets/Personagens/gatoFrente.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('dog', 'assets/Personagens/cachorroFrente.png');
+        this.load.image('cat', 'assets/Personagens/gatoFrente.png');
         this.load.image('textoPet', 'assets/ambient/parados/selecionepet.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
@@ -231,8 +234,8 @@ class selecaoPet extends Phaser.Scene {
 
         // Configuracao dos Pets com posições proporcionais
         const dadosPets = [
-            { id: 'cachorro', key: 'cachorro', x: width * 0.34 },
-            { id: 'gato', key: 'gato', x: width * 0.66 }
+            { id: 'dog', key: 'dog', x: width * 0.34 },
+            { id: 'cat', key: 'cat', x: width * 0.66 }
         ];
 
         this.indiceAtual = 0;
