@@ -507,7 +507,7 @@ Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abr
 
 Lista de adições da terceira Sprint:
 
-## 4.3.1 Tutorial
+ align="center"><strong>4.3.1 Tela do Tutorial</strong></p>
 
 <p align="center">
   <img src="documents/other/mecanicas.jpeg" width="700">
