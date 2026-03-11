@@ -38,8 +38,14 @@ class selecaoPersonagem extends Phaser.Scene {
         this.indiceAtual = 0;
 
         // Input de texto para nome
-        this.inputNome = this.add.dom(width / 2 - 100, height * 0.74).createFromHTML(`
-            <input type="text" name="nameField" placeholder="Nome do personagem..." class="input-container">
+        this.inputNome = this.add.dom(width / 2, height * 0.74).createFromHTML(`
+            <input 
+            type="text" 
+            name="nameField" 
+            placeholder="Nome do personagem..." 
+            class="input-container"
+            autocomplete="off"
+            >
         `).setScale(1.5);
 
         // Personagem da esquerda (fundo)
@@ -131,9 +137,17 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha
-        this.botaoNext = this.add.image(width * 0.81 - 100, height * 0.745, 'seta')
+        this.botaoNext = this.add.image(width * 0.81, height * 0.745, 'seta', {backgroundColor: '#ffffff'})
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
+
+        this.botaoNext.on('pointerover', () => {
+            this.botaoNext.setScale(0.85);
+        });
+
+        this.botaoNext.on('pointerout', () => {
+            this.botaoNext.setScale(0.7);
+        });
 
         this.botaoNext.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;
@@ -234,7 +248,13 @@ class selecaoPet extends Phaser.Scene {
 
         // Campo de texto para nome do pet
         this.inputNome = this.add.dom(width / 2, height * 0.74).createFromHTML(`
-            <input type="text" name="nameField" placeholder="Nome do pet..." class="input-container">
+            <input 
+            type="text" 
+            name="nameField" 
+            placeholder="Nome do pet..." 
+            class="input-container"
+            autocomplete="off"
+            >
         `).setScale(1.5);
 
         // Cria os sprites dos pets
@@ -245,9 +265,15 @@ class selecaoPet extends Phaser.Scene {
 
             sprite.petIndex = index;
 
+            // ao clicar
             sprite.on('pointerdown', () => {
                 this.indiceAtual = sprite.petIndex;
                 this.atualizarDestaque();
+            });
+
+            // ao 'hover'
+            sprite.on('pointerover', () => {
+                sprite.setTint(0x444444);
             });
 
             this.petsSprites.push(sprite);
@@ -257,6 +283,14 @@ class selecaoPet extends Phaser.Scene {
         this.botaoNext = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
+
+        this.botaoNext.on('pointerover', () => {
+            this.botaoNext.setScale(0.85);
+        });
+
+        this.botaoNext.on('pointerout', () => {
+            this.botaoNext.setScale(0.7);
+        });
 
         this.botaoNext.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;

@@ -24,12 +24,11 @@ body {
     color: rgb(26, 25, 25);
     box-shadow: 4px 6px rgb(26, 25, 25);
     border: 2px solid black;
-
+    
 }
 
 .input-container::placeholder {
-    color: white;
-    opacity: 0.5;
+    opacity: 0.6;
 }
 
 @font-face {

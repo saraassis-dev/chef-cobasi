@@ -26,7 +26,7 @@ class telaInicial extends Phaser.Scene {
             .setOrigin(0, 0);
 
         // botão centralizado horizontalmente, na parte inferior
-        this.botaoInicio = this.add.sprite(width / 2, height * 0.90, 'botaoInicio')
+        this.botaoInicio = this.add.sprite(width / 2 + 25, height * 0.90, 'botaoInicio')
             .setOrigin(0.5, 0.5)
             .setScale(0.5);
 
