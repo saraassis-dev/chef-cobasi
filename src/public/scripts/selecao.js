@@ -8,7 +8,7 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
         this.load.image('MulherPreta', 'assets/Personagens/mulher.preta.png');
         this.load.image('HomemPreto', 'assets/Personagens/homem.preto.png');
         this.load.image('MulherBranca', 'assets/Personagens/mulher.branca.png');
@@ -23,10 +23,14 @@ class selecaoPersonagem extends Phaser.Scene {
         const height = this.scale.height;  // altura do jogo
 
         // Fundo cobrindo toda a tela
-        this.add.image(10, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
+        this.fundo = this.add.image(width / 2, height / 2, 'fundo')
+            .setDisplaySize(width, height)
+            .setScale(1);
 
         // Título da tela de seleção
-        this.add.image(width / 2, height * 0.09, 'textoPersonagem').setOrigin(0.5, 0.5).setScale(1);
+        this.add.image(width / 2, height * 0.09, 'textoPersonagem')
+        .setOrigin(0.5, 0.5)
+        .setScale(1);
 
         const personagens = [
             { id: 'MulherPreta', key: 'MulherPreta' },
@@ -144,7 +148,7 @@ class selecaoPet extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
         this.load.image('dog', 'assets/ambient/parados/dog.png');
         this.load.image('cat', 'assets/ambient/parados/cat.png');
         this.load.image('textoPet', 'assets/ambient/parados/selecionepet.png');
@@ -156,7 +160,9 @@ class selecaoPet extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.add.image(10, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
+        this.add.image(width / 2, height / 2, 'fundo')
+            .setDisplaySize(width, height)
+            .setScale(1.4);
 
         // Título
         this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
@@ -293,17 +299,17 @@ class loading extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('tela', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('tela', 'assets/ambient/parados/cobasiSelecao.png');
         this.load.image('logo', 'assets/icons/logoCobasi.png');
     }
 
     create() {
 
-    const { width, height } = this.scale;
+        const { width, height } = this.scale;
 
         // 1. Salvamos a imagem na variável 'fundo'
-        const fundo = this.add.image(width / 2, height / 2, 'tela').setDisplaySize(width, height);
-        
+        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height).setScale(1.4);
+
         const logo = this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
 
         this.add.text(width / 2, height * 0.9, 'Carregando...', {

@@ -13,6 +13,7 @@ class loja extends Phaser.Scene {
         this.load.image('planta', 'assets/ambient/parados/planta.png');
         this.load.image('carrinho', 'assets/ambient/parados/carrinho.png');
         this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
+        this.load.image('aquario', 'assets/ambient/parados/aquario.png'); 
         preloadCharacters(this); 
     }
 
@@ -29,9 +30,10 @@ class loja extends Phaser.Scene {
         this.add.image(width * 0.66, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
         this.add.image(width * 0.87, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
         this.add.image(width * 0.05, height * 0.85, 'planta').setDisplaySize(400, 400);
-        this.add.image(width * 0.15, height * 0.85, 'planta').setDisplaySize(400, 400);
+        this.add.image(width * 0.2, height * 0.16, 'planta').setDisplaySize(400, 400);
         this.add.image(width * 0.3, height * 0.18, 'carrinho').setDisplaySize(200, 200);
         this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
+        this.add.image(width * 0.06, height * 0.72, 'aquario').setDisplaySize(980, 1700);
 
         //Física do player
         this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1); 

@@ -5,7 +5,7 @@ class jardim extends Phaser.Scene {
 
     // Carrega as imagens e sprites 
     preload() {
-        this.load.image("jardim", "./assets/ambient/parados/jardimTeste.png");
+        this.load.image("jardim", "./assets/ambient/parados/fundoJardim2.png");
         this.load.spritesheet("homemBranco", "./assets/Personagens/walk.png", { frameWidth: 64, frameHeight: 64 });      
     }
 

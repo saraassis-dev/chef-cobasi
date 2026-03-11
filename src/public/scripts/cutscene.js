@@ -25,7 +25,7 @@ class cutscene extends Phaser.Scene {
             console.log("cachorro escolhido");
             petSpritePath = 'assets/Personagens/cachorroAndandoLado.png';
         } else if (petEscolhido === 'cat') {
-            petSpritePath = 'assets/Personagens/gatoAndandoLado.png'; // ajuste conforme o nome do arquivo do gato
+            petSpritePath = 'assets/Personagens/gatoAndandoLado.png'; 
         } else {
             petSpritePath = `assets/Personagens/${petEscolhido}AndandoLado.png`;
         }

@@ -30,7 +30,7 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: true
+                debug: false
             }
         },
         scene: [telaInicial, selecaoPersonagem, selecaoPet, loading, jardim, cutscene, hallCobasi, loja] // define as cenas do jogo
@@ -39,7 +39,7 @@ const loadGame = () => {
     const game = new Phaser.Game(config);
 
     return game;
-    };
+};
 
-        // Inicia o jogo assim que todos os scripts forem carregados
-        const gameScene = loadGame();
+// Inicia o jogo assim que todos os scripts forem carregados
+const gameScene = loadGame();
