@@ -502,9 +502,26 @@ A cena de instruções das mecânicas foi estruturada para atender ao Requisito 
 A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o tempo de produção do design gráfico com a implementação do código de animação. Para os próximos passos, o desenvolvimento focará na construção dos cenários internos e nas mecânicas de "Cutscene" e "Hall" "interação com atendente", conforme os Requisitos Funcionais 5 e 6, consolidando a narrativa e dando avanços nos próximos cenários.
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
-<p align="center"><em>Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde as telas de seleção até a parte interna da loja da Cobasi. Nesse trajeto, criamos um tutorial interativo no Jardim para ensinar a movimentação básica (teclas WASD) e fortalecemos a imersão com uma cutscene de transição e um sistema de diálogo no hall, onde o jogador interage com a atendente pressionando a tecla 'E'. Essa cena funciona como a conexão narrativa direta para a primeira fase principal do game, a cozinha, cujos assets visuais já começaram a ser desenvolvidos.</em></p>
 
+Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde as telas de seleção até a parte interna da loja da Cobasi. Nesse trajeto, criamos um tutorial interativo no Jardim para ensinar a movimentação básica (teclas WASD) e fortalecemos a imersão com uma cutscene de transição e um sistema de diálogo no hall, onde o jogador interage com a atendente pressionando a tecla 'E'. Essa cena funciona como a conexão narrativa direta para a primeira fase principal do game, a cozinha, cujos assets visuais já começaram a ser desenvolvidos.
 
+Lista de adições da terceira Sprint:
+
+## 4.3.1 Tutorial
+
+<p align="center">
+  <img src="documents/other/mecanicas.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+A cena apresenta arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
+
+## 4.3.2 Spritesheets
+
+Os spritesheets já começaram a ser desenvolvidos, incluindo as animações de movimentação nas quatro direções (frente, costas, esquerda e direita). Até o momento, já finalizamos as artes do gato, do cachorro e de dois personagens, como vemos a seguir:
+
+## 4.3.3 
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
