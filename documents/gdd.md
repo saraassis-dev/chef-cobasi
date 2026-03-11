@@ -502,6 +502,7 @@ A cena de instruções das mecânicas foi estruturada para atender ao Requisito 
 A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o tempo de produção do design gráfico com a implementação do código de animação. Para os próximos passos, o desenvolvimento focará na construção dos cenários internos e nas mecânicas de "Cutscene" e "Hall" "interação com atendente", conforme os Requisitos Funcionais 5 e 6, consolidando a narrativa e dando avanços nos próximos cenários.
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
+<p align="center"><em>Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde as telas de seleção até a parte interna da loja da Cobasi. Nesse trajeto, criamos um tutorial interativo no Jardim para ensinar a movimentação básica (teclas WASD) e fortalecemos a imersão com uma cutscene de transição e um sistema de diálogo no hall, onde o jogador interage com a atendente pressionando a tecla 'E'. Essa cena funciona como a conexão narrativa direta para a primeira fase principal do game, a cozinha, cujos assets visuais já começaram a ser desenvolvidos.</em></p>
 
 
 
