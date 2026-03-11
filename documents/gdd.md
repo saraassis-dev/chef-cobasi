@@ -410,6 +410,44 @@ Gameflow das cenas já entregues, será atualizado a cada sprint.
 
 
 ## 3.6. Regras do jogo (sprint 3)
+Nesta seção, serão apresentadas as regras de funcionamento do jogo, que definem a lógica de interação, os 
+critérios de progressão entre as fases e os desafios que compõem a experiência do jogador. Essas regras 
+asseguram a consistência interna da mecânica do jogo, orientam as ações esperadas do participante e 
+promovem a assimilação dos valores institucionais da Cobasi (focados no cuidado e na nutrição animal) 
+por meio da gamificação.
+
+No projeto, as regras foram estruturadas com base na fabricação correta de receitas em um mini-game de 
+cozinha (cooking) e no teste prático de desempenho, sendo necessário concluir a criação e o teste de um 
+alimento para avançar à próxima etapa.
+Cada ciclo do jogo será construído com base em uma categoria de nutrição oferecida pela Cobasi: Ração 
+Standard, Ração Premium e Ração Super Premium. A ambientação, os ingredientes interativos e as mecânicas 
+de desempenho do pet refletem esses conceitos de qualidade, promovendo a imersão e a compreensão prática 
+de como a alimentação afeta a energia e a saúde do animal.
+
+Ao iniciar o jogo, o participante acessará as telas de personalização, onde definirá seu nome e escolherá 
+seu pet (gato ou cachorro). Inicialmente, apenas a área de tutorial (jardim) estará disponível, onde as regras básicas de controle serão ensinadas. Após uma introdução com a atendente da loja, o jogador será direcionado à cozinha, o ambiente principal onde a progressão lógica do jogo acontece.
+Diversos elementos da cozinha e do mini-game de ação contêm interações e regras de uso. Por exemplo:
+Ingredientes na bancada que devem ser selecionados na ordem exata da receita;
+Utensílios de preparo que exigem precisão do jogador para criar a ração sem falhar;
+Obstáculos e desafios no mini-game de teste que exigem reflexo e movimentação;
+O próprio pet, cujos atributos mecânicos (como velocidade ou altura do pulo) são alterados pelo jogo em 
+resposta direta à categoria da ração consumida.
+
+A título de exemplo, a primeira etapa obrigatória do projeto corresponde à fabricação da ração Standard. 
+Na cozinha, o jogador é orientado a reunir os ingredientes corretos. O desafio consiste em executar o 
+mini-game de culinária obedecendo às regras de preparo. Ao final da execução correta, a ração é gerada e o 
+pet a consome, validando a primeira parte da regra de progressão.
+O segundo desafio da fase exige que o jogador teste essa ração controlando o pet em um mini-game de ação. 
+Como a ração consumida foi a Standard, as regras do sistema definem que os atributos do pet estarão em seu 
+nível básico. O jogador deverá aplicar suas habilidades para vencer o desafio. Nas rodadas seguintes 
+(Premium e Super Premium), o jogador repetirá o processo de cozinhar, mas a regra do jogo o recompensará 
+aplicando multiplicadores positivos nos atributos do pet, facilitando os desafios em resposta à melhoria da
+ qualidade do alimento.
+ 
+O jogador deve passar por todos os ciclos, resolver os desafios de fabricação sem errar as receitas e 
+concluir os mini-games de ação de todas as três categorias de ração. A conclusão da ração Super Premium 
+funciona como a chave final do jogo, indispensável para concluir a etapa, levando o jogador à cena de 
+encerramento em casa, onde os aprendizados sobre nutrição são consolidados.
 
 
 
