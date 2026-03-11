@@ -162,7 +162,7 @@ class selecaoPet extends Phaser.Scene {
         // Fundo cobrindo toda a tela
         this.add.image(width / 2, height / 2, 'fundo')
             .setDisplaySize(width, height)
-            .setScale(1.4);
+            .setScale(1);
 
         // Título
         this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
@@ -248,7 +248,8 @@ class selecaoPet extends Phaser.Scene {
     }
 }
 
-/* class instrucoes extends Phaser.Scene {
+/* NÃO SABEMOS SE VAMOS MANTER ESSA CENA
+class instrucoes extends Phaser.Scene {
     constructor() {
         super({ key: 'instrucoes' });
     }
@@ -299,7 +300,7 @@ class loading extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('tela', 'assets/ambient/parados/cobasiSelecao.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
         this.load.image('logo', 'assets/icons/logoCobasi.png');
     }
 
@@ -308,7 +309,7 @@ class loading extends Phaser.Scene {
         const { width, height } = this.scale;
 
         // 1. Salvamos a imagem na variável 'fundo'
-        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height).setScale(1.4);
+        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height).setScale(1);
 
         const logo = this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
 

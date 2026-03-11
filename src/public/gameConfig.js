@@ -30,7 +30,7 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: false
+                debug: true
             }
         },
         scene: [telaInicial, selecaoPersonagem, selecaoPet, loading, jardim, cutscene, hallCobasi, loja] // define as cenas do jogo
