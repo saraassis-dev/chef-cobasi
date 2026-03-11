@@ -66,22 +66,24 @@ class hallCobasi extends Phaser.Scene {
 
         // Cria o jogador com física, começando virado para baixo
         this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'playerBaixo').setScale(1);
-        this.player.body.setAllowGravity(false); // desativa gravidade
+        // this.player.body.setAllowGravity(false); // desativa gravidade
         this.player.setCollideWorldBounds(true); // impede sair da tela
 
         //posicao da hitbox do player
-        this.player.body.setSize(38, 20);
-        this.player.body.setOffset(46, 104);
+        this.player.body
+            .setSize(38, 20)
+            .setOffset(46, 104);
 
-        
+
         // Cria o pet com física, começando virado para baixo
         this.pet = this.physics.add.sprite(width * 0.22, height * 0.9, 'petBaixo').setScale(1);
-        this.pet.body.setAllowGravity(false);
+        // this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
-        
+
         //posicao da hitbox do pet
-        this.pet.body.setSize(34, 18);
-        this.pet.body.setOffset(48, 106);
+        this.pet.body
+            .setSize(34, 18)
+            .setOffset(48, 106);
 
         // Cria as animações dos personagens apenas uma vez
         createCharacterAnimations(this);
@@ -184,12 +186,12 @@ class hallCobasi extends Phaser.Scene {
             { nome: nomePet, texto: somPet1 },
             { nome: "Atendente", texto: `Pois é! Quando entramos em uma loja pet, encontramos várias marcas e tipos de ração. Mas você já reparou que elas geralmente se dividem em três categorias principais?` },
             { nome: nomeplayer, texto: `Três categorias? Eu não sabia disso.` },
-            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.`},
-            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.`},
-            { nome: nomePet, texto: somPet2},
-            { nome: "Atendente", texto: `Lá no fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.`},
-            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.`},
-            { nome: nomePet, texto: somPet2, acao: "irParaCozinha"}
+            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.` },
+            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.` },
+            { nome: nomePet, texto: somPet2 },
+            { nome: "Atendente", texto: `Lá no fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.` },
+            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.` },
+            { nome: nomePet, texto: somPet2, acao: "irParaCozinha" }
         ];
 
         // Controla qual linha do diálogo está sendo exibida
@@ -211,9 +213,9 @@ class hallCobasi extends Phaser.Scene {
             wordWrap: { width: 380, useAdvancedWrap: true }, // Controla a largura do texto
             lineSpacing: 8
         })
-        .setDepth(101)
-        .setVisible(false)
-        .setOrigin(0.5);
+            .setDepth(101)
+            .setVisible(false)
+            .setOrigin(0.5);
 
         // =======================
         // Controle da digitação do texto
@@ -416,11 +418,11 @@ class hallCobasi extends Phaser.Scene {
                 this.letraE.setVisible(!this.letraE.visible);
                 this.tempoPiscaE = 0;
             }
-        } 
+        }
         // Mostra o E fixo quando está perto do NPC, sem diálogo aberto
         else if (this.pertoDoNPC && !this.textoDigitando && !this.balaoGrafico.visible) {
             this.letraE.setVisible(true);
-        } 
+        }
         // Esconde o E enquanto o texto estiver digitando
         else if (this.textoDigitando) {
             this.letraE.setVisible(false);
