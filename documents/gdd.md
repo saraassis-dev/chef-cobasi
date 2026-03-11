@@ -72,7 +72,7 @@ A ameaça de produtos substitutos no setor pet e na Cobasi pode ser considerada 
 A entrada de novos competidores no varejo pet em escala nacional enfrenta barreiras elevadas, como a necessidade de altos investimentos em infraestrutura logística, sistemas de tecnologia e consolidação de marca. Esses fatores dificultam o surgimento de novos players com porte semelhante ao das grandes redes, por isso a ameaça é baixa. Por outro lado, a abertura de pet shops locais permanece acessível devido ao baixo custo inicial de operação regional. A Cobasi se posiciona com uma rede de lojas já consolidada em pontos estratégicos, o que torna a entrada de novos concorrentes de grande porte um processo lento e de alto risco financeiro.
 
 
-### 1.1.2. Análise SWOT (sprint 2)
+### 1.1.2. Análise SWOT 
 
 **Forças (Strenghts)**
 
@@ -94,7 +94,7 @@ O ambiente competitivo do varejo pet é fortemente influenciado pela atuação d
 
 Frente à concorrência agressiva de gigantes digitais, a Cobasi destaca-se internamente pela forte integração físico-digital, logística ágil e marca consolidada. Contudo, para sustentar essa vantagem, a empresa precisa solucionar fragilidades internas urgentes: a alta rotatividade de funcionários e o complexo desafio de unificar operações e culturas após a fusão com a Petz, evitando que falhas no atendimento afastem os clientes para os rivais.
 
-### 1.1.3. Missão / Visão / Valores (sprint 2)
+### 1.1.3. Missão / Visão / Valores 
 
 **Missão**
 
@@ -208,14 +208,14 @@ Em conjunto, essas referências orientaram a criação de uma experiência que c
 
 
 
-### 2.2.5. Tempo estimado de jogo (sprint 5)
+### 2.2.5. Tempo estimado de jogo 
 O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi definida para proporcionar uma experiência dinâmica e envolvente, permitindo que o jogador percorra todas as etapas propostas, absorva os conteúdos educativos e mantenha o engajamento do início ao fim, sem tornar a experiência excessivamente longa.
 
 
 
-# <a name="c3"></a>3. Game Design (sprints 2 e 3)
+# <a name="c3"></a>3. Game Design 
 
-## 3.1. Enredo do Jogo (sprints 2 e 3)
+## 3.1. Enredo do Jogo 
 A história começa quando o protagonista, dedicado e curioso, recebe um convite especial da Cobasi para participar de uma visitação exclusiva. A proposta é vivenciar, na prática, como são produzidos os diferentes tipos de ração e compreender suas diferenças nutricionais e seus impactos reais na saúde dos pets.
 
 Animado com a oportunidade, ele vai até a loja acompanhado de seu fiel companheiro de quatro patas. Logo na entrada, os dois são recepcionados por um funcionário carismático da Cobasi, que se apresenta como guia da experiência. Ele explica que a visita não será apenas demonstrativa, pois o tutor participará ativamente da produção das rações, acompanhando cada etapa do processo e compreendendo que nutrir é mais do que alimentar: é cuidado e amor.
@@ -234,7 +234,7 @@ Ao concluir a experiência, o tutor não apenas compreende as diferenças entre 
 
 
 
-## 3.2. Personagens (sprints 2 e 3)
+## 3.2. Personagens 
 
 
 ### 3.2.1. Controláveis
@@ -257,11 +257,24 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 
 
 
-## 3.3. Mundo do jogo (sprints 2 e 3)
+## 3.3. Mundo do jogo 
+O mundo do jogo é ambientado principalmente no universo de uma loja da rede Cobasi, revelando um espaço lúdico e focado nos bastidores da alimentação pet. A progressão espacial guia o jogador desde um ambiente externo e familiar até o coração da produção artesanal das rações.
 
+Com isso, o mundo do jogo consiste em uma progressão de cinco macroambientes interligados, cada um com um propósito específico de gameplay e narrativa:
 
+O Jardim (Área de Tutorial): Uma área externa, vibrante e segura. Funciona como um espaço de calibração e teste, onde o jogador aprende os controles e as mecânicas básicas de movimentação antes do início oficial da narrativa.
 
-### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
+O Hall da Cobasi (Introdução Narrativa): Acessado após a cutscene de entrada. É um ambiente receptivo, espelhando a fachada e o caixa de uma loja real. É aqui que o jogador interage com a atendente, que atua como guia, dando o pontapé inicial na história do jogo.
+
+Os Corredores da Loja (Transição e Aprendizado): O interior comercial da loja. O jogador navega pelas prateleiras e produtos familiares em busca da misteriosa porta dos fundos. Este cenário serve para entregar os primeiros ensinamentos e ambientar o player na temática pet.
+
+A Cozinha dos Fundos (Core do Jogo): Acessada pela porta dos fundos, é o cenário principal onde a magia acontece. É um ambiente detalhado e interativo, focado no microgerenciamento, onde o jogador pode inspecionar de perto, processar e combinar cada ingrediente que compõe os diferentes tipos de ração.
+
+Espaços de Teste (Área de Minigames): Cenários que intercalam as sessões de criação na cozinha. São espaços lúdicos onde ocorrem os minigames práticos para avaliar os status e efeitos (como energia, brilho do pelo, agilidade, etc.) que a ração recém-criada causou no pet ao ser consumida.
+
+A Casa do Tutor (Desfecho e Reflexão): O ambiente final do jogo. Um cenário intimista, familiar e acolhedor, que contrasta com a agitação da loja. É o local de calmaria onde ocorre o desfecho da narrativa, servindo para o tutor relembrar e consolidar tudo o que aprendeu sobre a nutrição e os cuidados com seu pet durante a jornada.
+
+### 3.3.1. Locações Principais e/ou Mapas 
 ##### Visão Geral
 1. O jogo utiliza um visual estilo indie em 2d, com um clima aconchegante e estética familiar do cotidiano.
 
@@ -276,23 +289,26 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 | Final | É realizado a finalização da história de forma reflexiva e emocional | Conclusão da história |
 
 O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
+
 #### 1. Entrada da cobasi:
 Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
 | Item | Ilustração | Cena |
 |----------|----------|----------|
 | Loja Cobasi    | (imagem)     | Entrada Cobasi     |
-| Coleira - pet    | (imagem)     | Entrada Cobasi     |
 
-#### 2. Hall Cobasi
+
+#### 2. Hall Cobasi 
 Onde o tutor (personagem principal) e seu pet serão recepcionados pelo antendente da loja e serão informados sobre como será a visitação aos processos produtivos de rações e uma breve introdução ás diferenças e importâncias.
 | Item | Ilustração |
 |----------|----------|
 | Balcão | (imagem) |
 | Porta entrada | (imagem) |
+
+### 3. Interior da loja
 | Porta cozinha | (imagem) |
 | Armários | (imagem) |
 
-#### 3. Cozinha Cobasi
+#### 4. Cozinha Cobasi (ainda não desenvolvido)
 Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingrediente na Caldeira, produzindo e fornecendo ao pet para a ingestão da ração produzida.
 | Item | Ilustração |
 |----------|----------|
@@ -310,20 +326,20 @@ Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingredie
 | Frutas | (imagem) |
 | Ômega 3 | (imagem) |
 
-#### 4. Mini-games
+#### 4. Mini-games (ainda não desenvolvido)
 | Item | Ilustração |
 |----------|----------|
 |  |  |
 
 
-#### 5. Fim
+#### 5. Desfecho na casa do tutor (ainda não desenvolvido)
 | Item | Ilustração |
 |----------|----------|
 |  |  |
 
 
 
-### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
+### 3.3.2. Navegação pelo mundo 
 A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
 A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante as cutscenes e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
 
@@ -341,17 +357,17 @@ O personagem:
 | Cena | Tipo | Requisitos de acesso |
 |----------|----------|----------|
 | Hall da Loja Cobasi | Área de história | Nenhum |
-| Cozinha | Área de interação | Nenhum |
+| Cozinha | Área de interação | Passar pela porta dos fundos |
 | Mini-games(3) | Área de interação | Produzir a ração na Cozinha e dar ao pet para comer |
 | Final | Área de história | Ter passado pela cozinha e consequentemente mini-games |
 
 
 
-### 3.3.3. Condições climáticas e temporais (sprint 2)
+### 3.3.3. Condições climáticas e temporais 
 O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período da tarde, por volta das 14 horas.
 
 
-### 3.3.4. Concept Art (sprint 2)
+### 3.3.4. Concept Art 
 
 Conceptualização geral do fluxo visual do jogo.
 ![GENERAL_INTRO_CONCEPT_ART](documents/other/conceptualArtGeneralIdea.jpeg)
@@ -365,8 +381,8 @@ Conceptualização geral do fluxo visual do jogo.
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
-### 3.4.1. Inventário
-Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
+### 3.4.1. Inventário  (imagens serão inseridas assim que o design estiver pronto)
+Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
 
 | Item | Ilustração | Meios de obtenção | Função |
 |----------|----------|----------|----------|
@@ -384,6 +400,7 @@ Dentre os itens coletáveis ou que podem ser carregados ou levados pelo usuário
 
 
 ### 3.4.2. Bestiário
+Não se aplica
 
 ## 3.5. Gameflow (Diagrama de cenas) 
 
@@ -393,6 +410,44 @@ Gameflow das cenas já entregues, será atualizado a cada sprint.
 
 
 ## 3.6. Regras do jogo (sprint 3)
+Nesta seção, serão apresentadas as regras de funcionamento do jogo, que definem a lógica de interação, os 
+critérios de progressão entre as fases e os desafios que compõem a experiência do jogador. Essas regras 
+asseguram a consistência interna da mecânica do jogo, orientam as ações esperadas do participante e 
+promovem a assimilação dos valores institucionais da Cobasi (focados no cuidado e na nutrição animal) 
+por meio da gamificação.
+
+No projeto, as regras foram estruturadas com base na fabricação correta de receitas em um mini-game de 
+cozinha (cooking) e no teste prático de desempenho, sendo necessário concluir a criação e o teste de um 
+alimento para avançar à próxima etapa.
+Cada ciclo do jogo será construído com base em uma categoria de nutrição oferecida pela Cobasi: Ração 
+Standard, Ração Premium e Ração Super Premium. A ambientação, os ingredientes interativos e as mecânicas 
+de desempenho do pet refletem esses conceitos de qualidade, promovendo a imersão e a compreensão prática 
+de como a alimentação afeta a energia e a saúde do animal.
+
+Ao iniciar o jogo, o participante acessará as telas de personalização, onde definirá seu nome e escolherá 
+seu pet (gato ou cachorro). Inicialmente, apenas a área de tutorial (jardim) estará disponível, onde as regras básicas de controle serão ensinadas. Após uma introdução com a atendente da loja, o jogador será direcionado à cozinha, o ambiente principal onde a progressão lógica do jogo acontece.
+Diversos elementos da cozinha e do mini-game de ação contêm interações e regras de uso. Por exemplo:
+Ingredientes na bancada que devem ser selecionados na ordem exata da receita;
+Utensílios de preparo que exigem precisão do jogador para criar a ração sem falhar;
+Obstáculos e desafios no mini-game de teste que exigem reflexo e movimentação;
+O próprio pet, cujos atributos mecânicos (como velocidade ou altura do pulo) são alterados pelo jogo em 
+resposta direta à categoria da ração consumida.
+
+A título de exemplo, a primeira etapa obrigatória do projeto corresponde à fabricação da ração Standard. 
+Na cozinha, o jogador é orientado a reunir os ingredientes corretos. O desafio consiste em executar o 
+mini-game de culinária obedecendo às regras de preparo. Ao final da execução correta, a ração é gerada e o 
+pet a consome, validando a primeira parte da regra de progressão.
+O segundo desafio da fase exige que o jogador teste essa ração controlando o pet em um mini-game de ação. 
+Como a ração consumida foi a Standard, as regras do sistema definem que os atributos do pet estarão em seu 
+nível básico. O jogador deverá aplicar suas habilidades para vencer o desafio. Nas rodadas seguintes 
+(Premium e Super Premium), o jogador repetirá o processo de cozinhar, mas a regra do jogo o recompensará 
+aplicando multiplicadores positivos nos atributos do pet, facilitando os desafios em resposta à melhoria da
+ qualidade do alimento.
+ 
+O jogador deve passar por todos os ciclos, resolver os desafios de fabricação sem errar as receitas e 
+concluir os mini-games de ação de todas as três categorias de ração. A conclusão da ração Super Premium 
+funciona como a chave final do jogo, indispensável para concluir a etapa, levando o jogador à cena de 
+encerramento em casa, onde os aprendizados sobre nutrição são consolidados.
 
 
 
@@ -401,34 +456,27 @@ Gameflow das cenas já entregues, será atualizado a cada sprint.
 
 
 ## 3.7. Mecânicas do jogo (sprint 3)
-Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades 
-responsáveis por assegurar seu funcionamento conforme o planejado pelos desenvolvedores. 
-Essas mecânicas englobam os comandos do jogador (por meio do uso do teclado) e as interações com o 
-ambiente da loja e da cozinha, incluindo objetos coletáveis, itens de fabricação da ração e 
-personagens que influenciam na jogabilidade.
-Nesse sentido, o jogador poderá utilizar as tradicionais teclas direcionais "W", "A", "S" e "D" para 
-navegar livremente pelos cenários, explorando o jardim, os corredores da Cobasi e a cozinha. Dentro 
-dos ambientes, será possível realizar ações diretas por meio da tecla "E", que funcionará como o 
-botão principal para interagir com os elementos desejados e iniciar conversas.
 
-Mecânicas       comandos                           Ação
-[ W ]           Tecla W         Permite que o jogador movimente o personagem para frente.
-
-[ S ]           Tecla S         Permite que o jogador movimente o personagem para trás.
-
-[ A ]           Tecla A         Permite que o jogador movimente o personagem para a esquerda.
-
-[ D ]           Tecla D         Permite que o jogador movimente o personagem para a direita.
-
-[ E ]           Tecla E         Permite que o jogador interaja com itens e objetos, além de iniciar diálogos
-                                com personagens.
+Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar
+seu funcionamento conforme o planejado pelos desenvolvedores. Essas mecânicas englobam a movimentação do personagem e as interações com 
+o ambiente e objetos, além do diálogo com a atendente (NPC), elementos que influenciam diretamente a jogabilidade.
+Nesse sentido, o jogador poderá utilizar as clássicas teclas "W", "A", "S" e "D" para navegar livremente e explorar 
+os cenários: o jardim, o hall, os corredores da Cobasi, a cozinha e o minigame. Dentro desses ambientes, será possível realizar 
+ações diretas por meio da tecla "E", que funcionará como o botão principal para interagir com os elementos desejados e iniciar conversas.
 
 
-Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e 
-de fácil assimilação, baseada na livre exploração dos ambientes e na interação dinâmica com os mini-games 
-de criação e os NPCs da loja.
+| Mecânicas | Comandos | Ação | 
+|----------|----------|----------|
+|[ W ]     |      Tecla W      |   Permite que o jogador movimente o personagem para frente.|
+|[ S ]     |      Tecla S    |     Permite que o jogador movimente o personagem para trás.|
+|[ A ]     |      Tecla A    |     Permite que o jogador movimente o personagem para a esquerda.|
+|[ D ]     |      Tecla D    |     Permite que o jogador movimente o personagem para a direita.|
+|[ E ]     |     Tecla E   |      Permite que o jogador interaja com itens e objetos, além de iniciar diálogos com personagens.|
 
 
+Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e de fácil assimilação.
+A experiência é baseada na livre exploração dos ambientes e na interação dinâmica, focada especialmente na resolução dos minigames, 
+no uso da cozinha para a criação de ração e no atendimento feito pela NPC da loja.
 
 
 
@@ -493,7 +541,25 @@ A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o temp
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
+Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde as telas de seleção até a parte interna da loja da Cobasi. Nesse trajeto, criamos um tutorial interativo no Jardim para ensinar a movimentação básica (teclas WASD) e fortalecemos a imersão com uma cutscene de transição e um sistema de diálogo no hall, onde o jogador interage com a atendente pressionando a tecla 'E'. Essa cena funciona como a conexão narrativa direta para a primeira fase principal do game, a cozinha, cujos assets visuais já começaram a ser desenvolvidos.
 
+Lista de adições da terceira Sprint:
+
+ align="center"><strong>4.3.1 Tela do Tutorial</strong></p>
+
+<p align="center">
+  <img src="documents/other/mecanicas.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+A cena apresenta arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
+
+## 4.3.2 Spritesheets
+
+Os spritesheets já começaram a ser desenvolvidos, incluindo as animações de movimentação nas quatro direções (frente, costas, esquerda e direita). Até o momento, já finalizamos as artes do gato, do cachorro e de dois personagens, como vemos a seguir:
+
+## 4.3.3 
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
@@ -511,38 +577,30 @@ A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o temp
   <p>Esta seção detalha os casos de teste elaborados para validar as funcionalidades do jogo. Nas tabelas a seguir, os principais cenários estão organizados passo a passo, descrevendo o estado inicial do sistema (pré-condições), as interações realizadas pelo jogador (ações) e as respostas esperadas (pós-condições). Essa estrutura permite verificar de forma objetiva como o jogo deve se comportar em diferentes situações.</p>
 </div>
 
-| pré-condição | descrição do teste | condição |
-| :--- | :---: | ---: |
-| Abrir o jogo | Verificar se a tela de carregamento aparece com a logo do jogo | A tela de loading é exibida corretamente com a logo do jogo |
-| Tela de carregamento finalizada | Verificar se o jogo avança automaticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
-| Estar na tela inicial | Passar o cursor sobre o botão iniciar | O botão responde visualmente indicando que pode ser clicado |
-| Estar na tela inicial | Clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
-| Estar na tela de seleção de personagens | Verificar se os 4 personagens disponíveis aparecem corretamente na tela | Os quatro personagens são exibidos e podem ser visualizados pelo jogador |
-| Estar na tela de seleção de personagens | Selecionar um personagem | O personagem escolhido fica destacado ou marcado como selecionado |
-| Estar na tela de seleção de personagens sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem de erro solicitando que o jogador insira um nome |
-| Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado corretamente no campo de texto |
-| Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela de seleção de pets |
-| Estar na tela de seleção de pets | Verificar se os dois pets (cachorro e gato) aparecem na tela | Os dois pets são exibidos corretamente para escolha |
-| Estar na tela de seleção de pets | Selecionar um dos pets disponíveis | O pet escolhido fica destacado ou marcado como selecionado |
-| Estar na tela de seleção de pets sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem solicitando que o jogador insira o nome do pet |
-| Estar na tela de seleção de pets | Inserir um nome para o pet | O nome do pet é registrado corretamente no campo de texto |
-| Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela do tutorial |
-| Estar na tela do tutorial | Verificar se o personagem escolhido e o pet selecionado aparecem na tela | O personagem e o pet aparecem corretamente no cenário do jardim |
-| Estar no tutorial | Pressionar a tecla W quando solicitado | O personagem se move para cima conforme a instrução |
-| Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
-| Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
-| Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
-| Estar no modo livre do tutorial | Aguardar aproximadamente 5 segundos | Aparece um texto instruindo o jogador a se mover para a direita para continuar |
-| Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X | O jogo inicia automaticamente a cutscene |
-| Início da cutscene | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
-| Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida durante a cutscene |
-| Final da cutscene | Verificar se o jogo avança para a cena do hall | A cena do hall é carregada corretamente |
-| Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
-| Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
-| Estar no diálogo | Pressionar a tecla E | A próxima fala do diálogo é exibida |
-| Estar no diálogo | Continuar pressionando E até o final do diálogo | O diálogo termina corretamente |
-| Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
-| Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada |
+| Nº | pré-condição | descrição do teste | Pós condição |
+| :--- | :--- | :---: | ---: |
+| 1 | Abrir o jogo | Iniciar na tela de loading | A tela de loading é exibida corretamente com a logo do jogo |
+| 2 | Tela de carregamento finalizada | Redirecionar automáticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
+| 3 | Estar na tela inicial | Clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
+| 4 | Estar na tela de seleção de personagens | Selecionar um dos 4 personagens | O personagem escolhido é marcado como selecionado e fica salvo para uso posterior |
+| 5 | Estar na tela de seleção de personagens | Sem inserir o nome, clicar na seta para avançar | O jogo exibe uma mensagem de erro solicitando que o jogador insira um nome |
+| 6 | Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado corretamente no campo de texto |
+| 7 | Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela de seleção de pets |
+| 8 | Estar na tela de seleção de pets | Selecionar um dos pets disponíveis | O pet é marcado como selecionado e fica salvo para uso posterior |
+| 9 | Estar na tela de seleção de pets sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem solicitando que o jogador insira o nome do pet |
+| 10 | Estar na tela de seleção de pets | Inserir um nome para o pet | O nome do pet é registrado corretamente no campo de texto |
+| 11 | Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela do tutorial |
+| 12 | Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
+| 13 | Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
+| 14 | Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
+| 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a cutscene |
+| 16 | Início da cutscene | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
+| 17 | Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da cobasi |
+| 18 | Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
+| 19 | Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
+| 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
+| 21 | Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
+| 22 | Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada ao passar pela porta |
 
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
