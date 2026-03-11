@@ -12,6 +12,7 @@ class hallCobasi extends Phaser.Scene {
         this.load.image('teclaE', 'assets/icons/teclaE.png');
         this.load.image('camaCao', 'assets/ambient/parados/camaCao.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
+        this.load.image('exclamacao', 'assets/icons/exclamacao.png');
 
         // Carrega as spritesheets dos personagens definidas no controls.js
         preloadCharacters(this);
@@ -52,7 +53,7 @@ class hallCobasi extends Phaser.Scene {
         this.add.image(width / 2, height / 2, 'fundoHall').setDisplaySize(width, height);
 
         // NPC atendente
-        this.npc = this.add.image(width * 0.48, height * 0.18, 'npcAtendente').setScale(0.2);
+        this.npc = this.add.image(width * 0.485, height * 0.18, 'npcAtendente').setScale(0.2);
 
         // Ícone da tecla E, inicialmente invisível
         this.letraE = this.add.image(width * 0.52, height * 0.16, 'teclaE')
@@ -62,7 +63,37 @@ class hallCobasi extends Phaser.Scene {
         // Caminha do cachorro no cenário
         this.add.image(width * 0.1, height * 0.55, 'camaCao');
 
+        // Vaso de planta
         this.add.image(width * 0.35, height * 0.18, 'planta').setScale(1.5);
+
+        // Ponto de exclamacao npc
+        this.exclamacaoNPC = this.add.image(width * 0.48, height * 0.05, 'exclamacao').setScale(0.35);
+        this.exclamacaoNPC.setVisible(true);
+
+        // Animacao no exclamacao NPC
+        this.tweens.add({       // Animação de flutuação do botão
+            targets: this.exclamacaoNPC,
+            y: height * 0.07,  // move o botão para cima
+            duration: 1500,
+            repeat: -1,
+            yoyo: true,
+            ease: 'Sine.inOut'
+        });
+
+        // Ponto de exclamacao porta
+        this.exclamacaoPorta = this.add.image(width * 0.89, height * 0.06, 'exclamacao').setScale(0.35);
+        this.exclamacaoPorta.setVisible(false);
+
+        // Animacao no exclamacao NPC
+        this.tweens.add({       // Animação de flutuação do botão
+            targets: this.exclamacaoPorta,
+            y: height * 0.08,  // move o botão para cima
+            duration: 1500,
+            repeat: -1,
+            yoyo: true,
+            ease: 'Sine.inOut'
+        });
+
 
         // Cria o jogador com física, começando virado para baixo
         this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'playerBaixo').setScale(1);
@@ -120,6 +151,14 @@ class hallCobasi extends Phaser.Scene {
                 this.pertoDoNPC = false;
                 this.letraE.setVisible(false);
                 this.esconderBalao();
+
+
+                // Se saiu da área sem terminar o diálogo, a exclamação volta a aparecer
+                if (!this.dialogoFinalizado) {
+                    this.exclamacaoNPC.setVisible(true);
+                } else {
+                    this.exclamacaoNPC.setVisible(false);
+                }
             }
         });
 
@@ -195,6 +234,8 @@ class hallCobasi extends Phaser.Scene {
         // Controla qual linha do diálogo está sendo exibida
         this.linhaAtual = 0;
 
+        this.dialogoFinalizado = false;
+
         // =======================
         // Balão de fala desenhado
         // =======================
@@ -215,9 +256,9 @@ class hallCobasi extends Phaser.Scene {
         .setVisible(false)
         .setOrigin(0.5);
 
-        // =======================
+        // ==============================
         // Controle da digitação do texto
-        // =======================
+        // ==============================
 
         this.textoCompletoAtual = ""; // guarda a fala completa atual
         this.textoDigitando = false;  // informa se o texto está sendo digitado
@@ -238,12 +279,14 @@ class hallCobasi extends Phaser.Scene {
 
             // Se o balão ainda não apareceu, inicia o diálogo do zero
             if (!this.balaoGrafico.visible) {
+                this.exclamacaoNPC.setVisible(false);
                 this.linhaAtual = 0;
                 this.atualizarTextoEChecarAcoes();
                 return;
             }
 
             if (this.textoDigitando) {
+                this.exclamacaoNPC.setVisible(false);
                 return;
             }
 
@@ -253,8 +296,12 @@ class hallCobasi extends Phaser.Scene {
             if (this.linhaAtual < this.dialogo.length) {
                 this.atualizarTextoEChecarAcoes();
             } else {
+                this.dialogoFinalizado = true;
+
                 // Se acabou o diálogo, fecha o balão
                 this.esconderBalao();
+                this.exclamacaoNPC.setVisible(false);
+                this.exclamacaoPorta.setVisible(true);
             }
         });
     }
@@ -280,10 +327,10 @@ class hallCobasi extends Phaser.Scene {
         // Torna o balão visível
         this.balaoGrafico.setVisible(true);
         this.textoBalao.setVisible(true);
-
+        
         // Inicia o efeito de digitação
         this.iniciarDigitacao(textoFinal, fala.nome);
-
+        
         // Verifica se a fala atual possui alguma ação especial
         if (fala.acao === "irParaCozinha") {
             // Quando chegar nessa parte, ativa a transição para a próxima cena ao tocar a porta
@@ -320,7 +367,7 @@ class hallCobasi extends Phaser.Scene {
 
                 // Reposiciona o balão caso o personagem tenha se movido
                 this.posicionarBalao(nomeFalante);
-
+                
                 // Quando terminar a digitação, libera o E piscando
                 if (i >= textoFinal.length) {
                     this.time.delayedCall(500, () => {
@@ -332,6 +379,9 @@ class hallCobasi extends Phaser.Scene {
             }
         });
     }
+    //  ==================
+    //    Balao de fala
+    //  ==================
 
     // Define a posição do balão de acordo com o personagem que está falando
     posicionarBalao(nomeFalante) {
@@ -363,6 +413,7 @@ class hallCobasi extends Phaser.Scene {
         // Posiciona o texto no centro do balão
         this.textoBalao.setPosition(x, y);
     }
+
 
     // Desenha o balão graficamente
     desenharBalao(x, y, largura, altura) {

@@ -13,6 +13,7 @@ class loja extends Phaser.Scene {
         this.load.image('planta', 'assets/ambient/parados/planta.png');
         this.load.image('carrinho', 'assets/ambient/parados/carrinho.png');
         this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
+        this.load.image('exclamacao', 'assets/icons/exclamacao.png');
         preloadCharacters(this); 
     }
 
@@ -32,6 +33,20 @@ class loja extends Phaser.Scene {
         this.add.image(width * 0.15, height * 0.85, 'planta').setDisplaySize(400, 400);
         this.add.image(width * 0.3, height * 0.18, 'carrinho').setDisplaySize(200, 200);
         this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
+
+        // Ponto de exclamacao porta
+        this.exclamacaoPorta = this.add.image(width * 0.085, height * 0.06, 'exclamacao').setScale(0.35);
+
+        // Animacao no exclamacao NPC
+        this.tweens.add({       // Animação de flutuação do botão
+            targets: this.exclamacaoPorta,
+            y: height * 0.08,  // move o botão para cima
+            duration: 1500,
+            repeat: -1,
+            yoyo: true,
+            ease: 'Sine.inOut'
+        });
+
 
         //Física do player
         this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1); 
