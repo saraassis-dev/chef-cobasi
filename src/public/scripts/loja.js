@@ -47,18 +47,8 @@ class loja extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
-
-        //Física do player
-        this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'playerBaixo').setScale(1); 
-        this.player.body.setAllowGravity(false);
-        this.player.setCollideWorldBounds(true);
-
-        //posicao da hitbox do player
-        this.player.body.setSize(38, 20);
-        this.player.body.setOffset(46, 104);
-
-        //Física do pet (começa olhando para baixo)
-        this.pet = this.physics.add.sprite(width * 0.299, height * 0.8, 'petBaixo').setScale(1); 
+        //Física do pet usando a key nova carregada no controls.js
+        this.pet = this.physics.add.sprite(width * 0.299, height * 0.8, 'pet').setScale(0.6); 
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
 
@@ -66,12 +56,22 @@ class loja extends Phaser.Scene {
         this.pet.body.setSize(34, 18);
         this.pet.body.setOffset(48, 106);
 
+        //Física do player usando a key nova carregada no controls.js
+        this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'player').setScale(1); 
+        this.player.body.setAllowGravity(false);
+        this.player.setCollideWorldBounds(true);
+
+        //posicao da hitbox do player
+        this.player.body.setSize(38, 20);
+        this.player.body.setOffset(46, 104);
+
+
         // cria animações 1x
         createCharacterAnimations(this);
 
-        // começar já com frame parado
-        this.player.setFrame(0);
-        this.pet.setFrame(0);
+        // Começa já com as animações idle corretas
+        this.player.play('frontIdle');
+        this.pet.play('petIdle');
 
 
         // Colisões
@@ -79,32 +79,36 @@ class loja extends Phaser.Scene {
         this.obstaculos = this.physics.add.staticGroup();
 
         // Armário 1 (Esquerda)
-        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.5, 200, 600));
+        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.5, 200, 600).setOrigin(0.5));
 
         // Armário 2 (Meio)
-        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.5, 200, 600));
+        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.5, 200, 600).setOrigin(0.5));
 
         // Armário 3 (Direita)
-        this.obstaculos.add(this.add.zone(width * 0.87, height * 0.5, 200, 600));
+        this.obstaculos.add(this.add.zone(width * 0.87, height * 0.5, 200, 600).setOrigin(0.5));
 
         //Planta
-        this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 100, 150));
-        this.obstaculos.add(this.add.zone(width * 0.15, height * 0.85, 100, 150));
+        this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 100, 150).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.15, height * 0.85, 100, 150).setOrigin(0.5));
 
         //Carrinho
-        this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100));
+        this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100).setOrigin(0.5));
 
         //Parede
-        this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50));
+        this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50).setOrigin(0.5));
 
         // Aplicamos a física de colisão ao pet e ao player com os obstáculos
         this.physics.add.collider(this.player, this.obstaculos);
         this.physics.add.collider(this.pet, this.obstaculos);
 
+        // Cria a hitbox da porta que estava faltando
+        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.07, 140, 120).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxPorta, true);
 
+        // Sobreposição para trocar de cena ao encostar na porta
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {
-        this.scene.stop('loja');
-        this.scene.start('Cozinha');  // Quando houver essa cena
+            this.scene.stop('loja');
+            this.scene.start('Cozinha');  // Quando houver essa cena
         }, null, this);
 
 

@@ -94,19 +94,8 @@ class hallCobasi extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
-
-        // Cria o jogador com física, começando virado para baixo
-        this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'playerBaixo').setScale(1);
-        this.player.body.setAllowGravity(false); // desativa gravidade
-        this.player.setCollideWorldBounds(true); // impede sair da tela
-
-        //posicao da hitbox do player
-        this.player.body.setSize(38, 20);
-        this.player.body.setOffset(46, 104);
-
-        
-        // Cria o pet com física, começando virado para baixo
-        this.pet = this.physics.add.sprite(width * 0.22, height * 0.9, 'petBaixo').setScale(1);
+        // Cria o pet com física usando a key nova carregada no controls.js
+        this.pet = this.physics.add.sprite(width * 0.22, height * 0.9, 'pet').setScale(0.6);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
         
@@ -114,12 +103,21 @@ class hallCobasi extends Phaser.Scene {
         this.pet.body.setSize(34, 18);
         this.pet.body.setOffset(48, 106);
 
+        // Cria o jogador com física usando a key nova carregada no controls.js
+        this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'player').setScale(1);
+        this.player.body.setAllowGravity(false); // desativa gravidade
+        this.player.setCollideWorldBounds(true); // impede sair da tela
+
+        //posicao da hitbox do player
+        this.player.body.setSize(38, 20);
+        this.player.body.setOffset(46, 104);
+
         // Cria as animações dos personagens apenas uma vez
         createCharacterAnimations(this);
 
-        // Define o frame inicial parado
-        this.player.setFrame(0);
-        this.pet.setFrame(0);
+        // Inicia o player parado para frente e o pet na animação idle correta
+        this.player.play('frontIdle');
+        this.pet.play('petIdle');
 
         // Configura os controles a partir do arquivo controls.js
         this.keys = configControls(this);
@@ -151,7 +149,6 @@ class hallCobasi extends Phaser.Scene {
                 this.pertoDoNPC = false;
                 this.letraE.setVisible(false);
                 this.esconderBalao();
-
 
                 // Se saiu da área sem terminar o diálogo, a exclamação volta a aparecer
                 if (!this.dialogoFinalizado) {
@@ -191,7 +188,6 @@ class hallCobasi extends Phaser.Scene {
         // Ativa o collider com hitbox circular
         this.physics.add.collider(this.player, this.hitboxBancadaCircular);
         this.physics.add.collider(this.pet, this.hitboxBancadaCircular);
-
 
         // Hitbox invisível do sofá
         this.htibox.add(this.add.zone(width * 0.14, height * 0.25, 550, 350).setOrigin(0.5));
