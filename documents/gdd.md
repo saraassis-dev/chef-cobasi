@@ -497,7 +497,7 @@ A fachada da loja representa o início da jornada do tutor, marcando a motivaç�
 <p align="center"><strong>Tela Inicial</strong></p>
 
 <p align="center">
-  <img src="documents/other/iniciar_cobasi.jpeg" width="700">
+  <img src="documents/other/telaInicial.jpeg" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -522,13 +522,13 @@ Abaixo estão os registros das implementações realizadas nesta sprint, evidenc
 
 <p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
 <p align="center">
-<img src="documents/other/escolha_personagens.jpeg" width="700">
+<img src="documents/other/selecionePersonagens.jpeg" width="700">
 </p>
 <p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
 <p align="center"><strong>Figura 2: Seleção do Pet</strong></p>
 <p align="center">
-<img src="documents/other/escolha_pet.jpeg" width="700">
+<img src="documents/other/selecionePet.jpeg" width="700">
 </p>
 <p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
@@ -549,11 +549,10 @@ Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o pe
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
-Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde as telas de seleção até a parte interna da loja da Cobasi. Nesse trajeto, criamos um tutorial interativo no Jardim para ensinar a movimentação básica (teclas WASD) e fortalecemos a imersão com uma cutscene de transição e um sistema de diálogo no hall, onde o jogador interage com a atendente pressionando a tecla 'E'. Essa cena funciona como a conexão narrativa direta para a primeira fase principal do game, a cozinha, cujos assets visuais já começaram a ser desenvolvidos.
+Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde uma de tela de tutorial das mecânicas, cena de introdução a narrativa, cena do Hall e interação com a NPC atendente e cena interior da loja.
+Telas entregues:
 
-Lista de adições da terceira Sprint:
-
- align="center"><strong>4.3.1 Tela do Tutorial</strong></p>
+ align="center"><strong>Figura 4: Tela do Tutorial</strong></p>
 
 <p align="center">
   <img src="documents/other/mecanicas.jpeg" width="700">
@@ -561,13 +560,33 @@ Lista de adições da terceira Sprint:
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
+align="center"><strong>Figura 5: Tela da introdução a narrativa</strong></p>
+
+<p align="center">
+  <img src="documents/other/introducao-narrativa.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+align="center"><strong>Figura 5: Tela da introdução a narrativa</strong></p>
+
+<p align="center">
+  <img src="documents/other/hall-cobasi.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+align="center"><strong>Figura 6: Tela da interior da loja Cobasi</strong></p>
+
+<p align="center">
+  <img src="documents/other/interiorLoja.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
 A cena apresenta arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
 
-## 4.3.2 Spritesheets
 
-Os spritesheets já começaram a ser desenvolvidos, incluindo as animações de movimentação nas quatro direções (frente, costas, esquerda e direita). Até o momento, já finalizamos as artes do gato, do cachorro e de dois personagens, como vemos a seguir:
-
-## 4.3.3 
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
