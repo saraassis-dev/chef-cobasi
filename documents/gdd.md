@@ -511,13 +511,13 @@ setDisplaySize, assegurando que a interface seja responsiva e mantenha a integri
 Nesta segunda etapa do projeto, o escopo de desenvolvimento foi focado na criação do fluxo pré-jogo, garantindo a personalização da experiência e a construção da base lógica que antecede a gameplay principal. O objetivo foi concretizar a captação de dados do jogador e estruturar a navegação inicial do sistema.
 
 4.2.1. Descrição concreta do que foi entregue
-Sistema de Seleção (Atendendo ao RF #3): Foram programadas as interfaces e lógicas de seleção de personagem (tutor) e seleção de pet. Desenvolvemos um sistema de validação de input: o jogo exige obrigatoriamente que o usuário digite um nome para o tutor e para o pet, bloqueando o avanço (com mensagens de alerta) caso os campos estejam vazios. Esses dados são armazenados e repassados para as cenas seguintes.
+Arquitetura e Uso de Classes: Estruturámos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
 
-Prototipação da Tela de Instruções (Evolução do RF #2): Inicialmente, criamos uma interface estática dedicada para ensinar os controles básicos (teclas W, A, S, D para movimentação e E para interação). No entanto, percebemos que uma tela de leitura quebrava a imersão do jogador. Com isso, essa cena passou a ser considerada um protótipo, e redirecionamos o esforço técnico para programar a base de movimentação, viabilizando a criação de um tutorial interativo jogável (Jardim) na etapa seguinte.
-
-Transições e Carregamento: Foi implementada uma tela de carregamento com a logomarca do jogo e a lógica de transição fluida entre as cenas utilizando a engine Phaser 3 (this.scene.start).
+Interface e Interatividade (Atendendo ao RF #3 e RNF #4): Para cumprir o RF #3 (seleção inicial de personagens e pets), aprendemos a tornar a interface funcional criando botões interativos. Descobrimos que a captura de texto nativa no canvas é limitada. Portanto, para garantir o cumprimento rigoroso do RNF #4 (obrigatoriedade de definir um nome), aprendemos a integrar o Phaser com a DOM, criando caixas de texto via HTML (this.add.dom()) sobrepostas ao jogo. Isto permitiu capturar o input do teclado e bloquear o avanço caso os campos estivessem vazios.
+Gestão e Transições de Cenas (Atendendo ao RNF #5): Estruturámos o fluxo do jogo utilizando a gestão de cenas nativa do Phaser, garantindo o cumprimento do RNF #5 (transições suaves entre cada cena). Empregámos amplamente os métodos this.scene.start('NomeDaCena') para iniciar novas telas e fazer a passagem dos dados (nomes escolhidos), aliados ao this.scene.stop() para encerrar corretamente a cena anterior, otimizando o processamento do jogo.
 
 4.2.2. Evidências Visuais
+
 Abaixo estão os registros das implementações realizadas nesta sprint, evidenciando a interface funcional, a validação de campos e a aplicação da pixel art dentro da paleta de cores da marca (RNF #1):
 
 <p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
@@ -539,6 +539,7 @@ Abaixo estão os registros das implementações realizadas nesta sprint, evidenc
 <p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
 
 4.2.3. Dificuldades e Soluções
+
 A principal dificuldade enfrentada na Sprint foi o fato de que os membros alocados para realizar o desenvolvimento básico do jogo não possuíam contato prévio com programação ou com a engine utilizada (Phaser 3). O desafio era compreender a lógica de código e a estrutura do jogo a tempo de entregar as funcionalidades da etapa.
 
 Solução: Para superar essa barreira, a equipe adotou uma estratégia de nivelamento de conhecimento. Foram realizados minicursos internos, aliados a um acompanhamento próximo (mentoria) por parte da antiga equipe de desenvolvimento, que já possuía mais familiaridade com o código.
