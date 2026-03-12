@@ -80,13 +80,13 @@ class loja extends Phaser.Scene {
         this.obstaculos = this.physics.add.staticGroup();
 
         // Armário 1 (Esquerda)
-        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.5, 200, 600).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.5, 165, 600).setOrigin(0.5));
 
         // Armário 2 (Meio)
-        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.5, 200, 600).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.5, 165, 600).setOrigin(0.5));
 
         // Armário 3 (Direita)
-        this.obstaculos.add(this.add.zone(width * 0.87, height * 0.5, 200, 600).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.87, height * 0.5, 165, 600).setOrigin(0.5));
 
         //Planta
         this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 100, 150).setOrigin(0.5));
