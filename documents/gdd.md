@@ -522,7 +522,7 @@ Abaixo estão os registros das implementações realizadas nesta sprint, evidenc
 
 <p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
 <p align="center">
-<img src="documents/other/selecionePersonagens.png" width="700">
+<img src="documents/other/selecionePersonagem.png" width="700">
 </p>
 
 <p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
