@@ -569,7 +569,7 @@ Telas entregues:
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura : Tela da introdução a narrativa</strong></p>
+align="center"><strong>Figura 6: Tela da introdução a narrativa</strong></p>
 
 <p align="center">
   <img src="documents/other/introducao-narrativa.png" width="700">
@@ -577,7 +577,7 @@ align="center"><strong>Figura : Tela da introdução a narrativa</strong></p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 6: Tela da introdução a narrativa</strong></p>
+align="center"><strong>Figura 7: Tela da introdução a narrativa</strong></p>
 
 <p align="center">
   <img src="documents/other/hall-cobasi.png" width="700">
@@ -585,7 +585,7 @@ align="center"><strong>Figura 6: Tela da introdução a narrativa</strong></p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 7: Tela da interior da loja Cobasi</strong></p>
+align="center"><strong>Figura 8: Tela da interior da loja Cobasi</strong></p>
 
 <p align="center">
   <img src="documents/other/interiorLoja.jpeg" width="700">
