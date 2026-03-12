@@ -8,7 +8,8 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
+
         this.load.image('MulherPreta', 'assets/Personagens/mulher.preta.png');
         this.load.image('HomemPreto', 'assets/Personagens/homem.preto.png');
         this.load.image('MulherBranca', 'assets/Personagens/mulher.branca.png');
@@ -23,14 +24,15 @@ class selecaoPersonagem extends Phaser.Scene {
         const height = this.scale.height;  // altura do jogo
 
         // Fundo cobrindo toda a tela
-        this.fundo = this.add.image(width / 2, height / 2, 'fundo')
+        this.fundo = this.add.image(0, 0, 'fundo')
             .setDisplaySize(width, height)
-            .setScale(1);
+            .setOrigin(0, 0)
+        // .setScale(1);
 
         // Título da tela de seleção
         this.add.image(width / 2, height * 0.09, 'textoPersonagem')
-        .setOrigin(0.5, 0.5)
-        .setScale(1);
+            .setOrigin(0.5, 0.5)
+            .setScale(1);
 
         const personagens = [
             { id: 'MulherPreta', key: 'MulherPreta' },
@@ -50,7 +52,7 @@ class selecaoPersonagem extends Phaser.Scene {
             class="input-container"
             autocomplete="off"
             >
-        `).setScale(1.5);
+        `).setScale(1);
 
         // Personagem da esquerda (fundo)
         this.spriteEsq = this.physics.add.sprite(width * 0.18, height * 0.44, 'HomemPreto').setScale(0.3).setAlpha(0.4);
@@ -141,7 +143,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha
-        this.botaoNext = this.add.image(width * 0.81, height * 0.745, 'seta', {backgroundColor: '#ffffff'})
+        this.botaoNext = this.add.image(width * 0.81, height * 0.745, 'seta', { backgroundColor: '#ffffff' })
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
 
@@ -224,7 +226,7 @@ class selecaoPet extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
+        // this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
         this.load.image('cachorro', 'assets/Personagens/cachorroFrente.png');
         this.load.image('gato', 'assets/Personagens/gatoFrente.png');
         this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
@@ -239,9 +241,10 @@ class selecaoPet extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.add.image(width / 2, height / 2, 'fundo')
+        this.add.image(0, 0, 'fundo')
             .setDisplaySize(width, height)
-            .setScale(1);
+            .setOrigin(0, 0)
+        // .setScale(1);
 
         // Título
         this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
@@ -264,7 +267,7 @@ class selecaoPet extends Phaser.Scene {
             class="input-container"
             autocomplete="off"
             >
-        `).setScale(1.5);
+        `).setScale(1);
 
         // Cria os sprites dos pets
         dadosPets.forEach((pet, index) => {
@@ -427,7 +430,7 @@ class loading extends Phaser.Scene {
         const { width, height } = this.scale;
 
         // 1. Salvamos a imagem na variável 'fundo'
-        this.add.image(width / 2, height / 2, 'fundo').setDisplaySize(width, height).setScale(1);
+        this.add.image(0, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
 
         const logo = this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
 

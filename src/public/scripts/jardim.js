@@ -7,8 +7,8 @@ class jardim extends Phaser.Scene {
     preload() {
         this.load.image("jardim", "assets/ambient/parados/fundoJardim.png");
         this.load.image("arvore", "assets/ambient/parados/arvore.png");      
+        
         preloadCharacters(this);
-
     }
 
     // Coloca os objetos na tela
@@ -69,12 +69,12 @@ class jardim extends Phaser.Scene {
 
 
         // Cria o Player e o Pet (Ajustei o setScale vazio para 1 por segurança)
-        this.pet = this.physics.add.sprite((this.width / 2) + 100, this.height / 2, 'homemBranco')
-                            .setScale(2)
-                            .setCollideWorldBounds(true); // Impede que o pet saia da tela
-        this.player = this.physics.add.sprite(this.width / 2, this.height / 2, 'homemBranco')
-                            .setScale(3)
-                            .setCollideWorldBounds(true); // Impede que o player saia da tela
+        // this.pet = this.physics.add.sprite((this.width / 2) + 100, this.height / 2, 'homemBranco')
+        //                     .setScale(0.5)
+        //                     .setCollideWorldBounds(true); // Impede que o pet saia da tela
+        // this.player = this.physics.add.sprite(this.width / 2, this.height / 2, 'homemBranco')
+        //                     .setScale(1)
+        //                     .setCollideWorldBounds(true); // Impede que o player saia da tela
         
         // Animações // quando por outra sprite vai mudar os numeros
         this.anims.create({ key: 'andarCima', frames: this.anims.generateFrameNumbers('homemBranco', { start: 0, end: 8 }), frameRate: 10, repeat: -1 });

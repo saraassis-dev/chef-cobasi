@@ -8,14 +8,18 @@ function preloadCharacters(scene) {
     const playerEscolhido = localStorage.getItem('playerEscolhido') || "HomemBranco";
     const petEscolhido = localStorage.getItem('petEscolhido') || "knight_dog";
 
+    console.log(playerEscolhido);
+    console.log(petEscolhido);
+    
+
     // PLAYER - uma única spritesheet dinâmica
-    scene.load.spritesheet('player', `assets/Personagens/${playerEscolhido}.png`, {
+    scene.load.spritesheet('player', `assets/Personagens/${'homemBranco'}.png`, {
         frameWidth: 200,
         frameHeight: 200
     });
 
     // PET - uma única spritesheet dinâmica
-    scene.load.spritesheet('pet', `assets/Personagens/${petEscolhido}.png`, {
+    scene.load.spritesheet('pet', `assets/Personagens/${'dog'}.png`, {
         frameWidth: 200,
         frameHeight: 200,
     });
