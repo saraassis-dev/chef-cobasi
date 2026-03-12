@@ -34,8 +34,16 @@ const loadGame = () => {
                 gravity: { y: 0 }
             }
         },
-        scene: [telaInicial, selecaoPersonagem, selecaoPet, loading, jardim, cutscene, hallCobasi, loja] // define as cenas do jogo
-    };
+        // define as cenas do jogo
+        scene: [telaInicial,
+            selecaoPersonagem,
+            selecaoPet,
+            loading,
+            jardim,
+            cutscene,
+            hallCobasi,
+            loja]
+        };
 
     const game = new Phaser.Game(config);
 
