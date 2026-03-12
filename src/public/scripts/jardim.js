@@ -67,22 +67,12 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.09, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
         this.add.image(this.width * 0.94, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
 
-
-        // Cria o Player e o Pet (Ajustei o setScale vazio para 1 por segurança)
-        // this.pet = this.physics.add.sprite((this.width / 2) + 100, this.height / 2, 'homemBranco')
-        //                     .setScale(0.5)
-        //                     .setCollideWorldBounds(true); // Impede que o pet saia da tela
-        // this.player = this.physics.add.sprite(this.width / 2, this.height / 2, 'homemBranco')
-        //                     .setScale(1)
-        //                     .setCollideWorldBounds(true); // Impede que o player saia da tela
         
         // Animações // quando por outra sprite vai mudar os numeros
         this.anims.create({ key: 'andarCima', frames: this.anims.generateFrameNumbers('homemBranco', { start: 0, end: 8 }), frameRate: 10, repeat: -1 });
         this.anims.create({ key: 'andarDireita', frames: this.anims.generateFrameNumbers('homemBranco', { start: 27, end: 33 }), frameRate: 10, repeat: -1 });
         this.anims.create({ key: 'andarBaixo', frames: this.anims.generateFrameNumbers('homemBranco', { start: 18, end: 26 }), frameRate: 10, repeat: -1 });
         this.anims.create({ key: 'andarEsquerda', frames: this.anims.generateFrameNumbers('homemBranco', { start: 9, end: 17 }), frameRate: 10, repeat: -1 });
-
-
 
         // Configuração do Tutorial
         this.passoTutorial = -1; 
