@@ -522,21 +522,30 @@ Abaixo estão os registros das implementações realizadas nesta sprint, evidenc
 
 <p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
 <p align="center">
-<img src="documents/other/selecionePersonagens.jpeg" width="700">
+<img src="documents/other/selecionePersonagens.png" width="700">
 </p>
+
 <p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
 <p align="center"><strong>Figura 2: Seleção do Pet</strong></p>
 <p align="center">
-<img src="documents/other/selecionePet.jpeg" width="700">
+<img src="documents/other/selecionePet.png" width="700">
 </p>
 <p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
 <p align="center"><strong>Figura 3: Protótipo da Tela de Mecânicas</strong></p>
 <p align="center">
-<img src="documents/other/mecanicas.jpeg" width="700">
+<img src="documents/other/mecanicas.png" width="700">
 </p>
 <p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
+
+
+<p align="center"><strong>Figura 4: Tela de Carregamento</strong></p>
+<p align="center">
+<img src="documents/other/loading.png" width="700">
+</p> 
+<p align="center"><em>Descrição: Tela de Carregamento para o jogo renderizar</em></p>
+
 
 4.2.3. Dificuldades e Soluções
 
@@ -552,7 +561,7 @@ Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o pe
 Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde uma de tela de tutorial das mecânicas, cena de introdução a narrativa, cena do Hall e interação com a NPC atendente e cena interior da loja.
 Telas entregues:
 
- align="center"><strong>Figura 4: Tela do Tutorial</strong></p>
+ align="center"><strong>Figura 5: Tela do Tutorial</strong></p>
 
 <p align="center">
   <img src="documents/other/mecanicas.jpeg" width="700">
@@ -560,23 +569,23 @@ Telas entregues:
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 5: Tela da introdução a narrativa</strong></p>
+align="center"><strong>Figura : Tela da introdução a narrativa</strong></p>
 
 <p align="center">
-  <img src="documents/other/introducao-narrativa.jpeg" width="700">
+  <img src="documents/other/introducao-narrativa.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 5: Tela da introdução a narrativa</strong></p>
+align="center"><strong>Figura 6: Tela da introdução a narrativa</strong></p>
 
 <p align="center">
-  <img src="documents/other/hall-cobasi.jpeg" width="700">
+  <img src="documents/other/hall-cobasi.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 6: Tela da interior da loja Cobasi</strong></p>
+align="center"><strong>Figura 7: Tela da interior da loja Cobasi</strong></p>
 
 <p align="center">
   <img src="documents/other/interiorLoja.jpeg" width="700">
