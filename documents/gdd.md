@@ -497,7 +497,7 @@ A fachada da loja representa o início da jornada do tutor, marcando a motivaç�
 <p align="center"><strong>Tela Inicial</strong></p>
 
 <p align="center">
-  <img src="documents/other/telaInicial.jpeg" width="700">
+  <img src="documents/other/telaInicial.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
