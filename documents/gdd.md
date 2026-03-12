@@ -508,36 +508,43 @@ setDisplaySize, assegurando que a interface seja responsiva e mantenha a integri
 
 ## 4.2. Desenvolvimento básico do jogo 
 
-Nesta segunda etapa, o desenvolvimento focou na expansão da interatividade e na personalização da experiência do usuário no fluxo pré-jogo. A equipe integrou as cenas de seleção de personagens (tutores) e seleção de pets, cumprindo diretamente o Requisitos Funcional 3. Assim, permitindo que o jogador estabeleça o vínculo afetivo pretendido pela marca antes do início da jornada principal. Do ponto de vista técnico, foi desenvolvida a lógica de transição entre cenas via this.scene.start, além de uma tela de carregamento personalizada com a logomarca do jogo, que serve como transição suave e profissional para o ambiente de jogo.
+Nesta segunda etapa do projeto, o escopo de desenvolvimento foi focado na criação do fluxo pré-jogo, garantindo a personalização da experiência e a construção da base lógica que antecede a gameplay principal. O objetivo foi concretizar a captação de dados do jogador e estruturar a navegação inicial do sistema.
 
-<p align="center"><strong>Seleção de Personagem</strong></p>
+4.2.1. Descrição concreta do que foi entregue
+Sistema de Seleção (Atendendo ao RF #3): Foram programadas as interfaces e lógicas de seleção de personagem (tutor) e seleção de pet. Desenvolvemos um sistema de validação de input: o jogo exige obrigatoriamente que o usuário digite um nome para o tutor e para o pet, bloqueando o avanço (com mensagens de alerta) caso os campos estejam vazios. Esses dados são armazenados e repassados para as cenas seguintes.
 
+Prototipação da Tela de Instruções (Evolução do RF #2): Inicialmente, criamos uma interface estática dedicada para ensinar os controles básicos (teclas W, A, S, D para movimentação e E para interação). No entanto, percebemos que uma tela de leitura quebrava a imersão do jogador. Com isso, essa cena passou a ser considerada um protótipo, e redirecionamos o esforço técnico para programar a base de movimentação, viabilizando a criação de um tutorial interativo jogável (Jardim) na etapa seguinte.
+
+Transições e Carregamento: Foi implementada uma tela de carregamento com a logomarca do jogo e a lógica de transição fluida entre as cenas utilizando a engine Phaser 3 (this.scene.start).
+
+4.2.2. Evidências Visuais
+Abaixo estão os registros das implementações realizadas nesta sprint, evidenciando a interface funcional, a validação de campos e a aplicação da pixel art dentro da paleta de cores da marca (RNF #1):
+
+<p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
 <p align="center">
-  <img src="documents/other/escolha_personagens.jpeg" width="700">
+<img src="documents/other/escolha_personagens.jpeg" width="700">
 </p>
+<p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-
-<p align="center"><strong>Seleção do Pet</strong></p>
-
+<p align="center"><strong>Figura 2: Seleção do Pet</strong></p>
 <p align="center">
-  <img src="documents/other/escolha_pet.jpeg" width="700">
+<img src="documents/other/escolha_pet.jpeg" width="700">
 </p>
+<p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-A cena de instruções das mecânicas foi estruturada para atender ao Requisito Funcional 2, garantindo que o jogador receba as orientações necessárias sobre os controles e mecânicas como uso de WASD e tecla E para interação. Para reforçar a identidade visual (RNF 1), os menus de seleção utilizam botões interativos, mantendo a harmonia estética da fachada apresentada na sprint anterior. Além disso, foi criado um "pré-código" e sprites dos pets como adiantamento dos próximos passos, que será o desenvolvimento das cenas de cutscene inicial, HALL de entrada da Cobasi e interação com a atendente onde o jogador irá receber as instruções do início da narrativa.
-
-<p align="center"><strong>Instruções de mecânica</strong></p>
-
+<p align="center"><strong>Figura 3: Protótipo da Tela de Mecânicas</strong></p>
 <p align="center">
-  <img src="documents/other/mecanicas.jpeg" width="700">
+<img src="documents/other/mecanicas.jpeg" width="700">
 </p>
+<p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
 
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+4.2.3. Dificuldades e Soluções
+A principal dificuldade enfrentada na Sprint foi o fato de que os membros alocados para realizar o desenvolvimento básico do jogo não possuíam contato prévio com programação ou com a engine utilizada (Phaser 3). O desafio era compreender a lógica de código e a estrutura do jogo a tempo de entregar as funcionalidades da etapa.
 
-A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o tempo de produção do design gráfico com a implementação do código de animação. Para os próximos passos, o desenvolvimento focará na construção dos cenários internos e nas mecânicas de "Cutscene" e "Hall" "interação com atendente", conforme os Requisitos Funcionais 5 e 6, consolidando a narrativa e dando avanços nos próximos cenários.
+Solução: Para superar essa barreira, a equipe adotou uma estratégia de nivelamento de conhecimento. Foram realizados minicursos internos, aliados a um acompanhamento próximo (mentoria) por parte da antiga equipe de desenvolvimento, que já possuía mais familiaridade com o código.
+
+Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o período inicial de estudos e quebra da barreira do primeiro contato, a curva de aprendizado acelerou e o desenvolvimento fluiu de maneira constante, permitindo que a equipe entregasse todas as interfaces e lógicas propostas para a etapa.
+
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
