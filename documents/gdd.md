@@ -326,19 +326,15 @@ Onde o tutor (personagem principal) e seu pet serão recepcionados pelo antenden
 Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingrediente na Caldeira, produzindo e fornecendo ao pet para a ingestão da ração produzida.
 | Item | Ilustração |
 |----------|----------|
-| Caldeira | (imagem) |
-| Pote de ração | (imagem) |
-| Armários | (imagem) |
-| Farelos | (imagem) |
-| Gordura | (imagem) |
-| Corantes | (imagem) |
-| Carboidratos | (imagem) |
-| Proteínas de alto valor biológico | (imagem) |
-| Gorduras | (imagem) |
-| Vitaminas | (imagem) |
-| Carne fresca | (imagem) |
-| Frutas | (imagem) |
-| Ômega 3 | (imagem) |
+| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="200"> |
+| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="200"> |
+| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="200"> |
+| Farinha |   <img src="documents/other/farinhaCobasi.png" width="200"> |
+| Frutas |   <img src="documents/other/frutasCobasi.png" width="200"> |
+| Glúten  |   <img src="documents/other/glutenMilho.png" width="200"> |
+| Osso |   <img src="documents/other/osso.png" width="200"> |
+| Salmão |   <img src="documents/other/salmaoCobasi.png" width="200"> |
+| Carne fresca |   <img src="documents/other/carneCobasi.png" width="200"> |
 
 #### 4. Mini-games (ainda não desenvolvido)
 | Item | Ilustração |
