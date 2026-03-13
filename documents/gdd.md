@@ -254,9 +254,11 @@ Há quatro personagens que representam o usuário/tutor e dois que representam o
 
 
 ### 3.2.2. Non-Playable Characters (NPC)
-O jogo contém um NPC que é importante para o desdobrar da história, sendo ele o atendente, que guiará o personagem principal por todo o processo de visitação dos processos produtivos das rações, de forma a conduzir o jogador a uma linha de raciocínio e melhor compreender os processos apresentados. Ademais, a figura do atendente visa mostrar a capacitação técnica, receptibilidade e disponibilidade dos profissionais da Cobasi a realizar um atendimento eficaz e efetivo.
+O jogo contém um NPC que é importante para o desdobrar da história, sendo a atendente, que convida o tutor a viver a experiência de conhecer o processo por trás das rações.
 
-
+<p align="center">
+  <img src="documents/other/npc.png" width="700">
+</p>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 A criação dos personagens em Cobasi Chef: a cozinha do afeto, refletem o cenário nacional da diversidade física e étnica da população brasileira. Por meio da abertura a seleção de avatares com diferentes tons de pele e traços físicos, cria-se a ampliação da identificação dos jogadores com o próprio personagem escolhido.
