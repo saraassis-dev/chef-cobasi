@@ -407,7 +407,7 @@ class loading extends Phaser.Scene {
         // Depois de 2 segundo a cena para e troca para proxima
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
-            this.scene.start('loja');
+            this.scene.start('hallCobasi');
         });
     }
 }
