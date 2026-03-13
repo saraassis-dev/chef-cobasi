@@ -8,13 +8,13 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('fundo', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
         this.load.image('MulherPreta', 'assets/Personagens/mulher.preta.png');
         this.load.image('HomemPreto', 'assets/Personagens/homem.preto.png');
         this.load.image('MulherBranca', 'assets/Personagens/mulher.branca.png');
         this.load.image('HomemBranco', 'assets/Personagens/homem.branco.png');
-        this.load.image('textoPersonagem', 'assets/ambient/parados/selecione_personagem.png');
+        this.load.image('textoPersonagem', 'assets/ambient/parados/selecao/selecionePersonagem.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
 
@@ -230,10 +230,10 @@ class selecaoPet extends Phaser.Scene {
         // this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
         this.load.image('cachorro', 'assets/Personagens/cachorroFrente.png');
         this.load.image('gato', 'assets/Personagens/gatoFrente.png');
-        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('fundo', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
         this.load.image('dog', 'assets/Personagens/cachorroFrente.png');
         this.load.image('cat', 'assets/Personagens/gatoFrente.png');
-        this.load.image('textoPet', 'assets/ambient/parados/selecionepet.png');
+        this.load.image('textoPet', 'assets/ambient/parados/selecao/selecionePet.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
 
@@ -422,25 +422,27 @@ class loading extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
+        this.load.image('fundo', 'assets/ambient/parados/selecao/cobasiSelecao.png');
         this.load.image('logo', 'assets/icons/logoCobasi.png');
     }
 
     create() {
-
+        // Padrao do tamanho da tela 1920x1080
         const { width, height } = this.scale;
 
         // 1. Salvamos a imagem na variável 'fundo'
         this.add.image(0, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
+        // Carrega a logo do grupo
+        this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
 
-        const logo = this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
-
+        // Coloca texto escrito carregando...
         this.add.text(width / 2, height * 0.9, 'Carregando...', {
             fontSize: '50px',
             fill: '#ffffff',
             fontFamily: 'pixel-font'
         }).setOrigin(0.5);
 
+        // Depois de 2 segundo a cena para e troca para proxima
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
             this.scene.start('jardim');

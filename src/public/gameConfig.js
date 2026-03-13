@@ -1,3 +1,4 @@
+// Tamanho da tela de jogo
 const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
@@ -40,7 +41,7 @@ const loadGame = () => {
             selecaoPet,
             loading,
             jardim,
-            cutscene,
+            introducaoNarrativa,
             hallCobasi,
             loja]
         };

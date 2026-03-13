@@ -1,33 +1,18 @@
-class cutscene extends Phaser.Scene {
+class introducaoNarrativa extends Phaser.Scene {
     constructor() {
-        super({ key: 'cutscene' });
+        super({ key: 'introducaoNarrativa' });
     }
 
     preload() {
 
         // Fundo
-        this.load.image('fundoCobasiExpandida', 'assets/ambient/parados/telaCutscene.png');
+        this.load.image('fundoCobasiExpandida', 'assets/ambient/parados/introducao/telaIntroducaoNarrativa.png');
 
         // Nuvens
         this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
         this.load.image("nuvem2", "assets/ambient/moveis/nuvem2.png");
         this.load.image("nuvem3", "assets/ambient/moveis/nuvem3.png");
 
-
-        // GameState para "lembrar" o pet e player que o usuário escolheu
-        const petEscolhido = gameState.pet;       // ex: 'dog' ou 'cat'
-        const playerEscolhido = gameState.player; // ex: 'HomemPreto', 'MulherBranca', etc.
-
-        // Condicionais para carregar a spritesheet correta do pet escolhido
-        let petSpritePath;
-        if (petEscolhido === 'dog') {
-            petSpritePath = 'assets/Personagens/cachorroAndandoLado.png';
-        } else if (petEscolhido === 'cat') {
-            petSpritePath = 'assets/Personagens/gatoAndandoLado.png'; 
-        } else {
-            petSpritePath = `assets/Personagens/${petEscolhido}AndandoLado.png`;
-        }
-        
         //Carrega as spritesheets de animação
         // Carrega player e pet usando o mesmo sistema do resto do jogo
         preloadCharacters(this);
@@ -115,8 +100,9 @@ class cutscene extends Phaser.Scene {
                 this.tutor.anims.stop();
                 this.tutor.setFrame(0);
 
+                // Depois de 1 segundo a cena para e troca para o proximo
                 this.time.delayedCall(1000, () => {
-                    this.scene.stop('cutscene');
+                    this.scene.stop('introducaoNarrativa');
                     this.scene.start('hallCobasi');
                 });
             }

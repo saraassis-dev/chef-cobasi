@@ -6,12 +6,12 @@ class loja extends Phaser.Scene {
 
         preload() {
         // Assets carregados 
-        this.load.image('interiorLoja', 'assets/ambient/parados/interiorLoja.png');
-        this.load.image('armarioDeEntrada', 'assets/ambient/parados/armarioEntrada.png');
-        this.load.image('armarioPremium', 'assets/ambient/parados/armarioPremium.png');
-        this.load.image('armarioSuperPremium', 'assets/ambient/parados/armarioSuperPremium.png');
+        this.load.image('interiorLoja', 'assets/ambient/parados/loja/interiorLoja.png');
+        this.load.image('armarioDeEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
+        this.load.image('armarioPremium', 'assets/ambient/parados/loja/armarioPremium.png');
+        this.load.image('armarioSuperPremium', 'assets/ambient/parados/loja/armarioSuperPremium.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
-        this.load.image('carrinho', 'assets/ambient/parados/carrinho.png');
+        this.load.image('carrinho', 'assets/ambient/parados/loja/carrinho.png');
         this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
         preloadCharacters(this); 
@@ -118,15 +118,15 @@ class loja extends Phaser.Scene {
     }
 
     update() {
-        // Verifica se o player e os controles existem antes de chamar o update
-        
+        // Puxa o codigo do controls        
         listeningControls(this.player, this.pet, this.keys);
 
-            
-            /*
-            this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+        // Para quando tiver novas cenas
+        /*
+        this.physics.add.overlap(this.player, this.hitboxPorta, () => {
             this.scene.stop('loja');
             this.scene.start('cozinha');
-         }, null, this); */
+         }, null, this); 
+        */
         
     } } 

@@ -7,10 +7,10 @@ class hallCobasi extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('fundoHall', 'assets/ambient/parados/hallCobasi.png');
+        this.load.image('fundoHall', 'assets/ambient/parados/hall/hallCobasi.png');
         this.load.image('npcAtendente', 'assets/Personagens/atendente.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png');
-        this.load.image('camaCao', 'assets/ambient/parados/camaCao.png');
+        this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
 

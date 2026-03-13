@@ -5,7 +5,7 @@ class jardim extends Phaser.Scene {
 
     // Carrega as imagens e sprites 
     preload() {
-        this.load.image("jardim", "assets/ambient/parados/fundoJardim.png");
+        this.load.image("jardim", "assets/ambient/parados/jardim/fundoJardim.png");
         this.load.image("arvore", "assets/ambient/parados/arvore.png");
 
         // Carrega player e pet dinamicamente com base no que foi escolhido
@@ -175,7 +175,7 @@ class jardim extends Phaser.Scene {
             // TRANSIÇÃO DE CENA (Quando encostar na borda direita)
             if(this.player.x >= this.width - 100){ 
                 this.scene.stop('jardim');
-                this.scene.start('cutscene');
+                this.scene.start('introducaoNarrativa');
             }
         }
 
