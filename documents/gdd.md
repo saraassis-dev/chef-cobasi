@@ -270,6 +270,9 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 
 
 ## 3.3. Mundo do jogo 
+
+<img src="documents/other/telaInicialCobasi.png" width="700">
+
 O mundo do jogo é ambientado principalmente no universo de uma loja da rede Cobasi, revelando um espaço lúdico e focado nos bastidores da alimentação pet. A progressão espacial guia o jogador desde um ambiente externo e familiar até o coração da produção artesanal das rações.
 
 Com isso, o mundo do jogo consiste em uma progressão de cinco macroambientes interligados, cada um com um propósito específico de gameplay e narrativa:
