@@ -20,7 +20,7 @@ class telaInicial extends Phaser.Scene {
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
-        this.fundoImage = this.add.image(0, 0, 'telaInicio')
+        this.fundo = this.add.image(0, 0, 'telaInicio')
             .setDisplaySize(width, height)
             .setOrigin(0, 0);
 
@@ -76,13 +76,13 @@ class telaInicial extends Phaser.Scene {
 
         // Cria cada nuvem e anima ela de uma ponta à outra da tela
         configsNuvens.forEach(config => {
-            const nuvemSprite = this.add.sprite(config.x, config.y, config.nuvemName)
+            const nuvem = this.add.sprite(config.x, config.y, config.nuvemName)
                 .setOrigin(0, 0)
                 .setScale(config.scale)
                 .setFlip(config.flipX, false);
 
             this.tweens.add({
-                targets: nuvemSprite,
+                targets: nuvem,
                 x: config.destinoX,
                 duration: config.duration,
                 delay: config.delay,

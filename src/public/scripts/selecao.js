@@ -183,17 +183,17 @@ class selecaoPersonagem extends Phaser.Scene {
         }
 
         const ativarBotaoProximo = () => {
-            this.botaoProximoImage.setInteractive();
-            this.botaoProximoImage.clearTint();
+            this.botaoProximo.setInteractive();
+            this.botaoProximo.clearTint();
         }
 
         const desativarBotaoProximo = () => {
-            this.botaoProximoImage.setTint(0xff0000);
-            this.botaoProximoImage.disableInteractive();
+            this.botaoProximo.setTint(0xff0000);
+            this.botaoProximo.disableInteractive();
         }
 
         if (isInputValido()) {
-            if (this.botaoProximoImage.isTinted === true)
+            if (this.botaoProximo.isTinted === true)
                 ativarBotaoProximo();
         } else {
             desativarBotaoProximo();
@@ -298,12 +298,12 @@ class selecaoPet extends Phaser.Scene {
         });
 
         // Botão para avançar para a próxima cena
-        this.botaoProximoImage = this.add.image(width * 0.81, height * 0.74, 'seta')
+        this.botaoProximo = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
 
-        this.botaoProximoImage.on('pointerover', () => {
-            this.botaoProximoImage.setScale(0.85);
+        this.botaoProximo.on('pointerover', () => {
+            this.botaoProximo.setScale(0.85);
         });
 
         this.botaoProximo.on('pointerout', () => {
@@ -339,17 +339,17 @@ class selecaoPet extends Phaser.Scene {
         }
 
         const ativarBotaoProximo = () => {
-            this.botaoProximoImage.setInteractive();
-            this.botaoProximoImage.clearTint();
+            this.botaoProximo.setInteractive();
+            this.botaoProximo.clearTint();
         }
 
         const desativarBotaoProximo = () => {
-            this.botaoProximoImage.setTint(0xff0000);
-            this.botaoProximoImage.disableInteractive();
+            this.botaoProximo.setTint(0xff0000);
+            this.botaoProximo.disableInteractive();
         }
 
         if (isInputValido()) {
-            if (this.botaoProximoImage.isTinted === true)
+            if (this.botaoProximo.isTinted === true)
                 ativarBotaoProximo();
         } else {
             desativarBotaoProximo();

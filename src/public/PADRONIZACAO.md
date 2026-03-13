@@ -71,7 +71,8 @@ Para manter o código limpo e legível, seguimos estas convenções:
 *   **Chaves de Assets:** Curto e descritivo (ex: `'nuvem1'`, `'fundoHall'`).
 *   **Variáveis globais/importantes:** Nomes completos e significativos. Ex: `velocidadePlayer`, `hitboxPorta`. **Nunca use nomes ambíguos.**
 *   **Variáveis locais e de curto uso:** Podem ter nomes curtos. Ex: `i`, `x`, `dx`, `vy`.
-*   **Objetos visuais e componentes:** Preferencialmente incluir o tipo no nome. Ex: `botaoInicioSprite`, `textoReformaText`.
+*   **Variáveis ligadas a componentes visuais:** quando uma variável controla uma propriedade específica de um componente, inclua o componente no nome. Ex: `velocidadeButton` (velocidade do botão), `corTexto` (cor do texto). Não adicione sufixos de tipo desnecessários (`botaoInicioSprite` ❌ → `botaoInicio` ✅).
+
 *   **Evitar palavras em inglês** que conflitem com palavras reservadas do JavaScript. Ex: usar `impressaoNome` em vez de `var printName`.
 *   **Não abreviar nomes de variáveis** globais ou de uso amplo no código.
 
