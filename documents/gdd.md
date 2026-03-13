@@ -136,10 +136,10 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 ---|---
 1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas WASD para deslocamento
 2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais
-3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal
+3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal, com espaço para nomes
 4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão
-5 | O jogo deverá ter uma cutscene inicial que introduzirá os personagens no hall da Cobasi
-6 | O jogo deverá ter uma atendente (NPC) que introduzirá a narrativa do jogo
+5 | O jogo deverá ter uma cena de introdução a narrativa que introduzirá os personagens no hall da Cobasi
+6 | O jogo deverá ter uma atendente (NPC) que vai convidar o tutor a descobrir o processo de rações
 7 | O jogo deverá informar e conscientizar o tutor sobre os tipos de rações: de entrada, premium e super premium
 8 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
 9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes)
@@ -257,7 +257,7 @@ Há quatro personagens que representam o usuário/tutor e dois que representam o
 O jogo contém um NPC que é importante para o desdobrar da história, sendo a atendente, que convida o tutor a viver a experiência de conhecer o processo por trás das rações.
 
 <p align="center">
-  <img src="documents/other/npc.png" width="500">
+  <img src="documents/other/npc.png" width="350">
 </p>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
@@ -276,7 +276,9 @@ Com isso, o mundo do jogo consiste em uma progressão de cinco macroambientes in
 
 O Jardim (Área de Tutorial): Uma área externa, vibrante e segura. Funciona como um espaço de calibração e teste, onde o jogador aprende os controles e as mecânicas básicas de movimentação antes do início oficial da narrativa.
 
-O Hall da Cobasi (Introdução Narrativa): Acessado após a cutscene de entrada. É um ambiente receptivo, espelhando a fachada e o caixa de uma loja real. É aqui que o jogador interage com a atendente, que atua como guia, dando o pontapé inicial na história do jogo.
+A Introdução a Narrativa: Cena em que o jogador não controla, o jogo apenas transita para o hall da Cobasi.
+
+O Hall da Cobasi : É um ambiente receptivo, espelhando a fachada e o caixa de uma loja real. É aqui que o jogador interage com a atendente, que atua como guia, dando o pontapé inicial na história do jogo.
 
 Os Corredores da Loja (Transição e Aprendizado): O interior comercial da loja. O jogador navega pelas prateleiras e produtos familiares em busca da misteriosa porta dos fundos. Este cenário serve para entregar os primeiros ensinamentos e ambientar o player na temática pet.
 
@@ -303,10 +305,10 @@ A Casa do Tutor (Desfecho e Reflexão): O ambiente final do jogo. Um cenário in
 O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
 
 #### 1. Entrada da cobasi:
-Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
+Onde é realizado a introdução da narrativa do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
 | Item | Ilustração | Cena |
 |----------|----------|----------|
-| Loja Cobasi    | (imagem)     | Entrada Cobasi     |
+| Loja Cobasi    |  <img src="documents/other/introducao-narrativa.png" width="200">  | Entrada Cobasi     |
 
 
 #### 2. Hall Cobasi 
@@ -353,7 +355,7 @@ Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingredie
 
 ### 3.3.2. Navegação pelo mundo 
 A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
-A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante as cutscenes e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
+A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante a introdução a narrativa e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
 
 O jogador se movimenta por meio dos controles:
 - ↑ Cima
