@@ -6,12 +6,12 @@ class loja extends Phaser.Scene {
 
         preload() {
         // Assets carregados 
-        this.load.image('interiorLoja', 'assets/ambient/parados/interiorLoja.png');
-        this.load.image('armarioDeEntrada', 'assets/ambient/parados/armarioEntrada.png');
-        this.load.image('armarioPremium', 'assets/ambient/parados/armarioPremium.png');
-        this.load.image('armarioSuperPremium', 'assets/ambient/parados/armarioSuperPremium.png');
+        this.load.image('interiorLoja', 'assets/ambient/parados/loja/interiorLoja.png');
+        this.load.image('armarioDeEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
+        this.load.image('armarioPremium', 'assets/ambient/parados/loja/armarioPremium.png');
+        this.load.image('armarioSuperPremium', 'assets/ambient/parados/loja/armarioSuperPremium.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
-        this.load.image('carrinho', 'assets/ambient/parados/carrinho.png');
+        this.load.image('carrinho', 'assets/ambient/parados/loja/carrinho.png');
         this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
         preloadCharacters(this); 
@@ -25,7 +25,6 @@ class loja extends Phaser.Scene {
         this.add.image(width / 2, height / 2, 'interiorLoja').setDisplaySize(width, height);
 
         // Adiciona itens à loja
-        console.log(width);
         this.add.image(width * 0.47, height * 0.5, 'armarioDeEntrada').setDisplaySize(500, 800);
         this.add.image(width * 0.66, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
         this.add.image(width * 0.87, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
@@ -49,7 +48,7 @@ class loja extends Phaser.Scene {
         });
 
         //Física do pet usando a key nova carregada no controls.js
-        this.pet = this.physics.add.sprite(width * 0.299, height * 0.8, 'pet').setScale(0.6); 
+        this.pet = this.physics.add.sprite(width * 0.87, height * 0.9, 'pet').setScale(0.6); 
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
 
@@ -58,7 +57,7 @@ class loja extends Phaser.Scene {
         this.pet.body.setOffset(48, 145);
 
         //Física do player usando a key nova carregada no controls.js
-        this.player = this.physics.add.sprite(width * 0.312, height * 0.9, 'player').setScale(1); 
+        this.player = this.physics.add.sprite(width * 0.89, height * 0.9, 'player').setScale(1); 
         this.player.body.setAllowGravity(false);
         this.player.setCollideWorldBounds(true);
 
@@ -90,7 +89,7 @@ class loja extends Phaser.Scene {
 
         //Planta
         this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 100, 150).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.15, height * 0.85, 100, 150).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.2, height * 0.16, 100, 150).setOrigin(0.5));
 
         //Carrinho
         this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100).setOrigin(0.5));
@@ -119,15 +118,15 @@ class loja extends Phaser.Scene {
     }
 
     update() {
-        // Verifica se o player e os controles existem antes de chamar o update
-        
+        // Puxa o codigo do controls        
         listeningControls(this.player, this.pet, this.keys);
 
-            
-            /*
-            this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+        // Para quando tiver novas cenas
+        /*
+        this.physics.add.overlap(this.player, this.hitboxPorta, () => {
             this.scene.stop('loja');
             this.scene.start('cozinha');
-         }, null, this); */
+         }, null, this); 
+        */
         
     } } 

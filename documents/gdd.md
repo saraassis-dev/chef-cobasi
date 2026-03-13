@@ -497,7 +497,7 @@ A fachada da loja representa o início da jornada do tutor, marcando a motivaç�
 <p align="center"><strong>Tela Inicial</strong></p>
 
 <p align="center">
-  <img src="documents/other/iniciar_cobasi.jpeg" width="700">
+  <img src="documents/other/telaInicial.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -508,58 +508,94 @@ setDisplaySize, assegurando que a interface seja responsiva e mantenha a integri
 
 ## 4.2. Desenvolvimento básico do jogo 
 
-Nesta segunda etapa, o desenvolvimento focou na expansão da interatividade e na personalização da experiência do usuário no fluxo pré-jogo. A equipe integrou as cenas de seleção de personagens (tutores) e seleção de pets, cumprindo diretamente o Requisitos Funcional 3. Assim, permitindo que o jogador estabeleça o vínculo afetivo pretendido pela marca antes do início da jornada principal. Do ponto de vista técnico, foi desenvolvida a lógica de transição entre cenas via this.scene.start, além de uma tela de carregamento personalizada com a logomarca do jogo, que serve como transição suave e profissional para o ambiente de jogo.
+Nesta segunda etapa do projeto, o escopo de desenvolvimento foi focado na criação do fluxo pré-jogo, garantindo a personalização da experiência e a construção da base lógica que antecede a gameplay principal. O objetivo foi concretizar a captação de dados do jogador e estruturar a navegação inicial do sistema.
 
-<p align="center"><strong>Seleção de Personagem</strong></p>
+4.2.1. Descrição concreta do que foi entregue
+Arquitetura e Uso de Classes: Estruturámos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
 
+Interface e Interatividade (Atendendo ao RF #3 e RNF #4): Para cumprir o RF #3 (seleção inicial de personagens e pets), aprendemos a tornar a interface funcional criando botões interativos. Descobrimos que a captura de texto nativa no canvas é limitada. Portanto, para garantir o cumprimento rigoroso do RNF #4 (obrigatoriedade de definir um nome), aprendemos a integrar o Phaser com a DOM, criando caixas de texto via HTML (this.add.dom()) sobrepostas ao jogo. Isto permitiu capturar o input do teclado e bloquear o avanço caso os campos estivessem vazios.
+Gestão e Transições de Cenas (Atendendo ao RNF #5): Estruturámos o fluxo do jogo utilizando a gestão de cenas nativa do Phaser, garantindo o cumprimento do RNF #5 (transições suaves entre cada cena). Empregámos amplamente os métodos this.scene.start('NomeDaCena') para iniciar novas telas e fazer a passagem dos dados (nomes escolhidos), aliados ao this.scene.stop() para encerrar corretamente a cena anterior, otimizando o processamento do jogo.
+
+4.2.2. Evidências Visuais
+
+Abaixo estão os registros das implementações realizadas nesta sprint, evidenciando a interface funcional, a validação de campos e a aplicação da pixel art dentro da paleta de cores da marca (RNF #1):
+
+<p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
 <p align="center">
-  <img src="documents/other/escolha_personagens.jpeg" width="700">
+<img src="documents/other/selecionePersonagem.png" width="700">
 </p>
 
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+<p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
-
-<p align="center"><strong>Seleção do Pet</strong></p>
-
+<p align="center"><strong>Figura 2: Seleção do Pet</strong></p>
 <p align="center">
-  <img src="documents/other/escolha_pet.jpeg" width="700">
+<img src="documents/other/selecionePet.png" width="700">
 </p>
+<p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-A cena de instruções das mecânicas foi estruturada para atender ao Requisito Funcional 2, garantindo que o jogador receba as orientações necessárias sobre os controles e mecânicas como uso de WASD e tecla E para interação. Para reforçar a identidade visual (RNF 1), os menus de seleção utilizam botões interativos, mantendo a harmonia estética da fachada apresentada na sprint anterior. Além disso, foi criado um "pré-código" e sprites dos pets como adiantamento dos próximos passos, que será o desenvolvimento das cenas de cutscene inicial, HALL de entrada da Cobasi e interação com a atendente onde o jogador irá receber as instruções do início da narrativa.
-
-<p align="center"><strong>Instruções de mecânica</strong></p>
-
+<p align="center"><strong>Figura 3: Protótipo da Tela de Mecânicas</strong></p>
 <p align="center">
-  <img src="documents/other/mecanicas.jpeg" width="700">
+<img src="documents/other/mecanicas.png" width="700">
 </p>
+<p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
 
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-A maior dificuldade enfrentada nesta fase envolveram o desafio de alinhar o tempo de produção do design gráfico com a implementação do código de animação. Para os próximos passos, o desenvolvimento focará na construção dos cenários internos e nas mecânicas de "Cutscene" e "Hall" "interação com atendente", conforme os Requisitos Funcionais 5 e 6, consolidando a narrativa e dando avanços nos próximos cenários.
+<p align="center"><strong>Figura 4: Tela de Carregamento</strong></p>
+<p align="center">
+<img src="documents/other/loading.png" width="700">
+</p> 
+<p align="center"><em>Descrição: Tela de Carregamento para o jogo renderizar</em></p>
+
+
+4.2.3. Dificuldades e Soluções
+
+A principal dificuldade enfrentada na Sprint foi o fato de que os membros alocados para realizar o desenvolvimento básico do jogo não possuíam contato prévio com programação ou com a engine utilizada (Phaser 3). O desafio era compreender a lógica de código e a estrutura do jogo a tempo de entregar as funcionalidades da etapa.
+
+Solução: Para superar essa barreira, a equipe adotou uma estratégia de nivelamento de conhecimento. Foram realizados minicursos internos, aliados a um acompanhamento próximo (mentoria) por parte da antiga equipe de desenvolvimento, que já possuía mais familiaridade com o código.
+
+Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o período inicial de estudos e quebra da barreira do primeiro contato, a curva de aprendizado acelerou e o desenvolvimento fluiu de maneira constante, permitindo que a equipe entregasse todas as interfaces e lógicas propostas para a etapa.
+
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
-Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde as telas de seleção até a parte interna da loja da Cobasi. Nesse trajeto, criamos um tutorial interativo no Jardim para ensinar a movimentação básica (teclas WASD) e fortalecemos a imersão com uma cutscene de transição e um sistema de diálogo no hall, onde o jogador interage com a atendente pressionando a tecla 'E'. Essa cena funciona como a conexão narrativa direta para a primeira fase principal do game, a cozinha, cujos assets visuais já começaram a ser desenvolvidos.
+Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde uma de tela de tutorial das mecânicas, cena de introdução a narrativa, cena do Hall e interação com a NPC atendente e cena interior da loja.
+Telas entregues:
 
-Lista de adições da terceira Sprint:
-
- align="center"><strong>4.3.1 Tela do Tutorial</strong></p>
+ align="center"><strong>Figura 5: Tela do Tutorial</strong></p>
 
 <p align="center">
   <img src="documents/other/mecanicas.jpeg" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+align="center"><strong>Figura 6: Tela da introdução a narrativa</strong></p>
+
+<p align="center">
+  <img src="documents/other/introducao-narrativa.png" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+align="center"><strong>Figura 7: Tela da introdução a narrativa</strong></p>
+
+<p align="center">
+  <img src="documents/other/hall-cobasi.png" width="700">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+align="center"><strong>Figura 8: Tela da interior da loja Cobasi</strong></p>
+
+<p align="center">
+  <img src="documents/other/interiorLoja.jpeg" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
 A cena apresenta arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
 
-## 4.3.2 Spritesheets
 
-Os spritesheets já começaram a ser desenvolvidos, incluindo as animações de movimentação nas quatro direções (frente, costas, esquerda e direita). Até o momento, já finalizamos as artes do gato, do cachorro e de dois personagens, como vemos a seguir:
-
-## 4.3.3 
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
@@ -628,6 +664,7 @@ Os spritesheets já começaram a ser desenvolvidos, incluindo as animações de 
 - SINDAN. SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
 - INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html
 . Acesso em: 25 fev. 2026.
+- COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
 
 # <a name="c8"></a>Anexos
 
