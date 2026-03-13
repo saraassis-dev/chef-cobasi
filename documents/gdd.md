@@ -238,8 +238,11 @@ Ao concluir a experiência, o tutor não apenas compreende as diferenças entre 
 
 
 ### 3.2.1. Controláveis
-Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e a movimentação do pet do personagem principal, que acompanha sempre os movimentos do tutor. Ademais, o pet também poderá ser controlado diretamente, entretanto, única e exclusivamente durante os mini-games de teste de efeitos das rações. Estes controláveis são efetivados por meio das teclas WASD, que permitem uma movimentação em todas as direções.
- 
+No serious game desenvolvido para a Cobasi, o jogador terá a possibilidade de selecionar os personagens que representará ele e seu pet durante o aprendizado sobre rações. Os personagens disponíveis foram criados para refletir a diversidade de clientes.
+
+### Personagens disponíveis
+
+Há quatro personagens que representam o usuário/tutor e dois que representam os pet.
 
 
 
