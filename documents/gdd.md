@@ -646,9 +646,9 @@ A cena apresenta arte 100% original e finalizada, contando com assets próprios 
 | 12 | Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
 | 13 | Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
 | 14 | Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
-| 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a cutscene |
-| 16 | Início da cutscene | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
-| 17 | Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da Cobasi |
+| 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a introdução a narrativa |
+| 16 | Início da introdução a narrativa | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
+| 17 | Estar na introdução a narrativa | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da Cobasi |
 | 18 | Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
 | 19 | Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
 | 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
