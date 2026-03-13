@@ -242,7 +242,7 @@ No serious game desenvolvido para a Cobasi, o jogador terá a possibilidade de s
 
 ### Personagens disponíveis
 
-Há quatro personagens que representam o usuário/tutor e dois que representam os pet.
+Os personagens disponíveis foram criados para refletir a diversidade de clientes. O jogador pode escolher entre quatro personagens diferentes para prosseguir na experiência, sendo duas mulheres e dois homens. Além disso, há duas opções de pet disponíveis para acompanhar o tutor: cachorro ou gato.
 
 <p align="center">
   <img src="documents/other/tutores.png" width="700">
