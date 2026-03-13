@@ -20,13 +20,9 @@ class hallCobasi extends Phaser.Scene {
 
     create() {
         // Recupera informações salvas da cena anterior
-        let nomeplayer = localStorage.getItem('nomePlayer') || "Você";
-        let nomePet = localStorage.getItem('nomePet') || "Pet";
+        this.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
+        this.nomePet = localStorage.getItem('nomePet') || "Pet";
         let tipoPet = localStorage.getItem('petEscolhido') || "dog"; // padrão = cachorro
-
-        // Salva os nomes em variáveis da própria cena
-        this.nomePlayer = nomeplayer;
-        this.nomePet = nomePet;
 
         // Define os sons/textos do pet dependendo se ele é gato ou cachorro
         let somPet1 = "";
@@ -94,7 +90,7 @@ class hallCobasi extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
-        // Cria o pet com física usando a key nova carregada no controls.js
+        // Cria o pet na cena com física usando a key nova carregada no controls.js
         this.pet = this.physics.add.sprite(width * 0.22, height * 0.9, 'pet').setScale(0.6);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
@@ -103,7 +99,7 @@ class hallCobasi extends Phaser.Scene {
         this.pet.body.setSize(135, 18);
         this.pet.body.setOffset(48, 145);
 
-        // Cria o jogador com física usando a key nova carregada no controls.js
+        // Cria o jogador na cena com física usando a key nova carregada no controls.js
         this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'player').setScale(1);
         this.player.body.setAllowGravity(false); // desativa gravidade
         this.player.setCollideWorldBounds(true); // impede sair da tela
@@ -127,15 +123,15 @@ class hallCobasi extends Phaser.Scene {
         // =====================
 
         // Zona invisível ao redor do NPC para detectar proximidade
-        this.npcZona = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
-        this.physics.add.existing(this.npcZona, true);
+        this.npcHitbox = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
+        this.physics.add.existing(this.npcHitbox, true);
 
         // Variável que indica se o player está perto do NPC
-        this.pertoDoNPC = false;
+        this.playerPertoNPC = false;
 
         // Detecta quando o jogador entra na área de interação do NPC
-        this.physics.add.overlap(this.player, this.npcZona, () => {
-            this.pertoDoNPC = true;
+        this.physics.add.overlap(this.player, this.npcHitbox, () => {
+            this.playerPertoNPC = true;
 
             // Mostra a tecla E apenas se não estiver digitando texto e se o balão ainda não estiver aberto
             if (!this.textoDigitando && !this.balaoGrafico.visible) {
@@ -145,8 +141,8 @@ class hallCobasi extends Phaser.Scene {
 
         // A cada frame após atualização, verifica se o player saiu da área do NPC
         this.events.on('postupdate', () => {
-            if (!this.physics.overlap(this.player, this.npcZona)) {
-                this.pertoDoNPC = false;
+            if (!this.physics.overlap(this.player, this.npcHitbox)) {
+                this.playerPertoNPC = false;
                 this.letraE.setVisible(false);
                 this.esconderBalao();
 
@@ -271,7 +267,7 @@ class hallCobasi extends Phaser.Scene {
         // Evento ao apertar a tecla E
         teclaInteracao.on('down', () => {
             // Só permite interação se estiver perto do NPC
-            if (!this.pertoDoNPC) return;
+            if (!this.playerPertoNPC) return;
 
             // Se o balão ainda não apareceu, inicia o diálogo do zero
             if (!this.balaoGrafico.visible) {
@@ -456,7 +452,7 @@ class hallCobasi extends Phaser.Scene {
 
     update() {
         // Faz a tecla E piscar quando pode avançar o diálogo
-        if (this.pertoDoNPC && this.podePiscarE) {
+        if (this.playerPertoNPC && this.podePiscarE) {
             this.tempoPiscaE += 1;
 
             if (this.tempoPiscaE >= 20) {
@@ -465,7 +461,7 @@ class hallCobasi extends Phaser.Scene {
             }
         } 
         // Mostra o E fixo quando está perto do NPC, sem diálogo aberto
-        else if (this.pertoDoNPC && !this.textoDigitando && !this.balaoGrafico.visible) {
+        else if (this.playerPertoNPC && !this.textoDigitando && !this.balaoGrafico.visible) {
             this.letraE.setVisible(true);
         } 
         // Esconde o E enquanto o texto estiver digitando

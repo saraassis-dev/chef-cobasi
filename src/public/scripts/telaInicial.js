@@ -6,7 +6,7 @@ class telaInicial extends Phaser.Scene {
         super({ key: 'telaInicial' });
     }
 
-    // precarrega os assets
+    // Carrega os assets antes do load da cena
     preload() {
         this.load.image("telaInicio", "assets/ambient/parados/inicio/telaInicial.png");
         this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
@@ -15,22 +15,23 @@ class telaInicial extends Phaser.Scene {
         this.load.image("botaoInicio", "assets/ambient/moveis/botaoinicio.png");
     }
 
-    // cria os objetos e define as animações
+    // Cria os objetos e define as animações
     create() {
         const width = this.scale.width;   // 1920
         const height = this.scale.height;  // 1080
 
-        // fundo cobrindo toda a tela
+        // Fundo cobrindo toda a tela
         this.fundo = this.add.image(0, 0, 'telaInicio')
             .setDisplaySize(width, height)
             .setOrigin(0, 0);
 
-        // botão centralizado horizontalmente, na parte inferior
+        // Botão centralizado horizontalmente, na parte inferior
         this.botaoInicio = this.add.sprite(width / 2 + 25, height * 0.90, 'botaoInicio')
             .setOrigin(0.5, 0.5)
             .setScale(0.5);
 
-        this.tweens.add({       // Animação de flutuação do botão
+        // Animação de flutuação do botão
+        this.tweens.add({
             targets: this.botaoInicio,
             y: height * 0.89,  // move o botão para cima
             duration: 1500,
@@ -39,9 +40,10 @@ class telaInicial extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
-        // tornar o botão "clicável" com hitbox que respeita cantos arredondados
+        // Torna o botão "clicável" com hitbox que respeita cantos arredondados
         this.botaoInicio.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 13 });
 
+        // Eventos do Botão
         this.botaoInicio.on('pointerover', () => {
             this.botaoInicio.setTint(0x999999);
         });
@@ -56,12 +58,11 @@ class telaInicial extends Phaser.Scene {
         });
 
         // lista com as configurações das animações das nuvens (posições relativas)
-        const configsNuvens = [
-
+        const configuracoesNuvens = [
             { x: width * 0.2, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, ease: 'Linear', nuvemName: 'nuvem1' },
             { x: width * 0.6, y: height * 0.15, scale: 0.45, flipX: true, destinoX: -50, duration: 33000, ease: 'Linear', nuvemName: 'nuvem3' },
             { x: width * 0.8, y: height * 0.11, scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
-          
+
             // === Nuvens indo da ESQUERDA para DIREITA ===
             { x: -350, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, delay: 0, ease: 'Linear', nuvemName: 'nuvem1' },
             { x: -350, y: height * 0.11, scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, delay: 9000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
@@ -77,7 +78,7 @@ class telaInicial extends Phaser.Scene {
         ];
 
         // Usa o forEach para criar cada nuvem
-        configsNuvens.forEach(config => {
+        configuracoesNuvens.forEach(config => {
             const nuvem = this.add.sprite(config.x, config.y, config.nuvemName)
                 .setOrigin(0, 0)
                 .setScale(config.scale)
