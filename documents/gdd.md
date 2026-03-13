@@ -575,6 +575,7 @@ Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento
 Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
 
 <strong>Atualizações gerais:<strong>
+
 Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a alteração da cor da fonte (de branco para preto) com o objetivo de melhorar a legibilidade e a acessibilidade visual. Além disso, atualizamos os assets gráficos dos pets e aplicamos correções estruturais no código para otimizar o desempenho do jogo.
 
 <strong>Telas entregues:<strong>
