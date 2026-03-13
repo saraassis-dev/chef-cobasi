@@ -411,7 +411,9 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 ## 3.6. Regras do jogo (sprint 3)
 Nesta seção, serão apresentadas as regras de funcionamento do jogo, que definem a lógica de interação, os 
 critérios de progressão entre as fases e os desafios que compõem a experiência do jogador que deve avançar por diversas fases, cada uma projetada para ensinar sobre cada tipo de ração. Cada fase apresenta o mesmo estilo de jogo, garantindo o entendimento sobre a diferença de entre cada uma delas ao longo da jornada.
+
 1ª fase: O jogador é introduzido a um balcão no hall  onde é obrigado a ler um diálogo introdutório com uma atendente para poder liberar a passagem à próxima cena.
+
 2ª fase: Após ser guiado pelo interior da loja o jogador chega à cozinha onde se inicia o processo do game, onde o jogador terá que produzir a ração Standard seguindo instruções para que está seja validada por seu pet para, posteriormente realizar o teste que será feito na fase do minigame.
 
 3ª fase: Após o processo de preparação da ração o jogador é exposto a um minigame onde controlando o pet, onde ele deverá desviar de obstáculos e coletar itens para que essa fase seja concluída com objetivo de demonstrar o efeito da ração sobre o organismo do animal por meio de indicativos de vitalidade, saciedade, energia e saciedade.
