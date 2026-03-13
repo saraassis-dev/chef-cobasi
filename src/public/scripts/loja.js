@@ -1,4 +1,4 @@
-//CÓDIGO EM DESENVOLVIMENTO (SPRINT 3) - LOJA
+// LOJA - Cena da loja Cobasi (Sprint 3)
 
 class loja extends Phaser.Scene {
     constructor() {
@@ -95,17 +95,17 @@ class loja extends Phaser.Scene {
         //Carrinho
         this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100).setOrigin(0.5));
 
-        //Parede
+        // Parede do fundo (impede o player de sair pela parte superior)
         this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50).setOrigin(0.5));
 
-        // Aplicamos a física de colisão ao pet e ao player com os obstáculos
+        // Hitbox invisível da porta (criada antes de ser usada nos colliders)
+        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxPorta, true);
+
+        // Aplicamos a física de colisão ao pet e ao player com os obstáculos e a porta
         this.physics.add.collider(this.player, this.obstaculos);
         this.physics.add.collider(this.pet, this.obstaculos);
         this.physics.add.collider(this.player, this.hitboxPorta);
-
-        // Cria a hitbox da porta que estava faltando
-        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
-        this.physics.add.existing(this.hitboxPorta, true);
 
         this.textoReforma = this.add.text(width * 0.14, height * 0.02, 'Área não acessível, estamos em reforma!', {
             fontSize: '32px',

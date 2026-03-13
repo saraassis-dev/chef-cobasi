@@ -25,7 +25,7 @@ class selecaoPersonagem extends Phaser.Scene {
         const height = this.scale.height;  // altura do jogo
 
         // Fundo cobrindo toda a tela
-        this.fundo = this.add.image(0, 0, 'fundoSelecao')
+        this.imagemFundo = this.add.image(0, 0, 'fundoSelecao')
             .setOrigin(0, 0)
             .setDisplaySize(width, height)
         // .setScale(1);
@@ -144,20 +144,20 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha
-        this.botaoNext = this.add.image(width * 0.81, height * 0.745, 'seta')
+        this.botaoProximo = this.add.image(width * 0.81, height * 0.745, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
-        this.botaoNext.setTint(0xffffff);
+        this.botaoProximo.setTint(0xffffff);
 
-        this.botaoNext.on('pointerover', () => {
-            this.botaoNext.setScale(0.85);
+        this.botaoProximo.on('pointerover', () => {
+            this.botaoProximo.setScale(0.85);
         });
 
-        this.botaoNext.on('pointerout', () => {
-            this.botaoNext.setScale(0.7);
+        this.botaoProximo.on('pointerout', () => {
+            this.botaoProximo.setScale(0.7);
         });
 
-        this.botaoNext.on('pointerdown', () => {
+        this.botaoProximo.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;
 
             gameState.player = personagens[this.indiceAtual].id;
@@ -169,35 +169,34 @@ class selecaoPersonagem extends Phaser.Scene {
             this.scene.start('selecaoPet');
         });
 
-        // Efeito de piscar no botão NEXT
-        this.tweens.add({ targets: this.botaoNext, alpha: 0.65, duration: 1500, yoyo: true, repeat: -1 });
+        // Efeito de piscar no botão avançar
+        this.tweens.add({ targets: this.botaoProximo, alpha: 0.65, duration: 1500, yoyo: true, repeat: -1 });
 
-        // Atualização inicial
+        // Atualização inicial do carrossel
         this.atualizarCarrossel(personagens);
     }
 
     update() {
-        const isInputValid = () => {
-            const cleanInput = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
-            return cleanInput.length === 0 ? false : true;
+        const isInputValido = () => {
+            const inputLimpo = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
+            return inputLimpo.length > 0;
         }
 
-        const ativarBotaoNext = () => {
-            this.botaoNext.setInteractive();
-            this.botaoNext.clearTint();
+        const ativarBotaoProximo = () => {
+            this.botaoProximoImage.setInteractive();
+            this.botaoProximoImage.clearTint();
         }
 
-        const desativarBotaoNext = () => {
-            this.botaoNext.setTint(0xff0000);
-            this.botaoNext.disableInteractive();
+        const desativarBotaoProximo = () => {
+            this.botaoProximoImage.setTint(0xff0000);
+            this.botaoProximoImage.disableInteractive();
         }
 
-        if (isInputValid()) {
-            if (this.botaoNext.isTinted === true)
-                ativarBotaoNext();
-        }
-        else {
-            desativarBotaoNext();
+        if (isInputValido()) {
+            if (this.botaoProximoImage.isTinted === true)
+                ativarBotaoProximo();
+        } else {
+            desativarBotaoProximo();
         }
     }
 
@@ -247,7 +246,6 @@ class selecaoPet extends Phaser.Scene {
         this.add.image(0, 0, 'fundoPet')
             .setDisplaySize(width, height)
             .setOrigin(0, 0)
-        // .setScale(1);
 
         // Título
         this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
@@ -299,20 +297,20 @@ class selecaoPet extends Phaser.Scene {
             this.petsSprites.push(sprite);
         });
 
-        // Botão NEXT
-        this.botaoNext = this.add.image(width * 0.81, height * 0.74, 'seta')
+        // Botão para avançar para a próxima cena
+        this.botaoProximoImage = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
 
-        this.botaoNext.on('pointerover', () => {
-            this.botaoNext.setScale(0.85);
+        this.botaoProximoImage.on('pointerover', () => {
+            this.botaoProximoImage.setScale(0.85);
         });
 
-        this.botaoNext.on('pointerout', () => {
-            this.botaoNext.setScale(0.7);
+        this.botaoProximo.on('pointerout', () => {
+            this.botaoProximo.setScale(0.7);
         });
 
-        this.botaoNext.on('pointerdown', () => {
+        this.botaoProximo.on('pointerdown', () => {
             const nomeDigitado = this.inputNome.getChildByName('nameField').value;
 
             const selecionado = dadosPets[this.indiceAtual];
@@ -325,9 +323,9 @@ class selecaoPet extends Phaser.Scene {
             this.scene.start('loading');
         });
 
-        // Efeito de piscar no NEXT
+        // Efeito de piscar no botão avançar
         this.tweens.add({
-            targets: this.botaoNext, alpha: 0.5, duration: 1500, yoyo: true, repeat: -1
+            targets: this.botaoProximo, alpha: 0.5, duration: 1500, yoyo: true, repeat: -1
         });
 
         // Destaque inicial
@@ -335,31 +333,30 @@ class selecaoPet extends Phaser.Scene {
     }
 
     update() {
-        const isInputValid = () => {
-            const cleanInput = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
-            return cleanInput.length === 0 ? false : true;
+        const isInputValido = () => {
+            const inputLimpo = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
+            return inputLimpo.length > 0;
         }
 
-        const ativarBotaoNext = () => {
-            this.botaoNext.setInteractive();
-            this.botaoNext.clearTint();
+        const ativarBotaoProximo = () => {
+            this.botaoProximoImage.setInteractive();
+            this.botaoProximoImage.clearTint();
         }
 
-        const desativarBotaoNext = () => {
-            this.botaoNext.setTint(0xff0000);
-            this.botaoNext.disableInteractive();
+        const desativarBotaoProximo = () => {
+            this.botaoProximoImage.setTint(0xff0000);
+            this.botaoProximoImage.disableInteractive();
         }
 
-        if (isInputValid()) {
-            if (this.botaoNext.isTinted === true)
-                ativarBotaoNext();
-        }
-        else {
-            desativarBotaoNext();
+        if (isInputValido()) {
+            if (this.botaoProximoImage.isTinted === true)
+                ativarBotaoProximo();
+        } else {
+            desativarBotaoProximo();
         }
     }
 
-    // Função para atualizar o destaque visual dos pets
+    // Função para atualizar o destaque visual do pet selecionado
     atualizarDestaque() {
         this.petsSprites.forEach((sprite, index) => {
             if (index === this.indiceAtual) {
@@ -392,7 +389,7 @@ class loading extends Phaser.Scene {
         // Padrao do tamanho da tela 1920x1080
         const { width, height } = this.scale;
 
-        // 1. Salvamos a imagem na variável 'fundo'
+        // Fundo e logo da tela de carregamento
         this.add.image(0, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
         // Carrega a logo do grupo
         this.add.image(width / 2, height / 2, 'logo').setScale(0.9);

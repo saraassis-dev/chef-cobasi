@@ -20,12 +20,12 @@ class hallCobasi extends Phaser.Scene {
 
     create() {
         // Recupera informações salvas da cena anterior
-        let nomeplayer = localStorage.getItem('nomePlayer') || "Você";
+        let nomePlayer = localStorage.getItem('nomePlayer') || "Você";
         let nomePet = localStorage.getItem('nomePet') || "Pet";
         let tipoPet = localStorage.getItem('petEscolhido') || "dog"; // padrão = cachorro
 
         // Salva os nomes em variáveis da própria cena
-        this.nomePlayer = nomeplayer;
+        this.nomePlayer = nomePlayer;
         this.nomePet = nomePet;
 
         // Define os sons/textos do pet dependendo se ele é gato ou cachorro
@@ -84,7 +84,7 @@ class hallCobasi extends Phaser.Scene {
         this.exclamacaoPorta = this.add.image(width * 0.89, height * 0.06, 'exclamacao').setScale(0.35);
         this.exclamacaoPorta.setVisible(false);
 
-        // Animacao no exclamacao NPC
+        // Animacao de flutuação no exclamacao da porta
         this.tweens.add({       // Animação de flutuação do botão
             targets: this.exclamacaoPorta,
             y: height * 0.08,  // move o botão para cima
@@ -148,7 +148,11 @@ class hallCobasi extends Phaser.Scene {
             if (!this.physics.overlap(this.player, this.npcZona)) {
                 this.pertoDoNPC = false;
                 this.letraE.setVisible(false);
-                this.esconderBalao();
+
+                // Guarda: só chama esconderBalao se o balão já foi criado
+                if (this.balaoGrafico) {
+                    this.esconderBalao();
+                }
 
                 // Se saiu da área sem terminar o diálogo, a exclamação volta a aparecer
                 if (!this.dialogoFinalizado) {
@@ -164,13 +168,13 @@ class hallCobasi extends Phaser.Scene {
         this.physics.add.existing(this.hitboxPorta, true);
 
         // Colisões
-        this.htibox = this.physics.add.staticGroup();
+        this.hitboxObstaculos = this.physics.add.staticGroup();
 
         // Hitbox invisível da parede do fundo
-        this.htibox.add(this.add.zone(width * 0.5, height * 0.1, 1920, 100).setOrigin(0.5));
+        this.hitboxObstaculos.add(this.add.zone(width * 0.5, height * 0.1, 1920, 100).setOrigin(0.5));
 
         // Hitbox invisível da bancada
-        this.htibox.add(this.add.zone(width * 0.48, height * 0.1, 300, 200).setOrigin(0.5));  //width *0.48, ,height*0.22, 300, 300
+        this.hitboxObstaculos.add(this.add.zone(width * 0.48, height * 0.1, 300, 200).setOrigin(0.5));
 
         // Hitbox circular da bancada
         this.hitboxBancadaCircular = this.add.circle(
@@ -190,23 +194,23 @@ class hallCobasi extends Phaser.Scene {
         this.physics.add.collider(this.pet, this.hitboxBancadaCircular);
 
         // Hitbox invisível do sofá
-        this.htibox.add(this.add.zone(width * 0.14, height * 0.25, 550, 350).setOrigin(0.5));
+        this.hitboxObstaculos.add(this.add.zone(width * 0.14, height * 0.25, 550, 350).setOrigin(0.5));
 
         // Hitbox invisível da roseira
-        this.htibox.add(this.add.zone(width * 0.65, height * 0.88, 1050, 230).setOrigin(0.5));
+        this.hitboxObstaculos.add(this.add.zone(width * 0.65, height * 0.88, 1050, 230).setOrigin(0.5));
 
         // Hitbox invisível da casa do gato
-        this.htibox.add(this.add.zone(width * 0.65, height * 0.18, 200, 200).setOrigin(0.5));
+        this.hitboxObstaculos.add(this.add.zone(width * 0.65, height * 0.18, 200, 200).setOrigin(0.5));
 
         // Hitbox invisível do pote
-        this.htibox.add(this.add.zone(width * 0.78, height * 0.15, 200, 100).setOrigin(0.5));
+        this.hitboxObstaculos.add(this.add.zone(width * 0.78, height * 0.15, 200, 100).setOrigin(0.5));
 
         // Hitbox invisível da planta
-        this.htibox.add(this.add.zone(width * 0.35, height * 0.18, 90, 150).setOrigin(0.5));
+        this.hitboxObstaculos.add(this.add.zone(width * 0.35, height * 0.18, 90, 150).setOrigin(0.5));
 
         // Aplicamos a física de colisão ao player e ao pet com os obstáculos
-        this.physics.add.collider(this.player, this.htibox);
-        this.physics.add.collider(this.pet, this.htibox);
+        this.physics.add.collider(this.player, this.hitboxObstaculos);
+        this.physics.add.collider(this.pet, this.hitboxObstaculos);
 
         // =====================
         // Roteiro de diálogos
@@ -215,10 +219,10 @@ class hallCobasi extends Phaser.Scene {
         // Início do diálogo principal da cena
         this.dialogo = [
             { nome: "Atendente", texto: `Bem-vindos à primeira loja da Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre as rações?` },
-            { nome: nomeplayer, texto: `Estamos curiosos para entender melhor sobre as rações. Afinal, existem tantas opções nas lojas.` },
+            { nome: nomePlayer, texto: `Estamos curiosos para entender melhor sobre as rações. Afinal, existem tantas opções nas lojas.` },
             { nome: nomePet, texto: somPet1 },
             { nome: "Atendente", texto: `Pois é! Quando entramos em uma loja pet, encontramos várias marcas e tipos de ração. Mas você já reparou que elas geralmente se dividem em três categorias principais?` },
-            { nome: nomeplayer, texto: `Três categorias? Eu não sabia disso.` },
+            { nome: nomePlayer, texto: `Três categorias? Eu não sabia disso.` },
             { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.`},
             { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.`},
             { nome: nomePet, texto: somPet2},
