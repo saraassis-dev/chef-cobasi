@@ -290,7 +290,7 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 <p align="center"><strong>Esta é a tela de seleção do tutor e preenchimento do nome. </strong></p>
 
 <p align="center">
-  <img src="documents/other/selecionePersonagens.png" width="500">
+  <img src="documents/other/selecionePersonagem.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -298,7 +298,7 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 <p align="center"><strong>Esta é a tela de seleção do pet - cachorro ou gato e preenchimento do nome. </strong></p>
 
 <p align="center">
-  <img src="documents/other/SelecionePet.png" width="500">
+  <img src="documents/other/selecionePet.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -306,7 +306,7 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 <p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
 
 <p align="center">
-  <img src="documents/other/jardim.png" width="500">
+  <img src="documents/other/jardim(1).png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -335,6 +335,8 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
 ### 3.3.2. Navegação pelo mundo 
 A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
 A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante a introdução a narrativa e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
@@ -380,23 +382,22 @@ Conceptualização geral do fluxo visual do jogo.
 ### 3.4.1. Inventário  (imagens serão inseridas assim que o design estiver pronto)
 Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
 
-| Item | Ilustração | Meios de obtenção | Função |
-|----------|----------|----------|----------|
-| Farelos | (imagem) | adentrando a cozinha | produzir ração |
-| Gordura | (imagem) | adentrando a cozinha | produzir ração |
-| Corantes | (imagem) | adentrando a cozinha | produzir ração |
-| Carboidratos | (imagem) | adentrando a cozinha | produzir ração |
-| Proteínas de alto valor biológico | (imagem) | adentrando a cozinha | produzir ração |
-| Gorduras | (imagem) | adentrando a cozinha | produzir ração |
-| Vitaminas | (imagem) | adentrando a cozinha | produzir ração |
-| Carne fresca | (imagem) | adentrando a cozinha | produzir ração |
-| Frutas | (imagem) | adentrando a cozinha | produzir ração |
-| Ômega 3 | (imagem) | adentrando a cozinha | produzir ração |
 
+| Item | Ilustração | Meios de obtenção | Função |
+|----------|----------|
+| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="200">  | adentrando a cozinha | produzir ração |
+| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="200">  | adentrando a cozinha | produzir ração |
+| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="200">  | adentrando a cozinha | produzir ração |
+| Farinha |   <img src="documents/other/farinhaCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
+| Frutas |   <img src="documents/other/frutasCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
+| Glúten  |   <img src="documents/other/glutenMilho.png" width="200">  | adentrando a cozinha | produzir ração |
+| Osso |   <img src="documents/other/osso.png" width="200">  | adentrando a cozinha | produzir ração |
+| Salmão |   <img src="documents/other/salmaoCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
+| Carne fresca |   <img src="documents/other/carneCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
 
 
 ### 3.4.2. Bestiário
-Não se aplica
+Não se aplica.
 
 ## 3.5. Gameflow (Diagrama de cenas) 
 
@@ -447,6 +448,7 @@ ações diretas por meio da tecla "E", que funcionará como o botão principal p
 |[ A ]     |      Tecla A    |     Permite que o jogador movimente o personagem para a esquerda.|
 |[ D ]     |      Tecla D    |     Permite que o jogador movimente o personagem para a direita.|
 |[ E ]     |     Tecla E   |      Permite que o jogador interaja com itens e objetos, além de iniciar diálogos com personagens.|
+| Mouse | Botçao direito do mouse | Permite que o jogador inicie o jogo e passe algumas cenas. |
 
 
 Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e de fácil assimilação.
@@ -485,13 +487,13 @@ setDisplaySize, assegurando que a interface seja responsiva e mantenha a integri
 
 Nesta segunda etapa do projeto, o escopo de desenvolvimento foi focado na criação do fluxo pré-jogo, garantindo a personalização da experiência e a construção da base lógica que antecede a gameplay principal. O objetivo foi concretizar a captação de dados do jogador e estruturar a navegação inicial do sistema.
 
-4.2.1. Descrição concreta do que foi entregue
+### 4.2.1. Descrição concreta do que foi entregue
 Arquitetura e Uso de Classes: Estruturámos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
 
 Interface e Interatividade (Atendendo ao RF #3 e RNF #4): Para cumprir o RF #3 (seleção inicial de personagens e pets), aprendemos a tornar a interface funcional criando botões interativos. Descobrimos que a captura de texto nativa no canvas é limitada. Portanto, para garantir o cumprimento rigoroso do RNF #4 (obrigatoriedade de definir um nome), aprendemos a integrar o Phaser com a DOM, criando caixas de texto via HTML (this.add.dom()) sobrepostas ao jogo. Isto permitiu capturar o input do teclado e bloquear o avanço caso os campos estivessem vazios.
 Gestão e Transições de Cenas (Atendendo ao RNF #5): Estruturámos o fluxo do jogo utilizando a gestão de cenas nativa do Phaser, garantindo o cumprimento do RNF #5 (transições suaves entre cada cena). Empregámos amplamente os métodos this.scene.start('NomeDaCena') para iniciar novas telas e fazer a passagem dos dados (nomes escolhidos), aliados ao this.scene.stop() para encerrar corretamente a cena anterior, otimizando o processamento do jogo.
 
-4.2.2. Evidências Visuais
+### 4.2.2. Evidências Visuais
 
 Abaixo estão os registros das implementações realizadas nesta sprint, evidenciando a interface funcional, a validação de campos e a aplicação da pixel art dentro da paleta de cores da marca (RNF #1):
 
@@ -584,7 +586,7 @@ As cenas apresentam arte 100% original e finalizada, contando com assets própri
 
 Para a próxima sprint, planejamos:
 
-Desenvolver as três fases principais do jogo, integrando a mecânica de preparo da ração específica de cada etapa, seguida por um minigame interativo para testar a qualidade do produto final.
+Desenvolver as três fases principais do jogo, especificamente as cenas: cozinha, minigame e desfecho do jogo. Integrando a mecânica de preparo da ração específica de cada etapa, seguida por um minigame interativo para testar a qualidade do produto final.
 
 Aplicar conceitos de física e matemática nas mecânicas do game, garantindo desafios mais precisos, lógicos e um gameplay mais polido.
 
