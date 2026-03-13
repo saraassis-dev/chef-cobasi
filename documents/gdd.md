@@ -404,7 +404,7 @@ Não se aplica
 
 ## 3.5. Gameflow (Diagrama de cenas) 
 
-Gameflow das cenas já entregues, será atualizado a cada sprint.
+Apresentamos o Game Flow das cenas entregues até o momento, o qual será atualizado a cada sprint. Esta versão contempla as cenas introdutórias e o desenvolvimento intermediário do jogo. Para visualizar o diagrama com melhor resolução, acesse o link do Canva a seguir: https://www.canva.com/design/DAHDkRWEoz0/TgtCNMoW2HYo0xD4Ir_HxA/edit?utm_content=DAHDkRWEoz0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 ![GAMEFLOW_JOGO](documents/other/print1.jpg)
 ![GAMEFLOW_JOGO](documents/other/sprint2.jpg)
