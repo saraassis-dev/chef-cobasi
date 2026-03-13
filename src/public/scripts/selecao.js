@@ -27,7 +27,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.fundo = this.add.image(0, 0, 'fundo')
             .setDisplaySize(width, height)
             .setOrigin(0, 0)
-        // .setScale(1);
+            
 
         // Título da tela de seleção
         this.add.image(width / 2, height * 0.09, 'textoPersonagem')
@@ -143,9 +143,10 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha
-        this.botaoNext = this.add.image(width * 0.81, height * 0.745, 'seta', { backgroundColor: '#ffffff' })
+        this.botaoNext = this.add.image(width * 0.81, height * 0.745, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
+        this.botaoNext.setTint(0xffffff);
 
         this.botaoNext.on('pointerover', () => {
             this.botaoNext.setScale(0.85);

@@ -21,7 +21,6 @@ class cutscene extends Phaser.Scene {
         // Condicionais para carregar a spritesheet correta do pet escolhido
         let petSpritePath;
         if (petEscolhido === 'dog') {
-            console.log("cachorro escolhido");
             petSpritePath = 'assets/Personagens/cachorroAndandoLado.png';
         } else if (petEscolhido === 'cat') {
             petSpritePath = 'assets/Personagens/gatoAndandoLado.png'; 
@@ -29,18 +28,7 @@ class cutscene extends Phaser.Scene {
             petSpritePath = `assets/Personagens/${petEscolhido}AndandoLado.png`;
         }
         
-          //Carrega as spritesheets de animação
-    
-        this.load.spritesheet('cachorroAndandoLado', petSpritePath, {
-            frameWidth: 130,
-            frameHeight: 130
-        });
-
-        this.load.spritesheet('tutorCorrendo', `assets/Personagens/${playerEscolhido}AndandoLado.png`, { 
-            frameWidth: 130, 
-            frameHeight: 130
-        });
-
+        //Carrega as spritesheets de animação
         // Carrega player e pet usando o mesmo sistema do resto do jogo
         preloadCharacters(this);
 

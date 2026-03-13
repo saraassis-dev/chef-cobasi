@@ -5,11 +5,8 @@ const defaultVelocity = 300;
 //      PRELOAD
 // =====================
 function preloadCharacters(scene) {
-    const playerEscolhido = localStorage.getItem('playerEscolhido') || "HomemBranco";
-    const petEscolhido = localStorage.getItem('petEscolhido') || "knight_dog";
-
-    console.log(playerEscolhido);
-    console.log(petEscolhido);
+    const playerEscolhido = localStorage.getItem('playerEscolhido') || "homemBranco";
+    const petEscolhido = localStorage.getItem('petEscolhido') || "dog";
     
 
     // PLAYER - uma única spritesheet dinâmica

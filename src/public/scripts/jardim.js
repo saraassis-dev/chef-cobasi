@@ -6,8 +6,9 @@ class jardim extends Phaser.Scene {
     // Carrega as imagens e sprites 
     preload() {
         this.load.image("jardim", "assets/ambient/parados/fundoJardim.png");
-        this.load.image("arvore", "assets/ambient/parados/arvore.png");      
-        
+        this.load.image("arvore", "assets/ambient/parados/arvore.png");
+
+        // Carrega player e pet dinamicamente com base no que foi escolhido
         preloadCharacters(this);
     }
 
@@ -19,7 +20,6 @@ class jardim extends Phaser.Scene {
         // Coloca o fundo
         this.width = this.scale.width;   
         this.height = this.scale.height;  
-        
         this.fundo = this.add.image(0, 0, 'jardim')
             .setDisplaySize(this.width, this.height)
             .setOrigin(0, 0);
@@ -28,24 +28,24 @@ class jardim extends Phaser.Scene {
         this.pet = this.physics.add.sprite((this.width / 2) + 100, this.height / 2, 'pet')
             .setScale(0.6)
             .setCollideWorldBounds(true); // Impede que o pet saia da tela
-
-        //posicao da hitbox do pet
-        this.pet.body.setSize(135, 18);
-        this.pet.body.setOffset(48, 145);
-
         this.player = this.physics.add.sprite(this.width / 2, this.height / 2, 'player')
             .setScale(1)
             .setCollideWorldBounds(true); // Impede que o player saia da tela
 
-        //posicao da hitbox do player
+        // Posicao da hitbox do player e pet
+        this.pet.body.setSize(135, 18);
+        this.pet.body.setOffset(48, 145);
+
         this.player.body.setSize(45, 20);
         this.player.body.setOffset(80, 160);
         
         // Cria as animações do player e do pet a partir do controls.js
         createCharacterAnimations(this);
 
+        // Define animações iniciais paradas
+        this.player.play('frontIdle');
+        this.pet.play('petIdle');
 
-        //Adiciona as árvores
 
         //Adiciona as árvores
         this.add.image(this.width * 0.12, this.height * 0.17, 'arvore').setDisplaySize(305, 305);
@@ -67,12 +67,6 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.09, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
         this.add.image(this.width * 0.94, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
 
-        
-        // Animações // quando por outra sprite vai mudar os numeros
-        this.anims.create({ key: 'andarCima', frames: this.anims.generateFrameNumbers('homemBranco', { start: 0, end: 8 }), frameRate: 10, repeat: -1 });
-        this.anims.create({ key: 'andarDireita', frames: this.anims.generateFrameNumbers('homemBranco', { start: 27, end: 33 }), frameRate: 10, repeat: -1 });
-        this.anims.create({ key: 'andarBaixo', frames: this.anims.generateFrameNumbers('homemBranco', { start: 18, end: 26 }), frameRate: 10, repeat: -1 });
-        this.anims.create({ key: 'andarEsquerda', frames: this.anims.generateFrameNumbers('homemBranco', { start: 9, end: 17 }), frameRate: 10, repeat: -1 });
 
         // Configuração do Tutorial
         this.passoTutorial = -1; 

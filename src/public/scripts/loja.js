@@ -25,7 +25,6 @@ class loja extends Phaser.Scene {
         this.add.image(width / 2, height / 2, 'interiorLoja').setDisplaySize(width, height);
 
         // Adiciona itens à loja
-        console.log(width);
         this.add.image(width * 0.47, height * 0.5, 'armarioDeEntrada').setDisplaySize(500, 800);
         this.add.image(width * 0.66, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
         this.add.image(width * 0.87, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
@@ -90,7 +89,7 @@ class loja extends Phaser.Scene {
 
         //Planta
         this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 100, 150).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.15, height * 0.85, 100, 150).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.2, height * 0.16, 100, 150).setOrigin(0.5));
 
         //Carrinho
         this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100).setOrigin(0.5));
