@@ -290,7 +290,7 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 <p align="center"><strong>Esta é a tela de seleção do tutor e preenchimento do nome. </strong></p>
 
 <p align="center">
-  <img src="documents/other/tutores.png" width="500">
+  <img src="documents/other/selecionePersonagens.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -298,7 +298,7 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 <p align="center"><strong>Esta é a tela de seleção do pet - cachorro ou gato e preenchimento do nome. </strong></p>
 
 <p align="center">
-  <img src="documents/other/pet.png" width="500">
+  <img src="documents/other/SelecionePet.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
