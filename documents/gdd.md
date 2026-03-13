@@ -619,22 +619,22 @@ A cena apresenta arte 100% original e finalizada, contando com assets próprios 
 | Nº | pré-condição | descrição do teste | Pós condição |
 | :--- | :--- | :---: | ---: |
 | 1 | Abrir o jogo | Iniciar na tela de loading | A tela de loading é exibida corretamente com a logo do jogo |
-| 2 | Tela de carregamento finalizada | Redirecionar automáticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
+| 2 | Tela de carregamento finalizada | Redirecionar automaticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
 | 3 | Estar na tela inicial | Clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
 | 4 | Estar na tela de seleção de personagens | Selecionar um dos 4 personagens | O personagem escolhido é marcado como selecionado e fica salvo para uso posterior |
-| 5 | Estar na tela de seleção de personagens | Sem inserir o nome, clicar na seta para avançar | O jogo exibe uma mensagem de erro solicitando que o jogador insira um nome |
-| 6 | Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado corretamente no campo de texto |
-| 7 | Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela de seleção de pets |
+| 5 | Estar na tela de seleção de personagens | Tentar avançar sem inserir o nome | A seta de avançar permanece na cor vermelha e inativa, impedindo a ação |
+| 6 | Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado e a seta de avançar muda para a cor branca, tornando-se clicável |
+| 7 | Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta branca para avançar | O jogo avança para a tela de seleção de pets |
 | 8 | Estar na tela de seleção de pets | Selecionar um dos pets disponíveis | O pet é marcado como selecionado e fica salvo para uso posterior |
-| 9 | Estar na tela de seleção de pets sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem solicitando que o jogador insira o nome do pet |
-| 10 | Estar na tela de seleção de pets | Inserir um nome para o pet | O nome do pet é registrado corretamente no campo de texto |
-| 11 | Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela do tutorial |
+| 9 | Estar na tela de seleção de pets sem inserir nome | Tentar avançar sem inserir o nome | A seta de avançar permanece na cor vermelha e inativa, impedindo a ação |
+| 10 | Estar na tela de seleção de pets | Inserir um nome para o pet | O nome é registrado e a seta de avançar muda para a cor branca, tornando-se clicável |
+| 11 | Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta branca para avançar | O jogo avança para a tela do tutorial |
 | 12 | Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
 | 13 | Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
 | 14 | Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
 | 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a cutscene |
 | 16 | Início da cutscene | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
-| 17 | Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da cobasi |
+| 17 | Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da Cobasi |
 | 18 | Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
 | 19 | Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
 | 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
