@@ -244,6 +244,13 @@ No serious game desenvolvido para a Cobasi, o jogador terá a possibilidade de s
 
 Há quatro personagens que representam o usuário/tutor e dois que representam os pet.
 
+<p align="center">
+  <img src="documents/other/tutores.png" width="700">
+</p>
+
+<p align="center">
+  <img src="documents/other/pet.png" width="700">
+</p>
 
 
 ### 3.2.2. Non-Playable Characters (NPC)
