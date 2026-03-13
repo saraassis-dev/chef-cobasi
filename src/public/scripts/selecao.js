@@ -11,10 +11,10 @@ class selecaoPersonagem extends Phaser.Scene {
         // this.load.image('fundoSelecao', 'assets/ambient/parados/selecao/cobasiSelecao.png');
         this.load.image('fundoSelecao', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
-        this.load.image('MulherPreta', 'assets/Personagens/mulher.preta.png');
-        this.load.image('HomemPreto', 'assets/Personagens/homem.preto.png');
-        this.load.image('MulherBranca', 'assets/Personagens/mulher.branca.png');
-        this.load.image('HomemBranco', 'assets/Personagens/homem.branco.png');
+        this.load.image('MulherPreta', 'assets/Personagens/mulherPreta.png');
+        this.load.image('HomemPreto', 'assets/Personagens/homemPreto.png');
+        this.load.image('MulherBranca', 'assets/Personagens/mulherBranca.png');
+        this.load.image('HomemBranco', 'assets/Personagens/homemBrancoFrente.png');
         this.load.image('textoPersonagem', 'assets/ambient/parados/selecao/selecionePersonagem.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
@@ -28,7 +28,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.fundo = this.add.image(0, 0, 'fundoSelecao')
             .setOrigin(0, 0)
             .setDisplaySize(width, height)
-            // .setScale(1);
+        // .setScale(1);
 
         // Título da tela de seleção
         this.add.image(width / 2, height * 0.09, 'textoPersonagem')
