@@ -574,41 +574,60 @@ Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o pe
 Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento das telas desenvolvidas anteriormente quanto para a expansão da narrativa e das mecânicas do jogo. O progresso desta etapa abrangeu o trajeto completo que vai desde o tutorial interativo até o interior da loja da Cobasi, cenário que antecede o início das fases principais.
 Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
 
-Telas entregues:
+<strong>Atualizações gerais:<strong>
+Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a alteração da cor da fonte (de branco para preto) com o objetivo de melhorar a legibilidade e a acessibilidade visual. Além disso, atualizamos os assets gráficos dos pets e aplicamos correções estruturais no código para otimizar o desempenho do jogo.
 
- align="center"><strong>Figura 5: Tela do Tutorial</strong></p>
+<strong>Telas entregues:<strong>
 
+<strong>Figura 5: Tela do Tutorial</strong></p>
+
+Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/mecanicas.jpeg" width="700">
+  <img src="documents/other/fundoJardim.jpeg" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 6: Tela da introdução a narrativa</strong></p>
+<strong>Figura 6: Tela da introdução a narrativa</strong></p>
 
+Atua como o ponto de partida da história, conectando o jogador ao universo do game. Essa cena marca a transição fluida entre a etapa de instruções técnicas e a imersão total na trama principal do jogo.
 <p align="center">
   <img src="documents/other/introducao-narrativa.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 7: Tela da introdução a narrativa</strong></p>
+<strong>Figura 7: Tela do Hall Cobasi</strong></p>
 
+Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por meio dessa conversa, o NPC fornece instruções contextuais e prepara o jogador para os desafios seguintes, introduzindo de forma clara os objetivos e as tarefas que ele precisará cumprir.
 <p align="center">
   <img src="documents/other/hall-cobasi.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 8: Tela da interior da loja Cobasi</strong></p>
+<strong>Figura 8: Tela da interior da loja Cobasi</strong></p>
 
+Trata-se de um ambiente interativo que representa o interior da loja. Ao avançar para a porta dos fundos, o jogador é conduzido à cozinha, que atua como a primeira fase principal do jogo. Neste novo cenário, o usuário passará por interações preparatórias antes de iniciar as mecânicas de produção das rações.
 <p align="center">
   <img src="documents/other/interiorLoja.jpeg" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-A cena apresenta arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
+As cenas apresentam arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
+
+<strong>Próximos passos<strong>
+
+Para a próxima sprint, planejamos:
+
+Desenvolver as três fases principais do jogo, integrando a mecânica de preparo da ração específica de cada etapa, seguida por um minigame interativo para testar a qualidade do produto final.
+
+Aplicar conceitos de física e matemática nas mecânicas do game, garantindo desafios mais precisos, lógicos e um gameplay mais polido.
+
+Avançar na estruturação de negócios, com foco total na consolidação e entrega do nosso MVP (Produto Mínimo Viável).
+
+Com essas implementações, buscamos consolidar a experiência do jogo, entregando um produto funcional, dinâmico e altamente engajador para o universo da Cobasi.
 
 
 
