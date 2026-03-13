@@ -571,7 +571,9 @@ Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o pe
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
-Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde uma de tela de tutorial das mecânicas, cena de introdução a narrativa, cena do Hall e interação com a NPC atendente e cena interior da loja.
+Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento das telas desenvolvidas anteriormente quanto para a expansão da narrativa e das mecânicas do jogo. O progresso desta etapa abrangeu o trajeto completo que vai desde o tutorial interativo até o interior da loja da Cobasi, cenário que antecede o início das fases principais.
+Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
+
 Telas entregues:
 
  align="center"><strong>Figura 5: Tela do Tutorial</strong></p>
