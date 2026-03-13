@@ -273,8 +273,68 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 
 ### 3.3.1. Locações Principais e/ou Mapas 
 
+<p align="center"><strong>Esta é a tela de carregamento do jogo. </strong></p>
+
+<p align="center">
+  <img src="documents/other/loading.png" width="500">
+</p>
+
+<p align="center"><strong>Esta é a tela de iniciar o jogo. </strong></p>
+
+<p align="center">
+  <img src="documents/other/telaInicial.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de seleção do tutor e preenchimento do nome. </strong></p>
+
+<p align="center">
+  <img src="documents/other/tutores.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de seleção do pet - cachorro ou gato e preenchimento do nome. </strong></p>
+
+<p align="center">
+  <img src="documents/other/pet.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
+
+<p align="center">
+  <img src="documents/other/jardim.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de introdução a narrativa. </strong></p>
+
+<p align="center">
+  <img src="documents/other/introducao-narrativa.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Está é a tela do hall de atendimento da Cobasi. </strong></p>
+
+<p align="center">
+  <img src="documents/other/hall-cobasi.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
 
+<p align="center"><strong>Esta é a tela do interior da loja. </strong></p>
+
+<p align="center">
+  <img src="documents/other/interiorLoja.jpeg" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 ### 3.3.2. Navegação pelo mundo 
 A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
 A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante a introdução a narrativa e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
