@@ -8,7 +8,7 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/cobasiEmbacada.png');
+        this.load.image('fundo', 'assets/ambient/parados/cobasiSelecao.png');
 
         this.load.image('MulherPreta', 'assets/Personagens/mulher.preta.png');
         this.load.image('HomemPreto', 'assets/Personagens/homem.preto.png');
@@ -368,52 +368,6 @@ class selecaoPet extends Phaser.Scene {
         });
     }
 }
-
-/* NÃO SABEMOS SE VAMOS MANTER ESSA CENA
-class instrucoes extends Phaser.Scene {
-    constructor() {
-        super({ key: 'instrucoes' });
-    }
-
-    // Precarrega os assets
-    preload() {
-        this.load.image('fundoMecanica', 'assets/ambient/parados/mecânica_certa.png');
-        this.load.image('seta', 'assets/icons/seta.png');
-    }
-
-    // Cria os objetos e define as animações
-    create() {
-        const width = this.scale.width;
-        const height = this.scale.height;
-
-        // Fundo cobrindo toda a tela
-        this.add.image(-10, 0, 'fundoMecanica').setDisplaySize(width, height).setOrigin(0, 0);
-
-        // Botão NEXT
-        const botaoNext = this.add.image(width * 0.86, height * 0.71, 'seta')
-            .setScale(0.7);
-
-        // Efeito de piscar
-        this.tweens.add({
-            targets: botaoNext, alpha: 0.5, duration: 1500, yoyo: true, repeat: -1
-        });
-
-        botaoNext.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 16 });
-
-        botaoNext.on('pointerover', () => {
-            botaoNext.setTint(0x999999);
-        });
-
-        botaoNext.on('pointerout', () => {
-            botaoNext.clearTint();
-        });
-
-        botaoNext.on('pointerdown', () => {
-            this.scene.stop('instrucoes');
-            this.scene.start('loading');
-        });
-    }
-} */
 
 class loading extends Phaser.Scene {
     constructor() {
