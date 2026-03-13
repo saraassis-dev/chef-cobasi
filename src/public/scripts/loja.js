@@ -2,9 +2,10 @@
 
 class loja extends Phaser.Scene {
     constructor() {
-        super({ key: 'loja' }); }
+        super({ key: 'loja' });
+    }
 
-        preload() {
+    preload() {
         // Assets carregados 
         this.load.image('interiorLoja', 'assets/ambient/parados/loja/interiorLoja.png');
         this.load.image('armarioDeEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
@@ -14,7 +15,7 @@ class loja extends Phaser.Scene {
         this.load.image('carrinho', 'assets/ambient/parados/loja/carrinho.png');
         this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
-        preloadCharacters(this); 
+        preloadCharacters(this);
     }
 
     create() {
@@ -32,7 +33,7 @@ class loja extends Phaser.Scene {
         this.add.image(width * 0.2, height * 0.16, 'planta').setDisplaySize(400, 400);
         this.add.image(width * 0.3, height * 0.18, 'carrinho').setDisplaySize(200, 200);
         this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
-        
+
 
         // Ponto de exclamacao porta
         this.exclamacaoPorta = this.add.image(width * 0.085, height * 0.06, 'exclamacao').setScale(0.35);
@@ -48,7 +49,7 @@ class loja extends Phaser.Scene {
         });
 
         //Física do pet usando a key nova carregada no controls.js
-        this.pet = this.physics.add.sprite(width * 0.87, height * 0.9, 'pet').setScale(0.6); 
+        this.pet = this.physics.add.sprite(width * 0.87, height * 0.9, 'pet').setScale(0.6);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
 
@@ -57,7 +58,7 @@ class loja extends Phaser.Scene {
         this.pet.body.setOffset(48, 145);
 
         //Física do player usando a key nova carregada no controls.js
-        this.player = this.physics.add.sprite(width * 0.89, height * 0.9, 'player').setScale(1); 
+        this.player = this.physics.add.sprite(width * 0.89, height * 0.9, 'player').setScale(1);
         this.player.body.setAllowGravity(false);
         this.player.setCollideWorldBounds(true);
 
@@ -100,15 +101,29 @@ class loja extends Phaser.Scene {
         // Aplicamos a física de colisão ao pet e ao player com os obstáculos
         this.physics.add.collider(this.player, this.obstaculos);
         this.physics.add.collider(this.pet, this.obstaculos);
+        this.physics.add.collider(this.player, this.hitboxPorta);
 
         // Cria a hitbox da porta que estava faltando
-        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.07, 140, 120).setOrigin(0.5);
+        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxPorta, true);
+
+        this.textoReforma = this.add.text(width * 0.14, height * 0.02, 'Área não acessível, estamos em reforma!', {
+            fontSize: '32px',
+            fontFamily: 'pixel-font',
+            fill: '#141414',
+            fontBold: 'bold',
+            backgroundColor: '#FFC107',
+            padding: { x: 40, y: 30 }
+        }).setOrigin(0, 0).setAlpha(0).setDepth(1000); // Começa invisível
 
         // Sobreposição para trocar de cena ao encostar na porta
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {
-            this.scene.stop('loja');
-            this.scene.start('Cozinha');  // Quando houver essa cena
+            this.textoReforma.setAlpha(1); // Mostra o texto de "cena em reforma"
+            console.log("APARECEU");
+
+
+            // this.scene.stop('loja');
+            // this.scene.start('Cozinha');  // Quando houver essa cena
         }, null, this);
 
 
@@ -121,6 +136,11 @@ class loja extends Phaser.Scene {
         // Puxa o codigo do controls        
         listeningControls(this.player, this.pet, this.keys);
 
+        // Se o player NÃO estiver mais encostando na porta, esconde o texto
+        if (!this.physics.overlap(this.player, this.hitboxPorta)) {
+            this.textoReforma.setAlpha(0);
+        }
+
         // Para quando tiver novas cenas
         /*
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {
@@ -128,5 +148,6 @@ class loja extends Phaser.Scene {
             this.scene.start('cozinha');
          }, null, this); 
         */
-        
-    } } 
+
+    }
+} 
