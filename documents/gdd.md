@@ -406,7 +406,10 @@ Não se aplica
 
 Gameflow das cenas já entregues, será atualizado a cada sprint.
 
-![GAMEFLOW_JOGO](documents/other/diagramaDeCenas.jpg)
+![GAMEFLOW_JOGO](documents/other/print1.jpg)
+![GAMEFLOW_JOGO](documents/other/sprint2.jpg)
+![GAMEFLOW_JOGO](documents/other/sprint3.jpg)
+![GAMEFLOW_JOGO](documents/other/print4.jpg)
 
 
 ## 3.6. Regras do jogo (sprint 3)
