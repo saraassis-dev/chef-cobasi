@@ -216,23 +216,23 @@ O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi de
 # <a name="c3"></a>3. Game Design 
 
 ## 3.1. Enredo do Jogo 
-A história começa quando o protagonista, dedicado e curioso, recebe um convite especial da Cobasi para participar de uma visitação exclusiva. A proposta é vivenciar, na prática, como são produzidos os diferentes tipos de ração e compreender suas diferenças nutricionais e seus impactos reais na saúde dos pets.
 
-Animado com a oportunidade, ele vai até a loja acompanhado de seu fiel companheiro de quatro patas. Logo na entrada, os dois são recepcionados por um funcionário carismático da Cobasi, que se apresenta como guia da experiência. Ele explica que a visita não será apenas demonstrativa, pois o tutor participará ativamente da produção das rações, acompanhando cada etapa do processo e compreendendo que nutrir é mais do que alimentar: é cuidado e amor.
+A história se inicia em um dia ensolarado no jardim em frente a uma loja da Cobasi. O protagonista, um tutor dedicado, aproveita um
+passeio tranquilo ao lado de seu fiel companheiro de quatro patas. Após um breve momento de descontração (onde o jogador se 
+familiariza com os movimentos), ambos decidem entrar na loja em busca do melhor cuidado para o pet.
+Logo no hall principal, eles são recepcionados de forma calorosa por uma atendente da Cobasi. Ao perceber a forte conexão 
+entre o tutor e o animal, ela faz um convite inesperado e especial: ir além das prateleiras e descobrir, na prática, o processo por trás da produção das rações. Intrigado, o tutor aceita o desafio e é instruído a atravessar os corredores da loja até 
+encontrar a misteriosa "porta dos fundos".
 
-Durante o próprio processo de produção, o guia apresenta e explica, de forma gradual, os três principais tipos de ração — standard, premium e super premium/natural — contextualizando suas diferenças nutricionais conforme cada fase da experiência. Em seguida, o grupo segue para uma cozinha experimental localizada dentro do estabelecimento. O ambiente é organizado, com bancadas, ingredientes separados e uma caldeira.
+Ao cruzar a porta, o protagonista se depara com uma cozinha, o coração da nutrição pet. É neste ambiente que a verdadeira jornada de aprendizado começa. Guiado pelas instruções do jogo o tutor produz as três categorias de ração:
 
-A experiência começa pela ração standard. Sob orientação do guia, o tutor seleciona os ingredientes indicados, combina-os corretamente e os adiciona à caldeira, acompanhando o preparo até a finalização. Assim que a ração fica pronta, seu pet a experimenta.
+Fase 1 - Ração Standard: O tutor combina ingredientes de entrada, aprendendo o que a compõe. Ao final do preparo, o pet experimenta a receita e, através de um minigame prático, o jogador percebe que, embora o animal fique alimentado, sua energia se esgota mais rápido e a absorção dos nutrientes é básica.
 
-Em seguida, inicia-se um mini-game. A dinâmica simula os efeitos da alimentação no organismo do animal, como variação de energia, fome e longevidade. Ao final da atividade, o pet realiza suas necessidades, permitindo que o tutor observe, de forma leve e didática, os resultados da ração consumida.
+Fase 2 - Ração Premium: O processo avança para uma receita mais balanceada. Com ingredientes de melhor qualidade, o minigame já revela um pet visivelmente mais bem disposto, com melhorias na digestão e na vitalidade.
 
-De volta à cozinha, o processo se repete com a ração premium, agora utilizando ingredientes de maior qualidade e uma formulação mais balanceada. O mini-game é o mesmo, porém apresenta vantagens claras nos resultados do pet, evidenciando melhorias perceptíveis em seus indicadores gerais, como maior disposição e melhor digestão.
+Fase 3 - Ração Super Premium: Na última etapa, o tutor manipula ingredientes nobres e naturais, como carnes frescas e ômega 3. O teste final no minigame demonstra a performance máxima do animal: energia duradoura, altíssima saciedade, absorção ideal e muita felicidade.
 
-Por fim, chega o momento da ração super premium/natural. Os ingredientes são ainda mais selecionados, com alto teor nutricional e natural. A preparação exige mais atenção aos detalhes, reforçando a ideia de cuidado e qualidade. No teste final, utilizando novamente o mesmo mini-game, os resultados são ainda mais evidentes: maior vitalidade, melhor aproveitamento dos nutrientes e indicadores altamente positivos no bem-estar geral do pet.
-
-Ao concluir a experiência, o tutor não apenas compreende as diferenças entre os tipos de ração, mas vivencia, de forma prática e emocional, como cada escolha impacta diretamente a saúde de seu companheiro. A cena final acontece já na casa do tutor, apenas ao lado de seu pet, em um momento de tranquilidade, enquanto ele relembra a visita e reflete sobre a importância de cada ração que foi criada e de como suas escolhas influenciam a vida de quem ele ama.
-
-
+Ao concluir as três etapas, o tutor compreende perfeitamente que a diferença entre as rações vai muito além do preço. A cena final transporta o jogador de volta para a sua casa. Em um ambiente intimista e acolhedor, o tutor observa seu pet descansando de forma saudável e reflete sobre a jornada. Ele conclui que nutrir com conhecimento e qualidade é a verdadeira "receita do afeto" para garantir uma vida longa e feliz ao lado de quem se ama.
 
 ## 3.2. Personagens 
 
@@ -271,84 +271,7 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 
 ## 3.3. Mundo do jogo 
 
-<img src="documents/other/telaInicialCobasi.png" width="700">
-
-O mundo do jogo é ambientado principalmente no universo de uma loja da rede Cobasi, revelando um espaço lúdico e focado nos bastidores da alimentação pet. A progressão espacial guia o jogador desde um ambiente externo e familiar até o coração da produção artesanal das rações.
-
-Com isso, o mundo do jogo consiste em uma progressão de cinco macroambientes interligados, cada um com um propósito específico de gameplay e narrativa:
-
-O Jardim (Área de Tutorial): Uma área externa, vibrante e segura. Funciona como um espaço de calibração e teste, onde o jogador aprende os controles e as mecânicas básicas de movimentação antes do início oficial da narrativa.
-
-A Introdução a Narrativa: Cena em que o jogador não controla, o jogo apenas transita para o hall da Cobasi.
-
-O Hall da Cobasi : É um ambiente receptivo, espelhando a fachada e o caixa de uma loja real. É aqui que o jogador interage com a atendente, que atua como guia, dando o pontapé inicial na história do jogo.
-
-Os Corredores da Loja (Transição e Aprendizado): O interior comercial da loja. O jogador navega pelas prateleiras e produtos familiares em busca da misteriosa porta dos fundos. Este cenário serve para entregar os primeiros ensinamentos e ambientar o player na temática pet.
-
-A Cozinha dos Fundos (Core do Jogo): Acessada pela porta dos fundos, é o cenário principal onde a magia acontece. É um ambiente detalhado e interativo, focado no microgerenciamento, onde o jogador pode inspecionar de perto, processar e combinar cada ingrediente que compõe os diferentes tipos de ração.
-
-Espaços de Teste (Área de Minigames): Cenários que intercalam as sessões de criação na cozinha. São espaços lúdicos onde ocorrem os minigames práticos para avaliar os status e efeitos (como energia, brilho do pelo, agilidade, etc.) que a ração recém-criada causou no pet ao ser consumida.
-
-A Casa do Tutor (Desfecho e Reflexão): O ambiente final do jogo. Um cenário intimista, familiar e acolhedor, que contrasta com a agitação da loja. É o local de calmaria onde ocorre o desfecho da narrativa, servindo para o tutor relembrar e consolidar tudo o que aprendeu sobre a nutrição e os cuidados com seu pet durante a jornada.
-
 ### 3.3.1. Locações Principais e/ou Mapas 
-##### Visão Geral
-1. O jogo utiliza um visual estilo indie em 2d, com um clima aconchegante e estética familiar do cotidiano.
-
-2. Locações Principais
-
-| Local | Descrição Narrativa | Função no jogo |
-|----------|----------|----------|
-| Fachada da Loja Cobasi | Local que contextualiza a história, onde o personagem e pet entra na loja | Contextualiza a história |
-| Hall da Loja Cobasi | Onde o atendente e o tutor têm o primeiro contato | Diálogo inicial |
-| Cozinha | É realizado a produção de cada tipo de ração | Fase interativa |
-| Mini games(3) | Os efeitos das rações são testados por meio de mini games | Mini game  |
-| Final | É realizado a finalização da história de forma reflexiva e emocional | Conclusão da história |
-
-O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
-
-#### 1. Entrada da cobasi:
-Onde é realizado a introdução da narrativa do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
-| Item | Ilustração | Cena |
-|----------|----------|----------|
-| Loja Cobasi    |  <img src="documents/other/introducao-narrativa.png" width="200">  | Entrada Cobasi     |
-
-
-#### 2. Hall Cobasi 
-Onde o tutor (personagem principal) e seu pet serão recepcionados pelo antendente da loja e serão informados sobre como será a visitação aos processos produtivos de rações e uma breve introdução ás diferenças e importâncias.
-| Item | Ilustração |
-|----------|----------|
-| Balcão | (imagem) |
-| Porta entrada | (imagem) |
-
-### 3. Interior da loja
-| Porta cozinha | (imagem) |
-| Armários | (imagem) |
-
-#### 4. Cozinha Cobasi (ainda não desenvolvido)
-Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingrediente na Caldeira, produzindo e fornecendo ao pet para a ingestão da ração produzida.
-| Item | Ilustração |
-|----------|----------|
-| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="200"> |
-| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="200"> |
-| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="200"> |
-| Farinha |   <img src="documents/other/farinhaCobasi.png" width="200"> |
-| Frutas |   <img src="documents/other/frutasCobasi.png" width="200"> |
-| Glúten  |   <img src="documents/other/glutenMilho.png" width="200"> |
-| Osso |   <img src="documents/other/osso.png" width="200"> |
-| Salmão |   <img src="documents/other/salmaoCobasi.png" width="200"> |
-| Carne fresca |   <img src="documents/other/carneCobasi.png" width="200"> |
-
-#### 4. Mini-games (ainda não desenvolvido)
-| Item | Ilustração |
-|----------|----------|
-|  |  |
-
-
-#### 5. Desfecho na casa do tutor (ainda não desenvolvido)
-| Item | Ilustração |
-|----------|----------|
-|  |  |
 
 
 
@@ -377,7 +300,7 @@ O personagem:
 
 
 ### 3.3.3. Condições climáticas e temporais 
-O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período da tarde, por volta das 14 horas.
+Não se aplica.
 
 
 ### 3.3.4. Concept Art 
