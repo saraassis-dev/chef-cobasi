@@ -257,7 +257,7 @@ Há quatro personagens que representam o usuário/tutor e dois que representam o
 O jogo contém um NPC que é importante para o desdobrar da história, sendo a atendente, que convida o tutor a viver a experiência de conhecer o processo por trás das rações.
 
 <p align="center">
-  <img src="documents/other/npc.png" width="700">
+  <img src="documents/other/npc.png" width="500">
 </p>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
