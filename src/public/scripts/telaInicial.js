@@ -25,13 +25,13 @@ class telaInicial extends Phaser.Scene {
             .setOrigin(0, 0);
 
         // Botão centralizado horizontalmente, na parte inferior da tela
-        this.botaoInicioSprite = this.add.sprite(width / 2 + 25, height * 0.90, 'botaoInicio')
+        this.botaoInicio = this.add.sprite(width / 2 + 25, height * 0.90, 'botaoInicio')
             .setOrigin(0.5, 0.5)
             .setScale(0.5);
 
         // Animação de flutuação do botão
         this.tweens.add({
-            targets: this.botaoInicioSprite,
+            targets: this.botaoInicio,
             y: height * 0.89,
             duration: 1500,
             repeat: -1,
@@ -40,17 +40,17 @@ class telaInicial extends Phaser.Scene {
         });
 
         // Torna o botão clicável com hitbox respeitando os cantos arredondados
-        this.botaoInicioSprite.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 13 });
+        this.botaoInicio.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 13 });
 
-        this.botaoInicioSprite.on('pointerover', () => {
-            this.botaoInicioSprite.setTint(0x999999);
+        this.botaoInicio.on('pointerover', () => {
+            this.botaoInicio.setTint(0x999999);
         });
 
-        this.botaoInicioSprite.on('pointerout', () => {
-            this.botaoInicioSprite.clearTint();
+        this.botaoInicio.on('pointerout', () => {
+            this.botaoInicio.clearTint();
         });
 
-        this.botaoInicioSprite.on('pointerdown', () => {
+        this.botaoInicio.on('pointerdown', () => {
             this.scene.stop('telaInicial');
             this.scene.start('selecaoPersonagem');
         });
