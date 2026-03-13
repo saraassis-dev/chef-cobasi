@@ -384,7 +384,7 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 
 
 | Item | Ilustração | Meios de obtenção | Função |
-|----------|----------|
+|----------|----------|-----------|---------|
 | Farelo de carne |  <img src="documents/other/fareloCarne.png" width="200">  | adentrando a cozinha | produzir ração |
 | Farelo de osso |   <img src="documents/other/fareloOsso.png" width="200">  | adentrando a cozinha | produzir ração |
 | Farelo de soja |   <img src="documents/other/fareloSoja.png" width="200">  | adentrando a cozinha | produzir ração |
@@ -448,7 +448,7 @@ ações diretas por meio da tecla "E", que funcionará como o botão principal p
 |[ A ]     |      Tecla A    |     Permite que o jogador movimente o personagem para a esquerda.|
 |[ D ]     |      Tecla D    |     Permite que o jogador movimente o personagem para a direita.|
 |[ E ]     |     Tecla E   |      Permite que o jogador interaja com itens e objetos, além de iniciar diálogos com personagens.|
-| Mouse | Botçao direito do mouse | Permite que o jogador inicie o jogo e passe algumas cenas. |
+| Mouse | Botão direito do mouse | Permite que o jogador aperte botões, como de iniciar ou passar cena de seleções. |
 
 
 Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e de fácil assimilação.
@@ -548,7 +548,7 @@ Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a 
 
 Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/fundoJardim.jpeg" width="700">
+  <img src="documents/other/jardim(1).png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
