@@ -8,7 +8,7 @@ class telaInicial extends Phaser.Scene {
 
     // precarrega os assets
     preload() {
-        this.load.image("telaInicio", "assets/ambient/parados/cobasiSemNuvens.png");
+        this.load.image("telaInicio", "assets/ambient/parados/inicio/telaInicial.png");
         this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
         this.load.image("nuvem2", "assets/ambient/moveis/nuvem2.png");
         this.load.image("nuvem3", "assets/ambient/moveis/nuvem3.png");
@@ -26,7 +26,7 @@ class telaInicial extends Phaser.Scene {
             .setOrigin(0, 0);
 
         // botão centralizado horizontalmente, na parte inferior
-        this.botaoInicio = this.add.sprite(width / 2, height * 0.90, 'botaoInicio')
+        this.botaoInicio = this.add.sprite(width / 2 + 25, height * 0.90, 'botaoInicio')
             .setOrigin(0.5, 0.5)
             .setScale(0.5);
 
@@ -57,6 +57,11 @@ class telaInicial extends Phaser.Scene {
 
         // lista com as configurações das animações das nuvens (posições relativas)
         const configsNuvens = [
+
+            { x: width * 0.2, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, ease: 'Linear', nuvemName: 'nuvem1' },
+            { x: width * 0.6, y: height * 0.15, scale: 0.45, flipX: true, destinoX: -50, duration: 33000, ease: 'Linear', nuvemName: 'nuvem3' },
+            { x: width * 0.8, y: height * 0.11, scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
+          
             // === Nuvens indo da ESQUERDA para DIREITA ===
             { x: -350, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, delay: 0, ease: 'Linear', nuvemName: 'nuvem1' },
             { x: -350, y: height * 0.11, scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, delay: 9000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },

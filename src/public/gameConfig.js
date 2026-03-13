@@ -1,3 +1,4 @@
+// Tamanho da tela de jogo
 const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
@@ -12,6 +13,11 @@ const gameState = {
 const loadGame = () => {
     const config = {
         type: Phaser.AUTO,
+        pixelArt: true,
+        render: {
+            antialias: false,    // Garante bordas nítidas
+            roundPixels: true    // Evita que os sprites "tremam" em posições decimais
+        },
         parent: document.body,
         dom: {
             createContainer: true // ESSENCIAL: permite criar elementos HTML
@@ -20,16 +26,25 @@ const loadGame = () => {
             mode: Phaser.Scale.FIT, // ajusta o jogo ao tamanho da tela
             autoCenter: Phaser.Scale.CENTER_BOTH, // centraliza o jogo na tela
             width: 1920,
-            height: 1080
+            height: 1080,
+            expandParent: true // Ajuda a garantir que o canvas ocupe o espaço do body corretamente
         },
         physics: {
             default: 'arcade',
             arcade: {
-                gravity: { y: 300 },
-                debug: false
+                debug: false,
+                gravity: { y: 0 }
             }
         },
-        scene: [telaInicial, selecaoPersonagem, selecaoPet, instrucoes, loading] // define as cenas do jogo
+        // define as cenas do jogo
+        scene: [telaInicial,
+            selecaoPersonagem,
+            selecaoPet,
+            loading,
+            jardim,
+            introducaoNarrativa,
+            hallCobasi,
+            loja]
     };
 
     const game = new Phaser.Game(config);
