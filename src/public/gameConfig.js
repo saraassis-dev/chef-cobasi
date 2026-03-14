@@ -1,4 +1,4 @@
-// Tamanho da tela de jogo
+// Objeto Global
 const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
@@ -9,7 +9,7 @@ const gameState = {
     petName: localStorage.getItem('nomePet')
 };
 
-// carregar as configs do jogo
+// Carrega as configurações do jogo
 const loadGame = () => {
     const config = {
         type: Phaser.AUTO,
@@ -20,14 +20,13 @@ const loadGame = () => {
         },
         parent: document.body,
         dom: {
-            createContainer: true // ESSENCIAL: permite criar elementos HTML
+            createContainer: true // ESSENCIAL: permite criar elementos HTML no Phaser com DOM
         },
         scale: {
             mode: Phaser.Scale.FIT, // ajusta o jogo ao tamanho da tela
             autoCenter: Phaser.Scale.CENTER_BOTH, // centraliza o jogo na tela
             width: 1920,
-            height: 1080,
-            expandParent: true // Ajuda a garantir que o canvas ocupe o espaço do body corretamente
+            height: 1080
         },
         physics: {
             default: 'arcade',
@@ -36,6 +35,7 @@ const loadGame = () => {
                 gravity: { y: 0 }
             }
         },
+        
         // define as cenas do jogo
         scene: [telaInicial,
             selecaoPersonagem,
