@@ -539,7 +539,7 @@ Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento
 Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
 
 
-### 4.2.1. Descrição concreta do que foi entregue
+### 4.3.1. Descrição concreta do que foi entregue
 
 Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a alteração da cor da fonte (de branco para preto) com o objetivo de melhorar a legibilidade e a acessibilidade visual. Além disso, atualizamos os assets gráficos dos pets e aplicamos correções estruturais no código para otimizar o desempenho do jogo. O diálogo entre NPC e player foi estruturado no código por meio de arrays de objetos no código, e a renderização do balão de fala é feita em tempo real sobrepondo elementos na DOM/Canvas via this.add.graphics().
 Em relação a classes desenvolvidas foram feitas as cenas jardim, introdução a narrativa e loja da Cobasi. Importante ressaltar que a classe hall Cobasi foi refatorada e melhor desenvolvida durante essa sprint também. Além disso, o controls.js foi implementado nas cenas necessárias e lapidado para funcionar perfeitamente com as mecânicas do jogo.
@@ -547,7 +547,7 @@ Para tornar a jogabilidade mais polida, implementámos uma função de normaliza
 Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sistema calcula continuamente a distância entre o tutor e o animal através do teorema de Pitágoras. Definimos zonas de limite (startFollowDistance e stopFollowDistance) para que o pet comece a seguir o jogador suavemente e pare ao aproximar-se, além de tratar colisões com obstáculos para evitar que o animal fique preso no cenário.
 
 
-### 4.2.2. Evidências Visuais
+### 4.3.2. Evidências Visuais
 
 <strong> Tela do Tutorial</strong></p>
 
@@ -600,7 +600,7 @@ Avançar na estruturação de negócios, com foco total na consolidação e entr
 Com essas implementações, buscamos consolidar a experiência do jogo, entregando um produto funcional, dinâmico e altamente engajador para o universo da Cobasi.
 
 
-### 4.2.3. Dificuldades e Soluções
+### 4.3.3. Dificuldades e Soluções
 
 A maior dificuldade nessa sprint foi técnica, que ocorreu na reorganização e redesenvolvimento do controls.js. Não havia uma programação da inteligência de perseguição do pet, anteriormente o pet sobrepunha-se ao tutor ou ficava preso em ciclos de animação incorretos ao tentar segui-lo, ou até mesmo preso em colisões como na cena do interior da loja.
 
@@ -612,6 +612,11 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
+### 4.4.1 Descrição concreta do que foi entregue
+
+### 4.4.2 Evidências visuais
+
+### 4.4.3 Dificuldades e Soluções
 
 
 ## 4.5. Revisão do MVP (sprint 5)
