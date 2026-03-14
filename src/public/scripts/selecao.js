@@ -43,7 +43,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.indiceAtual = 0;
 
         // Input de texto para nome
-        this.inputNomePet = this.add.dom(width / 2, height * 0.74).createFromHTML(`
+        this.inputNomePlayer = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input
             type="text" 
             name="nameField" 
@@ -156,7 +156,7 @@ class selecaoPersonagem extends Phaser.Scene {
         });
 
         this.botaoProximo.on('pointerdown', () => {
-            const nomeDigitado = this.inputNome.getChildByName('nameField').value;
+            const nomeDigitado = this.inputNomePlayer.getChildByName('nameField').value;
 
             gameState.player = personagens[this.indiceAtual].id;
             gameState.playerName = nomeDigitado;
@@ -176,7 +176,7 @@ class selecaoPersonagem extends Phaser.Scene {
 
     update() {
         const isInputValido = () => {
-            const inputLimpo = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
+            const inputLimpo = this.inputNomePlayer.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
         }
 
@@ -298,7 +298,7 @@ class selecaoPet extends Phaser.Scene {
         });
 
         this.botaoProximo.on('pointerdown', () => {
-            const nomeDigitado = this.inputNome.getChildByName('nameField').value;
+            const nomeDigitado = this.inputNomePet.getChildByName('nameField').value;
 
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
@@ -321,7 +321,7 @@ class selecaoPet extends Phaser.Scene {
 
     update() {
         const isInputValido = () => {
-            const inputLimpo = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
+            const inputLimpo = this.inputNomePet.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
         }
 

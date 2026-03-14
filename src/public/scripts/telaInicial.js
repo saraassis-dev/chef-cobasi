@@ -16,7 +16,7 @@ class telaInicial extends Phaser.Scene {
 
     // Cria os elementos visuais e define as animações
     create() {
-        const width  = this.scale.width;
+        const width = this.scale.width;
         const height = this.scale.height;
 
         // Fundo cobrindo toda a tela
@@ -58,21 +58,21 @@ class telaInicial extends Phaser.Scene {
 
         // Configurações das nuvens: posição, escala, direção e duração de cada animação
         const configsNuvens = [
-            { x: width * 0.2,   y: height * 0.02,  scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, ease: 'Linear',        nuvemName: 'nuvem1' },
-            { x: width * 0.6,   y: height * 0.15,  scale: 0.45, flipX: true,  destinoX: -50,        duration: 33000, ease: 'Linear',        nuvemName: 'nuvem3' },
-            { x: width * 0.8,   y: height * 0.11,  scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
+            { x: width * 0.2, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, ease: 'Linear', nuvemName: 'nuvem1' },
+            { x: width * 0.6, y: height * 0.15, scale: 0.45, flipX: true, destinoX: -50, duration: 33000, ease: 'Linear', nuvemName: 'nuvem3' },
+            { x: width * 0.8, y: height * 0.11, scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
             // Nuvens indo da ESQUERDA para DIREITA
-            { x: -350, y: height * 0.02,  scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, delay: 0,     ease: 'Linear',        nuvemName: 'nuvem1' },
-            { x: -350, y: height * 0.11,  scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, delay: 9000,  ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
-            { x: -350, y: height * 0.18,  scale: 0.75, flipX: false, destinoX: width + 50, duration: 50000, delay: 18000, ease: 'Linear',        nuvemName: 'nuvem3' },
-            { x: -350, y: height * 0.065, scale: 0.35, flipX: false, destinoX: width + 50, duration: 23000, delay: 4000,  ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
-            { x: -350, y: height * 0.14,  scale: 0.50, flipX: false, destinoX: width + 50, duration: 36000, delay: 27000, ease: 'Linear',        nuvemName: 'nuvem1' },
+            { x: -350, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, delay: 0, ease: 'Linear', nuvemName: 'nuvem1' },
+            { x: -350, y: height * 0.11, scale: 0.40, flipX: false, destinoX: width + 50, duration: 28000, delay: 9000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
+            { x: -350, y: height * 0.18, scale: 0.75, flipX: false, destinoX: width + 50, duration: 50000, delay: 18000, ease: 'Linear', nuvemName: 'nuvem3' },
+            { x: -350, y: height * 0.065, scale: 0.35, flipX: false, destinoX: width + 50, duration: 23000, delay: 4000, ease: 'Sine.easeInOut', nuvemName: 'nuvem2' },
+            { x: -350, y: height * 0.14, scale: 0.50, flipX: false, destinoX: width + 50, duration: 36000, delay: 27000, ease: 'Linear', nuvemName: 'nuvem1' },
             // Nuvens indo da DIREITA para ESQUERDA
-            { x: width + 350, y: height * 0.04, scale: 0.45, flipX: true, destinoX: -50, duration: 33000, delay: 13000, ease: 'Linear',        nuvemName: 'nuvem3' },
-            { x: width + 350, y: height * 0.16, scale: 0.70, flipX: true, destinoX: -50, duration: 46000, delay: 2000,  ease: 'Sine.easeInOut', nuvemName: 'nuvem1' },
-            { x: width + 350, y: height * 0.19, scale: 0.30, flipX: true, destinoX: -50, duration: 21000, delay: 22000, ease: 'Linear',        nuvemName: 'nuvem2' },
-            { x: width + 350, y: height * 0.09, scale: 0.55, flipX: true, destinoX: -50, duration: 38000, delay: 7000,  ease: 'Sine.easeInOut', nuvemName: 'nuvem3' },
-            { x: width + 350, y: height * 0.01, scale: 0.40, flipX: true, destinoX: -50, duration: 30000, delay: 31000, ease: 'Linear',        nuvemName: 'nuvem1' },
+            { x: width + 350, y: height * 0.04, scale: 0.45, flipX: true, destinoX: -50, duration: 33000, delay: 13000, ease: 'Linear', nuvemName: 'nuvem3' },
+            { x: width + 350, y: height * 0.16, scale: 0.70, flipX: true, destinoX: -50, duration: 46000, delay: 2000, ease: 'Sine.easeInOut', nuvemName: 'nuvem1' },
+            { x: width + 350, y: height * 0.19, scale: 0.30, flipX: true, destinoX: -50, duration: 21000, delay: 22000, ease: 'Linear', nuvemName: 'nuvem2' },
+            { x: width + 350, y: height * 0.09, scale: 0.55, flipX: true, destinoX: -50, duration: 38000, delay: 7000, ease: 'Sine.easeInOut', nuvemName: 'nuvem3' },
+            { x: width + 350, y: height * 0.01, scale: 0.40, flipX: true, destinoX: -50, duration: 30000, delay: 31000, ease: 'Linear', nuvemName: 'nuvem1' },
         ];
 
         // Cria cada nuvem e anima ela de uma ponta à outra da tela
