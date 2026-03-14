@@ -24,7 +24,7 @@ class selecaoPersonagem extends Phaser.Scene {
         const height = this.scale.height;  // altura do jogo
 
         // Fundo cobrindo toda a tela
-        this.fundo = this.add.image(0, 0, 'fundoSelecao')
+        this.imagemFundo = this.add.image(0, 0, 'fundoSelecao')
             .setOrigin(0, 0)
             .setDisplaySize(width, height)
 
@@ -142,22 +142,21 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha
-        this.botaoNext = this.add.image(width * 0.81, height * 0.745, 'seta')
+        this.botaoProximo = this.add.image(width * 0.81, height * 0.745, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
-        this.botaoNext.setTint(0xffffff);
+        this.botaoProximo.setTint(0xffffff);
 
-        // Eventos botaoNext --> over, out e down
-        this.botaoNext.on('pointerover', () => {
-            this.botaoNext.setScale(0.85);
+        this.botaoProximo.on('pointerover', () => {
+            this.botaoProximo.setScale(0.85);
         });
 
-        this.botaoNext.on('pointerout', () => {
-            this.botaoNext.setScale(0.7);
+        this.botaoProximo.on('pointerout', () => {
+            this.botaoProximo.setScale(0.7);
         });
 
-        this.botaoNext.on('pointerdown', () => {
-            const nomeDigitado = this.inputNomePet.getChildByName('nameField').value;
+        this.botaoProximo.on('pointerdown', () => {
+            const nomeDigitado = this.inputNome.getChildByName('nameField').value;
 
             gameState.player = personagens[this.indiceAtual].id;
             gameState.playerName = nomeDigitado;
@@ -168,37 +167,34 @@ class selecaoPersonagem extends Phaser.Scene {
             this.scene.start('selecaoPet');
         });
 
-        // Efeito de piscar no botão NEXT
-        this.tweens.add({ targets: this.botaoNext, alpha: 0.65, duration: 1500, yoyo: true, repeat: -1 });
+        // Efeito de piscar no botão avançar
+        this.tweens.add({ targets: this.botaoProximo, alpha: 0.65, duration: 1500, yoyo: true, repeat: -1 });
 
-        // Atualização inicial da lista de personagens
+        // Atualização inicial do carrossel
         this.atualizarCarrossel(personagens);
     }
 
     update() {
-        // Verifica se o input do Nome contém caracteres válidos (que não incluem algumas pontuações ou espaços vazios, tab...)
-        const isInputValid = () => {
-            const clearInput = this.inputNomePet.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
-            return clearInput.length === 0 ? false : true;
+        const isInputValido = () => {
+            const inputLimpo = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
+            return inputLimpo.length > 0;
         }
 
-        const ativarBotaoNext = () => {
-            this.botaoNext.setInteractive();
-            this.botaoNext.clearTint();
+        const ativarBotaoProximo = () => {
+            this.botaoProximo.setInteractive();
+            this.botaoProximo.clearTint();
         }
 
-        const desativarBotaoNext = () => {
-            this.botaoNext.setTint(0xff0000);
-            this.botaoNext.disableInteractive();
+        const desativarBotaoProximo = () => {
+            this.botaoProximo.setTint(0xff0000);
+            this.botaoProximo.disableInteractive();
         }
 
-        // Validação de status do botaoNext: ativado / desativado
-        if (isInputValid()) {
-            if (this.botaoNext.isTinted === true)
-                ativarBotaoNext();
-        }
-        else {
-            desativarBotaoNext();
+        if (isInputValido()) {
+            if (this.botaoProximo.isTinted === true)
+                ativarBotaoProximo();
+        } else {
+            desativarBotaoProximo();
         }
     }
 
@@ -246,7 +242,7 @@ class selecaoPet extends Phaser.Scene {
         // Fundo cobrindo toda a tela
         this.add.image(0, 0, 'fundoPet')
             .setDisplaySize(width, height)
-            .setOrigin(0, 0);
+            .setOrigin(0, 0)
 
         // Título "Selecione seu pet"
         this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
@@ -288,21 +284,21 @@ class selecaoPet extends Phaser.Scene {
             this.petsSprites.push(sprite);
         });
 
-        this.botaoNext = this.add.image(width * 0.81, height * 0.74, 'seta')
+        // Botão para avançar para a próxima cena
+        this.botaoProximo = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
 
-        // Eventos botaoNext de over, out e down
-        this.botaoNext.on('pointerover', () => {
-            this.botaoNext.setScale(0.85);
+        this.botaoProximo.on('pointerover', () => {
+            this.botaoProximo.setScale(0.85);
         });
 
-        this.botaoNext.on('pointerout', () => {
-            this.botaoNext.setScale(0.7);
+        this.botaoProximo.on('pointerout', () => {
+            this.botaoProximo.setScale(0.7);
         });
 
-        this.botaoNext.on('pointerdown', () => {
-            const nomeDigitado = this.inputNomePet.getChildByName('nameField').value;
+        this.botaoProximo.on('pointerdown', () => {
+            const nomeDigitado = this.inputNome.getChildByName('nameField').value;
 
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
@@ -314,9 +310,9 @@ class selecaoPet extends Phaser.Scene {
             this.scene.start('loading');
         });
 
-        // Efeito de piscar no NEXT
+        // Efeito de piscar no botão avançar
         this.tweens.add({
-            targets: this.botaoNext, alpha: 0.5, duration: 1500, yoyo: true, repeat: -1
+            targets: this.botaoProximo, alpha: 0.5, duration: 1500, yoyo: true, repeat: -1
         });
 
         // Atualização inicial da lista de pets
@@ -324,33 +320,30 @@ class selecaoPet extends Phaser.Scene {
     }
 
     update() {
-        // Verifica se o input do Nome contém caracteres válidos (que não incluem algumas pontuações ou espaços vazios, tab...)
-        const isInputValid = () => {
-            const cleanInput = this.inputNomePet.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
-            return cleanInput.length === 0 ? false : true;
+        const isInputValido = () => {
+            const inputLimpo = this.inputNome.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
+            return inputLimpo.length > 0;
         }
 
-        const ativarBotaoNext = () => {
-            this.botaoNext.setInteractive();
-            this.botaoNext.clearTint();
+        const ativarBotaoProximo = () => {
+            this.botaoProximo.setInteractive();
+            this.botaoProximo.clearTint();
         }
 
-        const desativarBotaoNext = () => {
-            this.botaoNext.setTint(0xff0000);
-            this.botaoNext.disableInteractive();
+        const desativarBotaoProximo = () => {
+            this.botaoProximo.setTint(0xff0000);
+            this.botaoProximo.disableInteractive();
         }
 
-        // Validação de status do botaoNext: ativado / desativado
-        if (isInputValid()) {
-            if (this.botaoNext.isTinted === true)
-                ativarBotaoNext();
-        }
-        else {
-            desativarBotaoNext();
+        if (isInputValido()) {
+            if (this.botaoProximo.isTinted === true)
+                ativarBotaoProximo();
+        } else {
+            desativarBotaoProximo();
         }
     }
 
-    // Função para atualizar o destaque visual dos pets
+    // Função para atualizar o destaque visual do pet selecionado
     atualizarDestaque() {
         this.petsSprites.forEach((sprite, index) => {
             if (index === this.indiceAtual) {

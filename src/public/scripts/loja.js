@@ -1,4 +1,4 @@
-//CÓDIGO EM DESENVOLVIMENTO (SPRINT 3) - LOJA
+// LOJA - Cena da loja Cobasi (Sprint 3)
 
 class loja extends Phaser.Scene {
     constructor() {
@@ -86,10 +86,15 @@ class loja extends Phaser.Scene {
         this.obstaculos.add(this.add.zone(width * 0.2, height * 0.16, 100, 150).setOrigin(0.5));
         //Carrinho
         this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100).setOrigin(0.5));
-        //Parede
+
+        // Parede do fundo (impede o player de sair pela parte superior)
         this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50).setOrigin(0.5));
 
-        // Aplicamos a física de colisão ao pet e ao player com os obstáculos
+        // Hitbox invisível da porta (criada antes de ser usada nos colliders)
+        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
+        this.physics.add.existing(this.hitboxPorta, true);
+
+        // Aplicamos a física de colisão ao pet e ao player com os obstáculos e a porta
         this.physics.add.collider(this.player, this.obstaculos);
         this.physics.add.collider(this.pet, this.obstaculos);
         this.physics.add.collider(this.player, this.hitboxPorta);
@@ -107,7 +112,7 @@ class loja extends Phaser.Scene {
             padding: { x: 40, y: 30 }
         }).setOrigin(0, 0).setAlpha(0).setDepth(1000); // Começa invisível
 
-        // Sobreposição para trocar de cena ao encostar na porta
+        // Sobreposição para trgb(101, 101, 100)e cena ao encostar na porta
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {
             this.textoAvisoReforma.setAlpha(1); // Mostra o texto de "cena em reforma"
             console.log("APARECEU");
