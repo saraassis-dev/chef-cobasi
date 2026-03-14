@@ -553,7 +553,7 @@ Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sis
 
 Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/fundoJardim.jpeg" width="700">
+  <img src="documents/other/jardim(1).png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
