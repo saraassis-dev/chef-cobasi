@@ -306,7 +306,7 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 <p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
 
 <p align="center">
-  <img src="documents/other/jardim(1).png" width="500">
+  <img src="documents/other/jardim__1_.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -553,7 +553,7 @@ Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sis
 
 Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/jardim(1).png" width="700">
+  <img src="documents/other/jardim__1_.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
