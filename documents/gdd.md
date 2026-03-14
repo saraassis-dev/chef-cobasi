@@ -385,15 +385,15 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 
 | Item | Ilustração | Meios de obtenção | Função |
 |----------|----------|-----------|---------|
-| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="200">  | adentrando a cozinha | produzir ração |
-| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="200">  | adentrando a cozinha | produzir ração |
-| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="200">  | adentrando a cozinha | produzir ração |
-| Farinha |   <img src="documents/other/farinhaCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
-| Frutas |   <img src="documents/other/frutasCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
-| Glúten  |   <img src="documents/other/glutenMilho.png" width="200">  | adentrando a cozinha | produzir ração |
+| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farinha |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Frutas |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Glúten  |   <img src="documents/other/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
 | Osso |   <img src="documents/other/osso.png" width="200">  | adentrando a cozinha | produzir ração |
-| Salmão |   <img src="documents/other/salmaoCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
-| Carne fresca |   <img src="documents/other/carneCobasi.png" width="200">  | adentrando a cozinha | produzir ração |
+| Salmão |   <img src="documents/other/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Carne fresca |   <img src="documents/other/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
 
 
 ### 3.4.2. Bestiário
@@ -448,7 +448,7 @@ ações diretas por meio da tecla "E", que funcionará como o botão principal p
 |[ A ]     |      Tecla A    |     Permite que o jogador movimente o personagem para a esquerda.|
 |[ D ]     |      Tecla D    |     Permite que o jogador movimente o personagem para a direita.|
 |[ E ]     |     Tecla E   |      Permite que o jogador interaja com itens e objetos, além de iniciar diálogos com personagens.|
-| Mouse | Botão direito do mouse | Permite que o jogador aperte botões, como de iniciar ou passar cena de seleções. |
+| [Mouse] | Botão direito do mouse | Permite que o jogador aperte botões, como de iniciar ou passar cena de seleções. |
 
 
 Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e de fácil assimilação.
@@ -471,7 +471,7 @@ Nesta etapa inicial do desenvolvimento foi implementada a tela de abertura do jo
 Essa interface funciona como ponto de entrada da experiência e estabelece o primeiro contato do jogador com a proposta narrativa.
 A fachada da loja representa o início da jornada do tutor, marcando a motivação inicial da história: entrar na Cobasi para cuidar do seu pet. A cena tela inicial foi estruturada na engine Phaser 3 para materializar a fachada da loja Cobasi, cumprindo o Requisito Não Funcional 1 ao utilizar uma paleta de cores e assets em pixel art que reforçam o acolhimento e a autoridade da marca no setor pet, como mostrado a seguir:
 
-<p align="center"><strong>Tela Inicial</strong></p>
+<p align="center"><strong>Figura 1: Tela Inicial</strong></p>
 
 <p align="center">
   <img src="documents/other/telaInicial.png" width="700">
@@ -497,34 +497,34 @@ Gestão e Transições de Cenas (Atendendo ao RNF #5): Estruturámos o fluxo do 
 
 Abaixo estão os registros das implementações realizadas nesta sprint, evidenciando a interface funcional, a validação de campos e a aplicação da pixel art dentro da paleta de cores da marca (RNF #1):
 
-<p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
+<p align="center"><strong>Seleção de Personagem</strong></p>
 <p align="center">
 <img src="documents/other/selecionePersonagem.png" width="700">
 </p>
 
 <p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
-<p align="center"><strong>Figura 2: Seleção do Pet</strong></p>
+<p align="center"><strong>Seleção do Pet</strong></p>
 <p align="center">
 <img src="documents/other/selecionePet.png" width="700">
 </p>
 <p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
-<p align="center"><strong>Figura 3: Protótipo da Tela de Mecânicas</strong></p>
+<p align="center"><strong>Protótipo da Tela de Mecânicas</strong></p>
 <p align="center">
 <img src="documents/other/mecanicas.png" width="700">
 </p>
 <p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
 
 
-<p align="center"><strong>Figura 4: Tela de Carregamento</strong></p>
+<p align="center"><strong>Tela de Carregamento</strong></p>
 <p align="center">
 <img src="documents/other/loading.png" width="700">
 </p> 
 <p align="center"><em>Descrição: Tela de Carregamento para o jogo renderizar</em></p>
 
 
-4.2.3. Dificuldades e Soluções
+### 4.2.3. Dificuldades e Soluções
 
 A principal dificuldade enfrentada na Sprint foi o fato de que os membros alocados para realizar o desenvolvimento básico do jogo não possuíam contato prévio com programação ou com a engine utilizada (Phaser 3). O desafio era compreender a lógica de código e a estrutura do jogo a tempo de entregar as funcionalidades da etapa.
 
@@ -538,22 +538,27 @@ Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o pe
 Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento das telas desenvolvidas anteriormente quanto para a expansão da narrativa e das mecânicas do jogo. O progresso desta etapa abrangeu o trajeto completo que vai desde o tutorial interativo até o interior da loja da Cobasi, cenário que antecede o início das fases principais.
 Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
 
-<strong>Atualizações gerais:<strong>
 
-Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a alteração da cor da fonte (de branco para preto) com o objetivo de melhorar a legibilidade e a acessibilidade visual. Além disso, atualizamos os assets gráficos dos pets e aplicamos correções estruturais no código para otimizar o desempenho do jogo.
+### 4.2.1. Descrição concreta do que foi entregue
 
-<strong>Telas entregues:<strong>
+Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a alteração da cor da fonte (de branco para preto) com o objetivo de melhorar a legibilidade e a acessibilidade visual. Além disso, atualizamos os assets gráficos dos pets e aplicamos correções estruturais no código para otimizar o desempenho do jogo. O diálogo entre NPC e player foi estruturado no código por meio de arrays de objetos no código, e a renderização do balão de fala é feita em tempo real sobrepondo elementos na DOM/Canvas via this.add.graphics().
+Em relação a classes desenvolvidas foram feitas as cenas jardim, introdução a narrativa e loja da Cobasi. Importante ressaltar que a classe hall Cobasi foi refatorada e melhor desenvolvida durante essa sprint também. Além disso, o controls.js foi implementado nas cenas necessárias e lapidado para funcionar perfeitamente com as mecânicas do jogo.
+Para tornar a jogabilidade mais polida, implementámos uma função de normalização de velocidade (normalizeVelocity), utilizando cálculos matemáticos (Math.SQRT1_2) para evitar que o personagem se movesse mais rápido ao andar na diagonal.
+Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sistema calcula continuamente a distância entre o tutor e o animal através do teorema de Pitágoras. Definimos zonas de limite (startFollowDistance e stopFollowDistance) para que o pet comece a seguir o jogador suavemente e pare ao aproximar-se, além de tratar colisões com obstáculos para evitar que o animal fique preso no cenário.
 
-<strong>Figura 5: Tela do Tutorial</strong></p>
+
+### 4.2.2. Evidências Visuais
+
+<strong> Tela do Tutorial</strong></p>
 
 Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/jardim(1).png" width="700">
+  <img src="documents/other/fundoJardim.jpeg" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-<strong>Figura 6: Tela da introdução a narrativa</strong></p>
+<strong>Tela da introdução a narrativa</strong></p>
 
 Atua como o ponto de partida da história, conectando o jogador ao universo do game. Essa cena marca a transição fluida entre a etapa de instruções técnicas e a imersão total na trama principal do jogo.
 <p align="center">
@@ -562,7 +567,7 @@ Atua como o ponto de partida da história, conectando o jogador ao universo do g
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-<strong>Figura 7: Tela do Hall Cobasi</strong></p>
+<strong>Tela do Hall Cobasi</strong></p>
 
 Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por meio dessa conversa, o NPC fornece instruções contextuais e prepara o jogador para os desafios seguintes, introduzindo de forma clara os objetivos e as tarefas que ele precisará cumprir.
 <p align="center">
@@ -571,7 +576,7 @@ Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por mei
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-<strong>Figura 8: Tela da interior da loja Cobasi</strong></p>
+<strong>Tela da interior da loja Cobasi</strong></p>
 
 Trata-se de um ambiente interativo que representa o interior da loja. Ao avançar para a porta dos fundos, o jogador é conduzido à cozinha, que atua como a primeira fase principal do jogo. Neste novo cenário, o usuário passará por interações preparatórias antes de iniciar as mecânicas de produção das rações.
 <p align="center">
@@ -593,6 +598,15 @@ Aplicar conceitos de física e matemática nas mecânicas do game, garantindo de
 Avançar na estruturação de negócios, com foco total na consolidação e entrega do nosso MVP (Produto Mínimo Viável).
 
 Com essas implementações, buscamos consolidar a experiência do jogo, entregando um produto funcional, dinâmico e altamente engajador para o universo da Cobasi.
+
+
+### 4.2.3. Dificuldades e Soluções
+
+A maior dificuldade nessa sprint foi técnica, que ocorreu na reorganização e redesenvolvimento do controls.js. Não havia uma programação da inteligência de perseguição do pet, anteriormente o pet sobrepunha-se ao tutor ou ficava preso em ciclos de animação incorretos ao tentar segui-lo, ou até mesmo preso em colisões como na cena do interior da loja.
+
+Para resolver estes obstáculos, a equipe recorreu à aplicação de conceitos matemáticos no código. Para corrigir o "bug da diagonal", implementámos uma função de normalização de vetores (normalizeVelocity), multiplicando a velocidade por uma constante matemática (Math.SQRT1_2) sempre que o jogador se movesse em dois eixos (X e Y) ao mesmo tempo.
+
+Para a movimentação do pet, abandonámos a movimentação rígida e passámos a calcular continuamente a distância euclidiana entre o jogador e o animal (utilizando funções como Phaser.Math.Distance.Between). Estabelecemos um raio mínimo de distância: se o pet estiver longe, utilizamos interpolação linear (Lerp) para que ele caminhe de forma suave até ao tutor, ajustando automaticamente a direção da sprite (setFlipX); se estiver próximo, a velocidade é zerada e a animação transita fluidamente para o estado Idle (parado). Esta modularização no controls.js permitiu-nos aplicar a mesma física de forma consistente em todas as cenas da loja.
 
 
 
