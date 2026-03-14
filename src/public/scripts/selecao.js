@@ -56,16 +56,16 @@ class selecaoPersonagem extends Phaser.Scene {
         `).setScale(1);
 
         // Personagem da esquerda (fundo)
-        this.spriteEsq = this.physics.add.sprite(width * 0.18, height * 0.44, 'HomemPreto').setScale(0.3).setAlpha(0.4);
-        this.spriteEsq.body.allowGravity = false;
+        this.personagemEsqSprite = this.physics.add.sprite(width * 0.18, height * 0.44, 'HomemPreto').setScale(0.3).setAlpha(0.4);
+        this.personagemEsqSprite.body.allowGravity = false;
 
         // Personagem central (selecionado)
-        this.spriteCentro = this.physics.add.sprite(width / 2, height * 0.44, 'MulherPreta').setScale(0.5);
-        this.spriteCentro.body.allowGravity = false;
+        this.personagemCentroSprite = this.physics.add.sprite(width / 2, height * 0.44, 'MulherPreta').setScale(0.5);
+        this.personagemCentroSprite.body.allowGravity = false;
 
         // Personagem da direita (fundo)
-        this.spriteDir = this.physics.add.sprite(width * 0.81, height * 0.44, 'HomemBranco').setScale(0.3).setAlpha(0.4);
-        this.spriteDir.body.allowGravity = false;
+        this.personagemDirSprite = this.physics.add.sprite(width * 0.81, height * 0.44, 'HomemBranco').setScale(0.3).setAlpha(0.4);
+        this.personagemDirSprite.body.allowGravity = false;
 
         // Seta da esquerda (◄)
         const botaoEsquerda = this.add.text(width * 0.31, height * 0.44,
@@ -82,10 +82,10 @@ class selecaoPersonagem extends Phaser.Scene {
             .setScale(2)
             .setInteractive({ useHandCursor: true });
 
-        // Para settar o "box-shadow: -4px 6px rgb(26, 25, 25)", é usado o Shadow nativo do Phaser:
+        // Para setar o "box-shadow: -4px 6px rgb(26, 25, 25)", é usado o Shadow nativo do Phaser:
         botaoEsquerda.setShadow(-3, 5, 'rgba(26, 25, 25, 1)', 0, false, true);
 
-        // Eventos JHOVER
+        // Eventos HOVER
         botaoEsquerda.on('pointerover', () => {
             botaoEsquerda.setScale(2.2);
             botaoEsquerda.setShadow(0);
@@ -110,7 +110,7 @@ class selecaoPersonagem extends Phaser.Scene {
             .setScale(2)
             .setInteractive({ useHandCursor: true });
 
-        // Para settar o "box-shadow: -4px 6px rgb(26, 25, 25)", é usado o Shadow nativo do Phaser:
+        // Para setar o "box-shadow: -4px 6px rgb(26, 25, 25)", é usado o Shadow nativo do Phaser:
         botaoDireita.setShadow(3, 5, 'rgba(26, 25, 25, 1)', 0, false, true);
 
         // Eventos HOVER
@@ -123,13 +123,13 @@ class selecaoPersonagem extends Phaser.Scene {
             botaoDireita.setShadow(3, 5, 'rgba(26, 25, 25, 1)', 0, false, true);
         });
 
-        // Funcao para rodar os personagens para a direita (próximo)
+        // Função para rodar os personagens para a direita (próximo)
         const rodarDireita = () => {
             this.indiceAtual = (this.indiceAtual + 1) % personagens.length;
             this.atualizarCarrossel(personagens);
         };
 
-        // Funcao para rodar os personagens para a esquerda (anterior)
+        // Função para rodar os personagens para a esquerda (anterior)
         const rodarEsquerda = () => {
             this.indiceAtual = (this.indiceAtual - 1 + personagens.length) % personagens.length;
             this.atualizarCarrossel(personagens);
@@ -144,17 +144,17 @@ class selecaoPersonagem extends Phaser.Scene {
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
         // Botão NEXT para confirmar a escolha
-        this.botaoProximo = this.add.image(width * 0.81, height * 0.745, 'seta')
+        this.botaoProximoImagem = this.add.image(width * 0.81, height * 0.745, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
-        this.botaoProximo.setTint(0xffffff);
+        this.botaoProximoImagem.setTint(0xffffff);
 
-        this.botaoProximo.on('pointerover', () => {
-            this.botaoProximo.setScale(0.85);
+        this.botaoProximoImagem.on('pointerover', () => {
+            this.botaoProximoImagem.setScale(0.85);
         });
 
-        this.botaoProximo.on('pointerout', () => {
-            this.botaoProximo.setScale(0.7);
+        this.botaoProximoImagem.on('pointerout', () => {
+            this.botaoProximoImagem.setScale(0.7);
         });
 
         this.botaoProximo.on('pointerdown', () => {
@@ -170,7 +170,7 @@ class selecaoPersonagem extends Phaser.Scene {
         });
 
         // Efeito de piscar no botão avançar
-        this.tweens.add({ targets: this.botaoProximo, alpha: 0.65, duration: 1500, yoyo: true, repeat: -1 });
+        this.tweens.add({ targets: this.botaoProximoImagem, alpha: 0.65, duration: 1500, yoyo: true, repeat: -1 });
 
         // Atualização inicial do carrossel
         this.atualizarCarrossel(personagens);
@@ -183,17 +183,17 @@ class selecaoPersonagem extends Phaser.Scene {
         }
 
         const ativarBotaoProximo = () => {
-            this.botaoProximo.setInteractive();
-            this.botaoProximo.clearTint();
+            this.botaoProximoImagem.setInteractive();
+            this.botaoProximoImagem.clearTint();
         }
 
         const desativarBotaoProximo = () => {
-            this.botaoProximo.setTint(0xff0000);
-            this.botaoProximo.disableInteractive();
+            this.botaoProximoImagem.setTint(0xff0000);
+            this.botaoProximoImagem.disableInteractive();
         }
 
         if (isInputValido()) {
-            if (this.botaoProximo.isTinted === true)
+            if (this.botaoProximoImagem.isTinted === true)
                 ativarBotaoProximo();
         } else {
             desativarBotaoProximo();
@@ -206,13 +206,13 @@ class selecaoPersonagem extends Phaser.Scene {
         const idxEsq = (this.indiceAtual - 1 + total) % total;
         const idxDir = (this.indiceAtual + 1) % total;
 
-        this.spriteEsq.setTexture(lista[idxEsq].key);
-        this.spriteCentro.setTexture(lista[this.indiceAtual].key);
-        this.spriteDir.setTexture(lista[idxDir].key);
+        this.personagemEsqSprite.setTexture(lista[idxEsq].key);
+        this.personagemCentroSprite.setTexture(lista[this.indiceAtual].key);
+        this.personagemDirSprite.setTexture(lista[idxDir].key);
 
         // Animação de "pulo" no personagem central
         this.tweens.add({
-            targets: this.spriteCentro,
+            targets: this.personagemCentroSprite,
             scale: 0.6,
             duration: 100,
             yoyo: true
@@ -250,7 +250,7 @@ class selecaoPet extends Phaser.Scene {
         // Título
         this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
 
-        // Configuracao dos Pets com posições proporcionais
+        // Configuração dos Pets com posições proporcionais
         const dadosPets = [
             { id: 'dog', key: 'dog', x: width * 0.34 },
             { id: 'cat', key: 'cat', x: width * 0.66 }
@@ -298,20 +298,20 @@ class selecaoPet extends Phaser.Scene {
         });
 
         // Botão para avançar para a próxima cena
-        this.botaoProximo = this.add.image(width * 0.81, height * 0.74, 'seta')
+        this.botaoProximoImagem = this.add.image(width * 0.81, height * 0.74, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
 
-        this.botaoProximo.on('pointerover', () => {
-            this.botaoProximo.setScale(0.85);
+        this.botaoProximoImagem.on('pointerover', () => {
+            this.botaoProximoImagem.setScale(0.85);
         });
 
-        this.botaoProximo.on('pointerout', () => {
-            this.botaoProximo.setScale(0.7);
+        this.botaoProximoImagem.on('pointerout', () => {
+            this.botaoProximoImagem.setScale(0.7);
         });
 
-        this.botaoProximo.on('pointerdown', () => {
-            const nomeDigitado = this.inputNome.getChildByName('nameField').value;
+        this.botaoProximoImagem.on('pointerdown', () => {
+            const nomeDigitado = this.inputNomeDOM.getChildByName('nameField').value;
 
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
@@ -325,7 +325,7 @@ class selecaoPet extends Phaser.Scene {
 
         // Efeito de piscar no botão avançar
         this.tweens.add({
-            targets: this.botaoProximo, alpha: 0.5, duration: 1500, yoyo: true, repeat: -1
+            targets: this.botaoProximoImagem, alpha: 0.5, duration: 1500, yoyo: true, repeat: -1
         });
 
         // Destaque inicial
@@ -339,17 +339,17 @@ class selecaoPet extends Phaser.Scene {
         }
 
         const ativarBotaoProximo = () => {
-            this.botaoProximo.setInteractive();
-            this.botaoProximo.clearTint();
+            this.botaoProximoImagem.setInteractive();
+            this.botaoProximoImagem.clearTint();
         }
 
         const desativarBotaoProximo = () => {
-            this.botaoProximo.setTint(0xff0000);
-            this.botaoProximo.disableInteractive();
+            this.botaoProximoImagem.setTint(0xff0000);
+            this.botaoProximoImagem.disableInteractive();
         }
 
         if (isInputValido()) {
-            if (this.botaoProximo.isTinted === true)
+            if (this.botaoProximoImagem.isTinted === true)
                 ativarBotaoProximo();
         } else {
             desativarBotaoProximo();
@@ -386,7 +386,7 @@ class loading extends Phaser.Scene {
     }
 
     create() {
-        // Padrao do tamanho da tela 1920x1080
+        // Padrão do tamanho da tela 1920x1080
         const { width, height } = this.scale;
 
         // Fundo e logo da tela de carregamento
@@ -401,7 +401,7 @@ class loading extends Phaser.Scene {
             fontFamily: 'pixel-font'
         }).setOrigin(0.5);
 
-        // Depois de 2 segundo a cena para e troca para proxima
+        // Depois de 2 segundos a cena para e troca para proxima
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
             this.scene.start('jardim');

@@ -15,7 +15,7 @@ class introducaoNarrativa extends Phaser.Scene {
 
         //Carrega as spritesheets de animação
         // Carrega player e pet usando o mesmo sistema do resto do jogo
-        preloadCharacters(this);
+        precarregarPersonagens(this);
 
     }
 
@@ -66,16 +66,16 @@ class introducaoNarrativa extends Phaser.Scene {
 
         // Personagens começam fora da tela
         //pet
-        this.pet = this.add.sprite(-100, alturaChao, 'pet').setScale(0.7);
+        this.pet = this.add.sprite(width * -0.05, alturaChao, 'pet').setScale(0.7);
         //tutor
-        this.tutor = this.add.sprite(-350, alturaChao, 'player').setScale(1.1);
+        this.tutor = this.add.sprite(width * -0.05, alturaChao, 'player').setScale(1.1);
 
         // Animações (usando as mesmas do resto do jogo)
         this.pet.play('petWalk');
         this.tutor.play('walkRight');
 
         const paradaPet = width * 0.55;
-        const paradaTutor = paradaPet - 250;
+        const paradaTutor = paradaPet - (width * 0.1);
 
         // Movimento do pet
         this.tweens.add({
@@ -101,7 +101,7 @@ class introducaoNarrativa extends Phaser.Scene {
                 this.tutor.setFrame(0);
 
                 // Depois de 1 segundo a cena para e troca para o proximo
-                this.time.delayedCall(1000, () => {
+                this.time.delayedCall(1500, () => {
                     this.scene.stop('introducaoNarrativa');
                     this.scene.start('hallCobasi');
                 });
