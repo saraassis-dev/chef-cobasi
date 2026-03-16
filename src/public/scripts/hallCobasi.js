@@ -20,13 +20,9 @@ class hallCobasi extends Phaser.Scene {
 
     create() {
         // Recupera informações salvas da cena anterior
-        let nomePlayer = localStorage.getItem('nomePlayer') || "Você";
-        let nomePet = localStorage.getItem('nomePet') || "Pet";
+        this.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
+        this.nomePet = localStorage.getItem('nomePet') || "Pet";
         let tipoPet = localStorage.getItem('petEscolhido') || "dog"; // padrão = cachorro
-
-        // Salva os nomes em variáveis da própria cena
-        this.nomePlayer = nomePlayer;
-        this.nomePet = nomePet;
 
         // Define os sons/textos do pet dependendo se ele é gato ou cachorro
         let somPet1 = "";
@@ -95,19 +91,19 @@ class hallCobasi extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
-        // Cria o pet com física usando a key nova carregada no controls.js
-        this.petSprite = this.physics.add.sprite(width * 0.22, height * 0.9, 'pet').setScale(0.6);
-        this.petSprite.body.setAllowGravity(false);
-        this.petSprite.setCollideWorldBounds(true);
+        // Cria o pet na cena com física usando a key nova carregada no controls.js
+        this.pet = this.physics.add.sprite(width * 0.22, height * 0.9, 'pet').setScale(0.6);
+        this.pet.body.setAllowGravity(false);
+        this.pet.setCollideWorldBounds(true);
+        
+        //posicao da hitbox do pet
+        this.pet.body.setSize(135, 18);
+        this.pet.body.setOffset(48, 145);
 
-        // posicao da hitbox do pet
-        this.petSprite.body.setSize(135, 18);
-        this.petSprite.body.setOffset(48, 145);
-
-        // Cria o jogador com física usando a key nova carregada no controls.js
-        this.playerSprite = this.physics.add.sprite(width * 0.28, height * 0.9, 'player').setScale(1);
-        this.playerSprite.body.setAllowGravity(false); // desativa gravidade
-        this.playerSprite.setCollideWorldBounds(true); // impede sair da tela
+        // Cria o jogador na cena com física usando a key nova carregada no controls.js
+        this.player = this.physics.add.sprite(width * 0.28, height * 0.9, 'player').setScale(1);
+        this.player.body.setAllowGravity(false); // desativa gravidade
+        this.player.setCollideWorldBounds(true); // impede sair da tela
 
         // posicao da hitbox do player
         this.playerSprite.body.setSize(45, 20);
@@ -128,15 +124,15 @@ class hallCobasi extends Phaser.Scene {
         // =====================
 
         // Zona invisível ao redor do NPC para detectar proximidade
-        this.npcZona = this.add.zone(this.npcImagem.x, this.npcImagem.y + 100, 100, 350).setOrigin(0.5);
-        this.physics.add.existing(this.npcZona, true);
+        this.npcHitbox = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
+        this.physics.add.existing(this.npcHitbox, true);
 
         // Variável que indica se o player está perto do NPC
-        this.pertoDoNPC = false;
+        this.playerPertoNPC = false;
 
         // Detecta quando o jogador entra na área de interação do NPC
-        this.physics.add.overlap(this.playerSprite, this.npcZona, () => {
-            this.pertoDoNPC = true;
+        this.physics.add.overlap(this.player, this.npcHitbox, () => {
+            this.playerPertoNPC = true;
 
             // Mostra a tecla E apenas se não estiver digitando texto e se o balão ainda não estiver aberto
             if (!this.textoDigitando && !this.balaoGrafico.visible) {
@@ -146,8 +142,8 @@ class hallCobasi extends Phaser.Scene {
 
         // A cada frame após atualização, verifica se o player saiu da área do NPC
         this.events.on('postupdate', () => {
-            if (!this.physics.overlap(this.playerSprite, this.npcZona)) {
-                this.pertoDoNPC = false;
+            if (!this.physics.overlap(this.player, this.npcHitbox)) {
+                this.playerPertoNPC = false;
                 this.letraE.setVisible(false);
 
                 // Guarda: só chama esconderBalao se le balão já foi criado
@@ -220,16 +216,16 @@ class hallCobasi extends Phaser.Scene {
         // Início do diálogo principal da cena
         this.dialogo = [
             { nome: "Atendente", texto: `Bem-vindos à primeira loja da Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre as rações?` },
-            { nome: nomePlayer, texto: `Estamos curiosos para entender melhor sobre as rações. Afinal, existem tantas opções nas lojas.` },
-            { nome: nomePet, texto: somPet1 },
+            { nome: this.nomePlayer, texto: `Estamos curiosos para entender melhor sobre as rações. Afinal, existem tantas opções nas lojas.` },
+            { nome: this.nomePet, texto: somPet1 },
             { nome: "Atendente", texto: `Pois é! Quando entramos em uma loja pet, encontramos várias marcas e tipos de ração. Mas você já reparou que elas geralmente se dividem em três categorias principais?` },
-            { nome: nomePlayer, texto: `Três categorias? Eu não sabia disso.` },
-            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.` },
-            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.` },
-            { nome: nomePet, texto: somPet2 },
-            { nome: "Atendente", texto: `Lá no fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.` },
-            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.` },
-            { nome: nomePet, texto: somPet2, acao: "irParaCozinha" }
+            { nome: this.nomePlayer, texto: `Três categorias? Eu não sabia disso.` },
+            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.`},
+            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.`},
+            { nome: this.nomePet, texto: somPet2},
+            { nome: "Atendente", texto: `Lá do fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.`},
+            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.`},
+            { nome: this.nomePet, texto: somPet2, acao: "irParaCozinha"}
         ];
 
         // Controla qual linha do diálogo está sendo exibida
@@ -276,7 +272,7 @@ class hallCobasi extends Phaser.Scene {
         // Evento ao apertar a tecla E
         teclaInteracao.on('down', () => {
             // Só permite interação se estiver perto do NPC
-            if (!this.pertoDoNPC) return;
+            if (!this.playerPertoNPC) return;
 
             // Se o balão ainda não apareceu, inicia o diálogo do zero
             if (!this.balaoGrafico.visible) {
@@ -461,7 +457,7 @@ class hallCobasi extends Phaser.Scene {
 
     update() {
         // Faz a tecla E piscar quando pode avançar o diálogo
-        if (this.pertoDoNPC && this.podePiscarE) {
+        if (this.playerPertoNPC && this.podePiscarE) {
             this.tempoPiscaE += 1;
 
             if (this.tempoPiscaE >= 20) {
@@ -470,7 +466,7 @@ class hallCobasi extends Phaser.Scene {
             }
         }
         // Mostra o E fixo quando está perto do NPC, sem diálogo aberto
-        else if (this.pertoDoNPC && !this.textoDigitando && !this.balaoGrafico.visible) {
+        else if (this.playerPertoNPC && !this.textoDigitando && !this.balaoGrafico.visible) {
             this.letraE.setVisible(true);
         }
         // Esconde o E enquanto o texto estiver digitando

@@ -5,7 +5,7 @@ class telaInicial extends Phaser.Scene {
         super({ key: 'telaInicial' });
     }
 
-    // Precarrega os assets da cena
+    // Carrega os assets antes do load da cena
     preload() {
         this.load.image("telaInicio", "assets/ambient/parados/inicio/telaInicial.png");
         this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
@@ -39,11 +39,12 @@ class telaInicial extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
-        // Torna o botão clicável com hitbox respeitando os cantos arredondados
-        this.botaoInicioImagem.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 13 });
+        // Torna o botão "clicável" com hitbox que respeita cantos arredondados
+        this.botaoInicio.setInteractive({ useHandCursor: true, pixelPerfect: true, alphaTolerance: 13 });
 
-        this.botaoInicioImagem.on('pointerover', () => {
-            this.botaoInicioImagem.setTint(0x999999);
+        // Eventos do Botão
+        this.botaoInicio.on('pointerover', () => {
+            this.botaoInicio.setTint(0x999999);
         });
 
         this.botaoInicioImagem.on('pointerout', () => {

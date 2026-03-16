@@ -3,7 +3,6 @@ class jardim extends Phaser.Scene {
         super({ key: 'jardim' });
     }
 
-    // Carrega as imagens e sprites 
     preload() {
         this.load.image("jardim", "assets/ambient/parados/jardim/fundoJardim.png");
         this.load.image("arvore", "assets/ambient/parados/arvore.png");
@@ -12,15 +11,17 @@ class jardim extends Phaser.Scene {
         precarregarPersonagens(this);
     }
 
-    // Coloca os objetos na tela
     create() {
-        // Configura as teclas puxando a função do controls.js (certifique-se que existe)
-        this.keys = configurarControles(this);
+        // Cria as animações do player e do pet a partir do controls.js
+        createCharacterAnimations(this);
+
+        // Configura as teclas puxando a função do controls.js
+        this.keys = configControls(this);
 
         // Coloca o fundo
         this.width = this.scale.width;
         this.height = this.scale.height;
-        this.fundoJardim = this.add.image(0, 0, 'jardim')
+        this.fundo = this.add.image(0, 0, 'jardim')
             .setDisplaySize(this.width, this.height)
             .setOrigin(0, 0);
 
@@ -36,18 +37,14 @@ class jardim extends Phaser.Scene {
         this.petSprite.body.setSize(135, 18);
         this.petSprite.body.setOffset(48, 145);
 
-        this.playerSprite.body.setSize(45, 20);
-        this.playerSprite.body.setOffset(80, 160);
-
-        // Cria as animações do player e do pet a partir do controls.js
-        criarAnimacoesPersonagens(this);
+        this.player.body.setSize(45, 20);
+        this.player.body.setOffset(80, 160);
 
         // Define animações iniciais paradas
         this.playerSprite.play('frontIdle');
         this.petSprite.play('petIdle');
 
-
-        // Adiciona as árvores
+        //Adiciona as árvores à cena
         this.add.image(this.width * 0.12, this.height * 0.17, 'arvore').setDisplaySize(305, 305);
         this.add.image(this.width * 0.03, this.height * 0.14, 'arvore').setDisplaySize(300, 300);
         this.add.image(this.width * 0.2, this.height * 0.15, 'arvore').setDisplaySize(250, 250);
@@ -67,7 +64,6 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.09, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
         this.add.image(this.width * 0.94, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
 
-
         // Configuração do Tutorial
         this.passoTutorial = -1;
         this.temporizadorIniciado = false;
@@ -79,70 +75,74 @@ class jardim extends Phaser.Scene {
             fontSize: '40px', fill: '#ffffff', backgroundColor: '#00373a', padding: 15, align: 'center'
         }).setOrigin(0.5);
 
-        // Espera 5 segundos para o jogador ler a introdução
+        // Espera alguns segundos para que seja feita a leitura da primeira mensaagem (anterior)
         this.time.delayedCall(4000, () => {
             this.textoInstrucao.setText("Pressione a tecla W para andar para cima.");
             this.passoTutorial = 0;
         });
     }
 
-    // O que acontece a cada frame no jogo
     update() {
-
         if (this.passoTutorial < 4) {
-
-            this.playerSprite.setVelocity(0); // Para o player se não apertar a tecla certa
+            this.player.setVelocity(0); // Para o player se não apertar a tecla certa
             let estaAndando = false;
 
-            // PASSO 0: TECLA W (CIMA)
-            if (this.passoTutorial === 0 && this.keys.up.isDown) {
-                this.playerSprite.setVelocityY(-this.velocidadePlayer); // Move o player para cima
-                this.playerSprite.setFlipX(false);
-                this.playerSprite.anims.play('walkUp', true);
-                estaAndando = true;
-                this.mudarTextoEPasso("Muito bem! Agora pressione a tecla S para andar para baixo.");
-            }
-            // PASSO 1: TECLA S (BAIXO)
-            else if (this.passoTutorial === 1 && this.keys.down.isDown) {
-                this.playerSprite.setVelocityY(this.velocidadePlayer); // Move o player para baixo
-                this.playerSprite.setFlipX(false);
-                this.playerSprite.anims.play('walkDown', true);
-                estaAndando = true;
-                this.mudarTextoEPasso("Ótimo! Pressione a tecla A para andar para esquerda.");
-            }
-            // PASSO 2: TECLA A (ESQUERDA)
-            else if (this.passoTutorial === 2 && this.keys.left.isDown) {
-                this.playerSprite.setVelocityX(-this.velocidadePlayer); // Move o player para esquerda
-                this.playerSprite.setFlipX(true);
-                this.playerSprite.anims.play('walkRight', true);
-                estaAndando = true;
-                this.mudarTextoEPasso("Quase lá! Pressione a tecla D para andar para direita");
-            }
-            // PASSO 3: TECLA D (DIREITA)
-            else if (this.passoTutorial === 3 && this.keys.right.isDown) {
-                this.playerSprite.setVelocityX(this.velocidadePlayer); // Move o player para direita
-                this.playerSprite.setFlipX(false);
-                this.playerSprite.anims.play('walkRight', true);
-                estaAndando = true;
-                this.mudarTextoEPasso("Tutorial Concluído! Pode explorar.", true);
+            // Usamos o passoTutorial como chave do switch
+            switch (this.passoTutorial) {
+                case 0: // PASSO 0: CIMA
+                    if (this.keys.up.isDown) {
+                        this.player.setVelocityY(-this.velocidadePlayer);
+                        this.player.setFlipX(false);
+                        this.player.anims.play('walkUp', true);
+                        this.mudarTextoEPasso("Muito bem! Agora pressione a tecla S para andar para baixo.");
+                        estaAndando = true;
+                    }
+                    break;
+
+                case 1: // PASSO 1: BAIXO
+                    if (this.keys.down.isDown) {
+                        this.player.setVelocityY(this.velocidadePlayer);
+                        this.player.setFlipX(false);
+                        this.player.anims.play('walkDown', true);
+                        this.mudarTextoEPasso("Ótimo! Pressione a tecla A para andar para esquerda.");
+                        estaAndando = true;
+                    }
+                    break;
+
+                case 2: // PASSO 2: ESQUERDA
+                    if (this.keys.left.isDown) {
+                        this.player.setVelocityX(-this.velocidadePlayer);
+                        this.player.setFlipX(true);
+                        this.player.anims.play('walkRight', true);
+                        this.mudarTextoEPasso("Quase lá! Pressione a tecla D para andar para direita");
+                        estaAndando = true;
+                    }
+                    break;
+
+                case 3: // PASSO 3: DIREITA
+                    if (this.keys.right.isDown) {
+                        this.player.setVelocityX(this.velocidadePlayer);
+                        this.player.setFlipX(false);
+                        this.player.anims.play('walkRight', true);
+                        this.mudarTextoEPasso("Tutorial Concluído! Pode explorar.", true);
+                        estaAndando = true;
+                    }
+                    break;
             }
 
-            // Controle de animação do Player no tutorial
+            // Controle de animação do Player quando parado no tutorial
             if (!estaAndando) {
                 this.playerSprite.anims.stop();
                 this.playerSprite.play('frontIdle', true); // Fica parado de frente
             }
-
         }
 
         // MODO LIVRE (Após o Tutorial)
-
         else if (this.passoTutorial >= 4) {
-
-            this.playerSprite.setVelocity(0);
+            this.player.setVelocity(0);
 
             if (!this.mensagemModoLivreExibida) {
-                this.mensagemModoLivreExibida = true; // Trava para não repetir 60x por segundo
+                this.mensagemModoLivreExibida = true; // Trava para repetir diversas vezes
 
                 this.time.delayedCall(5000, () => {
                     this.textoInstrucao.setText("Siga para direita para continuar.");
@@ -168,12 +168,12 @@ class jardim extends Phaser.Scene {
                 this.playerSprite.setFlipX(false);
                 this.playerSprite.anims.play('walkRight', true);
             } else {
-                this.playerSprite.anims.stop();
-                this.playerSprite.play('frontIdle', true);
+                this.player.anims.stop();
+                this.player.play('frontIdle', true);
             }
 
             // TRANSIÇÃO DE CENA (Quando encostar na borda direita)
-            if (this.playerSprite.x >= this.width - 100) {
+            if (this.player.x >= this.width - 100) {
                 this.scene.stop('jardim');
                 this.scene.start('introducaoNarrativa');
             }
@@ -210,6 +210,7 @@ class jardim extends Phaser.Scene {
 
         this.temporizadorIniciado = true;
 
+        // Define um tempo de leitura até passar para a próxima tarefa  
         this.time.delayedCall(1700, () => {
             this.passoTutorial++;
             this.textoInstrucao.setText(novoTexto);

@@ -4,11 +4,8 @@ class introducaoNarrativa extends Phaser.Scene {
     }
 
     preload() {
-
-        // Fundo
         this.load.image('fundoCobasiExpandida', 'assets/ambient/parados/introducao/telaIntroducaoNarrativa.png');
 
-        // Nuvens
         this.load.image("nuvem1", "assets/ambient/moveis/nuvem1.png");
         this.load.image("nuvem2", "assets/ambient/moveis/nuvem2.png");
         this.load.image("nuvem3", "assets/ambient/moveis/nuvem3.png");
@@ -20,11 +17,9 @@ class introducaoNarrativa extends Phaser.Scene {
     }
 
     create() {
-
         const width = this.scale.width;
         const height = this.scale.height;
 
-        // Fundo
         this.add.image(width / 2, height / 2, 'fundoCobasiExpandida')
             .setDisplaySize(width, height);
 
@@ -45,7 +40,6 @@ class introducaoNarrativa extends Phaser.Scene {
         ];
 
         configsNuvens.forEach(config => {
-
             const nuvem = this.add.sprite(config.x, config.y, config.nuvemName)
                 .setOrigin(0, 0)
                 .setScale(config.scale)

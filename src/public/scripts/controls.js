@@ -6,21 +6,20 @@ const velocidadePadrao = 300;
 //      PRELOAD
 // =====================
 function preloadCharacters(scene) {
+    // código está moccado afim de evitar problemas pois os pets e personagens não estão todos disponíveis para uso
+    let playerEscolhido = "homemBranco";
+    let petEscolhido = "dog";
 
-    // Recupera qual player e pet foram escolhidos pelo usuário
-    // Se nenhum foi escolhido, usa os personagens padrão
-    const playerEscolhido = localStorage.getItem('playerEscolhido') || 'homemBranco';
-    const petEscolhido    = localStorage.getItem('petEscolhido')    || 'dog';
-
-    // Carrega as spritesheets (imagens com múltiplos frames para animação)
+    // Carrega a spritesheet do player
     scene.load.spritesheet('player', `assets/Personagens/${playerEscolhido}.png`, {
         frameWidth: 200,
         frameHeight: 200
     });
 
+    // Carrega a spritesheet do pet
     scene.load.spritesheet('pet', `assets/Personagens/${petEscolhido}.png`, {
         frameWidth: 200,
-        frameHeight: 200
+        frameHeight: 200,
     });
 }
 
@@ -29,9 +28,13 @@ function preloadCharacters(scene) {
 //      ANIMAÇÕES
 // =====================
 function createCharacterAnimations(scene) {
+    // =====================
+    // ANIMAÇÕES DO PLAYER
+    // =====================
 
     // Cria as animações do player apenas se ainda não existirem
     if (!scene.anims.exists('frontIdle')) {
+        // Animação parado olhando para frente
         scene.anims.create({
             key: 'frontIdle',
             frames: scene.anims.generateFrameNumbers('player', { start: 0, end: 1 }),
@@ -95,7 +98,7 @@ function createCharacterAnimations(scene) {
     // ANIMAÇÕES DO PET
     // =====================
 
-    // Parado
+    // Com o PET parado
     if (!scene.anims.exists('petIdle')) {
         scene.anims.create({
             key: 'petIdle',
@@ -105,6 +108,7 @@ function createCharacterAnimations(scene) {
         });
     }
 
+    // Com o PET andando
     if (!scene.anims.exists('petWalk')) {
         scene.anims.create({
             key: 'petWalk',
@@ -120,7 +124,6 @@ function createCharacterAnimations(scene) {
 //      CONTROLES
 // =====================
 function configControls(scene) {
-
     // Mapeia as teclas WASD para as direções do jogo
     return scene.input.keyboard.addKeys({
         up: Phaser.Input.Keyboard.KeyCodes.W,
@@ -135,7 +138,6 @@ function configControls(scene) {
 //   AJUSTE DIAGONAL
 // =====================
 function normalizeVelocity(vx, vy, speed) {
-
     // Na diagonal, aplica fator (√0,5) para evitar velocidade maior que o normal
     if (vx !== 0 && vy !== 0) {
         const fatorDiagonal = Math.SQRT1_2;
@@ -156,11 +158,10 @@ function normalizeVelocity(vx, vy, speed) {
 //     PET SEGUINDO
 // ====================
 function petSeguindo(pet, player) {
-
     // Distâncias que controlam quando o pet começa e para de seguir
     const distanciaIniciarSeguir = 150;
-    const distanciaParar         = 100;
-    const velocidadePet          = 300;
+    const distanciaParar = 100;
+    const velocidadePet = 300;
 
     // Guarda: cancela se os corpos físicos não existirem
     if (!pet.body || !player.body) return;
@@ -235,7 +236,8 @@ function petSeguindo(pet, player) {
             pet.setFlipX(vx < 0);
         }
         pet.play('petWalk', true);
-    } else {
+    }
+    else {
         pet.play('petIdle', true);
     }
 }
@@ -245,19 +247,19 @@ function petSeguindo(pet, player) {
 // MOVIMENTO + ANIMAÇÃO
 // =====================
 function listeningControls(player, pet, keys) {
-
-    // Zera velocidade antes de calcular o novo movimento (evita deslizamento)
+    // Zera completamente a velocidade do player antes de calcular o novo movimento
+    // Isso evita que ele continue se movendo sozinho entre frames
     player.setVelocity(0);
 
     // dirX e dirY armazenam a direção: -1 (esq/cima), 0 (parado), 1 (dir/baixo)
     let dirX = 0;
     let dirY = 0;
 
-    if (keys.left.isDown)       dirX = -1;
+    if (keys.left.isDown) dirX = -1;
     else if (keys.right.isDown) dirX = 1;
 
-    if (keys.up.isDown)         dirY = -1;
-    else if (keys.down.isDown)  dirY = 1;
+    if (keys.up.isDown) dirY = -1;
+    else if (keys.down.isDown) dirY = 1;
 
     const emMovimento = dirX !== 0 || dirY !== 0;
 
@@ -278,29 +280,43 @@ function listeningControls(player, pet, keys) {
 
     } else {
 
-        // Player parado: escolhe a animação idle com base na última direção
-        if (player.anims.currentAnim) {
-            const ultimaAnimacao = player.anims.currentAnim.key;
-            if (ultimaAnimacao === 'walkUp') {
-                player.setFlipX(false);
-                player.play('backIdle', true);
-            } else if (ultimaAnimacao === 'walkDown') {
-                player.setFlipX(false);
-                player.play('frontIdle', true);
-            } else if (ultimaAnimacao === 'walkRight') {
-                player.play('rightIdle', true);
-            } else {
-                player.setFlipX(false);
-                player.play('frontIdle', true);
-            }
-        } else {
+        // Se não existe uma animação atual
+        if (!player.anims.currentAnim) {
             player.setFlipX(false);
             player.play('frontIdle', true);
+            return;
+        }
+
+        // Avalia a última animação executada
+        switch (player.anims.currentAnim.key) {
+            case 'walkUp':
+                // Mostra sprite parado olhando para trás
+                player.setFlipX(false);
+                player.play('backIdle', true);
+                break;
+
+            case 'walkDown':
+                // Mostra sprite parado olhando para frente
+                player.setFlipX(false);
+                player.play('frontIdle', true);
+                break;
+
+            case 'walkRight':
+                // Mostra sprite parado lateral
+                player.play('rightIdle', true);
+                break;
+
+            default:
+                // Caso padrão (executa se nenhuma das anteriores for verdadeira)
+                player.setFlipX(false);
+                player.play('frontIdle', true);
+                break;
         }
     }
 
     // Atualiza o pet para seguir o player
     if (pet) {
+        // Executa função que faz o pet seguir o player
         petSeguindo(pet, player);
     }
 }
@@ -310,17 +326,16 @@ function listeningControls(player, pet, keys) {
 //   SÓ O PET GANHA MOVIMENTAÇÃO
 // ===============================
 function listeningControlsPet(pet, keys) {
-
     pet.setVelocity(0);
 
     let dirX = 0;
     let dirY = 0;
 
-    if (keys.left.isDown)       dirX = -1;
+    if (keys.left.isDown) dirX = -1;
     else if (keys.right.isDown) dirX = 1;
 
-    if (keys.up.isDown)         dirY = -1;
-    else if (keys.down.isDown)  dirY = 1;
+    if (keys.up.isDown) dirY = -1;
+    else if (keys.down.isDown) dirY = 1;
 
     if (dirX !== 0 || dirY !== 0) {
         const velocidade = normalizeVelocity(dirX, dirY, velocidadePadrao);
@@ -338,64 +353,63 @@ function listeningControlsPet(pet, keys) {
 //   SÓ O PLAYER GANHA MOVIMENTAÇÃO
 // ===================================
 function listeningControlsPlayer(player, keys) {
-
+    // Zera a velocidade atual
     player.setVelocity(0);
 
     let dirX = 0;
     let dirY = 0;
 
-    if (keys.left.isDown)       dirX = -1;
+    // Controle de movimentação associada às teclas
+    if (keys.left.isDown) dirX = -1;
     else if (keys.right.isDown) dirX = 1;
 
-    if (keys.up.isDown)         dirY = -1;
-    else if (keys.down.isDown)  dirY = 1;
+    if (keys.up.isDown) dirY = -1;
+    else if (keys.down.isDown) dirY = 1;
 
     if (dirX !== 0 || dirY !== 0) {
 
-        const velocidade = normalizeVelocity(dirX, dirY, velocidadePadrao);
-        player.setVelocity(velocidade.vx, velocidade.vy);
+        // Se estiver se movendo
+        if (movingHorizontal || movingVertical) {
+            const velocidade = normalizeVelocity(dirX, dirY, velocidadePadrao);
+            player.setVelocity(velocidade.vx, velocidade.vy);
 
-        if (dirX !== 0) {
-            player.setFlipX(dirX < 0);
-            player.anims.play('walkRight', true);
-        } else {
-            player.setFlipX(false);
-            player.anims.play(dirY < 0 ? 'walkUp' : 'walkDown', true);
-        }
-
-    } else {
-
-        if (player.anims.currentAnim) {
-            const ultimaAnimacao = player.anims.currentAnim.key;
-            if (ultimaAnimacao === 'walkUp') {
-                player.setFlipX(false);
-                player.play('backIdle', true);
-            } else if (ultimaAnimacao === 'walkDown') {
-                player.setFlipX(false);
-                player.play('frontIdle', true);
-            } else if (ultimaAnimacao === 'walkRight') {
-                player.play('rightIdle', true);
+            if (dirX !== 0) {
+                player.setFlipX(dirX < 0);
+                player.anims.play('walkRight', true);
             } else {
                 player.setFlipX(false);
-                player.play('frontIdle', true);
+                player.anims.play(dirY < 0 ? 'walkUp' : 'walkDown', true);
             }
-        } else {
-            player.setFlipX(false);
-            player.play('frontIdle', true);
+        }
+        else {
+            const currentKey = player.anims.currentAnim?.key;
+            let nextAnim = 'frontIdle';
+
+            switch (currentKey) {
+                case 'walkUp': nextAnim = 'backIdle'; break;
+                case 'walkRight': nextAnim = 'rightIdle'; break;
+                // O walkDown já cai no padrão 'frontIdle', então não precisa de um case extra
+            }
+
+            // Só desvira o sprite se não estiver olhando para o lado
+            if (nextAnim !== 'rightIdle') {
+                player.setFlipX(false);
+            }
+
+            player.play(nextAnim, true);
         }
     }
+
 }
-
-
 // ==========================
 //   MOVIMENTO POR FUNÇÃO
 // ==========================
 
 // Move personagem para direita (player e pet juntos)
-function moveRight(character, pet) {
-    character.setVelocityX(velocidadePadrao);
-    character.setFlipX(false);
-    character.anims.play('walkRight', true);
+function moveRight(player, pet) {
+    player.setVelocityX(velocidadePadrao);
+    player.setFlipX(false);
+    player.anims.play('walkRight', true);
 
     if (pet) {
         pet.setVelocityX(velocidadePadrao);
@@ -405,10 +419,10 @@ function moveRight(character, pet) {
 }
 
 // Move personagem para esquerda (player e pet juntos)
-function moveLeft(character, pet) {
-    character.setVelocityX(-velocidadePadrao);
-    character.setFlipX(true);
-    character.anims.play('walkRight', true);
+function moveLeft(player, pet) {
+    player.setVelocityX(-velocidadePadrao);
+    player.setFlipX(true);
+    player.anims.play('walkRight', true);
 
     if (pet) {
         pet.setVelocityX(-velocidadePadrao);
