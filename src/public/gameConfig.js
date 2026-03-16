@@ -37,10 +37,11 @@ const loadGame = () => {
         },
         
         // define as cenas do jogo
-        scene: [telaInicial,
+        scene: [
+            loading,
+            telaInicial,
             selecaoPersonagem,
             selecaoPet,
-            loading,
             jardim,
             introducaoNarrativa,
             hallCobasi,

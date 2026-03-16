@@ -5,6 +5,10 @@ const velocidadePadrao = 300;
 // =====================
 //      PRELOAD
 // =====================
+
+const playerEscolhido = localStorage.getItem('playerEscolhido') || "homemBranco";
+const petEscolhido = localStorage.getItem('petEscolhido') || "dog";
+
 function preloadCharacters(scene) {
     // código está moccado afim de evitar problemas pois os pets e personagens não estão todos disponíveis para uso
     let playerEscolhido = "homemBranco";
@@ -19,7 +23,7 @@ function preloadCharacters(scene) {
     // Carrega a spritesheet do pet
     scene.load.spritesheet('pet', `assets/Personagens/${petEscolhido}.png`, {
         frameWidth: 200,
-        frameHeight: 200,
+        frameHeight: 200
     });
 }
 

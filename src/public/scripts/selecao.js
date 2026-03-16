@@ -307,7 +307,7 @@ class selecaoPet extends Phaser.Scene {
             localStorage.setItem('nomePet', gameState.petName);
 
             this.scene.stop('selecaoPet');
-            this.scene.start('loading');
+            this.scene.start('jardim');
         });
 
         // Efeito de piscar no botão avançar
@@ -391,7 +391,7 @@ class loading extends Phaser.Scene {
         // Depois de 2 segundos a cena para e troca para a próxima
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
-            this.scene.start('jardim');
+            this.scene.start('telaInicial');
         });
     }
 }
