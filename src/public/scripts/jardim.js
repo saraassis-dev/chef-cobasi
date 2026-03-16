@@ -9,6 +9,9 @@ class jardim extends Phaser.Scene {
 
         // Carrega player e pet dinamicamente com base no que foi escolhido
         preloadCharacters(this);
+
+        // Carrega a HUD
+        preloadHud(this);
     }
 
     create() {
@@ -80,9 +83,48 @@ class jardim extends Phaser.Scene {
             this.textoInstrucao.setText("Pressione a tecla W para andar para cima.");
             this.passoTutorial = 0;
         });
+
+
+        // ======================
+        //          HUD
+        // ======================
+        this.hud = criarHud(this)
+
+        atualizarHudCompleta(this, this.hud)
+
+        this.input.keyboard.on('keydown-ONE', () => {
+            statusAntesStandard()
+            atualizarHudCompleta(this, this.hud)
+        })
+
+        this.input.keyboard.on('keydown-TWO', () => {
+            statusStandard()
+            atualizarHudCompleta(this, this.hud)
+        })
+
+        this.input.keyboard.on('keydown-THREE', () => {
+            statusPremium()
+            atualizarHudCompleta(this, this.hud)
+        })
+
+        this.input.keyboard.on('keydown-FOUR', () => {
+            statusSuperPremium()
+            atualizarHudCompleta(this, this.hud)
+        })
+
+        this.input.keyboard.on('keydown-FIVE', () => {
+            statusAntesMiniGame(this, this.hud)
+        })
+        
     }
 
     update() {
+
+        // HUD
+        atualizarHudStatus(this, this.hud, 'vida', statusPet.vida)
+        atualizarHudStatus(this, this.hud, 'fome', statusPet.fome)
+        atualizarHudStatus(this, this.hud, 'energia', statusPet.energia)
+
         if (this.passoTutorial < 4) {
             this.player.setVelocity(0); // Para o player se não apertar a tecla certa
             let estaAndando = false;

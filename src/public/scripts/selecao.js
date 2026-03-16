@@ -10,10 +10,11 @@ class selecaoPersonagem extends Phaser.Scene {
     preload() {
         this.load.image('fundoSelecao', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
-        this.load.image('MulherPreta', 'assets/Personagens/mulherPreta.png');
-        this.load.image('HomemPreto', 'assets/Personagens/homemPreto.png');
-        this.load.image('MulherBranca', 'assets/Personagens/mulherBranca.png');
-        this.load.image('HomemBranco', 'assets/Personagens/homemBrancoFrente.png');
+        this.load.image('mulherPretaSelecao', 'assets/Personagens/parados/mulherPretaSelecao.png');
+        this.load.image('homemPretoSelecao', 'assets/Personagens/parados/homemPretoSelecao.png');
+        this.load.image('mulherBrancaSelecao', 'assets/Personagens/parados/mulherBrancaSelecao.png');
+        this.load.image('homemBrancoSelecao', 'assets/Personagens/parados/homemBrancoSelecao.png');
+
         this.load.image('textoPersonagem', 'assets/ambient/parados/selecao/selecionePersonagem.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
@@ -26,18 +27,21 @@ class selecaoPersonagem extends Phaser.Scene {
         // Fundo cobrindo toda a tela
         this.imagemFundo = this.add.image(0, 0, 'fundoSelecao')
             .setOrigin(0, 0)
-            .setDisplaySize(width, height)
+            .setDisplaySize(width, height);
 
         // Título da tela de seleção
         this.add.image(width / 2, height * 0.09, 'textoPersonagem')
             .setOrigin(0.5, 0.5)
             .setScale(1);
 
+        // Lista dos personagens com:
+        // id = nome salvo no gameState / localStorage
+        // key = nome da imagem carregada no preload
         const personagens = [
-            { id: 'MulherPreta', key: 'MulherPreta' },
-            { id: 'HomemPreto', key: 'HomemPreto' },
-            { id: 'MulherBranca', key: 'MulherBranca' },
-            { id: 'HomemBranco', key: 'HomemBranco' }
+            { id: 'mulherPreta', key: 'mulherPretaSelecao' },
+            { id: 'homemPreto', key: 'homemPretoSelecao' },
+            { id: 'mulherBranca', key: 'mulherBrancaSelecao' },
+            { id: 'homemBranco', key: 'homemBrancoSelecao' }
         ];
 
         this.indiceAtual = 0;
@@ -54,15 +58,23 @@ class selecaoPersonagem extends Phaser.Scene {
         `).setScale(1);
 
         // Personagem da esquerda (fundo)
-        this.spriteOpcaoEsquerda = this.physics.add.sprite(width * 0.18, height * 0.44, 'HomemPreto').setScale(0.3).setAlpha(0.4);
+        this.spriteOpcaoEsquerda = this.physics.add
+            .sprite(width * 0.18, height * 0.44, personagens[3].key)
+            .setScale(0.3)
+            .setAlpha(0.4);
         this.spriteOpcaoEsquerda.body.allowGravity = false;
 
         // Personagem central (selecionado)
-        this.spriteOpcaoCentro = this.physics.add.sprite(width / 2, height * 0.44, 'MulherPreta').setScale(0.5);
+        this.spriteOpcaoCentro = this.physics.add
+            .sprite(width / 2, height * 0.44, personagens[0].key)
+            .setScale(0.5);
         this.spriteOpcaoCentro.body.allowGravity = false;
 
         // Personagem da direita (fundo)
-        this.spriteOpcaoDireita = this.physics.add.sprite(width * 0.81, height * 0.44, 'HomemBranco').setScale(0.3).setAlpha(0.4);
+        this.spriteOpcaoDireita = this.physics.add
+            .sprite(width * 0.81, height * 0.44, personagens[1].key)
+            .setScale(0.3)
+            .setAlpha(0.4);
         this.spriteOpcaoDireita.body.allowGravity = false;
 
         // Seta da esquerda (◄)
@@ -178,17 +190,17 @@ class selecaoPersonagem extends Phaser.Scene {
         const isInputValido = () => {
             const inputLimpo = this.inputNomePlayer.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
-        }
+        };
 
         const ativarBotaoProximo = () => {
             this.botaoProximo.setInteractive();
             this.botaoProximo.clearTint();
-        }
+        };
 
         const desativarBotaoProximo = () => {
             this.botaoProximo.setTint(0xff0000);
             this.botaoProximo.disableInteractive();
-        }
+        };
 
         if (isInputValido()) {
             if (this.botaoProximo.isTinted === true)
@@ -226,11 +238,8 @@ class selecaoPet extends Phaser.Scene {
     // Precarrega os assets
     preload() {
         this.load.image('fundoPet', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
-
-        this.load.image('cachorro', 'assets/Personagens/cachorroFrente.png');
-        this.load.image('gato', 'assets/Personagens/gatoFrente.png');
-        this.load.image('dog', 'assets/Personagens/cachorroFrente.png');
-        this.load.image('cat', 'assets/Personagens/gatoFrente.png');
+        this.load.image('gatoSelecao', 'assets/Personagens/parados/gatoSelecao.png');
+        this.load.image('cachorroSelecao', 'assets/Personagens/parados/cachorroSelecao.png');
         this.load.image('textoPet', 'assets/ambient/parados/selecao/selecionePet.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
@@ -242,15 +251,15 @@ class selecaoPet extends Phaser.Scene {
         // Fundo cobrindo toda a tela
         this.add.image(0, 0, 'fundoPet')
             .setDisplaySize(width, height)
-            .setOrigin(0, 0)
+            .setOrigin(0, 0);
 
         // Título "Selecione seu pet"
         this.add.image(width / 2, height * 0.09, 'textoPet').setOrigin(0.5, 0.5).setScale(1);
 
         // Configuracao dos Pets com posições proporcionais
         const dadosPets = [
-            { id: 'dog', key: 'dog', x: width * 0.34 },
-            { id: 'cat', key: 'cat', x: width * 0.66 }
+            { id: 'cachorro', key: 'cachorroSelecao', x: width * 0.34 },
+            { id: 'gato', key: 'gatoSelecao', x: width * 0.66 }
         ];
 
         this.indiceAtual = 0;
@@ -323,17 +332,17 @@ class selecaoPet extends Phaser.Scene {
         const isInputValido = () => {
             const inputLimpo = this.inputNomePet.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
-        }
+        };
 
         const ativarBotaoProximo = () => {
             this.botaoProximo.setInteractive();
             this.botaoProximo.clearTint();
-        }
+        };
 
         const desativarBotaoProximo = () => {
             this.botaoProximo.setTint(0xff0000);
             this.botaoProximo.disableInteractive();
-        }
+        };
 
         if (isInputValido()) {
             if (this.botaoProximo.isTinted === true)
