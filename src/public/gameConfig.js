@@ -45,7 +45,9 @@ const loadGame = () => {
             jardim,
             introducaoNarrativa,
             hallCobasi,
-            loja]
+            loja,
+            miniGame
+        ]
     };
 
     const game = new Phaser.Game(config);

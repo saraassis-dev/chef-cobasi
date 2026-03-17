@@ -1,3 +1,19 @@
+/* 
+Como colocar nas outras cenas
+
+preload
+preloadHudAll(this);
+
+create
+this.hud = criarHud(this, {}, ['vida', 'fome', 'energia']);
+
+upload
+atualizarHudStatus(this, this.hud, 'energia', statusPet.energia)
+atualizarHudStatus(this, this.hud, 'fome', statusPet.energia)
+atualizarHudStatus(this, this.hud, 'vida', statusPet.energia)
+
+*/
+
 console.log("Carregando hud")
 
 // ==============================
@@ -34,9 +50,12 @@ const statusPet = {
 // Preload da HUD
 // ==============================
 
-function preloadHud(scene) {
+function preloadHudAll(scene) {
     scene.load.image('iconeVida', 'assets/icons/vida.png')
     scene.load.image('iconeFome', 'assets/icons/fome.png')
+    scene.load.image('iconeEnergia', 'assets/icons/energia.png')
+}
+function preloadHudEnergia(scene) {
     scene.load.image('iconeEnergia', 'assets/icons/energia.png')
 }
 
@@ -45,11 +64,27 @@ function preloadHud(scene) {
 // Criação da HUD
 // ==============================
 
-function criarHud(scene, config = {}) {
+function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia']) {
 
     const configFinal = { ...statusHudConfig, ...config }
 
     const container = scene.add.container(0, 0)
+
+    // Fundo da HUD
+    const fundoHud = scene.add.graphics()
+
+    const alturaFundo = 80 + (statusVisiveis.length - 1) * configFinal.espacoEntreStatus
+
+    fundoHud.fillStyle(0x000000, 0.4)
+    fundoHud.fillRoundedRect(
+        configFinal.posicaoInicialX - 40,
+        configFinal.posicaoInicialY - 40,
+        220,
+        alturaFundo,
+        15
+    )
+
+    container.add(fundoHud)
 
     const hud = {
         container: container,
@@ -60,20 +95,20 @@ function criarHud(scene, config = {}) {
         valoresAnimados: {}
     }
 
-    const listaStatus = [
-        { chave: 'vida', icone: 'iconeVida' },
-        { chave: 'fome', icone: 'iconeFome' },
-        { chave: 'energia', icone: 'iconeEnergia' },
-    ]
+    const mapaStatus = {
+        vida: 'iconeVida',
+        fome: 'iconeFome',
+        energia: 'iconeEnergia'
+    }
 
-    listaStatus.forEach((status, indice) => {
+    statusVisiveis.forEach((chaveStatus, indice) => {
 
         const posicaoY = configFinal.posicaoInicialY + indice * configFinal.espacoEntreStatus
 
         const icone = scene.add.image(
             configFinal.posicaoInicialX,
             posicaoY,
-            status.icone
+            mapaStatus[chaveStatus]
         )
         .setOrigin(0.5)
         .setScale(configFinal.escalaIcone)
@@ -100,16 +135,16 @@ function criarHud(scene, config = {}) {
             configFinal.larguraBarra,
             configFinal.alturaBarra,
             configFinal.raioBarra,
-            pegarCorStatus(statusPet[status.chave]),
-            statusPet[status.chave]
+            pegarCorStatus(statusPet[chaveStatus]),
+            statusPet[chaveStatus]
         )
 
         container.add([icone, fundoBarra, preenchimentoBarra])
 
-        hud.icones[status.chave] = icone
-        hud.barras[status.chave] = fundoBarra
-        hud.preenchimentos[status.chave] = preenchimentoBarra
-        hud.valoresAnimados[status.chave] = statusPet[status.chave]
+        hud.icones[chaveStatus] = icone
+        hud.barras[chaveStatus] = fundoBarra
+        hud.preenchimentos[chaveStatus] = preenchimentoBarra
+        hud.valoresAnimados[chaveStatus] = statusPet[chaveStatus]
     })
 
     if (configFinal.fixaNaCamera) {
@@ -273,58 +308,63 @@ function atualizarHudCompleta(scene, hud) {
     atualizarHudStatus(scene, hud, 'energia', statusPet.energia)
 }
 
+function atualizarHudEnergia(scene, hud) {
+    atualizarHudStatus(scene, hud, 'energia', statusPet.energia)
+}
 
 // ==============================
 // Mudanças de status do pet
 // ==============================
 
-function statusAntesStandard() {
+function statusVazio() {
     statusPet.vida = 25
     statusPet.fome = 25
     statusPet.energia = 25
 }
 
-function statusStandard() {
-    statusPet.vida = 50
-    statusPet.fome = 50
-    statusPet.energia = 50
-}
-
-
-function statusAntesMiniGame(scene, hud = null) {
-    for (let i = 0; i < 5; i++) {
-        scene.time.delayedCall(1000 * (i + 1), () => {
-            statusPet.vida = Phaser.Math.Clamp(statusPet.vida - 5, 0, 100)
-            statusPet.fome = Phaser.Math.Clamp(statusPet.fome - 5, 0, 100)
-            statusPet.energia = Phaser.Math.Clamp(statusPet.energia - 5, 0, 100)
-
-            if (hud) {
-                atualizarHudCompleta(scene, hud)
-            }
-        })
-    }
-}
-
-function statusDepoisMiniGameStandard() {
-    statusPet.vida = 30
-    statusPet.fome = 30
-    statusPet.energia = 30
-}
-
-function statusPremium() {
-    statusPet.vida = 75
-    statusPet.fome = 75
-    statusPet.energia = 75
-}
-
-function statusDepoisMiniGamePremium() {
-    statusPet.vida = 55
-    statusPet.fome = 55
-    statusPet.energia = 55
-}
-
-function statusSuperPremium() {
+function statusCheio() {
     statusPet.vida = 100
     statusPet.fome = 100
     statusPet.energia = 100
+}
+
+function statusDuranteGameStandard(scene, hud = null) {
+    if (statusPet.energia > 0) {
+        scene.time.delayedCall(1000, () => {
+            statusPet.energia = Phaser.Math.Clamp(statusPet.energia - 5, 0, 100)
+
+            if (hud) {
+                atualizarHudEnergia(scene, hud)
+            }
+        })
+        return;
+    }
+}
+
+
+function statusDuranteGamePremium(scene, hud = null) {
+    if (statusPet.energia > 0) {
+        scene.time.delayedCall(1000, () => {
+            statusPet.energia = Phaser.Math.Clamp(statusPet.energia - 4, 0, 100)
+
+            if (hud) {
+                atualizarHudEnergia(scene, hud)
+            }
+        })
+        return;
+    }
+}
+
+
+function statusDuranteGameSuperPremium(scene, hud = null) {
+    if (statusPet.energia > 0) {
+        scene.time.delayedCall(1000, () => {
+            statusPet.energia = Phaser.Math.Clamp(statusPet.energia - 3, 0, 100)
+
+            if (hud) {
+                atualizarHudEnergia(scene, hud)
+            }
+        })
+        return;
+    }
 }

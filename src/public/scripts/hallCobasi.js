@@ -1,5 +1,4 @@
 // Código em desenvolvimento - Sprint 3
-// Só falta definir o roteiro, de resto esta tudo certo
 
 class hallCobasi extends Phaser.Scene {
     constructor() {

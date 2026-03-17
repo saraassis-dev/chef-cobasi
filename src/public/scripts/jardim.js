@@ -9,9 +9,6 @@ class jardim extends Phaser.Scene {
 
         // Carrega player e pet dinamicamente com base no que foi escolhido
         preloadCharacters(this);
-
-        // Carrega a HUD
-        preloadHud(this);
     }
 
     create() {
@@ -119,12 +116,6 @@ class jardim extends Phaser.Scene {
     }
 
     update() {
-
-        // HUD
-        atualizarHudStatus(this, this.hud, 'vida', statusPet.vida)
-        atualizarHudStatus(this, this.hud, 'fome', statusPet.fome)
-        atualizarHudStatus(this, this.hud, 'energia', statusPet.energia)
-
         if (this.passoTutorial < 4) {
             this.player.setVelocity(0); // Para o player se não apertar a tecla certa
             let estaAndando = false;
