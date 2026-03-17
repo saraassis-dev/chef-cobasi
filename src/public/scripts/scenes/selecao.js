@@ -10,10 +10,10 @@ class selecaoPersonagem extends Phaser.Scene {
     preload() {
         this.load.image('fundoSelecao', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
-        this.load.image('MulherPreta', 'assets/Personagens/mulherPreta.png');
-        this.load.image('HomemPreto', 'assets/Personagens/homemPreto.png');
-        this.load.image('MulherBranca', 'assets/Personagens/mulherBranca.png');
-        this.load.image('HomemBranco', 'assets/Personagens/homemBrancoFrente.png');
+        this.load.image('MulherPreta', 'assets/personagens/mulherPreta.png');
+        this.load.image('HomemPreto', 'assets/personagens/homemPreto.png');
+        this.load.image('MulherBranca', 'assets/personagens/mulherBranca.png');
+        this.load.image('HomemBranco', 'assets/personagens/homemBrancoFrente.png');
         this.load.image('textoPersonagem', 'assets/ambient/parados/selecao/selecionePersonagem.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
@@ -227,10 +227,10 @@ class selecaoPet extends Phaser.Scene {
     preload() {
         this.load.image('fundoPet', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
-        this.load.image('cachorro', 'assets/Personagens/cachorroFrente.png');
-        this.load.image('gato', 'assets/Personagens/gatoFrente.png');
-        this.load.image('dog', 'assets/Personagens/cachorroFrente.png');
-        this.load.image('cat', 'assets/Personagens/gatoFrente.png');
+        this.load.image('cachorro', 'assets/personagens/cachorroFrente.png');
+        this.load.image('gato', 'assets/personagens/gatoFrente.png');
+        this.load.image('dog', 'assets/personagens/cachorroFrente.png');
+        this.load.image('cat', 'assets/personagens/gatoFrente.png');
         this.load.image('textoPet', 'assets/ambient/parados/selecao/selecionePet.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }

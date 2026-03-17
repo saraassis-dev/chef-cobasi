@@ -8,7 +8,7 @@ class hallCobasi extends Phaser.Scene {
 
     preload() {
         this.load.image('fundoHall', 'assets/ambient/parados/hall/hallCobasi.png');
-        this.load.image('npcAtendente', 'assets/Personagens/atendente.png');
+        this.load.image('npcAtendente', 'assets/personagens/atendente.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png');
         this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
@@ -94,7 +94,7 @@ class hallCobasi extends Phaser.Scene {
         this.pet = this.physics.add.sprite(width * 0.22, height * 0.9, 'pet').setScale(0.6);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
-        
+
         //posicao da hitbox do pet
         this.pet.body.setSize(135, 18);
         this.pet.body.setOffset(48, 145);
@@ -219,12 +219,12 @@ class hallCobasi extends Phaser.Scene {
             { nome: this.nomePet, texto: somPet1 },
             { nome: "Atendente", texto: `Pois é! Quando entramos em uma loja pet, encontramos várias marcas e tipos de ração. Mas você já reparou que elas geralmente se dividem em três categorias principais?` },
             { nome: this.nomePlayer, texto: `Três categorias? Eu não sabia disso.` },
-            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.`},
-            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.`},
-            { nome: this.nomePet, texto: somPet2},
-            { nome: "Atendente", texto: `Lá do fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.`},
-            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.`},
-            { nome: this.nomePet, texto: somPet2, acao: "irParaCozinha"}
+            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.` },
+            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.` },
+            { nome: this.nomePet, texto: somPet2 },
+            { nome: "Atendente", texto: `Lá do fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.` },
+            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.` },
+            { nome: this.nomePet, texto: somPet2, acao: "irParaCozinha" }
         ];
 
         // Controla qual linha do diálogo está sendo exibida
@@ -248,9 +248,9 @@ class hallCobasi extends Phaser.Scene {
             wordWrap: { width: 380, useAdvancedWrap: true }, // Controla a largura do texto
             lineSpacing: 8
         })
-        .setDepth(101)
-        .setVisible(false)
-        .setOrigin(0.5);
+            .setDepth(101)
+            .setVisible(false)
+            .setOrigin(0.5);
 
         // ==============================
         // Controle da digitação do texto
@@ -323,10 +323,10 @@ class hallCobasi extends Phaser.Scene {
         // Torna o balão visível
         this.balaoGrafico.setVisible(true);
         this.textoBalao.setVisible(true);
-        
+
         // Inicia o efeito de digitação
         this.iniciarDigitacao(textoFinal, fala.nome);
-        
+
         // Verifica se a fala atual possui alguma ação especial
         if (fala.acao === "irParaCozinha") {
             // Quando chegar nessa parte, ativa a transição para a próxima cena ao tocar a porta
@@ -363,7 +363,7 @@ class hallCobasi extends Phaser.Scene {
 
                 // Reposiciona o balão caso o personagem tenha se movido
                 this.posicionarBalao(nomeFalante);
-                
+
                 // Quando terminar a digitação, libera o E piscando
                 if (i >= textoFinal.length) {
                     this.time.delayedCall(500, () => {
@@ -463,11 +463,11 @@ class hallCobasi extends Phaser.Scene {
                 this.letraE.setVisible(!this.letraE.visible);
                 this.tempoPiscaE = 0;
             }
-        } 
+        }
         // Mostra o E fixo quando está perto do NPC, sem diálogo aberto
         else if (this.playerPertoNPC && !this.textoDigitando && !this.balaoGrafico.visible) {
             this.letraE.setVisible(true);
-        } 
+        }
         // Esconde o E enquanto o texto estiver digitando
         else if (this.textoDigitando) {
             this.letraE.setVisible(false);

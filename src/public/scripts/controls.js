@@ -11,13 +11,13 @@ function preloadCharacters(scene) {
     let petEscolhido = "dog";
 
     // Carrega a spritesheet do player
-    scene.load.spritesheet('player', `assets/Personagens/${playerEscolhido}.png`, {
+    scene.load.spritesheet('player', `assets/personagens/${playerEscolhido}.png`, {
         frameWidth: 200,
         frameHeight: 200
     });
 
     // Carrega a spritesheet do pet
-    scene.load.spritesheet('pet', `assets/Personagens/${petEscolhido}.png`, {
+    scene.load.spritesheet('pet', `assets/personagens/${petEscolhido}.png`, {
         frameWidth: 200,
         frameHeight: 200,
     });
@@ -367,37 +367,20 @@ function listeningControlsPlayer(player, keys) {
     else if (keys.down.isDown) dirY = 1;
 
     if (dirX !== 0 || dirY !== 0) {
+        const velocidade = normalizeVelocity(dirX, dirY, velocidadePadrao);
+        player.setVelocity(velocidade.vx, velocidade.vy);
 
-        // Se estiver se movendo
-        if (movingHorizontal || movingVertical) {
-            const velocidade = normalizeVelocity(dirX, dirY, velocidadePadrao);
-            player.setVelocity(velocidade.vx, velocidade.vy);
-
-            if (dirX !== 0) {
-                player.setFlipX(dirX < 0);
-                player.anims.play('walkRight', true);
-            } else {
-                player.setFlipX(false);
-                player.anims.play(dirY < 0 ? 'walkUp' : 'walkDown', true);
-            }
+        if (dirX !== 0) {
+            player.setFlipX(dirX < 0);
+            player.anims.play('walkRight', true);
+        } else {
+            player.setFlipX(false);
+            player.anims.play(dirY < 0 ? 'walkUp' : 'walkDown', true);
         }
-        else {
-            const currentKey = player.anims.currentAnim?.key;
-            let nextAnim = 'frontIdle';
-
-            switch (currentKey) {
-                case 'walkUp': nextAnim = 'backIdle'; break;
-                case 'walkRight': nextAnim = 'rightIdle'; break;
-                // O walkDown já cai no padrão 'frontIdle', então não precisa de um case extra
-            }
-
-            // Só desvira o sprite se não estiver olhando para o lado
-            if (nextAnim !== 'rightIdle') {
-                player.setFlipX(false);
-            }
-
-            player.play(nextAnim, true);
-        }
+    } else {
+        // Quando não está se movendo, toca a animação idle
+        player.anims.stop();
+        player.play('frontIdle', true);
     }
 
 }

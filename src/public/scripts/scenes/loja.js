@@ -100,7 +100,7 @@ class loja extends Phaser.Scene {
         this.physics.add.collider(this.player, this.hitboxPorta);
 
         // Cria a hitbox da porta que estava faltando
-        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
+        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.108, 140, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxPorta, true);
 
         this.textoAvisoReforma = this.add.text(width * 0.14, height * 0.02, 'Área não acessível, estamos em reforma!', {
@@ -114,8 +114,11 @@ class loja extends Phaser.Scene {
 
         // Sobreposição para trgb(101, 101, 100)e cena ao encostar na porta
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {
-            this.textoAvisoReforma.setAlpha(1); // Mostra o texto de "cena em reforma"
-            console.log("APARECEU");
+            // this.textoAvisoReforma.setAlpha(1); // Mostra o texto de "cena em reforma"
+            // console.log("APARECEU");
+
+            this.scene.stop('loja');
+            this.scene.start('cozinha');
         }, null, this);
 
         // controles

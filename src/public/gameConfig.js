@@ -31,20 +31,23 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: false,
+                debug: true,
                 gravity: { y: 0 }
             }
         },
-        
+
         // define as cenas do jogo
         scene: [telaInicial,
-            selecaoPersonagem,
-            selecaoPet,
-            loading,
-            jardim,
-            introducaoNarrativa,
-            hallCobasi,
-            loja]
+            // AJUSTAR: PARA TESTE SOMENTE
+            // selecaoPersonagem,
+            // selecaoPet,
+            // loading,
+            // jardim,
+            // introducaoNarrativa,
+            // hallCobasi,
+            loja,
+            cozinha,
+        ]
     };
 
     const game = new Phaser.Game(config);
