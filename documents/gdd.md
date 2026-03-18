@@ -476,6 +476,9 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 
 ## 3.6. Regras do jogo 
 
+O jogador deve avançar por diversas fases, cada uma projetada para ensinar sobre nutrição pet e as diferenças entre as categorias de ração de forma dinâmica e envolvente. Cada fase apresenta o mesmo estilo de jogo, garantindo consistência e progressão clara ao longo da jornada.
+
+
 1ª fase — Ração Standard (Implementada): O jogador é introduzido à cozinha da Cobasi, onde deve combinar os ingredientes que compõem a ração Standard seguindo as instruções do jogo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame, onde controla o animal desviando de obstáculos e coletando itens. Os indicadores do HUD formados por vitalidade, energia, fome e absorção refletem o efeito da ração: o pet fica alimentado, mas apresenta energia que se esgota rapidamente e absorção básica de nutrientes.
 
 2ª fase — Ração Premium (Implementada): Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade. No minigame, os indicadores do HUD já demonstram uma melhora visível em relação à fase anterior, com o pet apresentando maior disposição, melhor digestão e vitalidade mais elevada, evidenciando o impacto de uma alimentação mais balanceada.
