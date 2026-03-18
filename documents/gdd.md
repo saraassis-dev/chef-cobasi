@@ -160,41 +160,41 @@ _(Nota de embasamento: O mapeamento das dores e necessidades do perfil do client
 
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
-*Objetivos do projeto*
+**Objetivos do projeto**
 
 Educar os tutores de cães e gatos sobre as diferenças e os impactos nutricionais das rações Standard, Premium e Super Premium por meio de uma experiência gamificada. O intuito é engajar o cliente de forma lúdica, facilitando uma jornada de compra consciente e reforçando a imagem da Cobasi como autoridade no bem-estar pet.
 
-*Metas SMART*
+**Metas SMART**
 
-*Meta 1 — Foco em Engajamento e Retenção (validação do jogo)*
+**Meta 1 — Foco em Engajamento e Retenção (validação do jogo)**
 
 Alcançar uma taxa de conclusão do jogo de 80% entre os usuários que participarem dos testes de jogabilidade (playtests), com mínimo de 20 participantes, até 10 de abril de 2026.
 
-- *S (Específica)*: Fazer com que os jogadores cheguem até a tela final após passarem pelas três fases de ração (Standard, Premium e Super Premium). A conclusão é registrada por um evento de rastreamento disparado na tela de encerramento do jogo.
-- *M (Mensurável)*: 80% do total de testadores, com n mínimo de 20 participantes, ou seja, ao menos 16 jogadores devem concluir o jogo. O denominador fixo garante validade mínima do resultado.
-- *A (Alcançável)*: Como o jogo tem tempo estimado de 20 a 30 minutos, garantir que 8 de cada 10 pessoas terminem a experiência é um desafio realista, especialmente com um fluxo de fases bem sinalizado.
-- *R (Relevante)*: Prova que a narrativa, a mecânica da cozinha e o gameflow são engajadores o suficiente para reter a atenção do tutor até o desfecho.
-- *T (Temporal)*: Até 10 de abril de 2026, data correspondente ao encerramento da Sprint 5 e à Revisão do MVP com testes.
+- **S (Específica)**: Fazer com que os jogadores cheguem até a tela final após passarem pelas três fases de ração (Standard, Premium e Super Premium). A conclusão é registrada por um evento de rastreamento disparado na tela de encerramento do jogo.
+- **M (Mensurável)**: 80% do total de testadores, com n mínimo de 20 participantes, ou seja, ao menos 16 jogadores devem concluir o jogo. O denominador fixo garante validade mínima do resultado.
+- **A (Alcançável)**: Como o jogo tem tempo estimado de 20 a 30 minutos, garantir que 8 de cada 10 pessoas terminem a experiência é um desafio realista, especialmente com um fluxo de fases bem sinalizado.
+- **R (Relevante)**: Prova que a narrativa, a mecânica da cozinha e o gameflow são engajadores o suficiente para reter a atenção do tutor até o desfecho.
+- **T (Temporal)**: Até 10 de abril de 2026, data correspondente ao encerramento da Sprint 5 e à Revisão do MVP com testes.
 
-*Meta 2 — Foco em Educação (validação do propósito)*
+**Meta 2 — Foco em Educação (validação do propósito)**
 
 Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres (como carnes frescas e ômega 3) em 40%, mensurado por meio de um questionário padronizado de 10 questões aplicado antes e depois dos playtests, com mínimo de 20 participantes, até 10 de abril de 2026.
 
-- *S (Específica)*: Medir o aprendizado real do público-alvo (tutores com dúvidas sobre nutrição pet) em relação a ingredientes de alto valor biológico, diferenças entre categorias de ração e impacto na saúde do animal.
+- **S (Específica)**: Medir o aprendizado real do público-alvo (tutores com dúvidas sobre nutrição pet) em relação a ingredientes de alto valor biológico, diferenças entre categorias de ração e impacto na saúde do animal.
 
-- *M (Mensurável)*: Crescimento de 40% na taxa média de acertos entre o questionário pré-jogo e o pós-jogo, com base em 10 questões de múltipla escolha cobrindo os temas das três fases. A meta é alcançada se a média grupal subir de, por exemplo, 5 para 7 acertos (50% → 70%). O questionário será aplicado digitalmente, via formulário, imediatamente antes e após cada sessão de playtest.
+- **M (Mensurável)**: Crescimento de 40% na taxa média de acertos entre o questionário pré-jogo e o pós-jogo, com base em 10 questões de múltipla escolha cobrindo os temas das três fases. A meta é alcançada se a média grupal subir de, por exemplo, 5 para 7 acertos (50% → 70%). O questionário será aplicado digitalmente, via formulário, imediatamente antes e após cada sessão de playtest.
 
-- *A (Alcançável)*: A progressão visual do HUD (vitalidade, fome, energia e absorção) nos minigames facilita o aprendizado rápido. O valor de 40% é fundamentado em estudos de serious games para educação de consumidores, que apontam ganhos cognitivos de 30 a 50% em sessões curtas com feedback imediato, perfil semelhante ao deste projeto.
+- **A (Alcançável)**: A progressão visual do HUD (vitalidade, fome, energia e absorção) nos minigames facilita o aprendizado rápido. O valor de 40% é fundamentado em estudos de serious games para educação de consumidores, que apontam ganhos cognitivos de 30 a 50% em sessões curtas com feedback imediato, perfil semelhante ao deste projeto.
 
-- *R (Relevante)*: Cumpre o objetivo principal do Serious Game: transformar a complexidade técnica das rações em conhecimento prático e acionável para o tutor.
+- **R (Relevante)**: Cumpre o objetivo principal do Serious Game: transformar a complexidade técnica das rações em conhecimento prático e acionável para o tutor.
 
-- * (Temporal)*: Até 10 de abril de 2026, data de entrega final do projeto no Inteli.
+- **(Temporal)**: Até 10 de abril de 2026, data de entrega final do projeto no Inteli.
 
-*Indicadores Objetivos* 
+**Indicadores Objetivos** 
 
-- *Taxa de Conclusão do Jogo (%)*: Mede o percentual de jogadores que iniciam na tela de carregamento e alcançam o desfecho intimista do jogo.
-- *Tempo Médio de Sessão (minutos)*: Duração real de cada sessão de playtest, medida por fase (Standard, Premium e Super Premium). Referência total: 20 a 30 minutos. Medir por fase permite identificar onde há atrito
-- *Taxa de Acerto no Questionário (%)*: Média de acertos por jogador no questionário de 10 questões (pré vs. pós-jogo), agregada como média grupal. Score calculado individualmente e comparado para apurar o delta de aprendizado.
+- **Taxa de Conclusão do Jogo (%)**: Mede o percentual de jogadores que iniciam na tela de carregamento e alcançam o desfecho intimista do jogo.
+- **Tempo Médio de Sessão (minutos)**: Duração real de cada sessão de playtest, medida por fase (Standard, Premium e Super Premium). Referência total: 20 a 30 minutos. Medir por fase permite identificar onde há atrito
+- **Taxa de Acerto no Questionário (%)**: Média de acertos por jogador no questionário de 10 questões (pré vs. pós-jogo), agregada como média grupal. Score calculado individualmente e comparado para apurar o delta de aprendizado.
 
 
 ## 1.2. Requisitos do Projeto 
