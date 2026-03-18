@@ -115,8 +115,35 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 
 ### 1.1.4. Proposta de Valor (sprint 4)
+A Proposta de Valor do jogo "Cobasi Chef: A Receita do Afeto" foi estruturada utilizando a ferramenta Value Proposition Canvas. 
+O objetivo é evidenciar o alinhamento perfeito (Fit) entre as necessidades do consumidor do mercado pet brasileiro e a solução educativa 
+gamificada desenvolvida para a Cobasi.
+
+### 1.1.4.1. Perfil do cliente: Tutores de cães e gatos
+
+### Tarefas (Customer jobs): 
+Escolher e adquirir a alimentação mais adequada para o animal de estimação, garantindo sua nutrição diária. Buscar formas de garantir a saúde, qualidade de vida e longevidade do pet através da alimentação. Expressar afeto e responsabilidade pelo animal por meio de escolhas de cuidado conscientes e bem fundamentadas, transformando a decisão de compra em um ato de carinho.
 
 
+### Dores (Pains): 
+Insegurança e confusão diante da vasta gama de opções e categorias de ração (Standard, Premium, Super Premium). Dificuldade em compreender termos e conceitos técnicos de nutrição animal presentes nos rótulos dos produtos. Sensação de incapacidade de avaliar se a ração escolhida realmente faz diferença na saúde do pet, já que os efeitos nutricionais só se tornam visíveis semanas ou meses após a mudança alimentar.
+
+### Ganhos Esperados (Gains):
+Sentimento de segurança e responsabilidade ao saber que está fazendo a melhor escolha nutricional para o pet. Ver o impacto positivo da alimentação na vitalidade, energia e felicidade do animal. Visualizar concretamente um futuro longo e saudável ao lado do pet, sentindo que a escolha da ração é um ato genuíno de afeto. Sentir-se um tutor bem informado e capaz, reforçando o vínculo afetivo com o animal através do cuidado consciente.
+
+
+### 1.1.4.2 Proposta de valor
+
+### Produtos e serviços:
+Um serious game acessível via navegador em plataformas desktop e mobile, sem necessidade de instalação, desenhado especificamente para a educação nutricional de tutores de cães e gatos.
+
+### Aliviadores de Dor (Pain Relievers):
+A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com os ingredientes que compõem cada categoria de ração, transformando conceitos técnicos de rótulo em experiência prática e visual. Ao preparar as três receitas em sequência (Standard, Premium e Super Premium), o jogador compreende de forma autônoma o que diferencia cada categoria, eliminando a confusão e a insegurança no momento da compra sem depender de atendimento especializado.
+
+### Criadores de Ganho (Gain Creators):
+A mecânica do jogo fornece um feedback visual e imediato do impacto da nutrição na saúde do pet (através de medidores de vitalidade, energia, fome e absorção). Isso empodera o tutor com conhecimento prático, transformando a decisão de compra em um ato consciente e responsável. Consequentemente, o vínculo afetivo entre o tutor e o animal é reforçado, posicionando a Cobasi não apenas como varejista, mas como uma autoridade educadora em cuidado animal.
+
+_(Nota de embasamento: O mapeamento das dores e necessidades do perfil do cliente foi sustentado por pesquisas do setor pet, como os dados da COMAC (2024) e do SINDAN (2024), indicados nas Referências deste documento).___
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
@@ -409,7 +436,7 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 ![GAMEFLOW_JOGO](documents/other/print4.jpg)
 
 
-## 3.6. Regras do jogo (sprint 3)
+## 3.6. Regras do jogo 
 Nesta seção, serão apresentadas as regras de funcionamento do jogo, que definem a lógica de interação, os 
 critérios de progressão entre as fases e os desafios que compõem a experiência do jogador que deve avançar por diversas fases, cada uma projetada para ensinar sobre cada tipo de ração. Cada fase apresenta o mesmo estilo de jogo, garantindo o entendimento sobre a diferença de entre cada uma delas ao longo da jornada.
 
@@ -431,7 +458,7 @@ Com esses três ciclos o jogador é exposto a um processo dinâmico de aprendiza
 
 
 
-## 3.7. Mecânicas do jogo (sprint 3)
+## 3.7. Mecânicas do jogo 
 
 Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar
 seu funcionamento conforme o planejado pelos desenvolvedores. Essas mecânicas englobam a movimentação do personagem e as interações com 
@@ -660,18 +687,18 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
   <p>Feito pela própria equipe (2026)</p>
 </div>
 
-## 5.2. Testes de jogabilidade (playtests) (sprint 5)
+## 5.2. Testes de jogabilidade (playtests) 
 
 ### 5.2.1 Registros de testes
 
 ### 5.2.2 Melhorias
 
 
-# <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
+# <a name="c6"></a>6. Conclusões e trabalhos futuros 
 
 
 
-# <a name="c7"></a>7. Referências (sprint 5)
+# <a name="c7"></a>7. 
 
 
 - AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
@@ -680,9 +707,10 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 - ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 - INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
 - SINDAN. SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
-- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html
-. Acesso em: 25 fev. 2026.
+- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html. Acesso em: 25 fev. 2026.
 - COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
-
+- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
+- CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
+- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015. Acesso em
 # <a name="c8"></a>Anexos
 
