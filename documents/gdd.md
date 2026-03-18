@@ -121,26 +121,26 @@ gamificada desenvolvida para a Cobasi.
 
 ### 1.1.4.1. Perfil do cliente: Tutores de cães e gatos
 
-### Tarefas (Customer jobs): 
+**Tarefas (Customer jobs):**
 Escolher e adquirir a alimentação mais adequada para o animal de estimação, garantindo sua nutrição diária. Buscar formas de garantir a saúde, qualidade de vida e longevidade do pet através da alimentação. Expressar afeto e responsabilidade pelo animal por meio de escolhas de cuidado conscientes e bem fundamentadas, transformando a decisão de compra em um ato de carinho.
 
 
-### Dores (Pains): 
+**Dores (Pains):**
 Insegurança e confusão diante da vasta gama de opções e categorias de ração (Standard, Premium, Super Premium). Dificuldade em compreender termos e conceitos técnicos de nutrição animal presentes nos rótulos dos produtos. Sensação de incapacidade de avaliar se a ração escolhida realmente faz diferença na saúde do pet, já que os efeitos nutricionais só se tornam visíveis semanas ou meses após a mudança alimentar.
 
-### Ganhos Esperados (Gains):
+**Ganhos Esperados (Gains):**
 Sentimento de segurança e responsabilidade ao saber que está fazendo a melhor escolha nutricional para o pet. Ver o impacto positivo da alimentação na vitalidade, energia e felicidade do animal. Visualizar concretamente um futuro longo e saudável ao lado do pet, sentindo que a escolha da ração é um ato genuíno de afeto. Sentir-se um tutor bem informado e capaz, reforçando o vínculo afetivo com o animal através do cuidado consciente.
 
 
 ### 1.1.4.2 Proposta de valor
 
-### Produtos e serviços:
+**Produtos e serviços:**
 Um serious game acessível via navegador em plataformas desktop e mobile, sem necessidade de instalação, desenhado especificamente para a educação nutricional de tutores de cães e gatos.
 
-### Aliviadores de Dor (Pain Relievers):
+**Aliviadores de Dor (Pain Relievers):**
 A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com os ingredientes que compõem cada categoria de ração, transformando conceitos técnicos de rótulo em experiência prática e visual. Ao preparar as três receitas em sequência (Standard, Premium e Super Premium), o jogador compreende de forma autônoma o que diferencia cada categoria, eliminando a confusão e a insegurança no momento da compra sem depender de atendimento especializado.
 
-### Criadores de Ganho (Gain Creators):
+**Criadores de Ganho (Gain Creators):**
 A mecânica do jogo fornece um feedback visual e imediato do impacto da nutrição na saúde do pet (através de medidores de vitalidade, energia, fome e absorção). Isso empodera o tutor com conhecimento prático, transformando a decisão de compra em um ato consciente e responsável. Consequentemente, o vínculo afetivo entre o tutor e o animal é reforçado, posicionando a Cobasi não apenas como varejista, mas como uma autoridade educadora em cuidado animal.
 
 _(Nota de embasamento: O mapeamento das dores e necessidades do perfil do cliente foi sustentado por pesquisas do setor pet, como os dados da COMAC (2024) e do SINDAN (2024), indicados nas Referências deste documento).___
