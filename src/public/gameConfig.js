@@ -37,7 +37,8 @@ const loadGame = () => {
         },
 
         // define as cenas do jogo
-        scene: [telaInicial,
+        scene: [
+            // telaInicial,
             // AJUSTAR: PARA TESTE SOMENTE
             // selecaoPersonagem,
             // selecaoPet,
@@ -45,7 +46,7 @@ const loadGame = () => {
             // jardim,
             // introducaoNarrativa,
             // hallCobasi,
-            loja,
+            // loja,
             cozinha,
         ]
     };
