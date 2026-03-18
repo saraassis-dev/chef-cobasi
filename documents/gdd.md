@@ -728,7 +728,7 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 
 # <a name="c7"></a>7. 
 
-### 6. REFERÊNCIAS
+### REFERÊNCIAS
 
 - AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
 - COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
