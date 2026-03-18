@@ -132,10 +132,10 @@ Insegurança e confusão diante da vasta gama de opções e categorias de raçã
 
 **Ganhos Esperados (Gains):**
 
-Sentimento de segurança e responsabilidade ao saber que está fazendo a melhor escolha nutricional para o pet. Ver o impacto positivo da alimentação na vitalidade, energia e felicidade do animal. Visualizar concretamente um futuro longo e saudável ao lado do pet, sentindo que a escolha da ração é um ato genuíno de afeto. Sentir-se um tutor bem informado e capaz, reforçando o vínculo afetivo com o animal através do cuidado consciente.
+Ter clareza e segurança no momento de escolher a ração, sabendo exatamente o que diferencia cada categoria e por que isso importa para a saúde do pet. Compreender o que está escrito nos rótulos dos produtos sem precisar recorrer a fontes externas ou depender do atendimento na loja. Ver o reflexo da alimentação na disposição, energia e saúde visível do animal, confirmando que a escolha feita foi a certa. Sentir-se um tutor informado, capaz e responsável, alguém que cuida bem do pet não por instinto, mas por conhecimento.
 
 
-### 1.1.4.2 Proposta de valor
+### 1.1.4.2. Proposta de valor
 
 **Produtos e serviços:**
 
@@ -147,9 +147,7 @@ A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com o
 
 **Criadores de Ganho (Gain Creators):**
 
-A mecânica do jogo fornece um feedback visual e imediato do impacto da nutrição na saúde do pet (através de medidores de vitalidade, energia, fome e absorção). Isso empodera o tutor com conhecimento prático, transformando a decisão de compra em um ato consciente e responsável. Consequentemente, o vínculo afetivo entre o tutor e o animal é reforçado, posicionando a Cobasi não apenas como varejista, mas como uma autoridade educadora em cuidado animal.
-
-_(Nota de embasamento: O mapeamento das dores e necessidades do perfil do cliente foi sustentado por pesquisas do setor pet, como os dados da COMAC (2024) e do SINDAN (2024), indicados nas Referências deste documento)._
+Ao completar cada receita, o jogo exibe em tempo real o impacto nutricional no HUD do pet — barras de vitalidade, energia, fome e absorção que sobem ou descem conforme a qualidade da ração preparada. Esse feedback imediato entrega ao tutor a confirmação visual que a vida real não oferece em semanas: a diferença entre categorias se torna concreta e memorável. Ao final da experiência, o questionário pós-jogo permite que o tutor comprove para si mesmo que aprendeu, saindo da sessão com a confiança de quem agora consegue justificar a escolha da ração, não apenas intui-la.
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
