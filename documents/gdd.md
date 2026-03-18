@@ -122,28 +122,34 @@ gamificada desenvolvida para a Cobasi.
 ### 1.1.4.1. Perfil do cliente: Tutores de cães e gatos
 
 **Tarefas (Customer jobs):**
+
 Escolher e adquirir a alimentação mais adequada para o animal de estimação, garantindo sua nutrição diária. Buscar formas de garantir a saúde, qualidade de vida e longevidade do pet através da alimentação. Expressar afeto e responsabilidade pelo animal por meio de escolhas de cuidado conscientes e bem fundamentadas, transformando a decisão de compra em um ato de carinho.
 
 
 **Dores (Pains):**
+
 Insegurança e confusão diante da vasta gama de opções e categorias de ração (Standard, Premium, Super Premium). Dificuldade em compreender termos e conceitos técnicos de nutrição animal presentes nos rótulos dos produtos. Sensação de incapacidade de avaliar se a ração escolhida realmente faz diferença na saúde do pet, já que os efeitos nutricionais só se tornam visíveis semanas ou meses após a mudança alimentar.
 
 **Ganhos Esperados (Gains):**
+
 Sentimento de segurança e responsabilidade ao saber que está fazendo a melhor escolha nutricional para o pet. Ver o impacto positivo da alimentação na vitalidade, energia e felicidade do animal. Visualizar concretamente um futuro longo e saudável ao lado do pet, sentindo que a escolha da ração é um ato genuíno de afeto. Sentir-se um tutor bem informado e capaz, reforçando o vínculo afetivo com o animal através do cuidado consciente.
 
 
 ### 1.1.4.2 Proposta de valor
 
 **Produtos e serviços:**
+
 Um serious game acessível via navegador em plataformas desktop e mobile, sem necessidade de instalação, desenhado especificamente para a educação nutricional de tutores de cães e gatos.
 
 **Aliviadores de Dor (Pain Relievers):**
+
 A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com os ingredientes que compõem cada categoria de ração, transformando conceitos técnicos de rótulo em experiência prática e visual. Ao preparar as três receitas em sequência (Standard, Premium e Super Premium), o jogador compreende de forma autônoma o que diferencia cada categoria, eliminando a confusão e a insegurança no momento da compra sem depender de atendimento especializado.
 
 **Criadores de Ganho (Gain Creators):**
+
 A mecânica do jogo fornece um feedback visual e imediato do impacto da nutrição na saúde do pet (através de medidores de vitalidade, energia, fome e absorção). Isso empodera o tutor com conhecimento prático, transformando a decisão de compra em um ato consciente e responsável. Consequentemente, o vínculo afetivo entre o tutor e o animal é reforçado, posicionando a Cobasi não apenas como varejista, mas como uma autoridade educadora em cuidado animal.
 
-_(Nota de embasamento: O mapeamento das dores e necessidades do perfil do cliente foi sustentado por pesquisas do setor pet, como os dados da COMAC (2024) e do SINDAN (2024), indicados nas Referências deste documento).___
+_(Nota de embasamento: O mapeamento das dores e necessidades do perfil do cliente foi sustentado por pesquisas do setor pet, como os dados da COMAC (2024) e do SINDAN (2024), indicados nas Referências deste documento)._
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
@@ -154,7 +160,37 @@ _(Nota de embasamento: O mapeamento das dores e necessidades do perfil do client
 
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
+*Objetivos do projeto*
 
+Educar os tutores de cães e gatos sobre as diferenças e os impactos nutricionais das rações Standard, Premium e Super Premium por meio de uma experiência gamificada. O intuito é engajar o cliente de forma lúdica, facilitando uma jornada de compra consciente e reforçando a imagem da Cobasi como autoridade no bem-estar pet.
+
+*Metas SMART*
+
+*Meta 1 — Foco em Engajamento e Retenção (validação do jogo)*
+
+Alcançar uma taxa de conclusão do jogo de 80% entre os usuários que participarem dos testes de jogabilidade (playtests), com mínimo de 20 participantes, até 10 de abril de 2026.
+
+- *S (Específica)*: Fazer com que os jogadores cheguem até a tela final após passarem pelas três fases de ração (Standard, Premium e Super Premium). A conclusão é registrada por um evento de rastreamento disparado na tela de encerramento do jogo.
+- *M (Mensurável)*: 80% do total de testadores, com n mínimo de 20 participantes, ou seja, ao menos 16 jogadores devem concluir o jogo. O denominador fixo garante validade mínima do resultado.
+- *A (Alcançável)*: Como o jogo tem tempo estimado de 20 a 30 minutos, garantir que 8 de cada 10 pessoas terminem a experiência é um desafio realista, especialmente com um fluxo de fases bem sinalizado.
+- *R (Relevante)*: Prova que a narrativa, a mecânica da cozinha e o gameflow são engajadores o suficiente para reter a atenção do tutor até o desfecho.
+- *T (Temporal)*: Até 10 de abril de 2026, data correspondente ao encerramento da Sprint 5 e à Revisão do MVP com testes.
+
+*Meta 2 — Foco em Educação (validação do propósito)*
+
+Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres (como carnes frescas e ômega 3) em 40%, mensurado por meio de um questionário padronizado de 10 questões aplicado antes e depois dos playtests, com mínimo de 20 participantes, até 10 de abril de 2026.
+
+- *S (Específica)*: Medir o aprendizado real do público-alvo (tutores com dúvidas sobre nutrição pet) em relação a ingredientes de alto valor biológico, diferenças entre categorias de ração e impacto na saúde do animal.
+
+- *M (Mensurável)*: Crescimento de 40% na taxa média de acertos entre o questionário pré-jogo e o pós-jogo, com base em 10 questões de múltipla escolha cobrindo os temas das três fases. A meta é alcançada se a média grupal subir de, por exemplo, 5 para 7 acertos (50% → 70%). O questionário será aplicado digitalmente, via formulário, imediatamente antes e após cada sessão de playtest.
+
+- *A (Alcançável)*: A progressão visual do HUD (vitalidade, fome, energia e absorção) nos minigames facilita o aprendizado rápido. O valor de 40% é fundamentado em estudos de serious games para educação de consumidores, que apontam ganhos cognitivos de 30 a 50% em sessões curtas com feedback imediato, perfil semelhante ao deste projeto.
+
+- *R (Relevante)*: Cumpre o objetivo principal do Serious Game: transformar a complexidade técnica das rações em conhecimento prático e acionável para o tutor.
+
+- * (Temporal)*: Até 10 de abril de 2026, data de entrega final do projeto no Inteli.
+
+*Indicadores Objetivos* 
 
 
 ## 1.2. Requisitos do Projeto 
