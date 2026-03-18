@@ -86,7 +86,7 @@ A fusão entre Cobasi e Petz, aprovada com restrições pelo Cade, representa um
 
 Entre os principais desafios internos da Cobasi, destacam-se questões relacionadas à gestão de pessoas, especialmente a alta rotatividade de funcionários e as escalas intensas de trabalho, fatores que podem comprometer a qualidade do atendimento e a estabilidade operacional (ACELERA VAREJO, 2026). Soma-se a isso a dependência crescente de sistemas tecnológicos para integrar os estoques físicos e digitais, aumentando a vulnerabilidade a falhas logísticas. Além disso, o processo de integração organizacional decorrente da fusão com a Petz exige alinhamento estratégico, cultural e operacional, representando um desafio relevante para a eficiência administrativa (AGÊNCIA BRASIL, 2025).
 
-**Ameaças (Threads)**
+**Ameaças (Threats)**
 
 O ambiente competitivo do varejo pet é fortemente influenciado pela atuação de grandes plataformas digitais, como Amazon e Mercado Livre, que se destacam por políticas agressivas de preços e prazos reduzidos de entrega, intensificando a pressão sobre as margens das redes especializadas. Ademais, as exigências regulatórias impostas pelo Cade após a fusão com a Petz, incluindo medidas de desinvestimento, podem limitar o ritmo de expansão da empresa (AGÊNCIA BRASIL, 2025; INFOMONEY, 2025). Por fim, a elevação da inflação tende a reduzir o poder de compra do consumidor, impactando diretamente o ticket médio do setor.
 
@@ -186,7 +186,7 @@ Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres 
 
 - **R (Relevante)**: Cumpre o objetivo principal do Serious Game: transformar a complexidade técnica das rações em conhecimento prático e acionável para o tutor.
 
-- **(Temporal)**: Até 10 de abril de 2026, data de entrega final do projeto no Inteli.
+- **T (Temporal)**: Até 10 de abril de 2026, data de entrega final do projeto no Inteli.
 
 **Indicadores Objetivos** 
 
@@ -407,10 +407,10 @@ A navegação do personagem é realizada da seguinte forma em ordem cronológica
 A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante a introdução a narrativa e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
 
 O jogador se movimenta por meio dos controles:
-- ↑ Cima
-- ↓ Baixo
-- ← Esquerda
-- → Direita
+- W- Cima
+- S- Baixo
+- A- Esquerda
+- D- Direita
 
 O personagem:
 - Não pode atravessar paredes ou objetos sólidos.
@@ -738,6 +738,7 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 
 # <a name="c7"></a>7. 
 
+### 6. REFERÊNCIAS
 
 - AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
 - COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
@@ -749,6 +750,6 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 - COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
 - ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 - CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
-- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015. Acesso em
+- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015.
 # <a name="c8"></a>Anexos
 
