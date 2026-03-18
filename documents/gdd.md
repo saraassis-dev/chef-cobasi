@@ -192,6 +192,10 @@ Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres 
 
 *Indicadores Objetivos* 
 
+- *Taxa de Conclusão do Jogo (%)*: Mede o percentual de jogadores que iniciam na tela de carregamento e alcançam o desfecho intimista do jogo.
+- *Tempo Médio de Sessão (minutos)*: Duração real de cada sessão de playtest, medida por fase (Standard, Premium e Super Premium). Referência total: 20 a 30 minutos. Medir por fase permite identificar onde há atrito
+- *Taxa de Acerto no Questionário (%)*: Média de acertos por jogador no questionário de 10 questões (pré vs. pós-jogo), agregada como média grupal. Score calculado individualmente e comparado para apurar o delta de aprendizado.
+
 
 ## 1.2. Requisitos do Projeto 
 
