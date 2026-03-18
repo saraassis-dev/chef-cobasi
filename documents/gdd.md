@@ -475,26 +475,16 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 
 
 ## 3.6. Regras do jogo 
-Nesta seção, serão apresentadas as regras de funcionamento do jogo, que definem a lógica de interação, os 
-critérios de progressão entre as fases e os desafios que compõem a experiência do jogador que deve avançar por diversas fases, cada uma projetada para ensinar sobre cada tipo de ração. Cada fase apresenta o mesmo estilo de jogo, garantindo o entendimento sobre a diferença de entre cada uma delas ao longo da jornada.
 
-1ª fase: O jogador é introduzido a um balcão no hall  onde é obrigado a ler um diálogo introdutório com uma atendente para poder liberar a passagem à próxima cena.
+Cada fase é composta por duas etapas obrigatórias: cozinha (produção da ração) e minigame (teste da ração). As fases devem ser concluídas na ordem abaixo — a fase seguinte só é desbloqueada após a conclusão completa da anterior.
 
-2ª fase: Após ser guiado pelo interior da loja o jogador chega à cozinha onde se inicia o processo do game, onde o jogador terá que produzir a ração Standard seguindo instruções para que está seja validada por seu pet para, posteriormente realizar o teste que será feito na fase do minigame.
+Na Fase 1, o tutor produz a ração Standard combinando ingredientes conforme as instruções do jogo. Após o preparo, o minigame é iniciado: o jogador controla o pet, desviando de obstáculos e coletando itens. Os indicadores do HUD refletem o efeito da ração o pet fica alimentado, mas apresenta energia que se esgota rapidamente e absorção básica de nutrientes.
 
-3ª fase: Após o processo de preparação da ração o jogador é exposto a um minigame onde controlando o pet, onde ele deverá desviar de obstáculos e coletar itens para que essa fase seja concluída com objetivo de demonstrar o efeito da ração sobre o organismo do animal por meio de indicativos de vitalidade, saciedade, energia e saciedade.
+Na Fase 2, o processo se repete com ingredientes de melhor qualidade para a produção da ração Premium. No minigame, os indicadores do HUD já demonstram melhora visível, o pet apresenta maior disposição, melhor digestão e vitalidade mais elevada em comparação à fase anterior.
 
-4ª - 7ª fase: As fases de 4 a 7 serão uma repetição das fases 2 e 3 respectivamente, com a mudança do tipo de ração produzida, onde na fase 4 e 6, as rações serão Premium e Super Premium/ Natural respectivamente, e o jogador terá de seguir exatamente essa sequência para que a próxima fase seja desbloqueada. Já nas fases 5 e 7, onde ocorrerão novamente testes por meio do minigame, as mudanças serão, os efeitos da ração sobre os indicadores do pet, ou seja, a cada fase o indicador se tornará mais preenchido indicando uma melhora de benefícios entre cada tipo de ração. É obrigatório que o jogador complete o ciclo de produção dessas três rações para que possa avançar finalmente ao fim do jogo.
+Na Fase 3, o tutor manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração Super Premium. O minigame exibe a performance máxima do animal: energia duradoura, saciedade elevada, absorção ideal e bem-estar pleno. A conclusão desta fase desbloqueia a cena final do jogo.
 
-
-Com esses três ciclos o jogador é exposto a um processo dinâmico de aprendizagem sobre cada tipo de ração, sendo obrigado a passar por todas as fases na ordem - Standard; Premium; Super Premium/ Natural - permitindo-o entender de forma mais clara a diferença entre os benefícios de cada uma.
-
-
-
-
-
-
-
+Com essas três fases, o jogador percorre uma jornada completa sobre nutrição pet, compreendendo de forma prática e progressiva o que diferencia cada categoria de ração e como essa escolha impacta diretamente a saúde e a qualidade de vida do seu animal. Ao final, o tutor sai da experiência não apenas informado, mas emocionalmente conectado à decisão de compra.
 
 ## 3.7. Mecânicas do jogo 
 
