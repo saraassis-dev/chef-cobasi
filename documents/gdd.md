@@ -476,16 +476,13 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 
 ## 3.6. Regras do jogo 
 
-Cada fase é composta por duas etapas obrigatórias: cozinha (produção da ração) e minigame (teste da ração). As fases devem ser concluídas na ordem abaixo — a fase seguinte só é desbloqueada após a conclusão completa da anterior.
+1ª fase — Ração Standard (Implementada): O jogador é introduzido à cozinha da Cobasi, onde deve combinar os ingredientes que compõem a ração Standard seguindo as instruções do jogo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame, onde controla o animal desviando de obstáculos e coletando itens. Os indicadores do HUD formados por vitalidade, energia, fome e absorção refletem o efeito da ração: o pet fica alimentado, mas apresenta energia que se esgota rapidamente e absorção básica de nutrientes.
 
-Na Fase 1, o tutor produz a ração Standard combinando ingredientes conforme as instruções do jogo. Após o preparo, o minigame é iniciado: o jogador controla o pet, desviando de obstáculos e coletando itens. Os indicadores do HUD refletem o efeito da ração o pet fica alimentado, mas apresenta energia que se esgota rapidamente e absorção básica de nutrientes.
+2ª fase — Ração Premium (Implementada): Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade. No minigame, os indicadores do HUD já demonstram uma melhora visível em relação à fase anterior, com o pet apresentando maior disposição, melhor digestão e vitalidade mais elevada, evidenciando o impacto de uma alimentação mais balanceada.
 
-Na Fase 2, o processo se repete com ingredientes de melhor qualidade para a produção da ração Premium. No minigame, os indicadores do HUD já demonstram melhora visível, o pet apresenta maior disposição, melhor digestão e vitalidade mais elevada em comparação à fase anterior.
+3ª fase — Ração Super Premium (Implementada): Na terceira fase, o jogador manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração de maior qualidade. O minigame exibe a performance máxima do animal, com energia duradoura, saciedade elevada, absorção ideal e bem-estar pleno. É obrigatório concluir esta fase para desbloquear a cena final do jogo.
 
-Na Fase 3, o tutor manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração Super Premium. O minigame exibe a performance máxima do animal: energia duradoura, saciedade elevada, absorção ideal e bem-estar pleno. A conclusão desta fase desbloqueia a cena final do jogo.
-
-Com essas três fases, o jogador percorre uma jornada completa sobre nutrição pet, compreendendo de forma prática e progressiva o que diferencia cada categoria de ração e como essa escolha impacta diretamente a saúde e a qualidade de vida do seu animal. Ao final, o tutor sai da experiência não apenas informado, mas emocionalmente conectado à decisão de compra.
-
+Com essas três fases, o jogador percorre uma jornada completa sobre nutrição pet, compreendendo de forma prática e progressiva o que diferencia cada categoria de ração e como essa escolha impacta diretamente a saúde e a qualidade de vida do seu animal.
 ## 3.7. Mecânicas do jogo 
 
 Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar
