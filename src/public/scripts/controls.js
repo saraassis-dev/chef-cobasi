@@ -5,13 +5,11 @@ const defaultVelocity = 300;
 // =====================
 //      PRELOAD
 // =====================
-
-// Valores padrão corrigidos conforme os arquivos existentes
-const playerEscolhido = localStorage.getItem('playerEscolhido');
-const petEscolhido = localStorage.getItem('petEscolhido');
-
 function preloadCharacters(scene) {
-
+    // Valores padrão corrigidos conforme os arquivos existentes
+    const playerEscolhido = localStorage.getItem('playerEscolhido');
+    const petEscolhido = localStorage.getItem('petEscolhido');
+    
     // Carrega a spritesheet do player
     scene.load.spritesheet('player', `assets/Personagens/${playerEscolhido}.png`, {
         frameWidth: 200,
@@ -398,63 +396,6 @@ function listeningControls(player, pet, keys) {
         petSeguindo(pet, player);
     }
 }
-
-
-// ===============================
-//   SO O PET GANHA MOVIMENTACAO
-// ===============================
-function listeningControlsPet(pet, keys) {
-
-    // Zera velocidade atual do pet
-    pet.setVelocity(0);
-
-    // Variáveis de direção
-    let dirX = 0;
-    let dirY = 0;
-
-    // Detecta tecla esquerda
-    if (keys.left.isDown) dirX = -1;
-
-    // Detecta tecla direita
-    else if (keys.right.isDown) dirX = 1;
-
-    // Detecta tecla cima
-    if (keys.up.isDown) dirY = -1;
-
-    // Detecta tecla baixo
-    else if (keys.down.isDown) dirY = 1;
-
-    // Verifica movimento
-    const movingHorizontal = dirX !== 0;
-    const movingVertical = dirY !== 0;
-
-    // Se pet estiver se movendo
-    if (movingHorizontal || movingVertical) {
-
-        // Ajusta velocidade para diagonal
-        const velocity = normalizeVelocity(dirX, dirY, defaultVelocity);
-
-        // Aplica velocidade ao pet
-        pet.setVelocity(velocity.vx, velocity.vy);
-
-        // Inverte sprite se estiver andando para esquerda
-        if (movingHorizontal) {
-            pet.setFlipX(dirX < 0);
-        }
-
-        // Executa animação andando
-        pet.play('petWalk', true);
-    } 
-    else {
-
-        // Se estiver parado
-        pet.setVelocity(0);
-
-        // Executa animação parado
-        pet.play('petIdle', true);
-    }
-}
-
 
 // ===================================
 //   SO O PLAYER GANHA MOVIMENTACAO

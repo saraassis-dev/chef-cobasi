@@ -80,39 +80,6 @@ class jardim extends Phaser.Scene {
             this.textoInstrucao.setText("Pressione a tecla W para andar para cima.");
             this.passoTutorial = 0;
         });
-
-
-        // ======================
-        //          HUD
-        // ======================
-        this.hud = criarHud(this)
-
-        atualizarHudCompleta(this, this.hud)
-
-        this.input.keyboard.on('keydown-ONE', () => {
-            statusAntesStandard()
-            atualizarHudCompleta(this, this.hud)
-        })
-
-        this.input.keyboard.on('keydown-TWO', () => {
-            statusStandard()
-            atualizarHudCompleta(this, this.hud)
-        })
-
-        this.input.keyboard.on('keydown-THREE', () => {
-            statusPremium()
-            atualizarHudCompleta(this, this.hud)
-        })
-
-        this.input.keyboard.on('keydown-FOUR', () => {
-            statusSuperPremium()
-            atualizarHudCompleta(this, this.hud)
-        })
-
-        this.input.keyboard.on('keydown-FIVE', () => {
-            statusAntesMiniGame(this, this.hud)
-        })
-        
     }
 
     update() {

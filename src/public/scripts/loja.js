@@ -15,6 +15,7 @@ class loja extends Phaser.Scene {
         this.load.image('carrinho', 'assets/ambient/parados/loja/carrinho.png');
         this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
+        this.load.image('aquario', 'assets/ambient/parados/loja/aquario.png');
         preloadCharacters(this);
     }
 
@@ -33,6 +34,7 @@ class loja extends Phaser.Scene {
         this.add.image(width * 0.2, height * 0.16, 'planta').setDisplaySize(400, 400);
         this.add.image(width * 0.3, height * 0.18, 'carrinho').setDisplaySize(200, 200);
         this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
+        this.add.image(width * 0.07, height * 0.55, 'aquario').setScale(0.8);
 
         // Ponto de exclamacao porta
         this.exclamacaoPorta = this.add.image(width * 0.085, height * 0.06, 'exclamacao').setScale(0.35);
@@ -86,6 +88,9 @@ class loja extends Phaser.Scene {
         this.obstaculos.add(this.add.zone(width * 0.2, height * 0.16, 100, 150).setOrigin(0.5));
         //Carrinho
         this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100).setOrigin(0.5));
+
+        //Carrinho
+        this.obstaculos.add(this.add.zone(width * 0.07, height * 0.55, 140, 185).setOrigin(0.5));
 
         // Parede do fundo (impede o player de sair pela parte superior)
         this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50).setOrigin(0.5));

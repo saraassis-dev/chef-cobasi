@@ -14,8 +14,6 @@ atualizarHudStatus(this, this.hud, 'vida', statusPet.energia)
 
 */
 
-console.log("Carregando hud")
-
 // ==============================
 // Config padrão da HUD
 // ==============================
@@ -40,9 +38,9 @@ const statusHudConfig = {
 // ==============================
 
 const statusPet = {
-    vida: 25,
-    fome: 25,
-    energia: 25,
+    vida: 100,
+    fome: 100,
+    energia: 100,
 }
 
 
@@ -317,15 +315,21 @@ function atualizarHudEnergia(scene, hud) {
 // ==============================
 
 function statusVazio() {
-    statusPet.vida = 25
-    statusPet.fome = 25
-    statusPet.energia = 25
+    statusPet.vida = 25;
+    statusPet.fome = 25;
+    statusPet.energia = 25;
 }
 
 function statusCheio() {
-    statusPet.vida = 100
-    statusPet.fome = 100
-    statusPet.energia = 100
+    statusPet.vida = 100;
+    statusPet.fome = 100;
+    statusPet.energia = 100;
+}
+
+function statusColisao(scene, hud = null) {
+    statusPet.energia -=5;
+    atualizarHudEnergia(scene, hud);
+    console.log('colidiu')
 }
 
 function statusDuranteGameStandard(scene, hud = null) {
@@ -334,7 +338,7 @@ function statusDuranteGameStandard(scene, hud = null) {
             statusPet.energia = Phaser.Math.Clamp(statusPet.energia - 5, 0, 100)
 
             if (hud) {
-                atualizarHudEnergia(scene, hud)
+                atualizarHudEnergia(scene, hud);
             }
         })
         return;
@@ -348,7 +352,7 @@ function statusDuranteGamePremium(scene, hud = null) {
             statusPet.energia = Phaser.Math.Clamp(statusPet.energia - 4, 0, 100)
 
             if (hud) {
-                atualizarHudEnergia(scene, hud)
+                atualizarHudEnergia(scene, hud);
             }
         })
         return;
@@ -362,7 +366,7 @@ function statusDuranteGameSuperPremium(scene, hud = null) {
             statusPet.energia = Phaser.Math.Clamp(statusPet.energia - 3, 0, 100)
 
             if (hud) {
-                atualizarHudEnergia(scene, hud)
+                atualizarHudEnergia(scene, hud);
             }
         })
         return;
