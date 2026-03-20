@@ -150,8 +150,33 @@ A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com o
 Ao completar cada receita, o jogo exibe em tempo real o impacto nutricional no HUD do pet — barras de vitalidade, energia, fome e absorção que sobem ou descem conforme a qualidade da ração preparada. Esse feedback imediato entrega ao tutor a confirmação visual que a vida real não oferece em semanas: a diferença entre categorias se torna concreta e memorável. Ao final da experiência, o questionário pós-jogo permite que o tutor comprove para si mesmo que aprendeu, saindo da sessão com a confiança de quem agora consegue justificar a escolha da ração, não apenas intui-la.
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
+  A solução desenvolvida consiste em um jogo educativo digital que funciona como uma ferramenta de 
+engajamento e conscientização para os clientes e tutores de pets da loja Cobasi. A proposta visa educar 
+o consumidor sobre a importância da nutrição animal, demonstrando na prática as vantagens de investir em 
+alimentos de maior qualidade, como as rações Premium e Super Premium. No jogo, os participantes vivenciam 
+o processo de fabricação dessas rações em minigames interativos e, logo em seguida, visualizam o impacto
+direto que cada categoria de alimento tem no desempenho e na saúde do seu próprio pet virtual. Essa 
+abordagem não apenas garante que o tutor acerte na hora da compra, assim  entendendo exatamente o que 
+está levando e por que aquele produto é melhor, mas também gera um cenário de benefício mútuo: o cliente
+aprende a cuidar melhor do seu animal, e a Cobasi consegue realizar vendas mais qualificadas e de maior
+valor agregado.
 
+  O jogo será desenvolvido em JavaScript utilizando o framework Phaser, integrado a uma estrutura web 
+em HTML, e contará com um ciclo de 3 fases principais de fabricação e teste (Standard, Premium e Super
+Premium). A experiência imerge o jogador em ambientes familiares da marca, como os corredores da loja
+e áreas de interação com especialistas, adotando uma perspectiva que favorece a exploração fluida via
+teclado (comandos W, A, S, D). Durante a jogabilidade, a interface gráfica (HUD) exibirá os diálogos 
+instrutivos da atendente, os itens necessários para as receitas no minigame de cooking e os 
+indicadores de desempenho físico do pet, refletindo em tempo real os benefícios nutricionais 
+da ração escolhida.
 
+   A arquitetura do projeto adotará o paradigma de programação orientada a objetos, com cenas independentes
+gerenciadas pelo Phaser para facilitar as transições entre os diferentes ambientes (Jardim de Tutorial,
+Hall da Loja, Cozinha e Minigame de Ação) e o controle do estado do jogo. Os conteúdos educativos sobre
+os produtos da Cobasi e os atributos de cada ração serão integrados por meio de assets visuais e 
+textuais carregados dinamicamente. Além disso, o sistema garantirá que os dados inseridos na 
+personalização inicial (como o nome e a espécie do pet) e o progresso das fases sejam persistidos 
+durante a sessão, viabilizando o ciclo completo de aprendizado proposto pela solução.
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
 
