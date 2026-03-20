@@ -326,11 +326,18 @@ O jogo contém um NPC que é importante para o desdobrar da história, sendo a a
 </p>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
-A criação dos personagens em Cobasi Chef: a cozinha do afeto, refletem o cenário nacional da diversidade física e étnica da população brasileira. Por meio da abertura a seleção de avatares com diferentes tons de pele e traços físicos, cria-se a ampliação da identificação dos jogadores com o próprio personagem escolhido.
-
-Segundo o IBGE (Censo 2022), cerca de 56,8% da população brasileira se declara preta ou parda, e existe ampla diversidade de características físicas no território nacional. Incorporar essas variações nos avatares contribui para que uma maior gama de pessoas se reconheçam no jogo e sintam-se mais bem representadas e contentes com a proposta do jogo.
-
-Ademais, a inclusão abrange áreas além da representação dos personagens. A forma utilizada para explicar os processos busca atender todas as camadas do nosso público-alvo, fornecendo conhecimento suficiente de maneira simples, eficaz e alinhada com o desejo constante de cuidado físico e emocional com os pets, em especial, os Pet Lovers, público que representa mais da metade dos tutores no Brasil segundo a pesquisa da COMAC pelo grupo Radar Pet.
+A criação dos personagens em Cobasi Chef: a cozinha do afeto, refletem o cenário nacional da diversidade física e étnica da população 
+brasileira. Por meio da abertura a seleção de avatares com diferentes tons de pele e traços físicos, cria-se a ampliação da identificação
+ dos jogadores com o próprio personagem escolhido.
+A decisão de oferecer quatro opções de personagem parte do princípio de equidade: reconhecer que diferentes jogadores trazem identidades 
+diferentes e merecem ver sua imagem refletida na tela, segundo o IBGE (Censo 2022), cerca de 56,8% da população brasileira se declara preta ou parda, e existe ampla diversidade de
+características físicas no território nacional.
+A inclusão de personagens femininas com papel protagonista, sem diferenciação de capacidade ou narrativa em relação aos masculinos, 
+reforça que o cuidado com o pet não tem gênero. Da mesma forma, a paridade étnico-racial entre os avatares sinaliza que a Cobasi, e o conhecimento sobre nutrição pet, é acessível e relevante para toda a diversidade de tutores brasileiros.
+Ademais, a inclusão abrange áreas além da representação dos personagens. A forma utilizada para explicar os processos busca atender
+todas as camadas do nosso público-alvo, fornecendo conhecimento suficiente de maneira simples, eficaz e alinhada com o desejo constante
+de cuidado físico e emocional com os pets, em especial, os Pet Lovers, público que representa mais da metade dos tutores no Brasil 
+segundo a pesquisa da COMAC pelo grupo Radar Pet.
 
 
 
