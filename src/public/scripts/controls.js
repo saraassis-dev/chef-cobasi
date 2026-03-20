@@ -7,8 +7,9 @@ const defaultVelocity = 300;
 // =====================
 function preloadCharacters(scene) {
     // Valores padrão corrigidos conforme os arquivos existentes
-    const playerEscolhido = localStorage.getItem('playerEscolhido');
-    const petEscolhido = localStorage.getItem('petEscolhido');
+    // Pega os valores direto do gameState
+    const playerEscolhido = gameState.player;
+    const petEscolhido = gameState.pet;
     
     // Carrega a spritesheet do player
     scene.load.spritesheet('player', `assets/Personagens/${playerEscolhido}.png`, {

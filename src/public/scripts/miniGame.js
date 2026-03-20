@@ -6,8 +6,8 @@ class miniGame extends Phaser.Scene {
     }
 
     preload() {
-        // Pega do localStorage se e gato ou cachorro
-        //this.petEscolhido = localStorage.getItem('petEscolhido');
+        // Pega os valores direto do gameState
+        /*const petEscolhido = gameState.pet;
 
         this.load.image('fundoGame', 'assets/ambient/parados/miniGame/fundoMinigame.png');
         this.load.image('tronco', 'assets/ambient/parados/miniGame/tronco.png');
@@ -16,7 +16,7 @@ class miniGame extends Phaser.Scene {
         this.load.image('rato', 'assets/ambient/parados/miniGame/rato.png');
         this.load.image('osso', 'assets/ambient/parados/miniGame/osso.png');
         
-        /*
+        
         this.load.spritesheet('pet', `assets/Personagens/${petEscolhido}Costas.png`, {
             frameWidth: 200,
             frameHeight: 200
@@ -38,8 +38,8 @@ class miniGame extends Phaser.Scene {
         this.larguraCena = width;
         this.alturaCena = height;
 
-        // Pega do localStorage se e gato ou cachorro
-        this.petEscolhido = localStorage.getItem('petEscolhido');
+        // Pega os valores direto do gameState
+        this.petEscolhido = gameState.pet;
 
         // =================
         //  FUNDO INFINITO
