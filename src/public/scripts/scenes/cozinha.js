@@ -1,6 +1,8 @@
 class cozinha extends Phaser.Scene {
     constructor() {
         super({ key: 'cozinha' });
+
+        this.racaoAtual = { tipo: 'standard', armario: null };
     }
 
     preload() {
@@ -10,9 +12,11 @@ class cozinha extends Phaser.Scene {
             frameWidth: 500, // Largura total 1000 / 2 colunas
             frameHeight: 500 // Altura total 1000 / 2 linhas
         });
-        this.load.image('backgroundLoja', 'assets/ambient/parados/backgroundLoja.png')
+        this.load.image('backgroundLoja', 'assets/ambient/parados/backgroundLoja.png');
+        this.load.image('bancada', 'assets/ambient/parados/cozinha/bancada.png');
 
         preloadCharacters(this);
+        carregarAssetsCozinha(this);
     }
 
     create() {
@@ -29,6 +33,11 @@ class cozinha extends Phaser.Scene {
             .setScale(0.4)
             .setDepth(200);
 
+        this.bancada = this.add.image(width / 2 * 1.505, height * 0.7, 'bancada')
+            .setDepth(3)
+            .setScale(0.37);
+
+        // cozinhaAddIngredientesNaCena(this, this.racaoAtual);
 
         // Animações
         this.anims.create({
@@ -76,8 +85,11 @@ class cozinha extends Phaser.Scene {
                 conf.coordenadas.y,
                 {
                     tipo: conf.nome,
+                    xPos: conf.coordenadas.x,
+                    yPos: conf.coordenadas.y,
                     estaTrancado: conf.estaTrancado || false,
-                    estaAberto: conf.estaAberto || false
+                    estaAberto: conf.estaAberto || false,
+                    ingredientes: conf.ingredientes
                 }
             );
             // Insere o objeto armario no container de elementos interativos
@@ -93,15 +105,41 @@ class cozinha extends Phaser.Scene {
         });
 
 
-
-        this.time.delayedCall(5000, () => {
+        this.time.delayedCall(2000, () => {
             let armarioDesbloqueado = this.grupoInterativos.find(e => e.dados.tipo == 'premium');
 
-            if (!armarioDesbloqueado)
+            if (!armarioDesbloqueado || !armarioDesbloqueado.dados.estaTrancado)
                 return;
 
             armarioDesbloqueado.destrancarArmario();
         }, [], this);
+
+
+
+        // Essa parte bloqueia o player totalmente na vertical
+        this.hitboxes = this.physics.add.staticGroup();
+        const piaHitBoxVertical = this.add.rectangle(
+            width - 65,
+            this.bancada.y,
+            130,
+            this.bancada.displayHeight - 50,
+            0x00ff00,
+            0
+        );
+        const piaHitBoxHorizontal = this.add.rectangle(
+            width / 2 * 1.505,
+            this.bancada.y + 250,
+            width / 2,
+            this.bancada.displayHeight - 500,
+            0x00ff00,
+            0
+        );
+        this.physics.add.existing(piaHitBoxVertical, true);
+        this.hitboxes.add(piaHitBoxVertical);
+
+        this.physics.add.existing(piaHitBoxHorizontal, true);
+        this.hitboxes.add(piaHitBoxHorizontal);
+        this.physics.add.collider(this.player, this.hitboxes);
     }
 
     update() {
@@ -109,14 +147,5 @@ class cozinha extends Phaser.Scene {
 
         // Cada objeto checa sua própria saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
-
-        // this.time.delayedCall(5000, () => {
-        //     let armarioDesbloqueado = this.grupoInterativos.find(e => e.dados.tipo == 'premium');
-
-        //     if (!armarioDesbloqueado)
-        //         return;
-
-        //     armarioDesbloqueado.destrancarArmario();
-        // }, [], this);
     }
 }
