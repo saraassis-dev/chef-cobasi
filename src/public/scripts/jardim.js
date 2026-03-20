@@ -6,6 +6,7 @@ class jardim extends Phaser.Scene {
     preload() {
         this.load.image("jardim", "assets/ambient/parados/jardim/fundoJardim.png");
         this.load.image("arvore", "assets/ambient/parados/arvore.png");
+        this.load.image("arbusto", "assets/ambient/parados/arbusto.png");
 
         // Carrega player e pet dinamicamente com base no que foi escolhido
         preloadCharacters(this);
@@ -28,10 +29,12 @@ class jardim extends Phaser.Scene {
         // Cria o Player e o Pet usando as keys dinâmicas carregadas no controls.js
         this.pet = this.physics.add.sprite((this.width / 2) + 100, this.height / 2, 'pet')
             .setScale(0.6)
-            .setCollideWorldBounds(true); // Impede que o pet saia da tela
+            .setCollideWorldBounds(true)
+            .setDepth(1000); // Impede que o pet saia da tela
         this.player = this.physics.add.sprite(this.width / 2, this.height / 2, 'player')
             .setScale(1)
-            .setCollideWorldBounds(true); // Impede que o player saia da tela
+            .setCollideWorldBounds(true)
+            .setDepth(1000); // Impede que o player saia da tela
 
         // Posicao da hitbox do player e pet
         this.pet.body.setSize(135, 18);
@@ -64,6 +67,20 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.09, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
         this.add.image(this.width * 0.94, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
 
+
+        //Adiciona os arbustos à cena
+        this.add.image(this.width * 0.41, this.height * 0.05, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.41, this.height * 0.1, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.41, this.height * 0.15, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.41, this.height * 0.2, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.41, this.height * 0.25, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.59, this.height * 0.05, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.59, this.height * 0.1, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.59, this.height * 0.15, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.59, this.height * 0.2, 'arbusto').setDisplaySize(140, 140);
+        this.add.image(this.width * 0.59, this.height * 0.25, 'arbusto').setDisplaySize(140, 140);
+
+
         // Configuração do Tutorial
         this.passoTutorial = -1;
         this.temporizadorIniciado = false;
@@ -80,6 +97,27 @@ class jardim extends Phaser.Scene {
             this.textoInstrucao.setText("Pressione a tecla W para andar para cima.");
             this.passoTutorial = 0;
         });
+    
+        // Grupo de colisão das cercas (mesmo padrão do hallCobasi)
+        this.hitboxObstaculos = this.physics.add.staticGroup();
+
+        // Cerca SUPERIOR 1
+        this.hitboxObstaculos.add(
+        this.add.zone(this.width * 0.22, this.height * 0.17, this.width*0.43, 350).setOrigin(0.5));
+
+        // Cerca SUPERIOR 2
+        this.hitboxObstaculos.add(
+        this.add.zone(this.width * 0.78, this.height * 0.17, this.width*0.43, 350).setOrigin(0.5));
+
+        // Cerca do MEIO 
+        this.hitboxObstaculos.add(
+        this.add.zone(this.width * 0.5, this.height * 0.70, this.width, 20).setOrigin(0.5));
+
+        this.hitboxObstaculos.add(this.add.zone(this.width * 0.5, this.height * 0.09, 1920, 100).setOrigin(0.5));
+
+        // Aplica colisão ao player e pet
+        this.physics.add.collider(this.player, this.hitboxObstaculos);
+        this.physics.add.collider(this.pet, this.hitboxObstaculos);
     }
 
     update() {
@@ -184,24 +222,33 @@ class jardim extends Phaser.Scene {
         // Calcula a distância entre o tutor e o pet
         const distancia = Phaser.Math.Distance.Between(this.player.x, this.player.y, this.pet.x, this.pet.y);
 
-        // Se o pet estiver a mais de 60 pixels de distância, ele anda até o player
         if (distancia > 60) {
-            // Interpolação (Lerp) para movimento suave. (Note o uso do 'this.')
-            this.pet.x += (this.player.x - this.pet.x) * 0.03;
-            this.pet.y += (this.player.y - this.pet.y) * 0.03;
+            // Calcula a direção normalizada
+            const angulo = Phaser.Math.Angle.Between(
+            this.pet.x, this.pet.y,
+            this.player.x, this.player.y
+        );
 
-            // Lógica para espelhar o pet quando ele andar para a esquerda
-            if (Math.abs(this.player.x - this.pet.x) > 5) {
-                this.pet.setFlipX(this.player.x < this.pet.x);
-            }
+        const velocidadePet = 150; // ajuste conforme necessário
 
-            // Toca a animação de caminhada do pet
-            this.pet.anims.play('petWalk', true);
+        // Move via física — colisão funciona!
+         this.pet.setVelocityX(Math.cos(angulo) * velocidadePet);
+         this.pet.setVelocityY(Math.sin(angulo) * velocidadePet);
+
+        // Lógica para espelhar o pet
+        if (Math.abs(this.player.x - this.pet.x) > 5) {
+            this.pet.setFlipX(this.player.x < this.pet.x);
+        }
+
+        this.pet.anims.play('petWalk', true);
         } else {
-            // Chegou perto do player, ele para e volta para idle
+            // Para o pet completamente
+            this.pet.setVelocity(0);
             this.pet.anims.stop();
             this.pet.play('petIdle', true);
+
         }
+    
     }
 
     // --- FUNÇÃO DE TRANSIÇÃO DO TUTORIAL ---
