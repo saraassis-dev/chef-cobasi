@@ -6,12 +6,22 @@ class miniGame extends Phaser.Scene {
     }
 
     preload() {
+        // Pega do localStorage se e gato ou cachorro
+        //this.petEscolhido = localStorage.getItem('petEscolhido');
+
         this.load.image('fundoGame', 'assets/ambient/parados/miniGame/fundoMinigame.png');
         this.load.image('tronco', 'assets/ambient/parados/miniGame/tronco.png');
         this.load.image('pedra', 'assets/ambient/parados/miniGame/pedra.png');
         this.load.image('arvore', 'assets/ambient/parados/arvore.png');
         this.load.image('rato', 'assets/ambient/parados/miniGame/rato.png');
         this.load.image('osso', 'assets/ambient/parados/miniGame/osso.png');
+        
+        /*
+        this.load.spritesheet('pet', `assets/Personagens/${petEscolhido}Costas.png`, {
+            frameWidth: 200,
+            frameHeight: 200
+        });
+        */
 
         // Carrega as spritesheets dos personagens definidas no controls.js
         preloadCharacters(this);
@@ -28,6 +38,9 @@ class miniGame extends Phaser.Scene {
         this.larguraCena = width;
         this.alturaCena = height;
 
+        // Pega do localStorage se e gato ou cachorro
+        this.petEscolhido = localStorage.getItem('petEscolhido');
+
         // =================
         //  FUNDO INFINITO
         // =================
@@ -40,32 +53,37 @@ class miniGame extends Phaser.Scene {
         //  Obstaculos e objetos coletaveis
         //  ===============================
         // Quantidade inicial de obstaculos
-        const quantidade = 5;
+        const quantidade = 10;
 
-        // Pega do localStorage se e gato ou cachorro
-        this.petEscolhido = localStorage.getItem('petEscolhido');
-
+        
         // Colisões
-        this.hitboxObstaculos = this.physics.add.staticGroup();
-        this.hitboxColetaveis = this.physics.add.staticGroup();
+        this.hitboxObstaculos = this.physics.add.group({
+            immovable: true,
+            allowGravity: false
+        });
+
+        this.hitboxColetaveis = this.physics.add.group({
+            immovable: true,
+            allowGravity: false
+        });
 
         // guarda todos os elementos da cena que devem andar junto com o fundo
         this.objetosCenario = [];
 
         // cria objetos iniciais espalhados pela tela e acima dela
         for (let i = 0; i < quantidade; i++) {
-            const yInicial = Phaser.Math.Between(-height, height);
+            const yInicial = Phaser.Math.Between(-400, -300);
             this.criarObjetoCenario(yInicial);
         }
 
         // colisoes entre o pet fixo e os obstaculos/coletaveis
-        this.pet = this.physics.add.sprite(width * 0.5, height * 0.75, 'pet').setScale(0.7);
+        this.pet = this.physics.add.sprite(width * 0.5, height * 0.75, 'pet').setScale(0.7).setDepth(1000);
         this.pet.body.setAllowGravity(false);
         this.pet.setImmovable(true);
 
         // ajuste de hitbox do pet se precisar
-        // this.pet.body.setSize(135, 18);
-        // this.pet.body.setOffset(48, 145);
+        this.pet.body.setSize(200, 160);
+        this.pet.body.setOffset(0, 15);
 
         // Cria as animações dos personagens apenas uma vez
         createCharacterAnimations(this);
@@ -110,13 +128,63 @@ class miniGame extends Phaser.Scene {
             });
         }
 
+
+        // ======================
+        // FUNDO DA PONTUAÇÃO
+        // ======================
+        this.fundoPontuacao = this.add.graphics();
+
+        this.fundoPontuacao.fillStyle(0x000000, 0.4);
+
+        this.fundoPontuacao.fillRoundedRect(
+            30,   // X
+            130,  // Y
+            200,  // largura
+            50,   // altura
+            15    // raio
+        );
+
+        this.fundoPontuacao.setScrollFactor(0).setDepth(999);
+
+        // ======================
+        //       PONTUAÇÃO
+        // ======================
+        this.pontuacao = 0;
+        if (this.petEscolhido == 'cachorro') {
+            this.placar = this.add.text(60, 140, 'Ossos: 0', {
+                fontSize: '28px',
+                fill: '#ffffff'
+            }).setScrollFactor(0).setDepth(1000);
+        } else {
+            this.placar = this.add.text(60, 140, 'Ratos: 0', {
+                fontSize: '28px',
+                fill: '#ffffff'
+            }).setScrollFactor(0).setDepth(1000);
+        }
+
+
+        //  ===========
+        //    Colisao
+        //  ===========
         // colisões entre o pet fixo e os obstáculos/coletáveis
         this.physics.add.overlap(this.pet, this.hitboxObstaculos, (pet, obstaculo) => {
             statusColisao(this, this.hud);
+
+            // desativa a hitbox desse obstáculo, mas mantém ele visível
+            obstaculo.body.enable = false;
         });
 
         this.physics.add.overlap(this.pet, this.hitboxColetaveis, (pet, coletavel) => {
+            // soma ponto ao tocar em rato ou osso
+            this.pontuacao += 1;
+            if (this.petEscolhido == 'cachorro') {
+                this.placar.setText('Ossos: ' + this.pontuacao);
+            } else {
+                this.placar.setText('Ratos: ' + this.pontuacao);
+            }
+
             coletavel.setVisible(false);
+            coletavel.body.enable = false;
 
             // remove do array
             this.objetosCenario = this.objetosCenario.filter(obj => obj !== coletavel);
@@ -132,10 +200,10 @@ class miniGame extends Phaser.Scene {
         this.fakeScrollY = 0;
 
         // velocidade horizontal ao apertar A e D
-        this.velocidadeLateral = 4;
+        this.velocidadeLateral = 15;
 
         // velocidade automática para baixo
-        this.velocidadeDescida = 3;
+        this.velocidadeDescida = 10;
 
         // controle de geração de novos objetos
         this.intervaloSpawn = 700;
@@ -176,7 +244,7 @@ class miniGame extends Phaser.Scene {
         // tenta achar uma posição que não sobreponha os objetos visíveis
         while (!posicaoValida && tentativas < 20) {
             x = Phaser.Math.Between(100, width - 100);
-            y = yPersonalizado !== null ? yPersonalizado : Phaser.Math.Between(-200, -80);
+            y = yPersonalizado !== null ? yPersonalizado : Phaser.Math.Between(-300, -200);
 
             posicaoValida = true;
 
@@ -204,8 +272,8 @@ class miniGame extends Phaser.Scene {
 
             obstaculo.tipoObjeto = 'pedra';
 
-            obstaculo.body.setSize(obstaculo.displayWidth * 0.62, obstaculo.displayHeight * 0.65);
-            obstaculo.body.setOffset(obstaculo.displayWidth * 0.23, obstaculo.displayHeight * 0.20);
+            obstaculo.body.setSize(obstaculo.width * 0.62, obstaculo.height * 0.65);
+            obstaculo.body.setOffset(obstaculo.width * 0.23, obstaculo.height * 0.20);
 
             this.objetosCenario.push(obstaculo);
 
@@ -217,8 +285,8 @@ class miniGame extends Phaser.Scene {
 
             obstaculo.tipoObjeto = 'tronco';
 
-            obstaculo.body.setSize(obstaculo.displayWidth * 0.27, obstaculo.displayHeight * 0.13);
-            obstaculo.body.setOffset(obstaculo.displayWidth * 0.36, obstaculo.displayHeight * 0.42);
+            obstaculo.body.setSize(obstaculo.width * 0.27, obstaculo.height * 0.13);
+            obstaculo.body.setOffset(obstaculo.width * 0.36, obstaculo.height * 0.42);
 
             this.objetosCenario.push(obstaculo);
 
@@ -230,8 +298,8 @@ class miniGame extends Phaser.Scene {
 
             obstaculo.tipoObjeto = 'arvore';
 
-            obstaculo.body.setSize(obstaculo.displayWidth * 0.3, obstaculo.displayHeight * 0.3);
-            obstaculo.body.setOffset(obstaculo.displayWidth * 0.35, obstaculo.displayHeight * 0.6);
+            obstaculo.body.setSize(obstaculo.width * 0.3, obstaculo.height * 0.3);
+            obstaculo.body.setOffset(obstaculo.width * 0.35, obstaculo.height * 0.6);
 
             this.objetosCenario.push(obstaculo);
 
@@ -243,7 +311,7 @@ class miniGame extends Phaser.Scene {
 
             coletavel.tipoObjeto = 'rato';
 
-            coletavel.body.setSize(coletavel.displayWidth * 0.85, coletavel.displayHeight * 0.85);
+            coletavel.body.setSize(coletavel.width * 0.85, coletavel.height * 0.85);
             coletavel.body.setOffset(0, 0);
 
             this.objetosCenario.push(coletavel);
@@ -256,33 +324,10 @@ class miniGame extends Phaser.Scene {
 
             coletavel.tipoObjeto = 'osso';
 
-            coletavel.body.setSize(coletavel.displayWidth * 0.55, coletavel.displayHeight * 0.35);
-            coletavel.body.setOffset(coletavel.displayWidth * 0.1, coletavel.displayHeight * 0.1);
+            coletavel.body.setSize(coletavel.width * 0.55, coletavel.height * 0.35);
+            coletavel.body.setOffset(coletavel.width * 0.1, coletavel.height * 0.1);
 
             this.objetosCenario.push(coletavel);
-        }
-    }
-
-    ajustarHitboxObjeto(obj) {
-        if (obj.tipoObjeto == 'pedra') {
-            obj.body.setSize(obj.displayWidth * 0.62, obj.displayHeight * 0.65);
-            obj.body.setOffset(obj.displayWidth * 0.23, obj.displayHeight * 0.20);
-
-        } else if (obj.tipoObjeto == 'tronco') {
-            obj.body.setSize(obj.displayWidth * 0.27, obj.displayHeight * 0.13);
-            obj.body.setOffset(obj.displayWidth * 0.36, obj.displayHeight * 0.42);
-
-        } else if (obj.tipoObjeto == 'arvore') {
-            obj.body.setSize(obj.displayWidth * 0.3, obj.displayHeight * 0.3);
-            obj.body.setOffset(obj.displayWidth * 0.35, obj.displayHeight * 0.6);
-
-        } else if (obj.tipoObjeto == 'rato') {
-            obj.body.setSize(obj.displayWidth * 0.85, obj.displayHeight * 0.85);
-            obj.body.setOffset(0, 0);
-
-        } else if (obj.tipoObjeto == 'osso') {
-            obj.body.setSize(obj.displayWidth * 0.55, obj.displayHeight * 0.35);
-            obj.body.setOffset(obj.displayWidth * 0.1, obj.displayHeight * 0.1);
         }
     }
 
@@ -295,7 +340,7 @@ class miniGame extends Phaser.Scene {
             deslocamentoX = -this.velocidadeLateral;
 
             this.pet.setFlipX(true);
-            this.pet.play('petWalkSide', true);
+            this.pet.play('petAndando', true);
         }
 
         // D = move a cena para a direita
@@ -303,7 +348,7 @@ class miniGame extends Phaser.Scene {
             deslocamentoX = this.velocidadeLateral;
 
             this.pet.setFlipX(false);
-            this.pet.play('petWalkSide', true);
+            this.pet.play('petAndando', true);
         }
 
         // Parado lateralmente
@@ -324,11 +369,9 @@ class miniGame extends Phaser.Scene {
 
             obj.x -= deslocamentoX;
             obj.y += deslocamentoY;
-            obj.refreshBody();
-            this.ajustarHitboxObjeto(obj);
 
             // se o objeto chegou no limite inferior da cena, deleta
-            if (obj.y >= this.alturaCena - 100) {
+            if (obj.y >= this.alturaCena + 220) {
                 obj.destroy();
                 this.objetosCenario.splice(i, 1);
             }

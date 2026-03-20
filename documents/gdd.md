@@ -86,7 +86,7 @@ A fusão entre Cobasi e Petz, aprovada com restrições pelo Cade, representa um
 
 Entre os principais desafios internos da Cobasi, destacam-se questões relacionadas à gestão de pessoas, especialmente a alta rotatividade de funcionários e as escalas intensas de trabalho, fatores que podem comprometer a qualidade do atendimento e a estabilidade operacional (ACELERA VAREJO, 2026). Soma-se a isso a dependência crescente de sistemas tecnológicos para integrar os estoques físicos e digitais, aumentando a vulnerabilidade a falhas logísticas. Além disso, o processo de integração organizacional decorrente da fusão com a Petz exige alinhamento estratégico, cultural e operacional, representando um desafio relevante para a eficiência administrativa (AGÊNCIA BRASIL, 2025).
 
-**Ameaças (Threads)**
+**Ameaças (Threats)**
 
 O ambiente competitivo do varejo pet é fortemente influenciado pela atuação de grandes plataformas digitais, como Amazon e Mercado Livre, que se destacam por políticas agressivas de preços e prazos reduzidos de entrega, intensificando a pressão sobre as margens das redes especializadas. Ademais, as exigências regulatórias impostas pelo Cade após a fusão com a Petz, incluindo medidas de desinvestimento, podem limitar o ritmo de expansão da empresa (AGÊNCIA BRASIL, 2025; INFOMONEY, 2025). Por fim, a elevação da inflação tende a reduzir o poder de compra do consumidor, impactando diretamente o ticket médio do setor.
 
@@ -122,28 +122,32 @@ gamificada desenvolvida para a Cobasi.
 ### 1.1.4.1. Perfil do cliente: Tutores de cães e gatos
 
 **Tarefas (Customer jobs):**
+
 Escolher e adquirir a alimentação mais adequada para o animal de estimação, garantindo sua nutrição diária. Buscar formas de garantir a saúde, qualidade de vida e longevidade do pet através da alimentação. Expressar afeto e responsabilidade pelo animal por meio de escolhas de cuidado conscientes e bem fundamentadas, transformando a decisão de compra em um ato de carinho.
 
 
 **Dores (Pains):**
+
 Insegurança e confusão diante da vasta gama de opções e categorias de ração (Standard, Premium, Super Premium). Dificuldade em compreender termos e conceitos técnicos de nutrição animal presentes nos rótulos dos produtos. Sensação de incapacidade de avaliar se a ração escolhida realmente faz diferença na saúde do pet, já que os efeitos nutricionais só se tornam visíveis semanas ou meses após a mudança alimentar.
 
 **Ganhos Esperados (Gains):**
-Sentimento de segurança e responsabilidade ao saber que está fazendo a melhor escolha nutricional para o pet. Ver o impacto positivo da alimentação na vitalidade, energia e felicidade do animal. Visualizar concretamente um futuro longo e saudável ao lado do pet, sentindo que a escolha da ração é um ato genuíno de afeto. Sentir-se um tutor bem informado e capaz, reforçando o vínculo afetivo com o animal através do cuidado consciente.
+
+Ter clareza e segurança no momento de escolher a ração, sabendo exatamente o que diferencia cada categoria e por que isso importa para a saúde do pet. Compreender o que está escrito nos rótulos dos produtos sem precisar recorrer a fontes externas ou depender do atendimento na loja. Ver o reflexo da alimentação na disposição, energia e saúde visível do animal, confirmando que a escolha feita foi a certa. Sentir-se um tutor informado, capaz e responsável, alguém que cuida bem do pet não por instinto, mas por conhecimento.
 
 
-### 1.1.4.2 Proposta de valor
+### 1.1.4.2. Proposta de valor
 
 **Produtos e serviços:**
+
 Um serious game acessível via navegador em plataformas desktop e mobile, sem necessidade de instalação, desenhado especificamente para a educação nutricional de tutores de cães e gatos.
 
 **Aliviadores de Dor (Pain Relievers):**
+
 A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com os ingredientes que compõem cada categoria de ração, transformando conceitos técnicos de rótulo em experiência prática e visual. Ao preparar as três receitas em sequência (Standard, Premium e Super Premium), o jogador compreende de forma autônoma o que diferencia cada categoria, eliminando a confusão e a insegurança no momento da compra sem depender de atendimento especializado.
 
 **Criadores de Ganho (Gain Creators):**
-A mecânica do jogo fornece um feedback visual e imediato do impacto da nutrição na saúde do pet (através de medidores de vitalidade, energia, fome e absorção). Isso empodera o tutor com conhecimento prático, transformando a decisão de compra em um ato consciente e responsável. Consequentemente, o vínculo afetivo entre o tutor e o animal é reforçado, posicionando a Cobasi não apenas como varejista, mas como uma autoridade educadora em cuidado animal.
 
-_(Nota de embasamento: O mapeamento das dores e necessidades do perfil do cliente foi sustentado por pesquisas do setor pet, como os dados da COMAC (2024) e do SINDAN (2024), indicados nas Referências deste documento).___
+Ao completar cada receita, o jogo exibe em tempo real o impacto nutricional no HUD do pet — barras de vitalidade, energia, fome e absorção que sobem ou descem conforme a qualidade da ração preparada. Esse feedback imediato entrega ao tutor a confirmação visual que a vida real não oferece em semanas: a diferença entre categorias se torna concreta e memorável. Ao final da experiência, o questionário pós-jogo permite que o tutor comprove para si mesmo que aprendeu, saindo da sessão com a confiança de quem agora consegue justificar a escolha da ração, não apenas intui-la.
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
@@ -154,7 +158,41 @@ _(Nota de embasamento: O mapeamento das dores e necessidades do perfil do client
 
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
+**Objetivos do projeto**
 
+Educar os tutores de cães e gatos sobre as diferenças e os impactos nutricionais das rações Standard, Premium e Super Premium por meio de uma experiência gamificada. O intuito é engajar o cliente de forma lúdica, facilitando uma jornada de compra consciente e reforçando a imagem da Cobasi como autoridade no bem-estar pet.
+
+**Metas SMART**
+
+**Meta 1 — Foco em Engajamento e Retenção (validação do jogo)**
+
+Alcançar uma taxa de conclusão do jogo de 80% entre os usuários que participarem dos testes de jogabilidade (playtests), com mínimo de 20 participantes, até 10 de abril de 2026.
+
+- **S (Específica)**: Fazer com que os jogadores cheguem até a tela final após passarem pelas três fases de ração (Standard, Premium e Super Premium). A conclusão é registrada por um evento de rastreamento disparado na tela de encerramento do jogo.
+- **M (Mensurável)**: 80% do total de testadores, com n mínimo de 20 participantes, ou seja, ao menos 16 jogadores devem concluir o jogo. O denominador fixo garante validade mínima do resultado.
+- **A (Alcançável)**: Como o jogo tem tempo estimado de 20 a 30 minutos, garantir que 8 de cada 10 pessoas terminem a experiência é um desafio realista, especialmente com um fluxo de fases bem sinalizado.
+- **R (Relevante)**: Prova que a narrativa, a mecânica da cozinha e o gameflow são engajadores o suficiente para reter a atenção do tutor até o desfecho.
+- **T (Temporal)**: Até 10 de abril de 2026, data correspondente ao encerramento da Sprint 5 e à Revisão do MVP com testes.
+
+**Meta 2 — Foco em Educação (validação do propósito)**
+
+Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres (como carnes frescas e ômega 3) em 40%, mensurado por meio de um questionário padronizado de 10 questões aplicado antes e depois dos playtests, com mínimo de 20 participantes, até 10 de abril de 2026.
+
+- **S (Específica)**: Medir o aprendizado real do público-alvo (tutores com dúvidas sobre nutrição pet) em relação a ingredientes de alto valor biológico, diferenças entre categorias de ração e impacto na saúde do animal.
+
+- **M (Mensurável)**: Crescimento de 40% na taxa média de acertos entre o questionário pré-jogo e o pós-jogo, com base em 10 questões de múltipla escolha cobrindo os temas das três fases. A meta é alcançada se a média grupal subir de, por exemplo, 5 para 7 acertos (50% → 70%). O questionário será aplicado digitalmente, via formulário, imediatamente antes e após cada sessão de playtest.
+
+- **A (Alcançável)**: A progressão visual do HUD (vitalidade, fome, energia e absorção) nos minigames facilita o aprendizado rápido. O valor de 40% é fundamentado em estudos de serious games para educação de consumidores, que apontam ganhos cognitivos de 30 a 50% em sessões curtas com feedback imediato, perfil semelhante ao deste projeto.
+
+- **R (Relevante)**: Cumpre o objetivo principal do Serious Game: transformar a complexidade técnica das rações em conhecimento prático e acionável para o tutor.
+
+- **T (Temporal)**: Até 10 de abril de 2026, data de entrega final do projeto no Inteli.
+
+**Indicadores Objetivos** 
+
+- **Taxa de Conclusão do Jogo (%)**: Mede o percentual de jogadores que iniciam na tela de carregamento e alcançam o desfecho intimista do jogo.
+- **Tempo Médio de Sessão (minutos)**: Duração real de cada sessão de playtest, medida por fase (Standard, Premium e Super Premium). Referência total: 20 a 30 minutos. Medir por fase permite identificar onde há atrito
+- **Taxa de Acerto no Questionário (%)**: Média de acertos por jogador no questionário de 10 questões (pré vs. pós-jogo), agregada como média grupal. Score calculado individualmente e comparado para apurar o delta de aprendizado.
 
 
 ## 1.2. Requisitos do Projeto 
@@ -369,10 +407,10 @@ A navegação do personagem é realizada da seguinte forma em ordem cronológica
 A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante a introdução a narrativa e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
 
 O jogador se movimenta por meio dos controles:
-- ↑ Cima
-- ↓ Baixo
-- ← Esquerda
-- → Direita
+- W- Cima
+- S- Baixo
+- A- Esquerda
+- D- Direita
 
 O personagem:
 - Não pode atravessar paredes ou objetos sólidos.
@@ -437,27 +475,17 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 
 
 ## 3.6. Regras do jogo 
-Nesta seção, serão apresentadas as regras de funcionamento do jogo, que definem a lógica de interação, os 
-critérios de progressão entre as fases e os desafios que compõem a experiência do jogador que deve avançar por diversas fases, cada uma projetada para ensinar sobre cada tipo de ração. Cada fase apresenta o mesmo estilo de jogo, garantindo o entendimento sobre a diferença de entre cada uma delas ao longo da jornada.
 
-1ª fase: O jogador é introduzido a um balcão no hall  onde é obrigado a ler um diálogo introdutório com uma atendente para poder liberar a passagem à próxima cena.
-
-2ª fase: Após ser guiado pelo interior da loja o jogador chega à cozinha onde se inicia o processo do game, onde o jogador terá que produzir a ração Standard seguindo instruções para que está seja validada por seu pet para, posteriormente realizar o teste que será feito na fase do minigame.
-
-3ª fase: Após o processo de preparação da ração o jogador é exposto a um minigame onde controlando o pet, onde ele deverá desviar de obstáculos e coletar itens para que essa fase seja concluída com objetivo de demonstrar o efeito da ração sobre o organismo do animal por meio de indicativos de vitalidade, saciedade, energia e saciedade.
-
-4ª - 7ª fase: As fases de 4 a 7 serão uma repetição das fases 2 e 3 respectivamente, com a mudança do tipo de ração produzida, onde na fase 4 e 6, as rações serão Premium e Super Premium/ Natural respectivamente, e o jogador terá de seguir exatamente essa sequência para que a próxima fase seja desbloqueada. Já nas fases 5 e 7, onde ocorrerão novamente testes por meio do minigame, as mudanças serão, os efeitos da ração sobre os indicadores do pet, ou seja, a cada fase o indicador se tornará mais preenchido indicando uma melhora de benefícios entre cada tipo de ração. É obrigatório que o jogador complete o ciclo de produção dessas três rações para que possa avançar finalmente ao fim do jogo.
+O jogador deve avançar por diversas fases, cada uma projetada para ensinar sobre nutrição pet e as diferenças entre as categorias de ração de forma dinâmica e envolvente. Cada fase apresenta o mesmo estilo de jogo, garantindo consistência e progressão clara ao longo da jornada.
 
 
-Com esses três ciclos o jogador é exposto a um processo dinâmico de aprendizagem sobre cada tipo de ração, sendo obrigado a passar por todas as fases na ordem - Standard; Premium; Super Premium/ Natural - permitindo-o entender de forma mais clara a diferença entre os benefícios de cada uma.
+1ª fase — Ração Standard (Implementada): O jogador é introduzido à cozinha da Cobasi, onde deve combinar os ingredientes que compõem a ração Standard seguindo as instruções do jogo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame, onde controla o animal desviando de obstáculos e coletando itens. Os indicadores do HUD formados por vitalidade, energia, fome e absorção refletem o efeito da ração: o pet fica alimentado, mas apresenta energia que se esgota rapidamente e absorção básica de nutrientes.
 
+2ª fase — Ração Premium (Implementada): Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade. No minigame, os indicadores do HUD já demonstram uma melhora visível em relação à fase anterior, com o pet apresentando maior disposição, melhor digestão e vitalidade mais elevada, evidenciando o impacto de uma alimentação mais balanceada.
 
+3ª fase — Ração Super Premium (Implementada): Na terceira fase, o jogador manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração de maior qualidade. O minigame exibe a performance máxima do animal, com energia duradoura, saciedade elevada, absorção ideal e bem-estar pleno. É obrigatório concluir esta fase para desbloquear a cena final do jogo.
 
-
-
-
-
-
+Com essas três fases, o jogador percorre uma jornada completa sobre nutrição pet, compreendendo de forma prática e progressiva o que diferencia cada categoria de ração e como essa escolha impacta diretamente a saúde e a qualidade de vida do seu animal.
 ## 3.7. Mecânicas do jogo 
 
 Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar
@@ -700,6 +728,7 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 
 # <a name="c7"></a>7. 
 
+### REFERÊNCIAS
 
 - AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
 - COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
@@ -711,6 +740,6 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 - COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
 - ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 - CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
-- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015. Acesso em
+- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015.
 # <a name="c8"></a>Anexos
 
