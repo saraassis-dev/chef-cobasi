@@ -86,7 +86,7 @@ A fusão entre Cobasi e Petz, aprovada com restrições pelo Cade, representa um
 
 Entre os principais desafios internos da Cobasi, destacam-se questões relacionadas à gestão de pessoas, especialmente a alta rotatividade de funcionários e as escalas intensas de trabalho, fatores que podem comprometer a qualidade do atendimento e a estabilidade operacional (ACELERA VAREJO, 2026). Soma-se a isso a dependência crescente de sistemas tecnológicos para integrar os estoques físicos e digitais, aumentando a vulnerabilidade a falhas logísticas. Além disso, o processo de integração organizacional decorrente da fusão com a Petz exige alinhamento estratégico, cultural e operacional, representando um desafio relevante para a eficiência administrativa (AGÊNCIA BRASIL, 2025).
 
-**Ameaças (Threads)**
+**Ameaças (Threats)**
 
 O ambiente competitivo do varejo pet é fortemente influenciado pela atuação de grandes plataformas digitais, como Amazon e Mercado Livre, que se destacam por políticas agressivas de preços e prazos reduzidos de entrega, intensificando a pressão sobre as margens das redes especializadas. Ademais, as exigências regulatórias impostas pelo Cade após a fusão com a Petz, incluindo medidas de desinvestimento, podem limitar o ritmo de expansão da empresa (AGÊNCIA BRASIL, 2025; INFOMONEY, 2025). Por fim, a elevação da inflação tende a reduzir o poder de compra do consumidor, impactando diretamente o ticket médio do setor.
 
@@ -115,8 +115,39 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 
 ### 1.1.4. Proposta de Valor (sprint 4)
+A Proposta de Valor do jogo "Cobasi Chef: A Receita do Afeto" foi estruturada utilizando a ferramenta Value Proposition Canvas. 
+O objetivo é evidenciar o alinhamento perfeito (Fit) entre as necessidades do consumidor do mercado pet brasileiro e a solução educativa 
+gamificada desenvolvida para a Cobasi.
+
+### 1.1.4.1. Perfil do cliente: Tutores de cães e gatos
+
+**Tarefas (Customer jobs):**
+
+Escolher e adquirir a alimentação mais adequada para o animal de estimação, garantindo sua nutrição diária. Buscar formas de garantir a saúde, qualidade de vida e longevidade do pet através da alimentação. Expressar afeto e responsabilidade pelo animal por meio de escolhas de cuidado conscientes e bem fundamentadas, transformando a decisão de compra em um ato de carinho.
 
 
+**Dores (Pains):**
+
+Insegurança e confusão diante da vasta gama de opções e categorias de ração (Standard, Premium, Super Premium). Dificuldade em compreender termos e conceitos técnicos de nutrição animal presentes nos rótulos dos produtos. Sensação de incapacidade de avaliar se a ração escolhida realmente faz diferença na saúde do pet, já que os efeitos nutricionais só se tornam visíveis semanas ou meses após a mudança alimentar.
+
+**Ganhos Esperados (Gains):**
+
+Ter clareza e segurança no momento de escolher a ração, sabendo exatamente o que diferencia cada categoria e por que isso importa para a saúde do pet. Compreender o que está escrito nos rótulos dos produtos sem precisar recorrer a fontes externas ou depender do atendimento na loja. Ver o reflexo da alimentação na disposição, energia e saúde visível do animal, confirmando que a escolha feita foi a certa. Sentir-se um tutor informado, capaz e responsável, alguém que cuida bem do pet não por instinto, mas por conhecimento.
+
+
+### 1.1.4.2. Proposta de valor
+
+**Produtos e serviços:**
+
+Um serious game acessível via navegador em plataformas desktop e mobile, sem necessidade de instalação, desenhado especificamente para a educação nutricional de tutores de cães e gatos.
+
+**Aliviadores de Dor (Pain Relievers):**
+
+A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com os ingredientes que compõem cada categoria de ração, transformando conceitos técnicos de rótulo em experiência prática e visual. Ao preparar as três receitas em sequência (Standard, Premium e Super Premium), o jogador compreende de forma autônoma o que diferencia cada categoria, eliminando a confusão e a insegurança no momento da compra sem depender de atendimento especializado.
+
+**Criadores de Ganho (Gain Creators):**
+
+Ao completar cada receita, o jogo exibe em tempo real o impacto nutricional no HUD do pet — barras de vitalidade, energia, fome e absorção que sobem ou descem conforme a qualidade da ração preparada. Esse feedback imediato entrega ao tutor a confirmação visual que a vida real não oferece em semanas: a diferença entre categorias se torna concreta e memorável. Ao final da experiência, o questionário pós-jogo permite que o tutor comprove para si mesmo que aprendeu, saindo da sessão com a confiança de quem agora consegue justificar a escolha da ração, não apenas intui-la.
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
@@ -127,7 +158,41 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
+**Objetivos do projeto**
 
+Educar os tutores de cães e gatos sobre as diferenças e os impactos nutricionais das rações Standard, Premium e Super Premium por meio de uma experiência gamificada. O intuito é engajar o cliente de forma lúdica, facilitando uma jornada de compra consciente e reforçando a imagem da Cobasi como autoridade no bem-estar pet.
+
+**Metas SMART**
+
+**Meta 1 — Foco em Engajamento e Retenção (validação do jogo)**
+
+Alcançar uma taxa de conclusão do jogo de 80% entre os usuários que participarem dos testes de jogabilidade (playtests), com mínimo de 20 participantes, até 10 de abril de 2026.
+
+- **S (Específica)**: Fazer com que os jogadores cheguem até a tela final após passarem pelas três fases de ração (Standard, Premium e Super Premium). A conclusão é registrada por um evento de rastreamento disparado na tela de encerramento do jogo.
+- **M (Mensurável)**: 80% do total de testadores, com n mínimo de 20 participantes, ou seja, ao menos 16 jogadores devem concluir o jogo. O denominador fixo garante validade mínima do resultado.
+- **A (Alcançável)**: Como o jogo tem tempo estimado de 20 a 30 minutos, garantir que 8 de cada 10 pessoas terminem a experiência é um desafio realista, especialmente com um fluxo de fases bem sinalizado.
+- **R (Relevante)**: Prova que a narrativa, a mecânica da cozinha e o gameflow são engajadores o suficiente para reter a atenção do tutor até o desfecho.
+- **T (Temporal)**: Até 10 de abril de 2026, data correspondente ao encerramento da Sprint 5 e à Revisão do MVP com testes.
+
+**Meta 2 — Foco em Educação (validação do propósito)**
+
+Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres (como carnes frescas e ômega 3) em 40%, mensurado por meio de um questionário padronizado de 10 questões aplicado antes e depois dos playtests, com mínimo de 20 participantes, até 10 de abril de 2026.
+
+- **S (Específica)**: Medir o aprendizado real do público-alvo (tutores com dúvidas sobre nutrição pet) em relação a ingredientes de alto valor biológico, diferenças entre categorias de ração e impacto na saúde do animal.
+
+- **M (Mensurável)**: Crescimento de 40% na taxa média de acertos entre o questionário pré-jogo e o pós-jogo, com base em 10 questões de múltipla escolha cobrindo os temas das três fases. A meta é alcançada se a média grupal subir de, por exemplo, 5 para 7 acertos (50% → 70%). O questionário será aplicado digitalmente, via formulário, imediatamente antes e após cada sessão de playtest.
+
+- **A (Alcançável)**: A progressão visual do HUD (vitalidade, fome, energia e absorção) nos minigames facilita o aprendizado rápido. O valor de 40% é fundamentado em estudos de serious games para educação de consumidores, que apontam ganhos cognitivos de 30 a 50% em sessões curtas com feedback imediato, perfil semelhante ao deste projeto.
+
+- **R (Relevante)**: Cumpre o objetivo principal do Serious Game: transformar a complexidade técnica das rações em conhecimento prático e acionável para o tutor.
+
+- **T (Temporal)**: Até 10 de abril de 2026, data de entrega final do projeto no Inteli.
+
+**Indicadores Objetivos** 
+
+- **Taxa de Conclusão do Jogo (%)**: Mede o percentual de jogadores que iniciam na tela de carregamento e alcançam o desfecho intimista do jogo.
+- **Tempo Médio de Sessão (minutos)**: Duração real de cada sessão de playtest, medida por fase (Standard, Premium e Super Premium). Referência total: 20 a 30 minutos. Medir por fase permite identificar onde há atrito
+- **Taxa de Acerto no Questionário (%)**: Média de acertos por jogador no questionário de 10 questões (pré vs. pós-jogo), agregada como média grupal. Score calculado individualmente e comparado para apurar o delta de aprendizado.
 
 
 ## 1.2. Requisitos do Projeto 
@@ -136,10 +201,10 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 ---|---
 1 | O sistema de movimentação do jogador deverá ser controlada pela movimentação da câmera, exigindo o uso das teclas WASD para deslocamento
 2 | Antes de iniciar o jogo, o jogador deverá receber instruções detalhadas sobre as mecânicas essenciais
-3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal
+3 | O sistema deve permitir a seleção inicial de personagens (tutores) e pets antes do início da jornada principal, com espaço para nomes
 4 | O jogo deverá ter uma narrativa coerente com ínicio, meio e conclusão
-5 | O jogo deverá ter uma cutscene inicial que introduzirá os personagens no hall da Cobasi
-6 | O jogo deverá ter uma atendente (NPC) que introduzirá a narrativa do jogo
+5 | O jogo deverá ter uma cena de introdução a narrativa que introduzirá os personagens no hall da Cobasi
+6 | O jogo deverá ter uma atendente (NPC) que vai convidar o tutor a descobrir o processo de rações
 7 | O jogo deverá informar e conscientizar o tutor sobre os tipos de rações: de entrada, premium e super premium
 8 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
 9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes)
@@ -216,37 +281,49 @@ O tempo médio de jogo foi estimado entre 20 e 30 minutos. Essa duração foi de
 # <a name="c3"></a>3. Game Design 
 
 ## 3.1. Enredo do Jogo 
-A história começa quando o protagonista, dedicado e curioso, recebe um convite especial da Cobasi para participar de uma visitação exclusiva. A proposta é vivenciar, na prática, como são produzidos os diferentes tipos de ração e compreender suas diferenças nutricionais e seus impactos reais na saúde dos pets.
 
-Animado com a oportunidade, ele vai até a loja acompanhado de seu fiel companheiro de quatro patas. Logo na entrada, os dois são recepcionados por um funcionário carismático da Cobasi, que se apresenta como guia da experiência. Ele explica que a visita não será apenas demonstrativa, pois o tutor participará ativamente da produção das rações, acompanhando cada etapa do processo e compreendendo que nutrir é mais do que alimentar: é cuidado e amor.
+A história se inicia em um dia ensolarado no jardim em frente a uma loja da Cobasi. O protagonista, um tutor dedicado, aproveita um
+passeio tranquilo ao lado de seu fiel companheiro de quatro patas. Após um breve momento de descontração (onde o jogador se 
+familiariza com os movimentos), ambos decidem entrar na loja em busca do melhor cuidado para o pet.
+Logo no hall principal, eles são recepcionados de forma calorosa por uma atendente da Cobasi. Ao perceber a forte conexão 
+entre o tutor e o animal, ela faz um convite inesperado e especial: ir além das prateleiras e descobrir, na prática, o processo por trás da produção das rações. Intrigado, o tutor aceita o desafio e é instruído a atravessar os corredores da loja até 
+encontrar a misteriosa "porta dos fundos".
 
-Durante o próprio processo de produção, o guia apresenta e explica, de forma gradual, os três principais tipos de ração — standard, premium e super premium/natural — contextualizando suas diferenças nutricionais conforme cada fase da experiência. Em seguida, o grupo segue para uma cozinha experimental localizada dentro do estabelecimento. O ambiente é organizado, com bancadas, ingredientes separados e uma caldeira.
+Ao cruzar a porta, o protagonista se depara com uma cozinha, o coração da nutrição pet. É neste ambiente que a verdadeira jornada de aprendizado começa. Guiado pelas instruções do jogo o tutor produz as três categorias de ração:
 
-A experiência começa pela ração standard. Sob orientação do guia, o tutor seleciona os ingredientes indicados, combina-os corretamente e os adiciona à caldeira, acompanhando o preparo até a finalização. Assim que a ração fica pronta, seu pet a experimenta.
+Fase 1 - Ração Standard: O tutor combina ingredientes de entrada, aprendendo o que a compõe. Ao final do preparo, o pet experimenta a receita e, através de um minigame prático, o jogador percebe que, embora o animal fique alimentado, sua energia se esgota mais rápido e a absorção dos nutrientes é básica.
 
-Em seguida, inicia-se um mini-game. A dinâmica simula os efeitos da alimentação no organismo do animal, como variação de energia, fome e longevidade. Ao final da atividade, o pet realiza suas necessidades, permitindo que o tutor observe, de forma leve e didática, os resultados da ração consumida.
+Fase 2 - Ração Premium: O processo avança para uma receita mais balanceada. Com ingredientes de melhor qualidade, o minigame já revela um pet visivelmente mais bem disposto, com melhorias na digestão e na vitalidade.
 
-De volta à cozinha, o processo se repete com a ração premium, agora utilizando ingredientes de maior qualidade e uma formulação mais balanceada. O mini-game é o mesmo, porém apresenta vantagens claras nos resultados do pet, evidenciando melhorias perceptíveis em seus indicadores gerais, como maior disposição e melhor digestão.
+Fase 3 - Ração Super Premium: Na última etapa, o tutor manipula ingredientes nobres e naturais, como carnes frescas e ômega 3. O teste final no minigame demonstra a performance máxima do animal: energia duradoura, altíssima saciedade, absorção ideal e muita felicidade.
 
-Por fim, chega o momento da ração super premium/natural. Os ingredientes são ainda mais selecionados, com alto teor nutricional e natural. A preparação exige mais atenção aos detalhes, reforçando a ideia de cuidado e qualidade. No teste final, utilizando novamente o mesmo mini-game, os resultados são ainda mais evidentes: maior vitalidade, melhor aproveitamento dos nutrientes e indicadores altamente positivos no bem-estar geral do pet.
-
-Ao concluir a experiência, o tutor não apenas compreende as diferenças entre os tipos de ração, mas vivencia, de forma prática e emocional, como cada escolha impacta diretamente a saúde de seu companheiro. A cena final acontece já na casa do tutor, apenas ao lado de seu pet, em um momento de tranquilidade, enquanto ele relembra a visita e reflete sobre a importância de cada ração que foi criada e de como suas escolhas influenciam a vida de quem ele ama.
-
-
+Ao concluir as três etapas, o tutor compreende perfeitamente que a diferença entre as rações vai muito além do preço. A cena final transporta o jogador de volta para a sua casa. Em um ambiente intimista e acolhedor, o tutor observa seu pet descansando de forma saudável e reflete sobre a jornada. Ele conclui que nutrir com conhecimento e qualidade é a verdadeira "receita do afeto" para garantir uma vida longa e feliz ao lado de quem se ama.
 
 ## 3.2. Personagens 
 
 
 ### 3.2.1. Controláveis
-Dentre os controláveis do jogo Cobasi Chef estão a movimentação do jogador e a movimentação do pet do personagem principal, que acompanha sempre os movimentos do tutor. Ademais, o pet também poderá ser controlado diretamente, entretanto, única e exclusivamente durante os mini-games de teste de efeitos das rações. Estes controláveis são efetivados por meio das teclas WASD, que permitem uma movimentação em todas as direções.
- 
+No serious game desenvolvido para a Cobasi, o jogador terá a possibilidade de selecionar os personagens que representará ele e seu pet durante o aprendizado sobre rações. Os personagens disponíveis foram criados para refletir a diversidade de clientes.
 
+### Personagens disponíveis
+
+Os personagens disponíveis foram criados para refletir a diversidade de clientes. O jogador pode escolher entre quatro personagens diferentes para prosseguir na experiência, sendo duas mulheres e dois homens. Além disso, há duas opções de pet disponíveis para acompanhar o tutor: cachorro ou gato.
+
+<p align="center">
+  <img src="documents/other/tutores.png" width="700">
+</p>
+
+<p align="center">
+  <img src="documents/other/pet.png" width="700">
+</p>
 
 
 ### 3.2.2. Non-Playable Characters (NPC)
-O jogo contém um NPC que é importante para o desdobrar da história, sendo ele o atendente, que guiará o personagem principal por todo o processo de visitação dos processos produtivos das rações, de forma a conduzir o jogador a uma linha de raciocínio e melhor compreender os processos apresentados. Ademais, a figura do atendente visa mostrar a capacitação técnica, receptibilidade e disponibilidade dos profissionais da Cobasi a realizar um atendimento eficaz e efetivo.
+O jogo contém um NPC que é importante para o desdobrar da história, sendo a atendente, que convida o tutor a viver a experiência de conhecer o processo por trás das rações.
 
-
+<p align="center">
+  <img src="documents/other/npc.png" width="350">
+</p>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 A criação dos personagens em Cobasi Chef: a cozinha do afeto, refletem o cenário nacional da diversidade física e étnica da população brasileira. Por meio da abertura a seleção de avatares com diferentes tons de pele e traços físicos, cria-se a ampliação da identificação dos jogadores com o próprio personagem escolhido.
@@ -258,96 +335,82 @@ Ademais, a inclusão abrange áreas além da representação dos personagens. A 
 
 
 ## 3.3. Mundo do jogo 
-O mundo do jogo é ambientado principalmente no universo de uma loja da rede Cobasi, revelando um espaço lúdico e focado nos bastidores da alimentação pet. A progressão espacial guia o jogador desde um ambiente externo e familiar até o coração da produção artesanal das rações.
-
-Com isso, o mundo do jogo consiste em uma progressão de cinco macroambientes interligados, cada um com um propósito específico de gameplay e narrativa:
-
-O Jardim (Área de Tutorial): Uma área externa, vibrante e segura. Funciona como um espaço de calibração e teste, onde o jogador aprende os controles e as mecânicas básicas de movimentação antes do início oficial da narrativa.
-
-O Hall da Cobasi (Introdução Narrativa): Acessado após a cutscene de entrada. É um ambiente receptivo, espelhando a fachada e o caixa de uma loja real. É aqui que o jogador interage com a atendente, que atua como guia, dando o pontapé inicial na história do jogo.
-
-Os Corredores da Loja (Transição e Aprendizado): O interior comercial da loja. O jogador navega pelas prateleiras e produtos familiares em busca da misteriosa porta dos fundos. Este cenário serve para entregar os primeiros ensinamentos e ambientar o player na temática pet.
-
-A Cozinha dos Fundos (Core do Jogo): Acessada pela porta dos fundos, é o cenário principal onde a magia acontece. É um ambiente detalhado e interativo, focado no microgerenciamento, onde o jogador pode inspecionar de perto, processar e combinar cada ingrediente que compõe os diferentes tipos de ração.
-
-Espaços de Teste (Área de Minigames): Cenários que intercalam as sessões de criação na cozinha. São espaços lúdicos onde ocorrem os minigames práticos para avaliar os status e efeitos (como energia, brilho do pelo, agilidade, etc.) que a ração recém-criada causou no pet ao ser consumida.
-
-A Casa do Tutor (Desfecho e Reflexão): O ambiente final do jogo. Um cenário intimista, familiar e acolhedor, que contrasta com a agitação da loja. É o local de calmaria onde ocorre o desfecho da narrativa, servindo para o tutor relembrar e consolidar tudo o que aprendeu sobre a nutrição e os cuidados com seu pet durante a jornada.
 
 ### 3.3.1. Locações Principais e/ou Mapas 
-##### Visão Geral
-1. O jogo utiliza um visual estilo indie em 2d, com um clima aconchegante e estética familiar do cotidiano.
 
-2. Locações Principais
+<p align="center"><strong>Esta é a tela de carregamento do jogo. </strong></p>
 
-| Local | Descrição Narrativa | Função no jogo |
-|----------|----------|----------|
-| Fachada da Loja Cobasi | Local que contextualiza a história, onde o personagem e pet entra na loja | Contextualiza a história |
-| Hall da Loja Cobasi | Onde o atendente e o tutor têm o primeiro contato | Diálogo inicial |
-| Cozinha | É realizado a produção de cada tipo de ração | Fase interativa |
-| Mini games(3) | Os efeitos das rações são testados por meio de mini games | Mini game  |
-| Final | É realizado a finalização da história de forma reflexiva e emocional | Conclusão da história |
+<p align="center">
+  <img src="documents/other/loading.png" width="500">
+</p>
 
-O jogo se passa em sua maior parte, dentro da loja da Cobasi. Em ordem cronológica do jogo, tem-se:
+<p align="center"><strong>Esta é a tela de iniciar o jogo. </strong></p>
 
-#### 1. Entrada da cobasi:
-Onde é realizado a cutscene inicial com a introdução do jogo, havendo a exibição do personagem principal entrando na loja junto ao seu pet.
-| Item | Ilustração | Cena |
-|----------|----------|----------|
-| Loja Cobasi    | (imagem)     | Entrada Cobasi     |
+<p align="center">
+  <img src="documents/other/telaInicial.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de seleção do tutor e preenchimento do nome. </strong></p>
+
+<p align="center">
+  <img src="documents/other/selecionePersonagem.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de seleção do pet - cachorro ou gato e preenchimento do nome. </strong></p>
+
+<p align="center">
+  <img src="documents/other/selecionePet.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
+
+<p align="center">
+  <img src="documents/other/jardim__1_.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Esta é a tela de introdução a narrativa. </strong></p>
+
+<p align="center">
+  <img src="documents/other/introducao-narrativa.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center"><strong>Está é a tela do hall de atendimento da Cobasi. </strong></p>
+
+<p align="center">
+  <img src="documents/other/hall-cobasi.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
 
-#### 2. Hall Cobasi 
-Onde o tutor (personagem principal) e seu pet serão recepcionados pelo antendente da loja e serão informados sobre como será a visitação aos processos produtivos de rações e uma breve introdução ás diferenças e importâncias.
-| Item | Ilustração |
-|----------|----------|
-| Balcão | (imagem) |
-| Porta entrada | (imagem) |
+<p align="center"><strong>Esta é a tela do interior da loja. </strong></p>
 
-### 3. Interior da loja
-| Porta cozinha | (imagem) |
-| Armários | (imagem) |
+<p align="center">
+  <img src="documents/other/interiorLoja.jpeg" width="500">
+</p>
 
-#### 4. Cozinha Cobasi (ainda não desenvolvido)
-Onde o tutor produzirá cada tipo de ração de forma guiada, unindo os ingrediente na Caldeira, produzindo e fornecendo ao pet para a ingestão da ração produzida.
-| Item | Ilustração |
-|----------|----------|
-| Caldeira | (imagem) |
-| Pote de ração | (imagem) |
-| Armários | (imagem) |
-| Farelos | (imagem) |
-| Gordura | (imagem) |
-| Corantes | (imagem) |
-| Carboidratos | (imagem) |
-| Proteínas de alto valor biológico | (imagem) |
-| Gorduras | (imagem) |
-| Vitaminas | (imagem) |
-| Carne fresca | (imagem) |
-| Frutas | (imagem) |
-| Ômega 3 | (imagem) |
-
-#### 4. Mini-games (ainda não desenvolvido)
-| Item | Ilustração |
-|----------|----------|
-|  |  |
-
-
-#### 5. Desfecho na casa do tutor (ainda não desenvolvido)
-| Item | Ilustração |
-|----------|----------|
-|  |  |
-
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
 
 ### 3.3.2. Navegação pelo mundo 
 A navegação do personagem é realizada da seguinte forma em ordem cronológica das cenas:
-A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante as cutscenes e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
+A movimentação é livre, com o jogador podendo mover-se durante as cenas livremente exceto durante a introdução a narrativa e diálogos. Ademais, o pet acompanha sempre o movimento do jogador principal, exceto nos mini games, cuja dinâmica se altera totalmente, sendo uma interação direta do player com o pet.
 
 O jogador se movimenta por meio dos controles:
-- ↑ Cima
-- ↓ Baixo
-- ← Esquerda
-- → Direita
+- W- Cima
+- S- Baixo
+- A- Esquerda
+- D- Direita
 
 O personagem:
 - Não pode atravessar paredes ou objetos sólidos.
@@ -364,7 +427,7 @@ O personagem:
 
 
 ### 3.3.3. Condições climáticas e temporais 
-O ambiente do jogo discorre em um clima limpo, parcialmente nublado no período da tarde, por volta das 14 horas.
+Não se aplica.
 
 
 ### 3.3.4. Concept Art 
@@ -384,78 +447,46 @@ Conceptualização geral do fluxo visual do jogo.
 ### 3.4.1. Inventário  (imagens serão inseridas assim que o design estiver pronto)
 Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
 
-| Item | Ilustração | Meios de obtenção | Função |
-|----------|----------|----------|----------|
-| Farelos | (imagem) | adentrando a cozinha | produzir ração |
-| Gordura | (imagem) | adentrando a cozinha | produzir ração |
-| Corantes | (imagem) | adentrando a cozinha | produzir ração |
-| Carboidratos | (imagem) | adentrando a cozinha | produzir ração |
-| Proteínas de alto valor biológico | (imagem) | adentrando a cozinha | produzir ração |
-| Gorduras | (imagem) | adentrando a cozinha | produzir ração |
-| Vitaminas | (imagem) | adentrando a cozinha | produzir ração |
-| Carne fresca | (imagem) | adentrando a cozinha | produzir ração |
-| Frutas | (imagem) | adentrando a cozinha | produzir ração |
-| Ômega 3 | (imagem) | adentrando a cozinha | produzir ração |
 
+| Item | Ilustração | Meios de obtenção | Função |
+|----------|----------|-----------|---------|
+| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farinha |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Frutas |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Glúten  |   <img src="documents/other/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
+| Osso |   <img src="documents/other/osso.png" width="200">  | adentrando a cozinha | produzir ração |
+| Salmão |   <img src="documents/other/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Carne fresca |   <img src="documents/other/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
 
 
 ### 3.4.2. Bestiário
-Não se aplica
+Não se aplica.
 
 ## 3.5. Gameflow (Diagrama de cenas) 
 
-Gameflow das cenas já entregues, será atualizado a cada sprint.
+Apresentamos o Game Flow das cenas entregues até o momento, o qual será atualizado a cada sprint. Esta versão contempla as cenas introdutórias e o desenvolvimento intermediário do jogo. Para visualizar o diagrama com melhor resolução, acesse o link do Canva a seguir: https://www.canva.com/design/DAHDkRWEoz0/TgtCNMoW2HYo0xD4Ir_HxA/edit?utm_content=DAHDkRWEoz0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
-![GAMEFLOW_JOGO](documents/other/diagramaDeCenas.jpg)
-
-
-## 3.6. Regras do jogo (sprint 3)
-Nesta seção, serão apresentadas as regras de funcionamento do jogo, que definem a lógica de interação, os 
-critérios de progressão entre as fases e os desafios que compõem a experiência do jogador. Essas regras 
-asseguram a consistência interna da mecânica do jogo, orientam as ações esperadas do participante e 
-promovem a assimilação dos valores institucionais da Cobasi (focados no cuidado e na nutrição animal) 
-por meio da gamificação.
-
-No projeto, as regras foram estruturadas com base na fabricação correta de receitas em um mini-game de 
-cozinha (cooking) e no teste prático de desempenho, sendo necessário concluir a criação e o teste de um 
-alimento para avançar à próxima etapa.
-Cada ciclo do jogo será construído com base em uma categoria de nutrição oferecida pela Cobasi: Ração 
-Standard, Ração Premium e Ração Super Premium. A ambientação, os ingredientes interativos e as mecânicas 
-de desempenho do pet refletem esses conceitos de qualidade, promovendo a imersão e a compreensão prática 
-de como a alimentação afeta a energia e a saúde do animal.
-
-Ao iniciar o jogo, o participante acessará as telas de personalização, onde definirá seu nome e escolherá 
-seu pet (gato ou cachorro). Inicialmente, apenas a área de tutorial (jardim) estará disponível, onde as regras básicas de controle serão ensinadas. Após uma introdução com a atendente da loja, o jogador será direcionado à cozinha, o ambiente principal onde a progressão lógica do jogo acontece.
-Diversos elementos da cozinha e do mini-game de ação contêm interações e regras de uso. Por exemplo:
-Ingredientes na bancada que devem ser selecionados na ordem exata da receita;
-Utensílios de preparo que exigem precisão do jogador para criar a ração sem falhar;
-Obstáculos e desafios no mini-game de teste que exigem reflexo e movimentação;
-O próprio pet, cujos atributos mecânicos (como velocidade ou altura do pulo) são alterados pelo jogo em 
-resposta direta à categoria da ração consumida.
-
-A título de exemplo, a primeira etapa obrigatória do projeto corresponde à fabricação da ração Standard. 
-Na cozinha, o jogador é orientado a reunir os ingredientes corretos. O desafio consiste em executar o 
-mini-game de culinária obedecendo às regras de preparo. Ao final da execução correta, a ração é gerada e o 
-pet a consome, validando a primeira parte da regra de progressão.
-O segundo desafio da fase exige que o jogador teste essa ração controlando o pet em um mini-game de ação. 
-Como a ração consumida foi a Standard, as regras do sistema definem que os atributos do pet estarão em seu 
-nível básico. O jogador deverá aplicar suas habilidades para vencer o desafio. Nas rodadas seguintes 
-(Premium e Super Premium), o jogador repetirá o processo de cozinhar, mas a regra do jogo o recompensará 
-aplicando multiplicadores positivos nos atributos do pet, facilitando os desafios em resposta à melhoria da
- qualidade do alimento.
- 
-O jogador deve passar por todos os ciclos, resolver os desafios de fabricação sem errar as receitas e 
-concluir os mini-games de ação de todas as três categorias de ração. A conclusão da ração Super Premium 
-funciona como a chave final do jogo, indispensável para concluir a etapa, levando o jogador à cena de 
-encerramento em casa, onde os aprendizados sobre nutrição são consolidados.
+![GAMEFLOW_JOGO](documents/other/print1.jpg)
+![GAMEFLOW_JOGO](documents/other/sprint2.jpg)
+![GAMEFLOW_JOGO](documents/other/sprint3.jpg)
+![GAMEFLOW_JOGO](documents/other/print4.jpg)
 
 
+## 3.6. Regras do jogo 
+
+O jogador deve avançar por diversas fases, cada uma projetada para ensinar sobre nutrição pet e as diferenças entre as categorias de ração de forma dinâmica e envolvente. Cada fase apresenta o mesmo estilo de jogo, garantindo consistência e progressão clara ao longo da jornada.
 
 
+1ª fase — Ração Standard (Implementada): O jogador é introduzido à cozinha da Cobasi, onde deve combinar os ingredientes que compõem a ração Standard seguindo as instruções do jogo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame, onde controla o animal desviando de obstáculos e coletando itens. Os indicadores do HUD formados por vitalidade, energia, fome e absorção refletem o efeito da ração: o pet fica alimentado, mas apresenta energia que se esgota rapidamente e absorção básica de nutrientes.
 
+2ª fase — Ração Premium (Implementada): Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade. No minigame, os indicadores do HUD já demonstram uma melhora visível em relação à fase anterior, com o pet apresentando maior disposição, melhor digestão e vitalidade mais elevada, evidenciando o impacto de uma alimentação mais balanceada.
 
+3ª fase — Ração Super Premium (Implementada): Na terceira fase, o jogador manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração de maior qualidade. O minigame exibe a performance máxima do animal, com energia duradoura, saciedade elevada, absorção ideal e bem-estar pleno. É obrigatório concluir esta fase para desbloquear a cena final do jogo.
 
-## 3.7. Mecânicas do jogo (sprint 3)
+Com essas três fases, o jogador percorre uma jornada completa sobre nutrição pet, compreendendo de forma prática e progressiva o que diferencia cada categoria de ração e como essa escolha impacta diretamente a saúde e a qualidade de vida do seu animal.
+## 3.7. Mecânicas do jogo 
 
 Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar
 seu funcionamento conforme o planejado pelos desenvolvedores. Essas mecânicas englobam a movimentação do personagem e as interações com 
@@ -472,6 +503,7 @@ ações diretas por meio da tecla "E", que funcionará como o botão principal p
 |[ A ]     |      Tecla A    |     Permite que o jogador movimente o personagem para a esquerda.|
 |[ D ]     |      Tecla D    |     Permite que o jogador movimente o personagem para a direita.|
 |[ E ]     |     Tecla E   |      Permite que o jogador interaja com itens e objetos, além de iniciar diálogos com personagens.|
+| [Mouse] | Botão direito do mouse | Permite que o jogador aperte botões, como de iniciar ou passar cena de seleções. |
 
 
 Dessa forma, o jogo aposta em comandos diretos via teclado, promovendo uma jogabilidade intuitiva e de fácil assimilação.
@@ -494,7 +526,7 @@ Nesta etapa inicial do desenvolvimento foi implementada a tela de abertura do jo
 Essa interface funciona como ponto de entrada da experiência e estabelece o primeiro contato do jogador com a proposta narrativa.
 A fachada da loja representa o início da jornada do tutor, marcando a motivação inicial da história: entrar na Cobasi para cuidar do seu pet. A cena tela inicial foi estruturada na engine Phaser 3 para materializar a fachada da loja Cobasi, cumprindo o Requisito Não Funcional 1 ao utilizar uma paleta de cores e assets em pixel art que reforçam o acolhimento e a autoridade da marca no setor pet, como mostrado a seguir:
 
-<p align="center"><strong>Tela Inicial</strong></p>
+<p align="center"><strong>Figura 1: Tela Inicial</strong></p>
 
 <p align="center">
   <img src="documents/other/telaInicial.png" width="700">
@@ -510,44 +542,44 @@ setDisplaySize, assegurando que a interface seja responsiva e mantenha a integri
 
 Nesta segunda etapa do projeto, o escopo de desenvolvimento foi focado na criação do fluxo pré-jogo, garantindo a personalização da experiência e a construção da base lógica que antecede a gameplay principal. O objetivo foi concretizar a captação de dados do jogador e estruturar a navegação inicial do sistema.
 
-4.2.1. Descrição concreta do que foi entregue
+### 4.2.1. Descrição concreta do que foi entregue
 Arquitetura e Uso de Classes: Estruturámos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
 
 Interface e Interatividade (Atendendo ao RF #3 e RNF #4): Para cumprir o RF #3 (seleção inicial de personagens e pets), aprendemos a tornar a interface funcional criando botões interativos. Descobrimos que a captura de texto nativa no canvas é limitada. Portanto, para garantir o cumprimento rigoroso do RNF #4 (obrigatoriedade de definir um nome), aprendemos a integrar o Phaser com a DOM, criando caixas de texto via HTML (this.add.dom()) sobrepostas ao jogo. Isto permitiu capturar o input do teclado e bloquear o avanço caso os campos estivessem vazios.
 Gestão e Transições de Cenas (Atendendo ao RNF #5): Estruturámos o fluxo do jogo utilizando a gestão de cenas nativa do Phaser, garantindo o cumprimento do RNF #5 (transições suaves entre cada cena). Empregámos amplamente os métodos this.scene.start('NomeDaCena') para iniciar novas telas e fazer a passagem dos dados (nomes escolhidos), aliados ao this.scene.stop() para encerrar corretamente a cena anterior, otimizando o processamento do jogo.
 
-4.2.2. Evidências Visuais
+### 4.2.2. Evidências Visuais
 
 Abaixo estão os registros das implementações realizadas nesta sprint, evidenciando a interface funcional, a validação de campos e a aplicação da pixel art dentro da paleta de cores da marca (RNF #1):
 
-<p align="center"><strong>Figura 1: Seleção de Personagem</strong></p>
+<p align="center"><strong>Seleção de Personagem</strong></p>
 <p align="center">
 <img src="documents/other/selecionePersonagem.png" width="700">
 </p>
 
 <p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
-<p align="center"><strong>Figura 2: Seleção do Pet</strong></p>
+<p align="center"><strong>Seleção do Pet</strong></p>
 <p align="center">
 <img src="documents/other/selecionePet.png" width="700">
 </p>
 <p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
-<p align="center"><strong>Figura 3: Protótipo da Tela de Mecânicas</strong></p>
+<p align="center"><strong>Protótipo da Tela de Mecânicas</strong></p>
 <p align="center">
 <img src="documents/other/mecanicas.png" width="700">
 </p>
 <p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
 
 
-<p align="center"><strong>Figura 4: Tela de Carregamento</strong></p>
+<p align="center"><strong>Tela de Carregamento</strong></p>
 <p align="center">
 <img src="documents/other/loading.png" width="700">
 </p> 
 <p align="center"><em>Descrição: Tela de Carregamento para o jogo renderizar</em></p>
 
 
-4.2.3. Dificuldades e Soluções
+### 4.2.3. Dificuldades e Soluções
 
 A principal dificuldade enfrentada na Sprint foi o fato de que os membros alocados para realizar o desenvolvimento básico do jogo não possuíam contato prévio com programação ou com a engine utilizada (Phaser 3). O desafio era compreender a lógica de código e a estrutura do jogo a tempo de entregar as funcionalidades da etapa.
 
@@ -558,47 +590,88 @@ Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o pe
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
-Durante a Sprint 3, focamos no desenvolvimento da narrativa inicial do jogo, abrangendo desde uma de tela de tutorial das mecânicas, cena de introdução a narrativa, cena do Hall e interação com a NPC atendente e cena interior da loja.
-Telas entregues:
+Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento das telas desenvolvidas anteriormente quanto para a expansão da narrativa e das mecânicas do jogo. O progresso desta etapa abrangeu o trajeto completo que vai desde o tutorial interativo até o interior da loja da Cobasi, cenário que antecede o início das fases principais.
+Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
 
- align="center"><strong>Figura 5: Tela do Tutorial</strong></p>
 
+### 4.3.1. Descrição concreta do que foi entregue
+
+Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a alteração da cor da fonte (de branco para preto) com o objetivo de melhorar a legibilidade e a acessibilidade visual. Além disso, atualizamos os assets gráficos dos pets e aplicamos correções estruturais no código para otimizar o desempenho do jogo. O diálogo entre NPC e player foi estruturado no código por meio de arrays de objetos no código, e a renderização do balão de fala é feita em tempo real sobrepondo elementos na DOM/Canvas via this.add.graphics().
+Em relação a classes desenvolvidas foram feitas as cenas jardim, introdução a narrativa e loja da Cobasi. Importante ressaltar que a classe hall Cobasi foi refatorada e melhor desenvolvida durante essa sprint também. Além disso, o controls.js foi implementado nas cenas necessárias e lapidado para funcionar perfeitamente com as mecânicas do jogo.
+Para tornar a jogabilidade mais polida, implementámos uma função de normalização de velocidade (normalizeVelocity), utilizando cálculos matemáticos (Math.SQRT1_2) para evitar que o personagem se movesse mais rápido ao andar na diagonal.
+Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sistema calcula continuamente a distância entre o tutor e o animal através do teorema de Pitágoras. Definimos zonas de limite (startFollowDistance e stopFollowDistance) para que o pet comece a seguir o jogador suavemente e pare ao aproximar-se, além de tratar colisões com obstáculos para evitar que o animal fique preso no cenário.
+
+
+### 4.3.2. Evidências Visuais
+
+<strong> Tela do Tutorial</strong></p>
+
+Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/mecanicas.jpeg" width="700">
+  <img src="documents/other/jardim__1_.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 6: Tela da introdução a narrativa</strong></p>
+<strong>Tela da introdução a narrativa</strong></p>
 
+Atua como o ponto de partida da história, conectando o jogador ao universo do game. Essa cena marca a transição fluida entre a etapa de instruções técnicas e a imersão total na trama principal do jogo.
 <p align="center">
   <img src="documents/other/introducao-narrativa.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 7: Tela da introdução a narrativa</strong></p>
+<strong>Tela do Hall Cobasi</strong></p>
 
+Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por meio dessa conversa, o NPC fornece instruções contextuais e prepara o jogador para os desafios seguintes, introduzindo de forma clara os objetivos e as tarefas que ele precisará cumprir.
 <p align="center">
   <img src="documents/other/hall-cobasi.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-align="center"><strong>Figura 8: Tela da interior da loja Cobasi</strong></p>
+<strong>Tela da interior da loja Cobasi</strong></p>
 
+Trata-se de um ambiente interativo que representa o interior da loja. Ao avançar para a porta dos fundos, o jogador é conduzido à cozinha, que atua como a primeira fase principal do jogo. Neste novo cenário, o usuário passará por interações preparatórias antes de iniciar as mecânicas de produção das rações.
 <p align="center">
   <img src="documents/other/interiorLoja.jpeg" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
-A cena apresenta arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
+As cenas apresentam arte 100% original e finalizada, contando com assets próprios como árvores e bancos. Além do design concluído, o código já se encontra totalmente funcional e os textos de instrução foram devidamente revisados.
+
+<strong>Próximos passos<strong>
+
+Para a próxima sprint, planejamos:
+
+Desenvolver as três fases principais do jogo, especificamente as cenas: cozinha, minigame e desfecho do jogo. Integrando a mecânica de preparo da ração específica de cada etapa, seguida por um minigame interativo para testar a qualidade do produto final.
+
+Aplicar conceitos de física e matemática nas mecânicas do game, garantindo desafios mais precisos, lógicos e um gameplay mais polido.
+
+Avançar na estruturação de negócios, com foco total na consolidação e entrega do nosso MVP (Produto Mínimo Viável).
+
+Com essas implementações, buscamos consolidar a experiência do jogo, entregando um produto funcional, dinâmico e altamente engajador para o universo da Cobasi.
+
+
+### 4.3.3. Dificuldades e Soluções
+
+A maior dificuldade nessa sprint foi técnica, que ocorreu na reorganização e redesenvolvimento do controls.js. Não havia uma programação da inteligência de perseguição do pet, anteriormente o pet sobrepunha-se ao tutor ou ficava preso em ciclos de animação incorretos ao tentar segui-lo, ou até mesmo preso em colisões como na cena do interior da loja.
+
+Para resolver estes obstáculos, a equipe recorreu à aplicação de conceitos matemáticos no código. Para corrigir o "bug da diagonal", implementámos uma função de normalização de vetores (normalizeVelocity), multiplicando a velocidade por uma constante matemática (Math.SQRT1_2) sempre que o jogador se movesse em dois eixos (X e Y) ao mesmo tempo.
+
+Para a movimentação do pet, abandonámos a movimentação rígida e passámos a calcular continuamente a distância euclidiana entre o jogador e o animal (utilizando funções como Phaser.Math.Distance.Between). Estabelecemos um raio mínimo de distância: se o pet estiver longe, utilizamos interpolação linear (Lerp) para que ele caminhe de forma suave até ao tutor, ajustando automaticamente a direção da sprite (setFlipX); se estiver próximo, a velocidade é zerada e a animação transita fluidamente para o estado Idle (parado). Esta modularização no controls.js permitiu-nos aplicar a mesma física de forma consistente em todas as cenas da loja.
 
 
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
+### 4.4.1 Descrição concreta do que foi entregue
+
+### 4.4.2 Evidências visuais
+
+### 4.4.3 Dificuldades e Soluções
 
 
 ## 4.5. Revisão do MVP (sprint 5)
@@ -616,22 +689,22 @@ A cena apresenta arte 100% original e finalizada, contando com assets próprios 
 | Nº | pré-condição | descrição do teste | Pós condição |
 | :--- | :--- | :---: | ---: |
 | 1 | Abrir o jogo | Iniciar na tela de loading | A tela de loading é exibida corretamente com a logo do jogo |
-| 2 | Tela de carregamento finalizada | Redirecionar automáticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
+| 2 | Tela de carregamento finalizada | Redirecionar automaticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
 | 3 | Estar na tela inicial | Clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
 | 4 | Estar na tela de seleção de personagens | Selecionar um dos 4 personagens | O personagem escolhido é marcado como selecionado e fica salvo para uso posterior |
-| 5 | Estar na tela de seleção de personagens | Sem inserir o nome, clicar na seta para avançar | O jogo exibe uma mensagem de erro solicitando que o jogador insira um nome |
-| 6 | Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado corretamente no campo de texto |
-| 7 | Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela de seleção de pets |
+| 5 | Estar na tela de seleção de personagens | Tentar avançar sem inserir o nome | A seta de avançar permanece na cor vermelha e inativa, impedindo a ação |
+| 6 | Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado e a seta de avançar muda para a cor branca, tornando-se clicável |
+| 7 | Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta branca para avançar | O jogo avança para a tela de seleção de pets |
 | 8 | Estar na tela de seleção de pets | Selecionar um dos pets disponíveis | O pet é marcado como selecionado e fica salvo para uso posterior |
-| 9 | Estar na tela de seleção de pets sem inserir nome | Clicar na seta para avançar | O jogo exibe uma mensagem solicitando que o jogador insira o nome do pet |
-| 10 | Estar na tela de seleção de pets | Inserir um nome para o pet | O nome do pet é registrado corretamente no campo de texto |
-| 11 | Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta para avançar | O jogo avança para a tela do tutorial |
+| 9 | Estar na tela de seleção de pets sem inserir nome | Tentar avançar sem inserir o nome | A seta de avançar permanece na cor vermelha e inativa, impedindo a ação |
+| 10 | Estar na tela de seleção de pets | Inserir um nome para o pet | O nome é registrado e a seta de avançar muda para a cor branca, tornando-se clicável |
+| 11 | Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta branca para avançar | O jogo avança para a tela do tutorial |
 | 12 | Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
 | 13 | Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
 | 14 | Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
-| 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a cutscene |
-| 16 | Início da cutscene | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
-| 17 | Estar na cutscene | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da cobasi |
+| 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a introdução a narrativa |
+| 16 | Início da introdução a narrativa | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
+| 17 | Estar na introdução a narrativa | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da Cobasi |
 | 18 | Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
 | 19 | Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
 | 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
@@ -642,19 +715,20 @@ A cena apresenta arte 100% original e finalizada, contando com assets próprios 
   <p>Feito pela própria equipe (2026)</p>
 </div>
 
-## 5.2. Testes de jogabilidade (playtests) (sprint 5)
+## 5.2. Testes de jogabilidade (playtests) 
 
 ### 5.2.1 Registros de testes
 
 ### 5.2.2 Melhorias
 
 
-# <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
+# <a name="c6"></a>6. Conclusões e trabalhos futuros 
 
 
 
-# <a name="c7"></a>7. Referências (sprint 5)
+# <a name="c7"></a>7. 
 
+### REFERÊNCIAS
 
 - AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
 - COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
@@ -662,9 +736,10 @@ A cena apresenta arte 100% original e finalizada, contando com assets próprios 
 - ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 - INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
 - SINDAN. SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
-- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html
-. Acesso em: 25 fev. 2026.
+- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html. Acesso em: 25 fev. 2026.
 - COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
-
+- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
+- CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
+- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015.
 # <a name="c8"></a>Anexos
 

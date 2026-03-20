@@ -67,13 +67,59 @@ localStorage.setItem('nomePlayer', novoNome);
 Para manter o código limpo e legível, seguimos estas convenções:
 
 *   **Classes de Cenas (Phaser):** `camelCase` começando com minúscula (ex: `class telaInicial`, `class selecaoPersonagem`).
-*   **Variáveis e Objetos:** `camelCase` (ex: `this.botaoInicio`, `const configNuvens`). 
+*   **Variáveis e Objetos:** `camelCase` (ex: `this.botaoInicio`, `const configNuvens`).
 *   **Chaves de Assets:** Curto e descritivo (ex: `'nuvem1'`, `'fundoHall'`).
-## NÃO ABREVIAR NOMES DE VARIAVEIS
+*   **Variáveis globais/importantes:** Nomes completos e significativos. Ex: `velocidadePlayer`, `hitboxPorta`. **Nunca use nomes ambíguos.**
+*   **Variáveis locais e de curto uso:** Podem ter nomes curtos. Ex: `i`, `x`, `dx`, `vy`.
+*   **Variáveis ligadas a componentes visuais:** quando uma variável controla uma propriedade específica de um componente, inclua o componente no nome. Ex: `velocidadeButton` (velocidade do botão), `corTexto` (cor do texto). Não adicione sufixos de tipo desnecessários (`botaoInicioSprite` ❌ → `botaoInicio` ✅).
+
+*   **Evitar palavras em inglês** que conflitem com palavras reservadas do JavaScript. Ex: usar `impressaoNome` em vez de `var printName`.
+*   **Não abreviar nomes de variáveis** globais ou de uso amplo no código.
 
 ---
 
-## 🚀 5. Checklist para Criar uma Nova Cena
+## 📐 5. Indentação do Código
+
+*   Use **4 espaços** para cada nível de indentação (não use tabs).
+*   Blocos de código dentro de classes, funções, `if/else`, `for` devem estar sempre indentados.
+*   Linhas de código dentro do mesmo bloco devem ter a **mesma quantidade de espaços** no início.
+*   Exemplo correto:
+```javascript
+function moverPlayer(player) {
+    // 4 espaços aqui
+    if (player.x > 0) {
+        // 8 espaços aqui
+        player.setVelocityX(300);
+    }
+}
+```
+
+---
+
+## 💬 6. Mensagens de Commit (Git)
+
+Mensagens de commit devem ser **claras e descritivas**, explicando o que foi alterado e por quê.
+
+**Formato recomendado:**
+```
+[Tipo]: Breve descrição do que foi feito
+```
+
+**Tipos comuns:**
+*   `feat`: nova funcionalidade (ex: `feat: adiciona tela de seleção de pet`)
+*   `fix`: correção de bug (ex: `fix: corrige hitbox da porta na loja`)
+*   `refactor`: melhoria de código sem mudar funcionalidade (ex: `refactor: renomeia variável htibox para hitboxObstaculos`)
+*   `docs`: alteração em documentação (ex: `docs: atualiza PADRONIZACAO.md com regras de commit`)
+*   `style`: ajustes de formatação/indentação (ex: `style: corrige indentação do jardim.js`)
+
+**Regras:**
+*   Mensagens em **português**.
+*   Seja específico: `fix: corrige bug de colisão na porta da loja` é melhor que `atualiza código`.
+*   Evite commits genéricos como `changes`, `update`, `fix` sem contexto.
+
+---
+
+## 🚀 7. Checklist para Criar uma Nova Cena
 
 1.  [ ] Crie o arquivo em `/scripts/nomeDaCena.js`.
 2.  [ ] Adicione a tag `<script src="scripts/nomeDaCena.js"></script>` no `index.html` **antes** do `gameConfig.js`.
@@ -81,3 +127,5 @@ Para manter o código limpo e legível, seguimos estas convenções:
 4.  [ ] No `create()`, capture `width` e `height` de `this.scale`.
 5.  [ ] Use o `gameState` para acessar dados do jogador (não use `localStorage` dentro do loop principal por performance).
 6.  [ ] Remova métodos `update()` se eles estiverem vazios.
+7.  [ ] Verifique a nomenclatura de todas as variáveis (camelCase, nomes significativos).
+8.  [ ] Revise a indentação antes de fazer o commit.

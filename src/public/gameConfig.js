@@ -1,3 +1,4 @@
+// Objeto Global
 const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
@@ -8,7 +9,7 @@ const gameState = {
     petName: localStorage.getItem('nomePet')
 };
 
-// carregar as configs do jogo
+// Carrega as configurações do jogo
 const loadGame = () => {
     const config = {
         type: Phaser.AUTO,
@@ -19,7 +20,7 @@ const loadGame = () => {
         },
         parent: document.body,
         dom: {
-            createContainer: true // ESSENCIAL: permite criar elementos HTML
+            createContainer: true // ESSENCIAL: permite criar elementos HTML no Phaser com DOM
         },
         scale: {
             mode: Phaser.Scale.FIT, // ajusta o jogo ao tamanho da tela
@@ -30,20 +31,24 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: false,
+                debug: true,
                 gravity: { y: 0 }
             }
         },
+        
         // define as cenas do jogo
-        scene: [telaInicial,
+        scene: [
+            loading,
+            telaInicial,
             selecaoPersonagem,
             selecaoPet,
-            loading,
             jardim,
-            cutscene,
+            introducaoNarrativa,
             hallCobasi,
-            loja]
-        };
+            loja,
+            miniGame
+        ]
+    };
 
     const game = new Phaser.Game(config);
 
