@@ -10,68 +10,27 @@ class cozinha extends Phaser.Scene {
             frameWidth: 500, // Largura total 1000 / 2 colunas
             frameHeight: 500 // Altura total 1000 / 2 linhas
         });
+        this.load.image('backgroundLoja', 'assets/ambient/parados/backgroundLoja.png')
 
         preloadCharacters(this);
-
     }
 
     create() {
         const { width, height } = this.scale;
 
-        this.add.image(0, 0, 'cozinha')
+        // Inserção elementos
+        this.add.image(0, 0, 'backgroundLoja')
             .setDepth(0)
             .setDisplaySize(width, height)
             .setOrigin(0, 0);
 
-        // =========== MOVIMENTAÇÃO =============
-
-        // settarMovimentacaoPlayer(this);
-        this.input.keyboard.createCursorKeys();
-
-        createCharacterAnimations(this);
-
-        settarPersonagensCena(this, this.scale.width, this.scale.height);
-
-        this.keys = configControls(this);
-
-        this.player.play('frontIdle');
-        this.player.setDepth(2);
-        this.pet.play('petIdle');
-        // =======================================
-
-        // ============= SETTA ARMÁRIO ===========
-        this.armario = this.physics.add.staticSprite(width * 0.15, height / 4.5, 'armario', 0)
-            .setDepth(1)
-            .setScale(1);
-
-        this.armario.body.setSize(255, 280);
-        this.armario.body.setOffset(122, 80);
-        this.physics.add.collider(this.armario, this.player);
-
-
-        this.letraE = this.add.image(this.armario.x + 150, this.armario.y, 'teclaE')
+        this.letraE = this.add.image(160, 100, 'teclaE')
             .setVisible(false)
-            .setScale(0.3)
-            .setDepth(2);
-        // =======================================
-
-        let armarioZonaInteracao = new zonaInteracao();
-        armarioZonaInteracao.settarZoneConfigs({
-            posXelemento: this.armario.x,
-            poxYelemento: this.armario.y,
-            width: 270,
-            height: 350,
-            colorHex: 0xff0000,
-            colorOpacity: 0.5
-        });
-
-        this.zonaInteracaoArmario = armarioZonaInteracao.inserirZonaElementoCena(this);
-
-        armarioZonaInteracao.aoUsuarioEntrarZona(this, this.player, this.zonaInteracaoArmario);
-        armarioZonaInteracao.aoUsuarioSairZona(this, this.player, this.zonaInteracaoArmario);
+            .setScale(0.4)
+            .setDepth(200);
 
 
-
+        // Animações
         this.anims.create({
             key: 'openCupboard',
             frames: this.anims.generateFrameNumbers('armario', { start: 0, end: 1 }),
@@ -84,25 +43,80 @@ class cozinha extends Phaser.Scene {
             frames: this.anims.generateFrameNumbers('armario', { start: 1, end: 0 }),
             frameRate: 5,
             repeat: 0
-        })
+        });
 
+
+        // =========== MOVIMENTAÇÃO =============
+        this.input.keyboard.createCursorKeys();
+        createCharacterAnimations(this);
+        settarPersonagensCena(this, this.scale.width, this.scale.height);
+
+        this.keys = configControls(this);
+        this.player.setDepth(2);
+
+        this.player.play('frontIdle');
+        this.pet.play('petIdle');
+        // =======================================
+
+
+        // ============= SETTA ARMÁRIO ===========
+        this.grupoInterativos = [];
+        // Criando armários usando a nova classe
+        const armariosConfigs = [
+            new Armario('standard', { x: width * 0.15, y: height / 4.5 }, false, false, ['farinha']),
+            new Armario('premium', { x: width * 0.35, y: height / 4.5 }, false, true, ['ovo']),
+            new Armario('superPremium', { x: width * 0.55, y: height / 4.5 }, false, true, ['leite'])
+        ];
+
+        armariosConfigs.forEach(conf => {
+            // Cria objeto ArmarioInterativo com os dados do armário
+            let armario = new ArmarioInterativo(
+                this,
+                conf.coordenadas.x,
+                conf.coordenadas.y,
+                {
+                    tipo: conf.nome,
+                    estaTrancado: conf.estaTrancado || false,
+                    estaAberto: conf.estaAberto || false
+                }
+            );
+            // Insere o objeto armario no container de elementos interativos
+            this.grupoInterativos.push(armario);
+        });
+
+        // Evento de clique do botão de interação "E"
         let teclaInteracao = this.input.keyboard.addKey('E');
         teclaInteracao.on('down', () => {
-            if (!this.playerPertoNPC)
-                return;
-
-            if (this.armarioAberto) {
-                this.armario.play('closeCupboard', true);
-                this.armarioAberto = false;
-            } else {
-                this.armario.anims.play('openCupboard', true);
-                this.armarioAberto = true;
-                if (this.letraE) this.letraE.setVisible(false);
+            if (this.elementoAlvo) {
+                this.elementoAlvo.onInteragir();
             }
         });
+
+
+
+        this.time.delayedCall(5000, () => {
+            let armarioDesbloqueado = this.grupoInterativos.find(e => e.dados.tipo == 'premium');
+
+            if (!armarioDesbloqueado)
+                return;
+
+            armarioDesbloqueado.destrancarArmario();
+        }, [], this);
     }
 
     update() {
         listeningControls(this.player, null, this.keys);
+
+        // Cada objeto checa sua própria saída
+        this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
+
+        // this.time.delayedCall(5000, () => {
+        //     let armarioDesbloqueado = this.grupoInterativos.find(e => e.dados.tipo == 'premium');
+
+        //     if (!armarioDesbloqueado)
+        //         return;
+
+        //     armarioDesbloqueado.destrancarArmario();
+        // }, [], this);
     }
 }
