@@ -15,6 +15,7 @@ class loja extends Phaser.Scene {
         this.load.image('carrinho', 'assets/ambient/parados/loja/carrinho.png');
         this.load.image('porta', 'assets/ambient/parados/portaLoja.png');
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
+        this.load.image('aquario', 'assets/ambient/parados/loja/aquario.png');
         preloadCharacters(this);
     }
 
@@ -33,6 +34,7 @@ class loja extends Phaser.Scene {
         this.add.image(width * 0.2, height * 0.16, 'planta').setDisplaySize(400, 400);
         this.add.image(width * 0.3, height * 0.18, 'carrinho').setDisplaySize(200, 200);
         this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
+        this.add.image(width * 0.07, height * 0.55, 'aquario').setScale(0.8);
 
         // Ponto de exclamacao porta
         this.exclamacaoPorta = this.add.image(width * 0.085, height * 0.06, 'exclamacao').setScale(0.35);
@@ -87,48 +89,33 @@ class loja extends Phaser.Scene {
         //Carrinho
         this.obstaculos.add(this.add.zone(width * 0.3, height * 0.18, 100, 100).setOrigin(0.5));
 
+        //Carrinho
+        this.obstaculos.add(this.add.zone(width * 0.07, height * 0.55, 140, 185).setOrigin(0.5));
+
         // Parede do fundo (impede o player de sair pela parte superior)
         this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50).setOrigin(0.5));
-
-        // Hitbox invisível da porta (criada antes de ser usada nos colliders)
-        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
-        this.physics.add.existing(this.hitboxPorta, true);
-
+        
         // Aplicamos a física de colisão ao pet e ao player com os obstáculos e a porta
         this.physics.add.collider(this.player, this.obstaculos);
         this.physics.add.collider(this.pet, this.obstaculos);
-        this.physics.add.collider(this.player, this.hitboxPorta);
-
-        // Cria a hitbox da porta que estava faltando
+        
+        // Cria a hitbox da porta
         this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxPorta, true);
-
-        this.textoAvisoReforma = this.add.text(width * 0.14, height * 0.02, 'Área não acessível, estamos em reforma!', {
-            fontSize: '32px',
-            fontFamily: 'pixel-font',
-            fill: '#141414',
-            fontBold: 'bold',
-            backgroundColor: '#FFC107',
-            padding: { x: 40, y: 30 }
-        }).setOrigin(0, 0).setAlpha(0).setDepth(1000); // Começa invisível
-
-        // Sobreposição para trgb(101, 101, 100)e cena ao encostar na porta
-        this.physics.add.overlap(this.player, this.hitboxPorta, () => {
-            this.textoAvisoReforma.setAlpha(1); // Mostra o texto de "cena em reforma"
-            console.log("APARECEU");
-        }, null, this);
-
+        
+        
         // controles
         this.keys = configControls(this);
     }
-
+    
     update() {
         // Atualiza movimentação do player e do pet usando controls.js
         listeningControls(this.player, this.pet, this.keys);
 
-        // Se o player não estiver mais encostando na porta, esconde o texto
-        if (!this.physics.overlap(this.player, this.hitboxPorta)) {
-            this.textoAvisoReforma.setAlpha(0);
+        // Troca a cena
+        if (this.physics.overlap(this.hitboxPorta, this.player)) {
+            this.scene.stop('loja');
+            this.scene.start('miniGame');
         }
     }
 } 

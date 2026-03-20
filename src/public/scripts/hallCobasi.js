@@ -1,5 +1,4 @@
 // Código em desenvolvimento - Sprint 3
-// Só falta definir o roteiro, de resto esta tudo certo
 
 class hallCobasi extends Phaser.Scene {
     constructor() {
@@ -8,7 +7,7 @@ class hallCobasi extends Phaser.Scene {
 
     preload() {
         this.load.image('fundoHall', 'assets/ambient/parados/hall/hallCobasi.png');
-        this.load.image('npcAtendente', 'assets/Personagens/atendente.png');
+        this.load.image('npcAtendente', 'assets/Personagens/parados/atendente.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png');
         this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
@@ -19,17 +18,17 @@ class hallCobasi extends Phaser.Scene {
     }
 
     create() {
-        // Recupera informações salvas da cena anterior
-        this.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
-        this.nomePet = localStorage.getItem('nomePet') || "Pet";
-        let tipoPet = localStorage.getItem('petEscolhido') || "dog"; // padrão = cachorro
+        // Recupera informações salvas no gameState
+        this.nomePlayer = gameState.nomePlayer;
+        this.nomePet = gameState.nomePet;
+        let tipoPet = gameState.petEscolhido;
 
         // Define os sons/textos do pet dependendo se ele é gato ou cachorro
         let somPet1 = "";
         let somPet2 = "";
 
         //fala do gato e cachorro
-        if (tipoPet === 'cat') {
+        if (tipoPet === 'gato') {
             somPet1 = "Miau!";
             somPet2 = "Miau miau!";
         } else {
