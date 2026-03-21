@@ -8,14 +8,15 @@
 ## Cobasi Chef
 
 #### Nomes dos integrantes do grupo
-- Beatriz Queiroz
-- Eduardo Tott
+
+- [Beatriz Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
+- [Eduardo Totti](https://www.linkedin.com/in/eduardototti/)
 - Felipe Rabinovich
-- Guilherme D`Elia
+- [Guilherme D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
 - Isabella Assis.
-- Lucas Bianchezzi
-- Mateus Tognola
-- Sara Nunes
+- [Lucas Bianchezzi](https://www.linkedin.com/in/lucasb-oliveira/)
+- [Mateus Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
+- [Sara Nunes](https://www.linkedin.com/in/saranunesdeassis/)
 
 
 ## Sumário
@@ -150,8 +151,33 @@ A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com o
 Ao completar cada receita, o jogo exibe em tempo real o impacto nutricional no HUD do pet — barras de vitalidade, energia, fome e absorção que sobem ou descem conforme a qualidade da ração preparada. Esse feedback imediato entrega ao tutor a confirmação visual que a vida real não oferece em semanas: a diferença entre categorias se torna concreta e memorável. Ao final da experiência, o questionário pós-jogo permite que o tutor comprove para si mesmo que aprendeu, saindo da sessão com a confiança de quem agora consegue justificar a escolha da ração, não apenas intui-la.
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
+  A solução desenvolvida consiste em um jogo educativo digital que funciona como uma ferramenta de 
+engajamento e conscientização para os clientes e tutores de pets da loja Cobasi. A proposta visa educar 
+o consumidor sobre a importância da nutrição animal, demonstrando na prática as vantagens de investir em 
+alimentos de maior qualidade, como as rações Premium e Super Premium. No jogo, os participantes vivenciam 
+o processo de fabricação dessas rações em minigames interativos e, logo em seguida, visualizam o impacto
+direto que cada categoria de alimento tem no desempenho e na saúde do seu próprio pet virtual. Essa 
+abordagem não apenas garante que o tutor acerte na hora da compra, assim  entendendo exatamente o que 
+está levando e por que aquele produto é melhor, mas também gera um cenário de benefício mútuo: o cliente
+aprende a cuidar melhor do seu animal, e a Cobasi consegue realizar vendas mais qualificadas e de maior
+valor agregado.
 
+  O jogo será desenvolvido em JavaScript utilizando o framework Phaser, integrado a uma estrutura web 
+em HTML, e contará com um ciclo de 3 fases principais de fabricação e teste (Standard, Premium e Super
+Premium). A experiência imerge o jogador em ambientes familiares da marca, como os corredores da loja
+e áreas de interação com especialistas, adotando uma perspectiva que favorece a exploração fluida via
+teclado (comandos W, A, S, D). Durante a jogabilidade, a interface gráfica (HUD) exibirá os diálogos 
+instrutivos da atendente, os itens necessários para as receitas no minigame de cooking e os 
+indicadores de desempenho físico do pet, refletindo em tempo real os benefícios nutricionais 
+da ração escolhida.
 
+   A arquitetura do projeto adotará o paradigma de programação orientada a objetos, com cenas independentes
+gerenciadas pelo Phaser para facilitar as transições entre os diferentes ambientes (Jardim de Tutorial,
+Hall da Loja, Cozinha e Minigame de Ação) e o controle do estado do jogo. Os conteúdos educativos sobre
+os produtos da Cobasi e os atributos de cada ração serão integrados por meio de assets visuais e 
+textuais carregados dinamicamente. Além disso, o sistema garantirá que os dados inseridos na 
+personalização inicial (como o nome e a espécie do pet) e o progresso das fases sejam persistidos 
+durante a sessão, viabilizando o ciclo completo de aprendizado proposto pela solução.
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
 
@@ -209,7 +235,7 @@ Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres 
 8 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
 9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes)
 10| O jogo deverá ter três fases correspondentes aos tipos de ração, que será criada nas cozinhas
-11| O jogo deverá ter um mini game ao fim de cada fase para testar cada ração e visualizar o HUD
+11| O jogo deverá ter um minigame ao fim de cada fase onde o jogador controla o pet desviando de obstáculos; a pontuação aumenta com o tempo de sobrevivência e a energia diminui a cada colisão, sendo a perda por impacto proporcionalmente menor conforme a qualidade da ração (Standard > Premium > Super Premium)
 12| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração
 13| O encerramento do jogo deve apresentar uma cena íntima onde o tutor  projeta um futuro longo e saudável para seu pet, baseando-se nas escolhas nutricionais feitas durante o jogo.
 
@@ -485,14 +511,17 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 
 O jogador deve avançar por diversas fases, cada uma projetada para ensinar sobre nutrição pet e as diferenças entre as categorias de ração de forma dinâmica e envolvente. Cada fase apresenta o mesmo estilo de jogo, garantindo consistência e progressão clara ao longo da jornada.
 
+**1ª fase — Ração Standard (Implementada):** O jogador é introduzido à cozinha da Cobasi, onde deve combinar os ingredientes que compõem a ração Standard seguindo as instruções do jogo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame. Nele, o pet se move automaticamente e o jogador deve desviá-lo de obstáculos enquanto a pontuação aumenta continuamente com o tempo de sobrevivência. A energia do pet diminui a cada colisão com um obstáculo, e na ração Standard, essa perda por impacto é a mais alta entre as três fases, refletindo a menor qualidade nutricional. O minigame encerra quando a energia chega a zero.
 
-1ª fase — Ração Standard (Implementada): O jogador é introduzido à cozinha da Cobasi, onde deve combinar os ingredientes que compõem a ração Standard seguindo as instruções do jogo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame, onde controla o animal desviando de obstáculos e coletando itens. Os indicadores do HUD formados por vitalidade, energia, fome e absorção refletem o efeito da ração: o pet fica alimentado, mas apresenta energia que se esgota rapidamente e absorção básica de nutrientes.
+**2ª fase — Ração Premium:** Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade. No minigame, a pontuação continua sendo acumulada pelo tempo de sobrevivência e a perda de energia por colisão é menor do que na fase Standard, demonstrando o impacto de uma alimentação mais balanceada na resistência do pet.
 
-2ª fase — Ração Premium (Implementada): Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade. No minigame, os indicadores do HUD já demonstram uma melhora visível em relação à fase anterior, com o pet apresentando maior disposição, melhor digestão e vitalidade mais elevada, evidenciando o impacto de uma alimentação mais balanceada.
-
-3ª fase — Ração Super Premium (Implementada): Na terceira fase, o jogador manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração de maior qualidade. O minigame exibe a performance máxima do animal, com energia duradoura, saciedade elevada, absorção ideal e bem-estar pleno. É obrigatório concluir esta fase para desbloquear a cena final do jogo.
+**3ª fase — Ração Super Premium:** Na terceira fase, o jogador manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração de maior qualidade. No minigame, a perda de energia por colisão é a menor entre as três fases, permitindo que o pet sobreviva por mais tempo, acumule maior pontuação e demonstre sua performance máxima. É obrigatório concluir esta fase para desbloquear a cena final do jogo.
 
 Com essas três fases, o jogador percorre uma jornada completa sobre nutrição pet, compreendendo de forma prática e progressiva o que diferencia cada categoria de ração e como essa escolha impacta diretamente a saúde e a qualidade de vida do seu animal.
+
+
+
+
 ## 3.7. Mecânicas do jogo 
 
 Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar

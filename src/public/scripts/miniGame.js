@@ -12,7 +12,7 @@ class miniGame extends Phaser.Scene {
         this.load.image('fundoGame', 'assets/ambient/parados/miniGame/fundoMinigame.png');
         this.load.image('tronco', 'assets/ambient/parados/miniGame/tronco.png');
         this.load.image('pedra', 'assets/ambient/parados/miniGame/pedra.png');
-        this.load.image('arvore', 'assets/ambient/parados/arvore.png');
+        this.load.image('arbusto', 'assets/ambient/parados/arbusto.png');
         this.load.image('rato', 'assets/ambient/parados/miniGame/rato.png');
         this.load.image('osso', 'assets/ambient/parados/miniGame/osso.png');
         this.load.image('seta', 'assets/icons/seta.png');
@@ -44,9 +44,9 @@ class miniGame extends Phaser.Scene {
             .setOrigin(0, 0)
             .setScrollFactor(0);
 
-        // ===============================
-        //  Obstaculos e objetos coletaveis
-        // ===============================
+        // ===========================
+        //   Obstaculos e Coletaveis
+        // ===========================
         const quantidade = 6;
 
         this.hitboxObstaculos = this.physics.add.group({
@@ -67,6 +67,9 @@ class miniGame extends Phaser.Scene {
             this.criarObjetoCenario(yInicial);
         }
 
+        //  ==============
+        //   Criando Pet
+        //  ==============
         this.pet = this.physics.add.sprite(width * 0.5, height * 0.75, 'pet').setScale(0.7).setDepth(1000);
         this.pet.body.setAllowGravity(false);
         this.pet.setImmovable(true);
@@ -79,6 +82,8 @@ class miniGame extends Phaser.Scene {
         // começa parado
         this.pet.play('petIdle');
 
+        this.petEstaVermelho = false;
+
         // ======================
         //          HUD
         // ======================
@@ -89,9 +94,9 @@ class miniGame extends Phaser.Scene {
         this.SuperPremium = false;
         this.Premium = true;
 
-        if (this.SuperPremium == true) {
+        if (this.SuperPremium) {
             statusDuranteGameSuperPremium(this, null);
-        } else if (this.Premium == true) {
+        } else if (this.Premium) {
             statusDuranteGamePremium(this, null);
         } else {
             statusDuranteGameStandard(this, null);
@@ -119,25 +124,49 @@ class miniGame extends Phaser.Scene {
         // ===========
         //  COLISÃO
         // ===========
-        this.physics.add.overlap(this.pet, this.hitboxObstaculos, (pet, obstaculo) => {
+        this.physics.add.overlap(this.pet, this.hitboxObstaculos, (_, obstaculo) => {
             if (!obstaculo.body.enable || this.jogoEncerrado || !this.jogoIniciado) return;
 
             this.energia -= 10;
             if (this.energia < 0) this.energia = 0;
 
             atualizarHudEnergia(this, this.hud);
-            this.verificarGameOver();
 
-            if (obstaculo.isArvore && obstaculo.par) {
-                obstaculo.body.enable = false;
-                obstaculo.par.body.enable = false;
-            } else {
-                obstaculo.body.enable = false;
+            obstaculo.body.enable = false;
+
+            if (!this.petEstaVermelho) {
+                this.petEstaVermelho = true;
+                this.pet.setTint(0xff0000);
+
+                this.time.delayedCall(200, () => {
+                    if (this.pet) {
+                        this.pet.clearTint();
+                    }
+                    this.petEstaVermelho = false;
+                });
+            }
+
+            this.velocidadeLateral = this.velocidadeLateralBase * 0.5;
+            this.velocidadeDescida = this.velocidadeDescidaBase * 0.5;
+            this.petLento = true;
+
+            if (this.timerVelocidade) {
+                this.timerVelocidade.remove(false);
+            }
+
+            this.timerVelocidade = this.time.delayedCall(1000, () => {
+                this.velocidadeLateral = this.velocidadeLateralBase;
+                this.velocidadeDescida = this.velocidadeDescidaBase;
+                this.petLento = false;
+            });
+
+            if (this.energia <= 0) {
+                this.iniciarFimDeJogo();
             }
         });
 
-        this.physics.add.overlap(this.pet, this.hitboxColetaveis, (pet, coletavel) => {
-            if (!this.jogoIniciado) return;
+        this.physics.add.overlap(this.pet, this.hitboxColetaveis, (_, coletavel) => {
+            if (!this.jogoIniciado || this.jogoEncerrado) return;
 
             this.pontuacao += 5;
             this.placar.setText('Pontos: ' + this.pontuacao);
@@ -150,15 +179,21 @@ class miniGame extends Phaser.Scene {
         });
 
         // ======================
-        // CONTROLE DO FUNDO
+        //   CONTROLE DO FUNDO
         // ======================
         this.fakeScrollX = 0;
         this.fakeScrollY = 0;
 
-        this.velocidadeLateral = 7;
-        this.velocidadeDescida = 7;
+        this.velocidadeLateralBase = 8;
+        this.velocidadeDescidaBase = 8;
 
-        this.intervaloSpawn = 500; 
+        this.velocidadeLateral = this.velocidadeLateralBase;
+        this.velocidadeDescida = this.velocidadeDescidaBase;
+
+        this.petLento = false;
+        this.timerVelocidade = null;
+
+        this.intervaloSpawn = 450; 
         this.proximoSpawn = this.time.now + this.intervaloSpawn;
 
         this.keys = this.input.keyboard.addKeys({
@@ -171,8 +206,6 @@ class miniGame extends Phaser.Scene {
         // ======================
         //      GAME OVER
         // ======================
-        this.jogoEncerrado = false;
-
         this.overlayPreto = this.add.rectangle(
             width / 2,
             height / 2,
@@ -194,10 +227,13 @@ class miniGame extends Phaser.Scene {
             }
         ).setOrigin(0.5).setDepth(5001).setScrollFactor(0).setVisible(false);
 
+        this.jogoEncerrado = false;
+        this.contadorEnergia = 0;
+
         // ======================
         //   BOTÃO DE VOLTAR
         // ======================
-        this.botaoVoltar = this.add.image(width * 0.9, height * 0.2, 'seta')
+        this.botaoVoltar = this.add.image(width * 0.9, height * 0.85, 'seta')
             .setScrollFactor(0)
             .setDepth(7000)
             .setScale(0.7)
@@ -234,9 +270,9 @@ class miniGame extends Phaser.Scene {
             0.7
         ).setDepth(6000).setScrollFactor(0);
 
-        //  ====================
-        //      Intrucoes
-        //  ====================
+        //  =======================
+        //   Intrucoes e Game Over
+        //  =======================
         this.textoInstrucao = this.add.text(
             width / 2,
             height * 0.15,
@@ -265,7 +301,7 @@ class miniGame extends Phaser.Scene {
 
         this.textoMovimento = this.add.text(
             width / 2,
-            height * 0.5,
+            height * 0.45,
             'Utilize as teclas "A" e "D" para o pet ir para os lados',
             {
                 fontSize: '80px',
@@ -278,7 +314,7 @@ class miniGame extends Phaser.Scene {
         
         this.textoIntroducaoObjetivo = this.add.text(
             width / 2,
-            height * 0.7,
+            height * 0.6,
             'FUNCIONAMENTO DO MINI GAME',
             {
                 fontSize: '96px',
@@ -298,7 +334,7 @@ class miniGame extends Phaser.Scene {
 
         this.textoObjetivo = this.add.text(
             width / 2,
-            height * 0.85,
+            height * 0.7,
             `Desvie dos obstáculos e colete o máximo de ${pet} antes que a barra de energia acabe`,
             {
                 fontSize: '80px',
@@ -308,9 +344,6 @@ class miniGame extends Phaser.Scene {
                 fontFamily: 'pixel-font'
             }
         ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
-
-        // timer da energia só começa quando o jogo iniciar
-        this.timerEnergia = null;
     }
 
     iniciarJogo() {
@@ -328,23 +361,11 @@ class miniGame extends Phaser.Scene {
         this.botaoVoltar.setVisible(false);
         this.botaoVoltar.disableInteractive();
 
-        this.timerEnergia = this.time.addEvent({
-            delay: 1000,
-            loop: true,
-            callback: () => {
-                this.energia -= 1;
-                if (this.energia < 0) this.energia = 0;
-
-                atualizarHudEnergia(this, this.hud);
-                this.verificarGameOver();
-            }
-        });
+        this.contadorEnergia = 0;
     }
 
     criarObjetoCenario(yPersonalizado = null) {
-        const width = this.larguraCena;
-
-        const tipos = ['pedra', 'tronco', 'arvore'];
+        const tipos = ['pedra', 'tronco', 'arbusto', 'pedra', 'tronco', 'arbusto'];
 
         if (this.petEscolhido == 'cachorro') {
             tipos.push('osso');
@@ -356,6 +377,7 @@ class miniGame extends Phaser.Scene {
 
         let escalaPedra = Phaser.Math.FloatBetween(0.6, 1);
         let escalaTronco = Phaser.Math.FloatBetween(1.2, 2);
+        let escalaArbusto = Phaser.Math.FloatBetween(0.6, 1);
 
         let x;
         let y;
@@ -364,23 +386,8 @@ class miniGame extends Phaser.Scene {
         const distanciaMinima = 250;
 
         while (!posicaoValida && tentativas < 20) {
-            const eixoPetX = this.pet ? this.pet.x : width * 0.5;
-
-            if (tipo == 'arvore') {
-                x = Phaser.Math.Between(140, width - 140);
-                y = yPersonalizado !== null ? yPersonalizado : Phaser.Math.Between(-1400, -1100);
-            } else {
-                if (Phaser.Math.Between(1, 100) <= 70) {
-                    x = Phaser.Math.Between(
-                        Math.max(100, eixoPetX - 120),
-                        Math.min(width - 100, eixoPetX + 120)
-                    );
-                } else {
-                    x = Phaser.Math.Between(100, width - 100);
-                }
-
-                y = yPersonalizado !== null ? yPersonalizado : Phaser.Math.Between(-900, -700);
-            }
+            x = Phaser.Math.Between(120, this.larguraCena - 120);
+            y = yPersonalizado !== null ? yPersonalizado : -Phaser.Math.Between(200, 400);
 
             posicaoValida = true;
 
@@ -421,33 +428,16 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(obstaculo);
 
-        } else if (tipo == 'arvore') {
-            const escala = 0.25;
-
-            const tronco = this.hitboxObstaculos.create(x, y, 'arvore')
-                .setScale(escala)
+        } else if (tipo == 'arbusto') {
+            obstaculo = this.hitboxObstaculos.create(x, y, tipo)
+                .setScale(escalaArbusto)
                 .refreshBody();
 
-            tronco.tipoObjeto = 'arvore';
-            tronco.isArvore = true;
-            tronco.body.setSize(tronco.width * 0.3, tronco.height * 0.3);
-            tronco.body.setOffset(tronco.width * 0.35, tronco.height * 0.6);
+            obstaculo.tipoObjeto = 'arbusto';
+            obstaculo.body.setSize(obstaculo.width * 0.75, obstaculo.height * 0.6);
+            obstaculo.body.setOffset(obstaculo.width * 0.15, obstaculo.height * 0.18);
 
-            const folhas = this.hitboxObstaculos.create(x, y, 'arvore')
-                .setScale(escala)
-                .setVisible(false)
-                .refreshBody();
-
-            folhas.tipoObjeto = 'arvore';
-            folhas.isArvore = true;
-            folhas.body.setSize(folhas.width * 0.75, folhas.height * 0.4);
-            folhas.body.setOffset(folhas.width * 0.11, folhas.height * 0.23);
-
-            tronco.par = folhas;
-            folhas.par = tronco;
-
-            this.objetosCenario.push(tronco);
-            this.objetosCenario.push(folhas);
+            this.objetosCenario.push(obstaculo);
 
         } else if (tipo == 'rato') {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
@@ -473,14 +463,6 @@ class miniGame extends Phaser.Scene {
         }
     }
 
-    verificarGameOver() {
-        if (this.jogoEncerrado) return;
-
-        if (this.energia <= 0) {
-            this.encerrarJogo();
-        }
-    }
-
     encerrarJogo() {
         if (this.jogoEncerrado) return;
 
@@ -489,18 +471,14 @@ class miniGame extends Phaser.Scene {
         this.velocidadeDescida = 0;
         this.velocidadeLateral = 0;
 
-        this.physics.pause();
-
         if (this.pet && this.pet.anims) {
             this.pet.anims.stop();
         }
 
-        this.time.removeAllEvents();
-
         this.overlayPreto.setVisible(true);
-        this.textoGameOver.setText(
-            'FIM DE JOGO\n\nPontuação final: ' + this.pontuacao,
-        );
+
+        this.textoGameOver.setText('FIM DE JOGO\n\nPontuação final: ' + this.pontuacao);
+
         this.textoGameOver.setVisible(true);
 
         this.botaoVoltar.setVisible(true);
@@ -511,10 +489,17 @@ class miniGame extends Phaser.Scene {
         this.children.bringToTop(this.botaoVoltar);
     }
 
-    update() {
+    iniciarFimDeJogo() {
         if (this.jogoEncerrado) return;
 
-        // começa o jogo ao apertar espaço ou enter
+        this.encerrarJogo();
+    }
+
+    update(_, delta) {
+        if (this.jogoEncerrado) {
+            return;
+        }
+
         if (!this.jogoIniciado) {
             if (Phaser.Input.Keyboard.JustDown(this.keys.SPACE) || Phaser.Input.Keyboard.JustDown(this.keys.ENTER)) {
                 this.iniciarJogo();
@@ -524,21 +509,38 @@ class miniGame extends Phaser.Scene {
             return;
         }
 
-        this.verificarGameOver();
-        if (this.jogoEncerrado) return;
+        // ================
+        //      ENERGIA
+        // ================
+        this.contadorEnergia += delta;
 
+        if (this.contadorEnergia >= 1000) {
+            this.contadorEnergia -= 1000;
+
+            this.energia -= 1;
+            if (this.energia < 0) this.energia = 0;
+
+            atualizarHudEnergia(this, this.hud);
+
+            if (this.energia <= 0) {
+                this.iniciarFimDeJogo();
+                return;
+            }
+        }
+
+        // =========================
+        // MOVIMENTO NORMAL
+        // =========================
         let deslocamentoX = 0;
         let deslocamentoY = this.velocidadeDescida;
 
         if (this.keys.A.isDown) {
             deslocamentoX = -this.velocidadeLateral;
             this.pet.setFlipX(true);
-            this.pet.play('petAndando', true);
         }
         else if (this.keys.D.isDown) {
             deslocamentoX = this.velocidadeLateral;
             this.pet.setFlipX(false);
-            this.pet.play('petAndando', true);
         }
         else {
             this.pet.play('petIdle', true);
