@@ -19,9 +19,9 @@ class hallCobasi extends Phaser.Scene {
 
     create() {
         // Recupera informações salvas no gameState
-        this.nomePlayer = gameState.nomePlayer;
-        this.nomePet = gameState.nomePet;
-        let tipoPet = gameState.petEscolhido;
+        this.nomePlayer = gameState.playerName;
+        this.nomePet = gameState.petName;
+        let tipoPet = gameState.pet;
 
         // Define os sons/textos do pet dependendo se ele é gato ou cachorro
         let somPet1 = "";
