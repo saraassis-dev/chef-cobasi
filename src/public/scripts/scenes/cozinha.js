@@ -14,6 +14,12 @@ class cozinha extends Phaser.Scene {
         });
         this.load.image('backgroundLoja', 'assets/ambient/parados/backgroundLoja.png');
         this.load.image('bancada', 'assets/ambient/parados/cozinha/bancada.png');
+        this.load.image('panela_0', 'assets/ambient/moveis/cozinha/panela/panelaVazia.png');
+        this.load.image('panela_1', 'assets/ambient/moveis/cozinha/panela/panelaUm.png');
+        this.load.image('panela_2', 'assets/ambient/moveis/cozinha/panela/panelaDois.png');
+        this.load.image('panela_3', 'assets/ambient/moveis/cozinha/panela/panelaTres.png');
+        this.load.image('panela_4', 'assets/ambient/moveis/cozinha/panela/panelaQuatro.png');
+        this.load.image('panela_5', 'assets/ambient/moveis/cozinha/panela/panelaCinco.png');
 
         preloadCharacters(this);
         carregarAssetsCozinha(this);
@@ -21,6 +27,7 @@ class cozinha extends Phaser.Scene {
 
     create() {
         const { width, height } = this.scale;
+        this.grupoInterativos = [];
 
         // Inserção elementos
         this.add.image(0, 0, 'backgroundLoja')
@@ -67,14 +74,20 @@ class cozinha extends Phaser.Scene {
         this.pet.play('petIdle');
         // =======================================
 
+        this.caldeirao = new CaldeiraoInterativo(this, width / 2 * 1.1, height * 0.84, 'panela_0');
+        this.caldeirao.setDepth(4);
+        if (typeof ingredientes !== 'undefined') {
+            this.caldeirao.setTotalIngredientes(ingredientes.length);
+        }
+        this.grupoInterativos.push(this.caldeirao);
+
 
         // ============= SETTA ARMÁRIO ===========
-        this.grupoInterativos = [];
         // Criando armários usando a nova classe
         const armariosConfigs = [
-            new Armario('standard', { x: width * 0.15, y: height / 4.5 }, false, false, ['farinha']),
-            new Armario('premium', { x: width * 0.35, y: height / 4.5 }, false, true, ['ovo']),
-            new Armario('superPremium', { x: width * 0.55, y: height / 4.5 }, false, true, ['leite'])
+            new Armario('standard', { x: width * 0.45, y: height / 4.5 }, false, false, ['farinha']),
+            new Armario('premium', { x: width * 0.65, y: height / 4.5 }, false, true, ['ovo']),
+            new Armario('superPremium', { x: width * 0.85, y: height / 4.5 }, false, true, ['leite'])
         ];
 
         armariosConfigs.forEach(conf => {
@@ -106,14 +119,22 @@ class cozinha extends Phaser.Scene {
 
 
         this.time.delayedCall(2000, () => {
-            let armarioDesbloqueado = this.grupoInterativos.find(e => e.dados.tipo == 'premium');
+            // Filtra todos os elementos que são instâncias de ArmarioInterativo E têm o tipo premium
+            // const armariosPremium = this.grupoInterativos.filter(elemento =>
+            //     elemento instanceof ArmarioInterativo && elemento.dados?.tipo === 'premium'
+            // );
+
+            // Se você precisar apenas do primeiro (como estava no seu exemplo com .find):
+            let armarioDesbloqueado = this.grupoInterativos.find(elemento =>
+                elemento instanceof ArmarioInterativo && elemento.dados?.tipo === 'premium'
+            );
+            // let armarioDesbloqueado = this.grupoInterativos.find(e => e.dados.tipo == 'premium');
 
             if (!armarioDesbloqueado || !armarioDesbloqueado.dados.estaTrancado)
                 return;
 
             armarioDesbloqueado.destrancarArmario();
         }, [], this);
-
 
 
         // Essa parte bloqueia o player totalmente na vertical

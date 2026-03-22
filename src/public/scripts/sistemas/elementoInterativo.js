@@ -2,22 +2,39 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
     constructor(scene, x, y, config) {
         super(scene, x, y);
         scene.add.existing(this); // Insere o Container na cena
+        const margemDireitaAsset = (config.colW / 2) || 150; // Pega a posição da margem direita do asset
+
+        config = {
+            scale: 1,
+            texture: null,
+            frame: 0,
+            elementoInterativoPosX: margemDireitaAsset + 40,
+            elementoInterativoPosY: -30,
+            podeInteragir: true,
+            onInteragir: () => { },
+            colW: 150,     // Largura da colisão (corpo físico)
+            colH: null,    // Altura da colisão
+            colOffX: 0,    // Offset X da colisão
+            colOffY: 0,    // Offset Y da colisão
+            zonaW: null,    // Largura da zona de interação
+            zonaH: null,     // Altura da zona de interação
+            ...config
+        }
 
         this.playerPerto = false;
         this.podeInteragir = config.podeInteragir !== undefined ? config.podeInteragir : true;
         this.onInteragir = config.onInteragir;
 
-        const margemDireitaAsset = (config.colW / 2) || 150; // Pega a posição da margem direita do asset
         // Insere o asset na cena como sprite
         this.sprite = scene.add.sprite(0, 0, config.texture, config.frame || 0);
-        this.add(this.sprite);
         this.sprite.setDepth(0);
+        this.sprite.setScale(config.scale);
+        this.add(this.sprite);
         // Aplica configurações de física
         scene.physics.add.existing(this.sprite);
-        this.sprite.body.setImmovable(true);
-        this.sprite.body.setAllowGravity(false);
+        this.sprite.body.setImmovable(true).setAllowGravity(false);
 
-        this.iconeE = scene.add.image(margemDireitaAsset + 40, -30, 'teclaE')
+        this.iconeE = scene.add.image(config.elementoInterativoPosX, config.elementoInterativoPosY, 'teclaE')
             .setScale(0.4)
             .setVisible(false)
             .setDepth(2);
@@ -29,8 +46,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
         const offsetX = config.colOffX || 0;
         const offsetY = config.colOffY || 0;
 
-        this.sprite.body.setSize(width, height);
-        this.sprite.body.setOffset(offsetX, offsetY); // setta a posição da hitbox em relação a imagem do asset
+        this.sprite.body.setSize(width, height).setOffset(offsetX, offsetY); // setta a posição da hitbox em relação a imagem do asset
 
         // Configura a área de interação do elemento
         this.hitbox = scene.add.zone(0, 0, config.zonaW, config.zonaH);
@@ -54,16 +70,17 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
         if (!this.playerPerto && this.podeInteragir) {
             this.playerPerto = true;
             this.iconeE.setVisible(true);
-
             this.scene.elementoAlvo = this; // Avisa a cena que este é o objeto atual
         }
     }
 
     // Método para ser chamado no UPDATE da cena
     checkSair(player) {
+        if (!this.scene || !this.active) return; // Segurança caso o objeto tenha sido destruído
+
         if (this.playerPerto && !this.scene.physics.overlap(player, this.hitbox)) {
             this.playerPerto = false;
-            this.iconeE.setVisible(false);
+            if (this.iconeE) this.iconeE.setVisible(false);
             if (this.scene.elementoAlvo === this) this.scene.elementoAlvo = null;
         }
     }
