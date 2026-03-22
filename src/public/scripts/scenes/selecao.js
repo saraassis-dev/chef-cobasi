@@ -10,10 +10,10 @@ class selecaoPersonagem extends Phaser.Scene {
     preload() {
         this.load.image('fundoSelecao', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
-        this.load.image('mulherPretaSelecao', 'assets/Personagens/parados/mulherPretaSelecao.png');
-        this.load.image('homemPretoSelecao', 'assets/Personagens/parados/homemPretoSelecao.png');
-        this.load.image('mulherBrancaSelecao', 'assets/Personagens/parados/mulherBrancaSelecao.png');
-        this.load.image('homemBrancoSelecao', 'assets/Personagens/parados/homemBrancoSelecao.png');
+        this.load.image('mulherPretaSelecao', 'assets/personagens/parados/mulherPretaSelecao.png');
+        this.load.image('homemPretoSelecao', 'assets/personagens/parados/homemPretoSelecao.png');
+        this.load.image('mulherBrancaSelecao', 'assets/personagens/parados/mulherBrancaSelecao.png');
+        this.load.image('homemBrancoSelecao', 'assets/personagens/parados/homemBrancoSelecao.png');
 
         this.load.image('textoPersonagem', 'assets/ambient/parados/selecao/selecionePersonagem.png');
         this.load.image('seta', 'assets/icons/seta.png');
