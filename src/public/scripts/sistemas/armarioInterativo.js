@@ -24,9 +24,11 @@ class ArmarioInterativo extends ElementoInterativo {
     toggleArmario() {
         // Fecha o armário
         if (this.dados.estaAberto) {
+            // Se todos os ingredientes já estão na bancada
             if (this.dados.ingredientesJaColetados) {
                 this.sprite.play('closeCupboard', true);
                 this.dados.estaAberto = false;
+
             } else {
                 // cozinhaRemoveIngredientesNaCena(this.scene, this.racaoAtual);
                 // Enviar para bancada
@@ -36,11 +38,12 @@ class ArmarioInterativo extends ElementoInterativo {
         } else {
             // Abre o armário
             this.sprite.play('openCupboard', true);
+            this.dados.estaAberto = true;
 
             // O evento deve ser ouvido pelo ARMÁRIO (this.sprite)
             this.sprite.on('animationupdate', (anim, frame) => {
-                // Se estiver animação "open" (aberto) e estiver cerca de 80% da progressão
-                if (anim.key === 'openCupboard' && frame.progress >= 0.8) {
+                // Se estiver animação "open" (aberto), cerca de 80% da progressão e ingredientes não estiverem coletados
+                if (anim.key === 'openCupboard' && frame.progress >= 0.8 && !this.dados.ingredientesJaColetados) {
                     // Desliga o evento no ARMÁRIO (quem disparou)
                     this.sprite.off('animationupdate');
 
@@ -50,7 +53,6 @@ class ArmarioInterativo extends ElementoInterativo {
                     cozinhaAddIngredientesNaCena(this.scene, this.racaoAtual);
 
                     this.dados.jaCozinhado = false;
-                    this.dados.estaAberto = true;
                 }
             });
         }

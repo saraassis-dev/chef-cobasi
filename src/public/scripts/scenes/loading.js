@@ -28,7 +28,7 @@ class loading extends Phaser.Scene {
         // Depois de 2 segundos a cena para e troca para a próxima
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
-            this.scene.start('selecaoPersonagem');
+            this.scene.start('cozinha');
         });
     }
 }
