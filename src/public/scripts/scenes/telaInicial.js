@@ -53,8 +53,7 @@ class telaInicial extends Phaser.Scene {
 
         this.botaoInicio.on('pointerdown', () => {
             this.scene.stop('telaInicial');
-            // this.scene.start('selecaoPersonagem'); AJUSTAR: PARA TESTE SOMENTE
-            this.scene.start('loja');
+            this.scene.start('selecaoPersonagem');
         });
 
         // Configurações das nuvens: posição, escala, direção e duração de cada animação
