@@ -81,6 +81,7 @@ class selecaoPersonagem extends Phaser.Scene {
         const botaoEsquerda = this.add.text(width * 0.31, height * 0.44,
             '◄',
             {
+                fontFamily: 'pixel-font',
                 fontSize: '80px',
                 fill: '#ffffff',
                 // O 'border' do CSS
@@ -109,6 +110,7 @@ class selecaoPersonagem extends Phaser.Scene {
         const botaoDireita = this.add.text(width * 0.68, height * 0.44,
             '►',
             {
+                fontFamily: 'pixel-font',
                 fontSize: '80px',
                 fill: '#ffffff',
                 // O 'border' do CSS
@@ -238,8 +240,9 @@ class selecaoPet extends Phaser.Scene {
     // Precarrega os assets
     preload() {
         this.load.image('fundoPet', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
-        this.load.image('gatoSelecao', 'assets/Personagens/parados/gatoSelecao.png');
-        this.load.image('cachorroSelecao', 'assets/Personagens/parados/cachorroSelecao.png');
+
+        this.load.image('cachorroSelecao', 'assets/personagens/parados/cachorroSelecao.png');
+        this.load.image('gatoSelecao', 'assets/personagens/parados/gatoSelecao.png');
         this.load.image('textoPet', 'assets/ambient/parados/selecao/selecionePet.png');
         this.load.image('seta', 'assets/icons/seta.png');
     }
@@ -366,41 +369,6 @@ class selecaoPet extends Phaser.Scene {
                 sprite.setScale(1);
                 sprite.setTint(0x444444);
             }
-        });
-    }
-}
-
-class loading extends Phaser.Scene {
-    constructor() {
-        super({ key: 'loading' });
-    }
-
-    preload() {
-        this.load.image('fundo', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
-        this.load.image('logo', 'assets/icons/logoCobasi.png');
-    }
-
-    create() {
-        // Padrao do tamanho da tela 1920x1080
-        const { width, height } = this.scale;
-
-        // Salva a imagem na variável 'fundo'
-        this.add.image(0, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
-
-        // Carrega a logo do jogo
-        this.add.image(width / 2, height / 2, 'logo').setScale(0.9);
-
-        // Coloca texto escrito "carregando..."
-        this.add.text(width / 2, height * 0.9, 'Carregando...', {
-            fontSize: '50px',
-            fill: '#ffffff',
-            fontFamily: 'pixel-font'
-        }).setOrigin(0.5);
-
-        // Depois de 2 segundos a cena para e troca para a próxima
-        this.time.delayedCall(2000, () => {
-            this.scene.stop('loading');
-            this.scene.start('telaInicial');
         });
     }
 }

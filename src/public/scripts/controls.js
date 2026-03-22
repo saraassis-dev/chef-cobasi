@@ -10,15 +10,15 @@ function preloadCharacters(scene) {
     // Pega os valores direto do gameState
     const playerEscolhido = gameState.player;
     const petEscolhido = gameState.pet;
-    
+
     // Carrega a spritesheet do player
-    scene.load.spritesheet('player', `assets/Personagens/${playerEscolhido}.png`, {
+    scene.load.spritesheet('player', `assets/personagens/${playerEscolhido}.png`, {
         frameWidth: 200,
         frameHeight: 200
     });
 
     // Carrega a spritesheet do pet
-    scene.load.spritesheet('pet', `assets/Personagens/${petEscolhido}.png`, {
+    scene.load.spritesheet('pet', `assets/personagens/${petEscolhido}.png`, {
         frameWidth: 200,
         frameHeight: 200
     });
@@ -198,7 +198,7 @@ function petSeguindo(pet, player) {
     // Decide se começa a seguir
     if (distancia > startFollowDistance) {
         pet.querSeguir = true;
-    } 
+    }
     else if (distancia < stopFollowDistance) {
         pet.querSeguir = false;
     }
@@ -266,7 +266,7 @@ function petSeguindo(pet, player) {
         }
 
         pet.play('petWalk', true);
-    } 
+    }
     else {
         pet.play('petIdle', true);
     }
@@ -285,21 +285,21 @@ function animParado(player) {
             // Mostra sprite parado olhando para trás
             player.setFlipX(false);
             player.play('backIdle', true);
-        } 
+        }
 
         // Se última animação foi descer
         else if (player.anims.currentAnim.key === 'walkDown') {
             // Mostra sprite parado olhando para frente
             player.setFlipX(false);
             player.play('frontIdle', true);
-        } 
+        }
 
         // Se última animação foi lateral
         else if (player.anims.currentAnim.key === 'walkRight') {
             // Mostra sprite parado lateral
             player.play('rightIdle', true);
-        } 
-    } 
+        }
+    }
 }
 
 
@@ -363,7 +363,7 @@ function listeningControls(player, pet, keys) {
 
             // Executa animação de andar lateral
             player.anims.play('walkRight', true);
-        } 
+        }
         else if (movingVertical) {
 
             // Garante que sprite não esteja invertido
@@ -374,16 +374,16 @@ function listeningControls(player, pet, keys) {
 
                 // Executa animação andando para cima
                 player.anims.play('walkUp', true);
-            } 
+            }
             else {
 
                 // Executa animação andando para baixo
                 player.anims.play('walkDown', true);
             }
         }
-    } 
+    }
     else {
-        animParado(player);     
+        animParado(player);
     }
 
     // =====================
@@ -402,7 +402,6 @@ function listeningControls(player, pet, keys) {
 //   SO O PLAYER GANHA MOVIMENTACAO
 // ===================================
 function listeningControlsPlayer(player, keys) {
-
     // Zera velocidade atual
     player.setVelocity(0);
 
@@ -416,38 +415,20 @@ function listeningControlsPlayer(player, keys) {
     if (keys.up.isDown) dirY = -1;
     else if (keys.down.isDown) dirY = 1;
 
-    const movingHorizontal = dirX !== 0;
-    const movingVertical = dirY !== 0;
+    if (dirX !== 0 || dirY !== 0) {
+        const velocidade = normalizeVelocity(dirX, dirY, velocidadePadrao);
+        player.setVelocity(velocidade.vx, velocidade.vy);
 
-    // Se estiver se movendo
-    if (movingHorizontal || movingVertical) {
-
-        const velocity = normalizeVelocity(dirX, dirY, defaultVelocity);
-
-        player.setVelocity(velocity.vx, velocity.vy);
-
-        // Movimento lateral
-        if (movingHorizontal) {
-
+        if (dirX !== 0) {
             player.setFlipX(dirX < 0);
             player.anims.play('walkRight', true);
-        } 
-
-        // Movimento vertical
-        else if (movingVertical) {
-
+        } else if (dirY !== 0) {
             player.setFlipX(false);
-
-            if (dirY < 0) {
-                player.anims.play('walkUp', true);
-            } 
-            else {
-                player.anims.play('walkDown', true);
-            }
+            player.anims.play(dirY < 0 ? 'walkUp' : 'walkDown', true);
         }
-    } 
-    else {
-        animParado(player) 
+    } else {
+        // Quando não está se movendo, toca a animação idle
+        animParado(player);
     }
 }
 

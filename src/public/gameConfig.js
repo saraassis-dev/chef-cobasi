@@ -1,12 +1,18 @@
+// Função para validar se o player está na lista de assets válidos
+const getValidPlayer = (p) => ['mulherPreta', 'homemPreto', 'mulherBranca', 'homemBranco'].includes(p) ? p : 'mulherPreta';
+
+// Função para validar se o pet está na lista de assets válidos
+const getValidPet = (p) => ['cachorro', 'gato'].includes(p) ? p : 'cachorro';
+
 // Objeto Global
 const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
-    // Carrega do localStorage ou inicia vazio se não existir
-    player: localStorage.getItem('playerEscolhido'),
-    playerName: localStorage.getItem('nomePlayer'),
-    pet: localStorage.getItem('petEscolhido'),
-    petName: localStorage.getItem('nomePet')
+    // Carrega do localStorage ou inicia com valor seguro se não existir/for inválido (ex: 'dog' antigo)
+    player: getValidPlayer(localStorage.getItem('playerEscolhido')),
+    playerName: localStorage.getItem('nomePlayer') || 'Jogador',
+    pet: getValidPet(localStorage.getItem('petEscolhido')),
+    petName: localStorage.getItem('nomePet') || 'Pet'
 };
 
 // Carrega as configurações do jogo
@@ -31,11 +37,11 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: true,
+                debug: false,
                 gravity: { y: 0 }
             }
         },
-        
+
         // define as cenas do jogo
         scene: [
             loading,
@@ -46,6 +52,7 @@ const loadGame = () => {
             introducaoNarrativa,
             hallCobasi,
             loja,
+            cozinha,
             miniGame
         ]
     };

@@ -89,7 +89,7 @@ class jardim extends Phaser.Scene {
 
         // Caixa de texto inicial
         this.textoInstrucao = this.add.text(this.width / 2, 900, "Olá! Agora você vai aprender como\n se movimentar pelo jogo.", {
-            fontSize: '40px', fill: '#ffffff', backgroundColor: '#00373a', padding: 15, align: 'center'
+            fontSize: '40px', fontFamily: 'pixel-font', fill: '#ffffff', backgroundColor: '#00373a', padding: 15, align: 'center'
         }).setOrigin(0.5);
 
         // Espera alguns segundos para que seja feita a leitura da primeira mensaagem (anterior)
@@ -97,21 +97,21 @@ class jardim extends Phaser.Scene {
             this.textoInstrucao.setText("Pressione a tecla W para andar para cima.");
             this.passoTutorial = 0;
         });
-    
+
         // Grupo de colisão das cercas (mesmo padrão do hallCobasi)
         this.hitboxObstaculos = this.physics.add.staticGroup();
 
         // Cerca SUPERIOR 1
         this.hitboxObstaculos.add(
-        this.add.zone(this.width * 0.22, this.height * 0.17, this.width*0.43, 350).setOrigin(0.5));
+            this.add.zone(this.width * 0.22, this.height * 0.17, this.width * 0.43, 350).setOrigin(0.5));
 
         // Cerca SUPERIOR 2
         this.hitboxObstaculos.add(
-        this.add.zone(this.width * 0.78, this.height * 0.17, this.width*0.43, 350).setOrigin(0.5));
+            this.add.zone(this.width * 0.78, this.height * 0.17, this.width * 0.43, 350).setOrigin(0.5));
 
         // Cerca do MEIO 
         this.hitboxObstaculos.add(
-        this.add.zone(this.width * 0.5, this.height * 0.70, this.width, 20).setOrigin(0.5));
+            this.add.zone(this.width * 0.5, this.height * 0.70, this.width, 20).setOrigin(0.5));
 
         this.hitboxObstaculos.add(this.add.zone(this.width * 0.5, this.height * 0.09, 1920, 100).setOrigin(0.5));
 
@@ -225,22 +225,22 @@ class jardim extends Phaser.Scene {
         if (distancia > 60) {
             // Calcula a direção normalizada
             const angulo = Phaser.Math.Angle.Between(
-            this.pet.x, this.pet.y,
-            this.player.x, this.player.y
-        );
+                this.pet.x, this.pet.y,
+                this.player.x, this.player.y
+            );
 
-        const velocidadePet = 150; // ajuste conforme necessário
+            const velocidadePet = 150; // ajuste conforme necessário
 
-        // Move via física — colisão funciona!
-         this.pet.setVelocityX(Math.cos(angulo) * velocidadePet);
-         this.pet.setVelocityY(Math.sin(angulo) * velocidadePet);
+            // Move via física — colisão funciona!
+            this.pet.setVelocityX(Math.cos(angulo) * velocidadePet);
+            this.pet.setVelocityY(Math.sin(angulo) * velocidadePet);
 
-        // Lógica para espelhar o pet
-        if (Math.abs(this.player.x - this.pet.x) > 5) {
-            this.pet.setFlipX(this.player.x < this.pet.x);
-        }
+            // Lógica para espelhar o pet
+            if (Math.abs(this.player.x - this.pet.x) > 5) {
+                this.pet.setFlipX(this.player.x < this.pet.x);
+            }
 
-        this.pet.anims.play('petWalk', true);
+            this.pet.anims.play('petWalk', true);
         } else {
             // Para o pet completamente
             this.pet.setVelocity(0);
@@ -248,7 +248,7 @@ class jardim extends Phaser.Scene {
             this.pet.play('petIdle', true);
 
         }
-    
+
     }
 
     // --- FUNÇÃO DE TRANSIÇÃO DO TUTORIAL ---

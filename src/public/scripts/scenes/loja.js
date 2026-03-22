@@ -94,28 +94,27 @@ class loja extends Phaser.Scene {
 
         // Parede do fundo (impede o player de sair pela parte superior)
         this.obstaculos.add(this.add.zone(width * 0.5, height * 0.12, width, 50).setOrigin(0.5));
-        
+
         // Aplicamos a física de colisão ao pet e ao player com os obstáculos e a porta
         this.physics.add.collider(this.player, this.obstaculos);
         this.physics.add.collider(this.pet, this.obstaculos);
-        
+
         // Cria a hitbox da porta
-        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.1, 140, 100).setOrigin(0.5);
+        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.108, 140, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxPorta, true);
-        
-        
+
+        // Muda de cena ao encostar(entrar) na porta
+        this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+            this.scene.stop('loja');
+            this.scene.start('cozinha');
+        }, null, this);
+
         // controles
         this.keys = configControls(this);
     }
-    
+
     update() {
         // Atualiza movimentação do player e do pet usando controls.js
         listeningControls(this.player, this.pet, this.keys);
-
-        // Troca a cena
-        if (this.physics.overlap(this.hitboxPorta, this.player)) {
-            this.scene.stop('loja');
-            this.scene.start('miniGame');
-        }
     }
 } 

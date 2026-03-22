@@ -16,7 +16,7 @@ class miniGame extends Phaser.Scene {
         this.load.image('rato', 'assets/ambient/parados/miniGame/rato.png');
         this.load.image('osso', 'assets/ambient/parados/miniGame/osso.png');
         this.load.image('seta', 'assets/icons/seta.png');
-        
+
         /*
         this.load.spritesheet('pet', `assets/Personagens/${petEscolhido}Costas.png`, {
             frameWidth: 200,
@@ -115,8 +115,9 @@ class miniGame extends Phaser.Scene {
         this.distanciaAndada = 0;
         this.distanciaParaPontuar = 500;
         this.pontosPorDistancia = 1;
-        
+
         this.placar = this.add.text(60, 140, 'Pontos: 0', {
+            fontFamily: 'pixel-font',
             fontSize: '28px',
             fill: '#ffffff'
         }).setScrollFactor(0).setDepth(1000);
@@ -193,7 +194,7 @@ class miniGame extends Phaser.Scene {
         this.petLento = false;
         this.timerVelocidade = null;
 
-        this.intervaloSpawn = 450; 
+        this.intervaloSpawn = 450;
         this.proximoSpawn = this.time.now + this.intervaloSpawn;
 
         this.keys = this.input.keyboard.addKeys({
@@ -311,7 +312,7 @@ class miniGame extends Phaser.Scene {
                 fontFamily: 'pixel-font'
             }
         ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
-        
+
         this.textoIntroducaoObjetivo = this.add.text(
             width / 2,
             height * 0.6,
