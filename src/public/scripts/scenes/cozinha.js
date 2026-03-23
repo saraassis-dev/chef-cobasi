@@ -29,8 +29,8 @@ class cozinha extends Phaser.Scene {
         this.load.image('caldeirao_3', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoTres.png');
         this.load.image('caldeirao_4', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoQuatro.png');
         this.load.image('caldeirao_5', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoCinco.png');
-        this.load.image('tigelaVazia', 'assets/ambient/parados/cozinha/tigela.png');
-        this.load.image('tigelaCheia', 'assets/ambient/parados/cozinha/tigela.png');
+        this.load.image('tigelaVazia', 'assets/ambient/moveis/cozinha/poteRacaoVazia.png');
+        this.load.image('tigelaCheia', 'assets/ambient/moveis/cozinha/poteRacaoCheia.png');
 
         preloadCharacters(this);
         carregarAssetsCozinha(this);
@@ -233,7 +233,7 @@ class cozinha extends Phaser.Scene {
 
         this.tigela = this.physics.add.sprite(width / 2 * 0.93, height * 0.9, 'tigelaVazia')
             .setDepth(1)
-            .setScale(0.1);
+            .setScale(0.6);
 
         // Reduz o tamanho da hitbox para 20% e centraliza (ignora áreas transparentes maiores)
         this.tigela.body.setSize(this.tigela.width * 0.2, this.tigela.height * 0.2);

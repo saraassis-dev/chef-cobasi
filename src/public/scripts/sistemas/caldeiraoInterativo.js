@@ -40,7 +40,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
             if (this.ingredientesColocados == this.totalExigido) {
                 // Feedback visual da produção e inserção da ração no pote
                 this.sprite.setTexture('caldeirao_0');
-                this.scene.tigela.setTexture('caldeirao_0');
+                this.scene.tigela.setTexture('tigelaCheia');
 
                 // Musa o status da racaoAtual para a seguinte (libera o armário)
                 switch (this.scene.racaoAtual.tipo) {
