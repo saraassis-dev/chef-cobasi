@@ -2,7 +2,16 @@ class cozinha extends Phaser.Scene {
     constructor() {
         super({ key: 'cozinha' });
 
-        this.racaoAtual = { tipo: 'standard', armario: null };
+        // Ordem de progressão das rações — usada para determinar quais armários desbloquear
+        this.progressaoRacao = ['standard', 'premium', 'superPremium'];
+
+        // Restaura o tipo de ração do gameState (reseta ao recarregar a página, persiste entre cenas)
+        const tipoSalvo = gameState.tipoRacaoAtual;
+        const tipoInicial = (tipoSalvo && this.progressaoRacao.includes(tipoSalvo))
+            ? tipoSalvo
+            : 'standard';
+
+        this.racaoAtual = { tipo: tipoInicial, armario: null };
     }
 
     preload() {
@@ -47,62 +56,6 @@ class cozinha extends Phaser.Scene {
             .setDepth(3)
             .setScale(0.37);
 
-        // this.narrativa = [
-        //     { etapa: 0, texto: `Vamos primeiro, conhecer os processos que envolvem a ração Standard (ou de entrada).` },
-        //     { etapa: 1, texto: `Pegue no armário os ingredientes necessários para a produção da ração standard.` },
-        //     { etapa: 2, texto: `A seguir, pegue cada ingrediente e o coloque no caldeirão.` },
-
-        //     // Standard
-        //     { etapa: 3, texto: `Farinha de vísceras de frango\nFonte de proteína aproveitada do frango, ajuda na nutrição básica do animal.` },
-        //     { etapa: 4, texto: `Farelo de osso\nRico em minerais como cálcio e fósforo, auxilia na formação dos ossos.` },
-        //     { etapa: 5, texto: `Farelo de soja\nProteína vegetal que complementa a alimentação, com menor valor biológico que a carne.` },
-        //     { etapa: 6, texto: `Milho moído\nFonte de energia (carboidrato), ajuda a manter o animal ativo.` },
-        //     { etapa: 7, texto: `Açúcar\nAumenta a palatabilidade, deixando a ração mais atrativa.` },
-        //     { etapa: 8, texto: `Gordura de frango\nFonte de energia e sabor, contribuindo para aceitação da ração.` },
-        //     // Pré-minigame
-        //     { etapa: 9, texto: `Parabéns!! Você produziu uma ração standard!` },
-        //     { etapa: 10, texto: `Agora dê ao seu pet para que ele experimente a ração.` },
-        //     { etapa: 11, texto: `Esta ração é o suficiente para uma refeição, mas a ração de entrada tem baixa absorção (muito cocô) e como consequência, não tem um aproveitamento tão grande para gerar bastante energia, vamos ver na prática!` },
-        //     // Pós-minigame
-        //     { etapa: 12, texto: `Viu? Mesmo com uma alimentação completa, ele (a) cansa rápido e a fome volta logo. Vamos tentar um cuidado diferente?` },
-
-
-        //     // Premium
-        //     { etapa: 13, texto: `Agora, vamos incrementar um cuidado um pouco mais especial com a ração Premium! Ingredientes selecionados dão mais energia para brincar.` },
-        //     { etapa: 14, texto: `Pegue os ingredientes necessários para a produção da ração Premium.` },
-        //     { etapa: 15, texto: `Muito bem! agora pegue cada ingrediente e o coloque no caldeirão.` },
-        //     { etapa: 16, texto: `Farelo de carne\nProteína de origem animal processada, mais nutritiva que fontes vegetais.` },
-        //     { etapa: 17, texto: `Farinha de vísceras de frango\nComplementa a proteína da ração com bom aproveitamento nutricional.` },
-        //     { etapa: 18, texto: `Milho moído\nFornece energia para o dia a dia do animal.` },
-        //     { etapa: 19, texto: `Óleo de peixe - Ômega 3\nAjuda na saúde da pele, pelo e sistema imunológico.` },
-        //     { etapa: 20, texto: `Fibras\nAuxiliam no funcionamento intestinal e digestão.` },
-        //     { etapa: 21, texto: `Gordura de frango\nMelhora o sabor e fornece energia de qualidade.` },
-        //     // Pré-minigame
-        //     { etapa: 22, texto: `Parabéns, ${localStorage.getItem('nomePlayer')}!! Você produziu uma ração premium!` },
-        //     { etapa: 23, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
-        //     { etapa: 24, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
-        //     // Pós-minigame
-        //     { etapa: 25, texto: `Muito bem! a/o ${localStorage.getItem('nomePet')} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
-
-
-        //     // Super Premium
-        //     { etapa: 26, texto: `Por fim, vamos ver a ração Super Premium.` },
-        //     { etapa: 27, texto: `Aqui o cuidado vira vida longa. Nutrição que protege e fortalece. Vamos produzir rações de categoria Super Premium!` },
-        //     { etapa: 28, texto: `Pegue os ingredientes necessários para a produção da ração Super Premium e os coloque no caldeirão!` },
-        //     { etapa: 29, texto: `Carne\nProteína de alta qualidade e fácil absorção, essencial para músculos e saúde geral.` },
-        //     { etapa: 30, texto: `Salmão\nFonte nobre de proteína e ômega 3, melhora pele, pelo e função cerebral.` },
-        //     { etapa: 31, texto: `Frutas (mirtilo)\nRicas em antioxidantes, ajudam na imunidade e envelhecimento saudável.` },
-        //     { etapa: 32, texto: `Óleo de peixe - Ômega 3\nFortalece articulações, coração e sistema imunológico.` },
-        //     { etapa: 33, texto: `Fibras\nRegulam o intestino e melhoram a absorção de nutrientes.` },
-        //     { etapa: 34, texto: `Vitaminas (A, D, E, K3, B1, B2, B12)\nEssenciais para visão, ossos, metabolismo e imunidade.` },
-        //     { etapa: 35, texto: `Farinha de vísceras de frango\nComplementa a proteína com bom aproveitamento nutricional.` },
-        //     // Pré-minigame
-        //     { etapa: 36, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${localStorage.getItem('nomePet')} na prática` },
-        //     // Pós-minigame
-        //     { etapa: 37, texto: `Impressionante! Com a alta absorção da ração, ${localStorage.getItem('nomePet')} continua cheio de energia mesmo depois de uma atividade intensa!` },
-        //     { etapa: 38, texto: `Parabéns ${localStorage.getItem('nomePlayer')}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${localStorage.getItem('nomePet')} tem toda a energia do mundo para viver o essencial ao seu lado.` },
-        //     { etapa: 39, texto: `AU AU!!` },
-        // ];
         this.narrativa = [
             { etapa: 0, ingredienteNome: null, texto: `Vamos primeiro, conhecer os processos que envolvem a ração Standard (ou de entrada).` },
             { etapa: 1, ingredienteNome: null, texto: `Pegue no armário os ingredientes necessários para a produção da ração standard.` },
@@ -217,12 +170,14 @@ class cozinha extends Phaser.Scene {
         this.grupoInterativos.push(this.caldeirao);
 
 
-        // ============= SETTA ARMÁRIO ===========
-        // Criando armários usando a nova classe
+        // Calcula o índice do tipo atual na progressão para definir quais armários iniciam trancados.
+        // Um armário fica trancado apenas se seu tipo vem DEPOIS do tipo atual na progressão.
+        const indiceAtual = this.progressaoRacao.indexOf(this.racaoAtual.tipo);
+
         const armariosConfigs = [
-            new Armario('standard', { x: width * 0.45, y: height / 4.5 }, false, false, ['farinha']),
-            new Armario('premium', { x: width * 0.6, y: height / 4.5 }, false, true, ['ovo']),
-            new Armario('superPremium', { x: width * 0.75, y: height / 4.5 }, false, true, ['leite'])
+            new Armario('standard', { x: width * 0.35, y: height / 4.5 }, false, false, ['farinha']),
+            new Armario('premium', { x: width * 0.525, y: height / 4.5 }, false, this.progressaoRacao.indexOf('premium') > indiceAtual, ['ovo']),
+            new Armario('superPremium', { x: width * 0.695, y: height / 4.5 }, false, this.progressaoRacao.indexOf('superPremium') > indiceAtual, ['leite'])
         ];
 
         armariosConfigs.forEach(conf => {
@@ -378,18 +333,20 @@ class cozinha extends Phaser.Scene {
     update() {
         listeningControls(this.player, null, this.keys);
 
-        // Cada objeto checa sua própria saída
+        // Destranca o armário cujo tipo bate com a ração atual, caso ainda esteja trancado.
+        // Feito ANTES do checkSair para garantir que o unlock não bloqueie outras lógicas.
+        this.grupoInterativos.forEach(elemento => {
+            if (
+                elemento instanceof ArmarioInterativo &&
+                elemento.dados?.tipo === this.racaoAtual.tipo &&
+                elemento.dados.estaTrancado
+            ) {
+                elemento.destrancarArmario();
+            }
+        });
+
+        // Cada objeto checa sua própria zona de saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
-
-        // Busca o primeiro armário que esteja trancado e que seja do tipo atual
-        const armarioDesbloqueado = this.grupoInterativos.find(elemento =>
-            elemento instanceof ArmarioInterativo && elemento.dados?.tipo === this.racaoAtual.tipo
-        );
-
-        if (!armarioDesbloqueado || !armarioDesbloqueado.dados.estaTrancado)
-            return;
-
-        armarioDesbloqueado.destrancarArmario();
     }
 
     exibirProximoDialogo(linesNumber) {
