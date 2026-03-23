@@ -35,7 +35,6 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
         if (player && player.ingredienteSegurado) {
             this.colocarIngrediente(player);
-            console.log(this.ingredientesColocados);
         } else {
             // Verifica se todos os ingredientes já foram inseridos (ração pronta)
             if (this.ingredientesColocados == this.totalExigido) {
@@ -87,9 +86,9 @@ class CaldeiraoInterativo extends ElementoInterativo {
                         localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
 
                         // Direciona o jogo para o minigame após o pet comer
-                        console.log("Iniciando miniGame...");
-                        // this.scene.scene.start('miniGame');
-                        // this.scene.scene.stop('cozinha');
+                        // console.log("Iniciando miniGame...");
+                        this.scene.scene.start('miniGame');
+                        this.scene.scene.stop('cozinha');
                     }
                 });
 
@@ -105,7 +104,6 @@ class CaldeiraoInterativo extends ElementoInterativo {
             const tipoReceita = this.scene.racaoAtual.tipo;
             const qtdExigida = ingredientes.filter(i => i.armario === tipoReceita).length;
             this.setTotalIngredientes(qtdExigida);
-            console.log(`Receita detectada: ${tipoReceita} (${qtdExigida} ingredientes exigidos)`);
         }
 
         this.ingredientesColocados++;

@@ -82,7 +82,6 @@ class IngredienteInterativo extends ElementoInterativo {
         const narrativaDoIngrediente = this.scene.narrativa.find(txt => txt.ingredienteNome == this.textura);
         if (narrativaDoIngrediente) {
             this.scene.textoInstrucao.setVisible(true);
-            // console.log(narrativaDoIngrediente);
             this.scene.textoInstrucao.setText(narrativaDoIngrediente.texto);
             this.scene.linhaAtual++;
         }
