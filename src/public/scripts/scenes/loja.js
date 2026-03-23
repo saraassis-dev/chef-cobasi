@@ -23,6 +23,9 @@ class loja extends Phaser.Scene {
         // Definição das dimensões facilitada
         const { width, height } = this.scale;
 
+        // Som de fundo da cena
+        AudioManager.tocarFundo('assets/sons/fundoCenas.mp3');
+
         // Fundo da loja (Renderizado na ordem: o primeiro fica atrás)
         this.add.image(width / 2, height / 2, 'interiorLoja').setDisplaySize(width, height);
 

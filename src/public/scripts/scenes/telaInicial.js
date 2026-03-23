@@ -19,7 +19,10 @@ class telaInicial extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
-        // Fundo cobrindo toda a tela
+        // Som de fundo da cena
+        AudioManager.tocarFundo('assets/sons/fundoCenas.mp3');
+
+        // fundo cobrindo toda a tela
         this.fundo = this.add.image(0, 0, 'telaInicio')
             .setDisplaySize(width, height)
             .setOrigin(0, 0);
@@ -44,20 +47,20 @@ class telaInicial extends Phaser.Scene {
 
         // Eventos do Botão
         this.botaoInicio.on('pointerover', () => {
-            this.botaoInicio.setTint(0x999999);
+        this.botaoInicio.setTint(0x999999);
         });
 
         this.botaoInicio.on('pointerout', () => {
-            this.botaoInicio.clearTint();
+        this.botaoInicio.clearTint();
         });
 
         this.botaoInicio.on('pointerdown', () => {
-            this.scene.stop('telaInicial');
-            // this.scene.start('selecaoPersonagem'); AJUSTAR: PARA TESTE SOMENTE
-            this.scene.start('loja');
+        AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
+        this.scene.stop('telaInicial');
+        this.scene.start('selecaoPersonagem');
         });
-
-        // Configurações das nuvens: posição, escala, direção e duração de cada animação
+        
+        // lista com as configurações das animações das nuvens (posições relativas)
         const configsNuvens = [
             { x: width * 0.2, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, ease: 'Linear', nuvemName: 'nuvem1' },
             { x: width * 0.6, y: height * 0.15, scale: 0.45, flipX: true, destinoX: -50, duration: 33000, ease: 'Linear', nuvemName: 'nuvem3' },

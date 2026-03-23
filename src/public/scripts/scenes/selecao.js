@@ -24,6 +24,9 @@ class selecaoPersonagem extends Phaser.Scene {
         const width = this.scale.width;   // largura do jogo
         const height = this.scale.height;  // altura do jogo
 
+        // Som de fundo da cena
+        AudioManager.tocarFundo('assets/sons/fundoCenas.mp3');
+
         // Fundo cobrindo toda a tela
         this.imagemFundo = this.add.image(0, 0, 'fundoSelecao')
             .setOrigin(0, 0)
@@ -151,11 +154,19 @@ class selecaoPersonagem extends Phaser.Scene {
         botaoEsquerda.on('pointerdown', rodarEsquerda);
         botaoDireita.on('pointerdown', rodarDireita);
 
+        botaoEsquerda.on('pointerdown', () => {
+            AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
+        });
+
+         botaoDireita.on('pointerdown', () => {
+            AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
+        });
+
         // Eventos de pressionar tecla
         this.input.keyboard.on('keydown-LEFT', rodarEsquerda);
         this.input.keyboard.on('keydown-RIGHT', rodarDireita);
 
-        // Botão NEXT para confirmar a escolha
+        // Botão proximo para confirmar a escolha
         this.botaoProximo = this.add.image(width * 0.81, height * 0.745, 'seta')
             .setInteractive({ useHandCursor: true })
             .setScale(0.7);
@@ -177,6 +188,8 @@ class selecaoPersonagem extends Phaser.Scene {
             localStorage.setItem('playerEscolhido', gameState.player);
             localStorage.setItem('nomePlayer', gameState.playerName);
 
+            AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
+
             this.scene.stop('selecaoPersonagem');
             this.scene.start('selecaoPet');
         });
@@ -184,7 +197,7 @@ class selecaoPersonagem extends Phaser.Scene {
         // Efeito de piscar no botão avançar
         this.tweens.add({ targets: this.botaoProximo, alpha: 0.65, duration: 1500, yoyo: true, repeat: -1 });
 
-        // Atualização inicial do carrossel
+        // Atualização inicial
         this.atualizarCarrossel(personagens);
     }
 
@@ -291,6 +304,7 @@ class selecaoPet extends Phaser.Scene {
             sprite.on('pointerdown', () => {
                 this.indiceAtual = sprite.petIndex;
                 this.atualizarDestaque();
+                AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
             });
 
             this.petsSprites.push(sprite);
@@ -312,6 +326,8 @@ class selecaoPet extends Phaser.Scene {
         this.botaoProximo.on('pointerdown', () => {
             const nomeDigitado = this.inputNomePet.getChildByName('nameField').value;
 
+            AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
+            
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
             gameState.petName = nomeDigitado;

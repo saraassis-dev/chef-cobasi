@@ -21,16 +21,17 @@ class hallCobasi extends Phaser.Scene {
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
         this.nomePet = gameState.petName;
-        let tipoPet = gameState.pet;
+        this.tipoPet = gameState.pet;
 
         // Define os sons/textos do pet dependendo se ele é gato ou cachorro
         let somPet1 = "";
         let somPet2 = "";
 
         //fala do gato e cachorro
-        if (tipoPet === 'gato') {
+        if (this.tipoPet === 'gato') {
             somPet1 = "Miau!";
             somPet2 = "Miau miau!";
+
         } else {
             somPet1 = "Au!";
             somPet2 = "Au au!";
@@ -305,8 +306,19 @@ class hallCobasi extends Phaser.Scene {
     // Atualiza fala e ações
     // =====================
     atualizarTextoEChecarAcoes() {
+    
         // Pega a fala atual do roteiro
         let fala = this.dialogo[this.linhaAtual];
+
+        // --- LOGICA DE SOM DO PET ---
+        // Verifica se o nome de quem fala é o nome do seu pet
+        if (fala.nome === this.nomePet) {
+            if (this.tipoPet === 'gato') {
+                AudioManager.tocarMiau('assets/sons/somGato.mp3');
+            } else {
+                AudioManager.tocarAu('assets/sons/latido.mp3');
+            }
+        }
 
         // Monta o texto completo com nome + fala
         const textoFinal = fala.nome + ":\n" + fala.texto;
@@ -454,6 +466,7 @@ class hallCobasi extends Phaser.Scene {
     }
 
     update() {
+        //console.log(tipoPet);
         // Faz a tecla E piscar quando pode avançar o diálogo
         if (this.playerPertoNPC && this.podePiscarE) {
             this.tempoPiscaE += 1;
