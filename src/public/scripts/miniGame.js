@@ -234,7 +234,7 @@ class miniGame extends Phaser.Scene {
         // ===============
         //    GAME OVER
         // ===============
-        
+
         // overlay escuro de game over
         this.overlayPreto = this.add.rectangle(
             width / 2,
@@ -243,7 +243,7 @@ class miniGame extends Phaser.Scene {
             height,
             0x000000,
             0.6
-        ).setDepth(5000).setScrollFactor(0).setVisible(false); 
+        ).setDepth(5000).setScrollFactor(0).setVisible(false);
 
         // texto de game over
         this.textoGameOver = this.add.text(
@@ -256,7 +256,7 @@ class miniGame extends Phaser.Scene {
                 align: 'center',
                 fontFamily: 'pixel-font'
             }
-        ).setOrigin(0.5).setDepth(5001).setScrollFactor(0).setVisible(false); 
+        ).setOrigin(0.5).setDepth(5001).setScrollFactor(0).setVisible(false);
 
         this.jogoEncerrado = false; // estado de encerramento do jogo
         this.contadorEnergia = 0; // contador para perda de energia por tempo
@@ -270,16 +270,16 @@ class miniGame extends Phaser.Scene {
             .setScrollFactor(0)
             .setDepth(7000)
             .setScale(0.7)
-            .setInteractive({ useHandCursor: true }); 
+            .setInteractive({ useHandCursor: true });
 
         // aumenta no hover    
         this.botaoVoltar.on('pointerover', () => {
-            this.botaoVoltar.setScale(0.78); 
+            this.botaoVoltar.setScale(0.78);
         });
 
         // volta ao tamanho normal
         this.botaoVoltar.on('pointerout', () => {
-            this.botaoVoltar.setScale(0.7); 
+            this.botaoVoltar.setScale(0.7);
         });
 
         // botão de iniciar ou trocar de cena
@@ -305,7 +305,7 @@ class miniGame extends Phaser.Scene {
             height,
             0x000000,
             0.7
-        ).setDepth(6000).setScrollFactor(0); 
+        ).setDepth(6000).setScrollFactor(0);
 
         // =======================
         // TÍTULO DAS INSTRUÇÕES
@@ -323,7 +323,7 @@ class miniGame extends Phaser.Scene {
                 wordWrap: { width: width - 120 },
                 fontFamily: 'pixel-font'
             }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0); 
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
 
         // =====================
         // BLOCO DE MOVIMENTAÇÃO
@@ -341,7 +341,7 @@ class miniGame extends Phaser.Scene {
                 wordWrap: { width: width - 120 },
                 fontFamily: 'pixel-font'
             }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0); 
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
 
         // instrução de movimento
         this.textoMovimento = this.add.text(
@@ -355,7 +355,7 @@ class miniGame extends Phaser.Scene {
                 wordWrap: { width: width - 120 },
                 fontFamily: 'pixel-font'
             }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0); 
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
 
         // ===============================
         // BLOCO DE OBJETIVO DO MINI GAME
@@ -373,7 +373,7 @@ class miniGame extends Phaser.Scene {
                 wordWrap: { width: width - 120 },
                 fontFamily: 'pixel-font'
             }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0); 
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
 
         let pet = ""; // texto que define o item coletável
 
@@ -395,7 +395,7 @@ class miniGame extends Phaser.Scene {
                 wordWrap: { width: width - 120 },
                 fontFamily: 'pixel-font'
             }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0); 
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
     }
 
     // ===============
@@ -426,7 +426,7 @@ class miniGame extends Phaser.Scene {
 
         // lista base de tipos
         // esta escrito duas vezes para ter mais chance dos obstaculos aparecerem
-        const tipos = ['pedra', 'tronco', 'arbusto', 'pedra', 'tronco', 'arbusto']; 
+        const tipos = ['pedra', 'tronco', 'arbusto', 'pedra', 'tronco', 'arbusto'];
 
         if (this.petEscolhido == 'cachorro') {
             tipos.push('osso'); // adiciona osso para cachorro
@@ -464,7 +464,7 @@ class miniGame extends Phaser.Scene {
             }
 
             // define y personalizado ou aleatório
-            y = yPersonalizado !== null ? yPersonalizado : -Phaser.Math.Between(200, 400); 
+            y = yPersonalizado !== null ? yPersonalizado : -Phaser.Math.Between(200, 400);
 
             posicaoValida = true; // assume válido inicialmente
 
@@ -497,9 +497,9 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
-        // ==================
-        // CRIAÇÃO DO TRONCO
-        // ==================
+            // ==================
+            // CRIAÇÃO DO TRONCO
+            // ==================
         } else if (tipo == 'tronco') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaTronco)
@@ -511,9 +511,9 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
-        // ===================
-        // CRIAÇÃO DO ARBUSTO
-        // ===================
+            // ===================
+            // CRIAÇÃO DO ARBUSTO
+            // ===================
         } else if (tipo == 'arbusto') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaArbusto)
@@ -525,9 +525,9 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
-        // ================
-        // CRIAÇÃO DO RATO
-        // ================
+            // ================
+            // CRIAÇÃO DO RATO
+            // ================
         } else if (tipo == 'rato') {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
                 .setScale(0.6)
@@ -539,9 +539,9 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(coletavel); // adiciona ao array
 
-        // ================
-        // CRIAÇÃO DO OSSO
-        // ================
+            // ================
+            // CRIAÇÃO DO OSSO
+            // ================
         } else {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
                 .setScale(1.5)
@@ -597,7 +597,7 @@ class miniGame extends Phaser.Scene {
 
         // interrompe update se o jogo acabou
         if (this.jogoEncerrado) {
-            return; 
+            return;
         }
 
         // =============

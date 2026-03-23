@@ -275,33 +275,34 @@ class cozinha extends Phaser.Scene {
 
         // Fundo do painel 
         const bg = this.add.rectangle(0, 0, 320, 80, 0x000000, 0.6).setOrigin(0, 0);
-        this.painelReceita.add(bg);
-        this.painelReceita.add(titulo);
-
+        this.painelReceita.add([bg, titulo]);
         // Lista de Ingredientes
         if (typeof ingredientes !== 'undefined') {
             const itensRacao = ingredientes.filter(i => i.armario === this.racaoAtual.tipo);
 
             let offsetY = 80;
+            const espacamentoEntreItens = 65;
+
             itensRacao.forEach(item => {
                 let img = this.add.image(30, offsetY, item.nome).setScale(0.08).setOrigin(0, 0.5);
 
-                // Formata o nome separando palavras em camelCase se houver
-                let nomeFormatado = item.nome.replace(/([A-Z])/g, ' $1').trim();
-                nomeFormatado = nomeFormatado.charAt(0).toUpperCase() + nomeFormatado.slice(1);
+                // Como agora temos 'nomeExibicao', não precisamos mais do replace complexo
+                let nomeParaMostrar = item.nomeExibicao || item.nome;
 
-                let txt = this.add.text(80, offsetY, nomeFormatado, {
+                let txt = this.add.text(80, offsetY, nomeParaMostrar, {
                     fontFamily: 'Arial',
-                    fontSize: '18px',
+                    fontSize: '22px',
                     color: '#dddddd',
-                    padding: { x: 5, y: 5 }
+                    padding: { x: 5, y: 5 },
+                    wordWrap: { width: 200, useAdvancedWrap: true }, // Controla a largura do texto
+                    lineSpacing: 8
                 }).setOrigin(0, 0.5);
 
                 // Armazena a referência para a manipulação de cor de checklist!
                 this.textosIngredientes[item.nome] = txt;
-
                 this.painelReceita.add([img, txt]);
-                offsetY += 55;
+
+                offsetY += espacamentoEntreItens;
             });
 
             bg.height = offsetY + 20; // Ajuste automático de altura
@@ -316,16 +317,6 @@ class cozinha extends Phaser.Scene {
             if (!txtObj.text.startsWith('✅')) {
                 txtObj.setText('✅ ' + txtObj.text);
                 txtObj.setColor('#55ff55');
-
-                // Criação do risco horizontal da mesma cor (#55ff55 que é 0x55ff55 em hex literal) e altura 2-3 para dar efeito de caneta ou marca-texto!
-                // Como o emoji também é medido no width, subtraimos ele e jogamos o risco mais pra direita (+25px de offset no X)
-                let widthRisco = txtObj.width - 25;
-                let objRisco = this.add.rectangle(txtObj.x + 25, txtObj.y, widthRisco, 3, 0x55ff55).setOrigin(0, 0.5);
-
-                // Adiciona o novo objeto gráfico do risco por cima do painel atual!
-                if (this.painelReceita) {
-                    this.painelReceita.add(objRisco);
-                }
             }
         }
     }

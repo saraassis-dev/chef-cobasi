@@ -82,12 +82,13 @@ class CaldeiraoInterativo extends ElementoInterativo {
                         this.scene.tigela.setTexture('tigelaVazia');
                         // Faz o pet voltar a posição 'Idle'
                         this.scene.pet.play('petIdle');
-                        gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
-                        localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
 
                         // Direciona o jogo para o minigame após o pet comer
                         this.scene.scene.start('miniGame');
                         this.scene.scene.stop('cozinha');
+
+                        gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
+                        localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
                     }
                 });
 
@@ -125,6 +126,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
             let linhaConclusao;
             let linhasParaExibir;
 
+            // Desativa a interação e esconde o ícone de interação "E" local durante a transição
+            this.podeInteragir = false;
+            this.iconeE.setVisible(false);
+
+
             switch (this.scene.racaoAtual.tipo) {
                 case 'standard':
                     linhaConclusao = 9;   // "Parabéns!! Você produziu uma ração standard!"
@@ -155,6 +161,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 delay: 1500,
                 callback: () => {
                     this.sprite.setTexture(this.texturasCaldeirao[indiceImagem - 1]);
+                    // Reativa a interação e mostra o ícone se o player ainda estiver perto
+                    this.podeInteragir = true;
+                    if (this.playerPerto) {
+                        this.iconeE.setVisible(true);
+                    }
                 },
                 callbackScope: this
             });

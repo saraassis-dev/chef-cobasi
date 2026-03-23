@@ -1,27 +1,26 @@
 const ingredientes = [
     // Standard
-    { nome: 'milhoMoido', path: 'assets/ambient/moveis/cozinha/racaoStandard/milhoMoido.png', armario: 'standard' },
-    { nome: 'fareloSoja', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloSoja.png', armario: 'standard' },
-    { nome: 'fareloOsso', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloOsso.png', armario: 'standard' },
-    { nome: 'farinhaVisserasFrango', path: 'assets/ambient/moveis/cozinha/racaoStandard/FarinhaVisserasDeFrango.png', armario: 'standard' },
-    { nome: 'acucar', path: 'assets/ambient/moveis/cozinha/racaoStandard/acucar.png', armario: 'standard' },
-    { nome: 'gorduraFrango', path: 'assets/ambient/moveis/cozinha/racaoStandard/gorduraFrango.png', armario: 'standard' },
+    { nome: 'milhoMoido', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoStandard/milhoMoido.png', armario: 'standard' },
+    { nome: 'fareloSoja', nomeExibicao: 'Farelo de Soja', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloSoja.png', armario: 'standard' },
+    { nome: 'fareloOsso', nomeExibicao: 'Farelo de Osso', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloOsso.png', armario: 'standard' },
+    { nome: 'farinhaVisserasFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/FarinhaVisserasDeFrango.png', armario: 'standard' },
+    { nome: 'acucar', nomeExibicao: 'Açúcar', path: 'assets/ambient/moveis/cozinha/racaoStandard/acucar.png', armario: 'standard' },
+    { nome: 'gorduraFrango', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/gorduraFrango.png', armario: 'standard' },
 
     // Premium
-    { nome: 'milhoMoidoPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium' },
-    { nome: 'gorduraFrangoPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium' },
-    { nome: 'fibrasPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fibras.png', armario: 'premium' },
-    { nome: 'farinhaVisserasFrangoPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVisserasFrango.png', armario: 'premium' },
-    { nome: 'fareloCarnePremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium' },
+    { nome: 'milhoMoidoPremium', nomeExibicao: 'Milho Moído Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium' },
+    { nome: 'gorduraFrangoPremium', nomeExibicao: 'Gordura de Frango Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium' },
+    { nome: 'fibrasPremium', nomeExibicao: 'Fibras Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fibras.png', armario: 'premium' },
+    { nome: 'farinhaVisserasFrangoPremium', nomeExibicao: 'Farinha de Vísceras de Frango Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVisserasFrango.png', armario: 'premium' },
+    { nome: 'fareloCarnePremium', nomeExibicao: 'Farelo de Carne Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium' },
 
     // Super Premium
-    { nome: 'carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
-    { nome: 'FarinhaVisserasDeFrango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVisserasFrango.png', armario: 'superPremium' },
-    { nome: 'fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
-    { nome: 'mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
-    { nome: 'salmaoCobasi', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
-    { nome: 'vitaminas', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/vitamina.png', armario: 'superPremium' }
-
+    { nome: 'carne', nomeExibicao: 'Carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
+    { nome: 'FarinhaVisserasDeFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVisserasFrango.png', armario: 'superPremium' },
+    { nome: 'fibras', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
+    { nome: 'mirtilo', nomeExibicao: 'Mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
+    { nome: 'salmaoCobasi', nomeExibicao: 'Salmão Cobasi', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
+    { nome: 'vitaminas', nomeExibicao: 'Vitaminas', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/vitamina.png', armario: 'superPremium' }
 ];
 
 const carregarAssetsCozinha = (scene) => {
