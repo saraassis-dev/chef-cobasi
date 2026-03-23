@@ -16,11 +16,12 @@ const ingredientes = [
 
     // Super Premium
     { nome: 'carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
-    { nome: 'FarinhaVisserasDeFrango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/FarinhaVisserasDeFrango.png', armario: 'superPremium' },
+    { nome: 'FarinhaVisserasDeFrango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVisserasFrango.png', armario: 'superPremium' },
     { nome: 'fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
     { nome: 'mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
     { nome: 'salmaoCobasi', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
     { nome: 'vitaminas', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/vitamina.png', armario: 'superPremium' }
+
 ];
 
 const carregarAssetsCozinha = (scene) => {

@@ -57,6 +57,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
                         break;
                 }
 
+                // Atualiza o painel visual da cozinha com a nova Ração pra construir
+                if (typeof this.scene.atualizarPainelReceita === 'function') {
+                    this.scene.atualizarPainelReceita();
+                }
+
                 // PET VAI ATÉ A TIGELA INGERIR A RAÇÃO
                 const paradaPet = this.scene.tigela.x - 85;
 
@@ -78,6 +83,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
                         this.scene.tigela.setTexture('tigelaVazia');
                         // Faz o pet voltar a posição 'Idle'
                         this.scene.pet.play('petIdle');
+                        gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
                         localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
 
                         // Direciona o jogo para o minigame após o pet comer
@@ -120,6 +126,24 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
         // Troca a textura do caldeirão para a imagem correspondente
         this.sprite.setTexture(this.texturasCaldeirao[indiceImagem]);
+
+        // Se for a última imagem (indicando que a receita está completa), 
+        // espera um pouco e depois retorna para a imagem principal do caldeirão (sem efeito/pronto)
+        if (indiceImagem === this.texturasCaldeirao.length - 1) {
+            this.scene.time.addEvent({
+                delay: 1500, // 1000 milissegundos = 1 segundo
+                callback: () => {
+                    this.sprite.setTexture(this.texturasCaldeirao[indiceImagem - 1]);
+                },
+                callbackScope: this // Garante que o 'this' dentro da função seja o CaldeiraoInterativo
+            });
+        }
+
+        // Risca o ingrediente salvo na tela do painel usando a função recém construída na cena
+        const nomeIngrediente = player.ingredienteSegurado.sprite.texture.key;
+        if (typeof this.scene.riscarIngrediente === 'function') {
+            this.scene.riscarIngrediente(nomeIngrediente);
+        }
 
         // Destrói o ingrediente (remove do jogo)
         player.ingredienteSegurado.destroy();

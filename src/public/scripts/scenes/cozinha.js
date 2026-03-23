@@ -46,8 +46,6 @@ class cozinha extends Phaser.Scene {
             .setDepth(3)
             .setScale(0.37);
 
-        // cozinhaAddIngredientesNaCena(this, this.racaoAtual);
-
         // Animações
         this.anims.create({
             key: 'openCupboard',
@@ -85,8 +83,8 @@ class cozinha extends Phaser.Scene {
         // Criando armários usando a nova classe
         const armariosConfigs = [
             new Armario('standard', { x: width * 0.45, y: height / 4.5 }, false, false, ['farinha']),
-            new Armario('premium', { x: width * 0.65, y: height / 4.5 }, false, true, ['ovo']),
-            new Armario('superPremium', { x: width * 0.85, y: height / 4.5 }, false, true, ['leite'])
+            new Armario('premium', { x: width * 0.6, y: height / 4.5 }, false, true, ['ovo']),
+            new Armario('superPremium', { x: width * 0.75, y: height / 4.5 }, false, true, ['leite'])
         ];
 
         armariosConfigs.forEach(conf => {
@@ -152,6 +150,91 @@ class cozinha extends Phaser.Scene {
         this.tigela.body.setImmovable(true);
         this.tigela.body.setAllowGravity(false);
         this.physics.add.collider(this.player, this.tigela);
+
+        // Renderiza o painel com as instruções
+        this.atualizarPainelReceita();
+    }
+
+    atualizarPainelReceita() {
+        if (this.painelReceita) {
+            this.painelReceita.destroy();
+        }
+
+        this.textosIngredientes = {}; // Dicionário para guardar referências aos textos
+
+        const width = this.scale.width;
+        // Posição no canto superior direito
+        const startX = width - 350;
+        const startY = 40;
+
+        this.painelReceita = this.add.container(startX, startY).setDepth(100);
+
+        // Formataçao do Titulo
+        let nomeRacao = this.racaoAtual.tipo.charAt(0).toUpperCase() + this.racaoAtual.tipo.slice(1);
+        if (nomeRacao === 'SuperPremium') nomeRacao = 'Super Premium';
+
+        const titulo = this.add.text(160, 30, `Ração ${nomeRacao}`, {
+            fontFamily: 'Arial',
+            fontSize: '24px',
+            color: '#ffffff',
+            align: 'center'
+        }).setOrigin(0.5, 0.5);
+
+        // Fundo do painel 
+        const bg = this.add.rectangle(0, 0, 320, 80, 0x000000, 0.6).setOrigin(0, 0);
+        this.painelReceita.add(bg);
+        this.painelReceita.add(titulo);
+
+        // Lista de Ingredientes
+        if (typeof ingredientes !== 'undefined') {
+            const itensRacao = ingredientes.filter(i => i.armario === this.racaoAtual.tipo);
+
+            let offsetY = 80;
+            itensRacao.forEach(item => {
+                let img = this.add.image(30, offsetY, item.nome).setScale(0.08).setOrigin(0, 0.5);
+
+                // Formata o nome separando palavras em camelCase se houver
+                let nomeFormatado = item.nome.replace(/([A-Z])/g, ' $1').trim();
+                nomeFormatado = nomeFormatado.charAt(0).toUpperCase() + nomeFormatado.slice(1);
+
+                let txt = this.add.text(80, offsetY, nomeFormatado, {
+                    fontFamily: 'Arial',
+                    fontSize: '18px',
+                    color: '#dddddd',
+                    padding: { x: 5, y: 5 }
+                }).setOrigin(0, 0.5);
+
+                // Armazena a referência para a manipulação de cor de checklist!
+                this.textosIngredientes[item.nome] = txt;
+
+                this.painelReceita.add([img, txt]);
+                offsetY += 55;
+            });
+
+            bg.height = offsetY + 20; // Ajuste automático de altura
+        }
+    }
+
+    riscarIngrediente(nomeIngrediente) {
+        if (this.textosIngredientes && this.textosIngredientes[nomeIngrediente]) {
+            let txtObj = this.textosIngredientes[nomeIngrediente];
+
+            // Verifica se já tem o checkmark! Se não, coloca o símbolo de validado, pinta de verde, e desenha um "risco" (strikethrough) sobreposto.
+            if (!txtObj.text.startsWith('✅')) {
+                txtObj.setText('✅ ' + txtObj.text);
+                txtObj.setColor('#55ff55');
+
+                // Criação do risco horizontal da mesma cor (#55ff55 que é 0x55ff55 em hex literal) e altura 2-3 para dar efeito de caneta ou marca-texto!
+                // Como o emoji também é medido no width, subtraimos ele e jogamos o risco mais pra direita (+25px de offset no X)
+                let widthRisco = txtObj.width - 25;
+                let objRisco = this.add.rectangle(txtObj.x + 25, txtObj.y, widthRisco, 3, 0x55ff55).setOrigin(0, 0.5);
+
+                // Adiciona o novo objeto gráfico do risco por cima do painel atual!
+                if (this.painelReceita) {
+                    this.painelReceita.add(objRisco);
+                }
+            }
+        }
     }
 
     update() {
