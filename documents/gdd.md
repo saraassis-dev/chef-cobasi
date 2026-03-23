@@ -317,12 +317,11 @@ encontrar a misteriosa "porta dos fundos".
 
 Ao cruzar a porta, o protagonista se depara com uma cozinha, o coração da nutrição pet. É neste ambiente que a verdadeira jornada de aprendizado começa. Guiado pelas instruções do jogo o tutor produz as três categorias de ração:
 
-Fase 1 - Ração Standard: O tutor combina ingredientes de entrada, aprendendo o que a compõe. Ao final do preparo, o pet experimenta a receita e, através de um minigame prático, o jogador percebe que, embora o animal fique alimentado, sua energia se esgota mais rápido e a absorção dos nutrientes é básica.
+Fase 1 — Ração Standard: O tutor combina e segue a lista de ingredientes básicos que compõem a ração Standard, aprendendo o que a constitui. Ao final do preparo, o pet experimenta a receita e, no minigame, o jogador percebe que a energia do animal se esgota rapidamente a cada colisão, refletindo a menor qualidade nutricional dessa categoria.
 
-Fase 2 - Ração Premium: O processo avança para uma receita mais balanceada. Com ingredientes de melhor qualidade, o minigame já revela um pet visivelmente mais bem disposto, com melhorias na digestão e na vitalidade.
+Fase 2 — Ração Premium: O processo avança para uma receita mais balanceada, com ingredientes de melhor qualidade. O tutor combina e segue a nova lista, e o minigame já revela um pet com mais resistência: a energia diminui menos a cada colisão em comparação à fase anterior.
 
-Fase 3 - Ração Super Premium: Na última etapa, o tutor manipula ingredientes nobres e naturais, como carnes frescas e ômega 3. O teste final no minigame demonstra a performance máxima do animal: energia duradoura, altíssima saciedade, absorção ideal e muita felicidade.
-
+Fase 3 — Ração Super Premium: Na última etapa, o tutor manipula ingredientes nobres e naturais, como carnes frescas e ômega 3, seguindo a receita mais completa do jogo. No minigame final, a energia do pet é a mais resistente entre as três fases, com a menor perda por colisão, demonstrando o impacto direto de uma alimentação de alta qualidade. Concluir esta fase é obrigatório para desbloquear a cena final.
 Ao concluir as três etapas, o tutor compreende perfeitamente que a diferença entre as rações vai muito além do preço. A cena final transporta o jogador de volta para a sua casa. Em um ambiente intimista e acolhedor, o tutor observa seu pet descansando de forma saudável e reflete sobre a jornada. Ele conclui que nutrir com conhecimento e qualidade é a verdadeira "receita do afeto" para garantir uma vida longa e feliz ao lado de quem se ama.
 
 ## 3.2. Personagens 
@@ -509,17 +508,15 @@ Apresentamos o Game Flow das cenas entregues até o momento, o qual será atuali
 
 ## 3.6. Regras do jogo 
 
-O jogador deve avançar por diversas fases, cada uma projetada para ensinar sobre nutrição pet e as diferenças entre as categorias de ração de forma dinâmica e envolvente. Cada fase apresenta o mesmo estilo de jogo, garantindo consistência e progressão clara ao longo da jornada.
+O jogador deve avançar por três fases sequenciais, cada uma projetada para ensinar sobre nutrição pet e as diferenças entre as categorias de ração de forma dinâmica e envolvente. Cada fase apresenta o mesmo estilo de jogo, garantindo consistência e progressão clara ao longo da jornada.
 
-**1ª fase — Ração Standard (Implementada):** O jogador é introduzido à cozinha da Cobasi, onde deve combinar os ingredientes que compõem a ração Standard seguindo as instruções do jogo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame. Nele, o pet se move automaticamente e o jogador deve desviá-lo de obstáculos enquanto a pontuação aumenta continuamente com o tempo de sobrevivência. A energia do pet diminui a cada colisão com um obstáculo, e na ração Standard, essa perda por impacto é a mais alta entre as três fases, refletindo a menor qualidade nutricional. O minigame encerra quando a energia chega a zero.
+**1ª fase — Ração Standard:** O jogador é introduzido à cozinha da Cobasi, onde visualiza a receita da ração Standard e deve combinar e seguir a lista dos ingredientes correspondentes essa ração. Não há ordem obrigatória de coleta; o objetivo é reunir todos os itens indicados pela receita visual para concluir o preparo. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame. Nele, o pet se move automaticamente e o jogador deve desviá-lo de obstáculos usando as teclas direcionais, enquanto a pontuação aumenta continuamente com o tempo de sobrevivência. A energia do pet diminui a cada colisão com um obstáculo, e na ração Standard essa perda por impacto é a mais alta entre as três fases, refletindo a menor qualidade nutricional. O minigame encerra quando a energia chega a zero, e o jogador avança automaticamente para a fase seguinte.
 
-**2ª fase — Ração Premium:** Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade. No minigame, a pontuação continua sendo acumulada pelo tempo de sobrevivência e a perda de energia por colisão é menor do que na fase Standard, demonstrando o impacto de uma alimentação mais balanceada na resistência do pet.
+**2ª fase — Ração Premium:** Na segunda fase, o processo se repete na cozinha com ingredientes de melhor qualidade em comparação à Standard, e o jogador deve combinar e seguir a lista de ingredientes correspondente. Após o preparo, o pet experimenta a receita e o jogador é conduzido ao minigame. Nele, o pet se move automaticamente e o jogador deve desviá-lo de obstáculos usando as teclas direcionais, porém a perda de energia por colisão é menor do que na fase Standard e a pontuação continua sendo acumulada pelo tempo de sobrevivência, demonstrando o impacto de uma alimentação mais balanceada na resistência do pet. O minigame encerra quando a energia chega a zero, e o jogador avança para a fase seguinte.
 
-**3ª fase — Ração Super Premium:** Na terceira fase, o jogador manipula ingredientes nobres como carnes frescas e ômega 3 para produzir a ração de maior qualidade. No minigame, a perda de energia por colisão é a menor entre as três fases, permitindo que o pet sobreviva por mais tempo, acumule maior pontuação e demonstre sua performance máxima. É obrigatório concluir esta fase para desbloquear a cena final do jogo.
+**3ª fase — Ração Super Premium:** Na terceira fase, o jogador manipula os ingredientes da lista para produzir a ração de maior qualidade, ainda seguindo uma receita visual. Após o pet provar a ração criada, o jogador é direcionado ao minigame. Nele, a perda de energia por colisão é a menor entre as três fases, permitindo que o pet sobreviva por mais tempo, acumule maior pontuação e demonstre sua performance máxima. É obrigatório concluir esta fase para desbloquear a cena final do jogo.
 
 Com essas três fases, o jogador percorre uma jornada completa sobre nutrição pet, compreendendo de forma prática e progressiva o que diferencia cada categoria de ração e como essa escolha impacta diretamente a saúde e a qualidade de vida do seu animal.
-
-
 
 
 ## 3.7. Mecânicas do jogo 
@@ -762,9 +759,7 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 
 
 
-# <a name="c7"></a>7. 
-
-### REFERÊNCIAS
+# <a name="c7"></a>7. REFERÊNCIAS
 
 - AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
 - COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
@@ -774,7 +769,6 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 - SINDAN. SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
 - INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html. Acesso em: 25 fev. 2026.
 - COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
-- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 - CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
 - ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015.
 # <a name="c8"></a>Anexos

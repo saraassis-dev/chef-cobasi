@@ -242,7 +242,7 @@ class hallCobasi extends Phaser.Scene {
         // Texto exibido dentro do balão
         this.textoBalao = this.add.text(0, 0, '', {
             fontSize: '22px', // Controla o tamanho da letra
-            fontFamily: 'pixel-font',
+            //fontFamily: 'PixelOperator',
             color: '#ffffff',
             align: 'left',
             wordWrap: { width: 380, useAdvancedWrap: true }, // Controla a largura do texto

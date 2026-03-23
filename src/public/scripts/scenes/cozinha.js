@@ -23,6 +23,7 @@ class cozinha extends Phaser.Scene {
 
         preloadCharacters(this);
         carregarAssetsCozinha(this);
+        preloadHudAll(this);
     }
 
     create() {
@@ -43,6 +44,9 @@ class cozinha extends Phaser.Scene {
         this.bancada = this.add.image(width / 2 * 1.505, height * 0.7, 'bancada')
             .setDepth(3)
             .setScale(0.37);
+
+        // Inserir HUD
+        this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto)
 
         // cozinhaAddIngredientesNaCena(this, this.racaoAtual);
 
@@ -162,5 +166,10 @@ class cozinha extends Phaser.Scene {
 
         // Cada objeto checa sua própria saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
+
+        // HUD
+        atualizarHudStatus(this, this.hud, 'vida', statusPetCompleto.vida)
+        atualizarHudStatus(this, this.hud, 'fome', statusPetCompleto.fome)
+        atualizarHudStatus(this, this.hud, 'energia', statusPetCompleto.energia)
     }
 }
