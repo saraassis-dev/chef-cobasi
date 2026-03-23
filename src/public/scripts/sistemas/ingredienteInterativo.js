@@ -56,14 +56,19 @@ class IngredienteInterativo extends ElementoInterativo {
     }
 
     toggleIngrediente() {
-        console.log('Toggle dos ingredientes: ', this.dados);
-
-        // Se o player já estiver segurando o ingrediente, não faz nada (não permite soltar em qualquer lugar)
+        // Se o próprio ingrediente já estiver sendo segurado, não faz nada
         if (this.isHeld) return;
+
+        // Se o player já estiver segurando ALGUM ingrediente, impede de pegar outro
+        if (this.scene && this.scene.player) {
+            if (this.scene.player.ingredienteSegurado) {
+                return;
+            }
+        }
 
         // Alterna o estado para "segurando"
         this.isHeld = true;
-        
+
         // Traz o ingrediente para a frente do player
         this.setDepth(this.scene.player ? this.scene.player.depth + 1 : 10);
 

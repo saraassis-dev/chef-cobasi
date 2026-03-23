@@ -20,6 +20,8 @@ class cozinha extends Phaser.Scene {
         this.load.image('caldeirao_3', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoTres.png');
         this.load.image('caldeirao_4', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoQuatro.png');
         this.load.image('caldeirao_5', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoCinco.png');
+        this.load.image('tigelaVazia', 'assets/ambient/parados/cozinha/tigela.png');
+        this.load.image('tigelaCheia', 'assets/ambient/parados/cozinha/tigela.png');
 
         preloadCharacters(this);
         carregarAssetsCozinha(this);
@@ -76,9 +78,6 @@ class cozinha extends Phaser.Scene {
 
         this.caldeirao = new CaldeiraoInterativo(this, width / 2 * 1.1, height * 0.84, 'caldeirao_0');
         this.caldeirao.setDepth(4);
-        if (typeof ingredientes !== 'undefined') {
-            this.caldeirao.setTotalIngredientes(ingredientes.length);
-        }
         this.grupoInterativos.push(this.caldeirao);
 
 
@@ -117,20 +116,6 @@ class cozinha extends Phaser.Scene {
             }
         });
 
-
-        this.time.delayedCall(2000, () => {
-            // Busca o primeiro armário que esteja trancado e que seja do tipo premium
-            const armarioDesbloqueado = this.grupoInterativos.find(elemento =>
-                elemento instanceof ArmarioInterativo && elemento.dados?.tipo === 'premium'
-            );
-
-            if (!armarioDesbloqueado || !armarioDesbloqueado.dados.estaTrancado)
-                return;
-
-            armarioDesbloqueado.destrancarArmario();
-        }, [], this);
-
-
         // Essa parte bloqueia o player totalmente na vertical
         this.hitboxes = this.physics.add.staticGroup();
         const piaHitBoxVertical = this.add.rectangle(
@@ -151,10 +136,22 @@ class cozinha extends Phaser.Scene {
         );
         this.physics.add.existing(piaHitBoxVertical, true);
         this.hitboxes.add(piaHitBoxVertical);
-
         this.physics.add.existing(piaHitBoxHorizontal, true);
         this.hitboxes.add(piaHitBoxHorizontal);
         this.physics.add.collider(this.player, this.hitboxes);
+
+        this.tigela = this.physics.add.sprite(width / 2 * 0.93, height * 0.9, 'tigelaVazia')
+            .setDepth(1)
+            .setScale(0.1);
+
+        // Reduz o tamanho da hitbox para 20% e centraliza (ignora áreas transparentes maiores)
+        this.tigela.body.setSize(this.tigela.width * 0.2, this.tigela.height * 0.2);
+        this.tigela.body.setOffset(this.tigela.width * 0.4, this.tigela.height * 0.4);
+
+        // Faz com que a tigela não se mova quando outros objetos colidirem com ela
+        this.tigela.body.setImmovable(true);
+        this.tigela.body.setAllowGravity(false);
+        this.physics.add.collider(this.player, this.tigela);
     }
 
     update() {
@@ -162,5 +159,15 @@ class cozinha extends Phaser.Scene {
 
         // Cada objeto checa sua própria saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
+
+        // Busca o primeiro armário que esteja trancado e que seja do tipo atual
+        const armarioDesbloqueado = this.grupoInterativos.find(elemento =>
+            elemento instanceof ArmarioInterativo && elemento.dados?.tipo === this.racaoAtual.tipo
+        );
+
+        if (!armarioDesbloqueado || !armarioDesbloqueado.dados.estaTrancado)
+            return;
+
+        armarioDesbloqueado.destrancarArmario();
     }
 }

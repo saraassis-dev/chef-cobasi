@@ -91,15 +91,20 @@ class miniGame extends Phaser.Scene {
         this.hud = criarHud(this, {}, ['energia']);
         atualizarHudEnergia(this, this.hud);
 
-        this.SuperPremium = false;
-        this.Premium = true;
+        const tipoRacaoAtual = localStorage.getItem('tipoRacaoAtual');
 
-        if (this.SuperPremium) {
-            statusDuranteGameSuperPremium(this, null);
-        } else if (this.Premium) {
-            statusDuranteGamePremium(this, null);
-        } else {
-            statusDuranteGameStandard(this, null);
+        switch (tipoRacaoAtual) {
+            case 'standard':
+                statusDuranteGameStandard(this, null);
+                break;
+            case 'premium':
+                statusDuranteGamePremium(this, null);
+                break;
+            case 'superPremium':
+                statusDuranteGameSuperPremium(this, null);
+                break;
+            default:
+                break;
         }
 
         // ======================

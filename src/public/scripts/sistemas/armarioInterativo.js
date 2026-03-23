@@ -16,8 +16,8 @@ class ArmarioInterativo extends ElementoInterativo {
             onInteragir: () => this.toggleArmario()
         });
 
-        this.racaoAtual = { tipo: 'standard', armario: null }; // Define explicitamente
-        this.dados = dadosArmario; // standard, premium, etc.
+        this.racaoAtual = { tipo: dadosArmario.tipo, armario: null }; // Define dinamicamente pelo tipo do armário
+        this.dados = dadosArmario; // standard, premium, superPremium
         scene.physics.add.collider(scene.player, this.sprite);
     }
 
@@ -49,7 +49,6 @@ class ArmarioInterativo extends ElementoInterativo {
 
                     // Cria os dados e spawna os ingredientes dentro do armário
                     this.racaoAtual.armario = this.dados;
-                    console.log("INGREDIENTES PRESENTES NO ARMÁRIO: ", this.racaoAtual.armario);
                     cozinhaAddIngredientesNaCena(this.scene, this.racaoAtual);
 
                     this.dados.jaCozinhado = false;
@@ -64,8 +63,4 @@ class ArmarioInterativo extends ElementoInterativo {
         this.podeInteragir = true;
         this.sprite.setFrame(0);
     }
-
-    // instanciarIngredientesNaCena() {
-    //     console.log(this.dados.ingredientes);
-    // }
 }

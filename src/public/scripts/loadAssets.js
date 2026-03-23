@@ -1,9 +1,26 @@
 const ingredientes = [
+    // Standard
     { nome: 'milhoMoido', path: 'assets/ambient/moveis/cozinha/racaoStandard/milhoMoido.png', armario: 'standard' },
     { nome: 'fareloSoja', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloSoja.png', armario: 'standard' },
     { nome: 'fareloOsso', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloOsso.png', armario: 'standard' },
     { nome: 'farinhaVisserasFrango', path: 'assets/ambient/moveis/cozinha/racaoStandard/FarinhaVisserasDeFrango.png', armario: 'standard' },
-    { nome: 'acucar', path: 'assets/ambient/moveis/cozinha/racaoStandard/acucar.png', armario: 'standard' }
+    { nome: 'acucar', path: 'assets/ambient/moveis/cozinha/racaoStandard/acucar.png', armario: 'standard' },
+    { nome: 'gorduraFrango', path: 'assets/ambient/moveis/cozinha/racaoStandard/gorduraFrango.png', armario: 'standard' },
+
+    // Premium
+    { nome: 'milhoMoidoPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium' },
+    { nome: 'gorduraFrangoPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium' },
+    { nome: 'fibrasPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fibras.png', armario: 'premium' },
+    { nome: 'farinhaVisserasFrangoPremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVisserasFrango.png', armario: 'premium' },
+    { nome: 'fareloCarnePremium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium' },
+
+    // Super Premium
+    { nome: 'carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
+    { nome: 'FarinhaVisserasDeFrango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/FarinhaVisserasDeFrango.png', armario: 'superPremium' },
+    { nome: 'fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
+    { nome: 'mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
+    { nome: 'salmaoCobasi', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
+    { nome: 'vitaminas', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/vitamina.png', armario: 'superPremium' }
 ];
 
 const carregarAssetsCozinha = (scene) => {
@@ -12,6 +29,7 @@ const carregarAssetsCozinha = (scene) => {
     });
 }
 
+// Adiciona os ingredientes na cena
 const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
     scene.grupoIngredientesInseridos = [];
     // Pega as posições padrões no armário para inserção dos ingredientes
@@ -20,7 +38,8 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
         { x: racaoAtual.armario.xPos - 30, y: racaoAtual.armario.yPos - 25 },
         { x: racaoAtual.armario.xPos + 20, y: racaoAtual.armario.yPos - 25 },
         { x: racaoAtual.armario.xPos - 80, y: racaoAtual.armario.yPos + 60 },
-        { x: racaoAtual.armario.xPos + 20, y: racaoAtual.armario.yPos + 60 }
+        { x: racaoAtual.armario.xPos - 20, y: racaoAtual.armario.yPos + 60 },
+        { x: racaoAtual.armario.xPos + 40, y: racaoAtual.armario.yPos + 60 }
     ];
 
     // Filtra os ingredientes que são do tipo da racao atual
@@ -37,13 +56,9 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
             ingredientesAtuais[index].nome,
             // Dados de configuração do elemento;sprite
             {
-                // tipo: conf.nome,
                 xPos: ingredientesPosicoesIniciais[index].x,
                 yPos: ingredientesPosicoesIniciais[index].y,
                 interagivel: false
-                // estaTrancado: conf.estaTrancado || false,
-                // estaAberto: conf.estaAberto || false,
-                // ingredientes: conf.ingredientes
             }
         );
 
@@ -68,6 +83,7 @@ const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
     }
 }
 
+// Move os ingredientes atuais para a bancada
 const mudarPosicaoIngredientes = (scene) => {
     // array de posições pré-definidas para posicionamento na bancada
     const ingredientesPosicoesBancada = [
@@ -76,12 +92,13 @@ const mudarPosicaoIngredientes = (scene) => {
         { x: 1450, y: 930 },
         { x: 1550, y: 930 },
         { x: 1650, y: 930 },
+        { x: 1750, y: 930 },
     ];
 
+    // Move os ingredientes atuais para a bancada baseado nas posições pré-definidas
     if (scene.grupoIngredientesInseridos) {
         for (let index = 0; index < scene.grupoIngredientesInseridos.length; index++) {
             const ingrediente = scene.grupoIngredientesInseridos[index];
-            console.log("Ingrediente inserido: ", scene.grupoIngredientesInseridos[index]);
 
             ingrediente
                 .setPosition(ingredientesPosicoesBancada[index].x, ingredientesPosicoesBancada[index].y)

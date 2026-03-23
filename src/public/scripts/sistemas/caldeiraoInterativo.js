@@ -35,16 +35,77 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
         if (player && player.ingredienteSegurado) {
             this.colocarIngrediente(player);
+            console.log(this.ingredientesColocados);
         } else {
-            // Verifica se todos os ingredientes já forma inseridos (ração pronta)
+            // Verifica se todos os ingredientes já foram inseridos (ração pronta)
             if (this.ingredientesColocados == this.totalExigido) {
-                console.log("Ingredientes inseridos!");
+                // Feedback visual da produção e inserção da ração no pote
+                this.sprite.setTexture('caldeirao_0');
+                this.scene.tigela.setTexture('caldeirao_0');
+
+                // Musa o status da racaoAtual para a seguinte (libera o armário)
+                switch (this.scene.racaoAtual.tipo) {
+                    case 'standard':
+                        this.scene.racaoAtual.tipo = 'premium';
+                        break;
+                    case 'premium':
+                        this.scene.racaoAtual.tipo = 'superPremium';
+                        break;
+                    case 'superPremium':
+                        break;
+                    default:
+                        break;
+                }
+
+                // PET VAI ATÉ A TIGELA INGERIR A RAÇÃO
+                const paradaPet = this.scene.tigela.x - 85;
+
+                // Toca a animação correspondente dependendo de onde o pet está
+                if (this.scene.pet.x < paradaPet) {
+                    this.scene.pet.play('petRight');
+                } else {
+                    this.scene.pet.play('petLeft');
+                }
+
+                // Movimento do pet
+                this.scene.tweens.add({
+                    targets: this.scene.pet,
+                    x: paradaPet,
+                    duration: 3000,
+                    ease: 'Linear',
+                    onComplete: () => {
+                        // PET se alimenta e inicia o minigame
+                        this.scene.tigela.setTexture('tigelaVazia');
+                        // Faz o pet voltar a posição 'Idle'
+                        this.scene.pet.play('petIdle');
+                        localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
+
+                        // Direciona o jogo para o minigame após o pet comer
+                        console.log("Iniciando miniGame...");
+                        // this.scene.scene.start('miniGame');
+                        // this.scene.scene.stop('cozinha');
+                    }
+                });
+
+                // Reseta a contagem do caldeirão para a próxima receita
+                this.ingredientesColocados = 0;
             }
         }
     }
 
     colocarIngrediente(player) {
-        console.log('Colocando ingrediente no Caldeirao:', player.ingredienteSegurado.dados);
+        // Se for o primeiro ingrediente, descobre a receita e ajusta o total exigido
+        if (this.ingredientesColocados === 0 && typeof ingredientes !== 'undefined') {
+            const tipoReceita = this.scene.racaoAtual.tipo;
+
+            console.log('tipoReceita: ', tipoReceita);
+            console.log('ingredientes: ', ingredientes[0].armario);
+
+
+            const qtdExigida = ingredientes.filter(i => i.armario === tipoReceita).length;
+            this.setTotalIngredientes(qtdExigida);
+            console.log(`Receita detectada: ${tipoReceita} (${qtdExigida} ingredientes exigidos)`);
+        }
 
         this.ingredientesColocados++;
 
