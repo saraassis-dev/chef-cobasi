@@ -52,9 +52,55 @@ class ArmarioInterativo extends ElementoInterativo {
                     cozinhaAddIngredientesNaCena(this.scene, this.racaoAtual);
 
                     this.dados.jaCozinhado = false;
+
+                    // Dispara a narrativa de introdução do tipo de ração atual
+                    this.exibirNarrativaIntroducao();
                 }
             });
         }
+    }
+
+    exibirNarrativaIntroducao() {
+        const tipo = this.dados.tipo;
+        let linhaInicial;
+
+        // Define a linha inicial da narrativa baseado no tipo de ração
+        switch (tipo) {
+            case 'standard':
+                // Já foi exibida na inicialização da cena (linhas 0-2)
+                return;
+            case 'premium':
+                linhaInicial = 13; // Introdução premium (linhas 13, 14, 15)
+                break;
+            case 'superPremium':
+                linhaInicial = 25; // Introdução super premium (linhas 25, 26, 27)
+                break;
+            default:
+                return;
+        }
+
+        // Atualiza o tipo da ração na cena
+        this.scene.racaoAtual.tipo = tipo;
+
+        // Exibe a narrativa de introdução
+        this.scene.textoInstrucao.setVisible(true);
+        this.scene.textoInstrucao.setText(this.scene.narrativa[linhaInicial].texto);
+        this.scene.linhaAtual = linhaInicial + 1;
+
+        // Agenda as próximas 2 linhas da introdução (total de 3 linhas)
+        this.scene.time.delayedCall(4000, () => {
+            if (this.scene.linhaAtual < this.scene.narrativa.length) {
+                this.scene.textoInstrucao.setText(this.scene.narrativa[this.scene.linhaAtual].texto);
+                this.scene.linhaAtual++;
+
+                this.scene.time.delayedCall(4000, () => {
+                    if (this.scene.linhaAtual < this.scene.narrativa.length) {
+                        this.scene.textoInstrucao.setText(this.scene.narrativa[this.scene.linhaAtual].texto);
+                        this.scene.linhaAtual++;
+                    }
+                });
+            }
+        });
     }
 
     destrancarArmario() {

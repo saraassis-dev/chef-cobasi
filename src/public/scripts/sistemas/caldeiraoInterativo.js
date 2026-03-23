@@ -124,12 +124,34 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
         // Dentro de colocarIngrediente, na verificação da última imagem:
         if (indiceImagem === this.texturasCaldeirao.length - 1) {
-            // Força o ponteiro para o índice 9 (Parabéns!! Você produziu...)
-            this.scene.linhaAtual = 9;
+            // Define a linha de conclusão baseado no tipo de ração atual
+            let linhaConclusao;
+            let linhasParaExibir;
 
-            // Chama a função para ler as próximas 4 linhas (9, 10, 11, 12)
+            switch (this.scene.racaoAtual.tipo) {
+                case 'standard':
+                    linhaConclusao = 9;   // "Parabéns!! Você produziu uma ração standard!"
+                    linhasParaExibir = 4; // Linhas 9, 10, 11, 12
+                    break;
+                case 'premium':
+                    linhaConclusao = 21;  // "Parabéns, X!! Você produziu uma ração premium!"
+                    linhasParaExibir = 4; // Linhas 21, 22, 23, 24
+                    break;
+                case 'superPremium':
+                    linhaConclusao = 34;  // "Parabéns!! Você acabou de produzir uma ração super premium!"
+                    linhasParaExibir = 4; // Linhas 34, 35, 36, 37
+                    break;
+                default:
+                    linhaConclusao = 9;
+                    linhasParaExibir = 4;
+            }
+
+            // Força o ponteiro para a linha de conclusão correta
+            this.scene.linhaAtual = linhaConclusao;
+
+            // Chama a função para ler as próximas linhas da conclusão
             if (typeof this.scene.exibirProximoDialogo === 'function') {
-                this.scene.exibirProximoDialogo(4);
+                this.scene.exibirProximoDialogo(linhasParaExibir);
             }
 
             this.scene.time.addEvent({

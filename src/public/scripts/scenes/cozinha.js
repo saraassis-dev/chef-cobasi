@@ -128,38 +128,37 @@ class cozinha extends Phaser.Scene {
             { etapa: 16, ingredienteNome: 'fareloCarnePremium', texto: `Farelo de carne\nProteína de origem animal processada, mais nutritiva que fontes vegetais.` },
             { etapa: 17, ingredienteNome: 'farinhaVisserasFrangoPremium', texto: `Farinha de vísceras de frango\nComplementa a proteína da ração com bom aproveitamento nutricional.` },
             { etapa: 18, ingredienteNome: 'milhoMoidoPremium', texto: `Milho moído\nFornece energia para o dia a dia do animal.` },
-            { etapa: 19, ingredienteNome: 'oleoPeixePremium', texto: `Óleo de peixe - Ômega 3\nAjuda na saúde da pele, pelo e sistema imunológico.` },
-            { etapa: 20, ingredienteNome: 'fibrasPremium', texto: `Fibras\nAuxiliam no funcionamento intestinal e digestão.` },
-            { etapa: 21, ingredienteNome: 'gorduraFrangoPremium', texto: `Gordura de frango\nMelhora o sabor e fornece energia de qualidade.` },
+            { etapa: 19, ingredienteNome: 'fibrasPremium', texto: `Fibras\nAuxiliam no funcionamento intestinal e digestão.` },
+            { etapa: 20, ingredienteNome: 'gorduraFrangoPremium', texto: `Gordura de frango\nMelhora o sabor e fornece energia de qualidade.` },
 
             // Pré-minigame Premium
-            { etapa: 22, ingredienteNome: null, texto: `Parabéns, ${localStorage.getItem('nomePlayer')}!! Você produziu uma ração premium!` },
-            { etapa: 23, ingredienteNome: null, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
-            { etapa: 24, ingredienteNome: null, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
-            { etapa: 25, ingredienteNome: null, texto: `Muito bem! a/o ${localStorage.getItem('nomePet')} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
+            { etapa: 21, ingredienteNome: null, texto: `Parabéns, ${localStorage.getItem('nomePlayer')}!! Você produziu uma ração premium!` },
+            { etapa: 22, ingredienteNome: null, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
+            { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
+            { etapa: 24, ingredienteNome: null, texto: `Muito bem! a/o ${localStorage.getItem('nomePet')} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
 
             // Super Premium
-            { etapa: 26, ingredienteNome: null, texto: `Por fim, vamos ver a ração Super Premium.` },
-            { etapa: 27, ingredienteNome: null, texto: `Aqui o cuidado vira vida longa. Nutrição que protege e fortalece. Vamos produzir rações de categoria Super Premium!` },
-            { etapa: 28, ingredienteNome: null, texto: `Pegue os ingredientes necessários para a produção da ração Super Premium e os coloque no caldeirão!` },
-            { etapa: 29, ingredienteNome: 'carne', texto: `Carne\nProteína de alta qualidade e fácil absorção, essencial para músculos e saúde geral.` },
-            { etapa: 30, ingredienteNome: 'salmaoCobasi', texto: `Salmão\nFonte nobre de proteína e ômega 3, melhora pele, pelo e função cerebral.` },
-            { etapa: 31, ingredienteNome: 'mirtilo', texto: `Frutas (mirtilo)\nRicas em antioxidantes, ajudam na imunidade e envelhecimento saudável.` },
-            { etapa: 32, ingredienteNome: 'oleoPeixeSuperPremium', texto: `Óleo de peixe - Ômega 3\nFortalece articulações, coração e sistema imunológico.` },
-            { etapa: 33, ingredienteNome: 'fibras', texto: `Fibras\nRegulam o intestino e melhoram a absorção de nutrientes.` },
-            { etapa: 34, ingredienteNome: 'vitaminas', texto: `Vitaminas (A, D, E, K3, B1, B2, B12)\nEssenciais para visão, ossos, metabolismo e imunidade.` },
-            { etapa: 35, ingredienteNome: 'FarinhaVisserasDeFrango', texto: `Farinha de vísceras de frango\nComplementa a proteína com bom aproveitamento nutricional.` },
+            { etapa: 25, ingredienteNome: null, texto: `Por fim, vamos ver a ração Super Premium.` },
+            { etapa: 26, ingredienteNome: null, texto: `Aqui o cuidado vira vida longa. Nutrição que protege e fortalece. Vamos produzir rações de categoria Super Premium!` },
+            { etapa: 27, ingredienteNome: null, texto: `Pegue os ingredientes necessários para a produção da ração Super Premium e os coloque no caldeirão!` },
+            { etapa: 28, ingredienteNome: 'carne', texto: `Carne\nProteína de alta qualidade e fácil absorção, essencial para músculos e saúde geral.` },
+            { etapa: 29, ingredienteNome: 'salmaoCobasi', texto: `Salmão\nFonte nobre de proteína e ômega 3, melhora pele, pelo e função cerebral.` },
+            { etapa: 30, ingredienteNome: 'mirtilo', texto: `Frutas (mirtilo)\nRicas em antioxidantes, ajudam na imunidade e envelhecimento saudável.` },
+            { etapa: 31, ingredienteNome: 'fibras', texto: `Fibras\nRegulam o intestino e melhoram a absorção de nutrientes.` },
+            { etapa: 32, ingredienteNome: 'vitaminas', texto: `Vitaminas (A, D, E, K3, B1, B2, B12)\nEssenciais para visão, ossos, metabolismo e imunidade.` },
+            { etapa: 33, ingredienteNome: 'FarinhaVisserasDeFrango', texto: `Farinha de vísceras de frango\nComplementa a proteína com bom aproveitamento nutricional.` },
 
             // Finalização
-            { etapa: 36, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${localStorage.getItem('nomePet')} na prática` },
-            { etapa: 37, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${localStorage.getItem('nomePet')} continua cheio de energia mesmo depois de uma atividade intensa!` },
-            { etapa: 38, ingredienteNome: null, texto: `Parabéns ${localStorage.getItem('nomePlayer')}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${localStorage.getItem('nomePet')} tem toda a energia do mundo para viver o essencial ao seu lado.` },
-            { etapa: 39, ingredienteNome: null, texto: `AU AU!!` }
+            { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${localStorage.getItem('nomePet')} na prática` },
+            { etapa: 35, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${localStorage.getItem('nomePet')} continua cheio de energia mesmo depois de uma atividade intensa!` },
+            { etapa: 36, ingredienteNome: null, texto: `Parabéns ${localStorage.getItem('nomePlayer')}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${localStorage.getItem('nomePet')} tem toda a energia do mundo para viver o essencial ao seu lado.` },
+            { etapa: 37, ingredienteNome: null, texto: `AU AU!!` }
         ];
 
         // Controla qual linha do diálogo está sendo exibida
         this.linhaAtual = 0;
         this.dialogoFinalizado = false;
+        this.narrativaCompleta = false;
 
         // Caixa de texto inicial
         // Use a variável 'width' que você já definiu na linha 38
@@ -177,8 +176,11 @@ class cozinha extends Phaser.Scene {
             .setDepth(101);
 
         this.linhaAtual++;
-        // Inicia a sequência
+        // Inicia a sequência - mostra as linhas 1, 2, 3 (intro + instrução inicial)
         this.exibirProximoDialogo(3);
+
+        // Muta o narrativeManager para controle de fluxo
+        this.narrativaManager = new NarrativeManager(this);
 
 
         // Animações
