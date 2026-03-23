@@ -25,6 +25,7 @@ class cozinha extends Phaser.Scene {
 
         preloadCharacters(this);
         carregarAssetsCozinha(this);
+        preloadHudAll(this);
     }
 
     create() {

@@ -1,163 +1,173 @@
-/* 
-Como colocar nas outras cenas
-
-preload
-preloadHudAll(this);
-
-create
-this.hud = criarHud(this, {}, ['vida', 'fome', 'energia']);
-
-upload
-atualizarHudStatus(this, this.hud, 'energia', statusPet.energia)
-atualizarHudStatus(this, this.hud, 'fome', statusPet.energia)
-atualizarHudStatus(this, this.hud, 'vida', statusPet.energia)
-
-*/
-
 // ==============================
-// Config padrão da HUD
+// CONFIG PADRÃO DA HUD
 // ==============================
 
 const statusHudConfig = {
-    posicaoInicialX: 70,
-    posicaoInicialY: 80,
-    espacoEntreStatus: 60,
-    escalaIcone: 0.3,
-    distanciaBarraDoIcone: 40,
-    larguraBarra: 100,
-    alturaBarra: 20,
-    raioBarra: 10,
-    corFundoBarra: 0xffffff,
-    corBordaBarra: 0x222222,
-    fixaNaCamera: true
+    posicaoInicialX: 70, // posição inicial no eixo X
+    posicaoInicialY: 80, // posição inicial no eixo Y
+    espacoEntreStatus: 60, // espaço vertical entre cada status
+    escalaIcone: 0.3, // escala dos ícones
+    distanciaBarraDoIcone: 40, // distância horizontal entre ícone e barra
+    larguraBarra: 100, // largura padrão da barra
+    alturaBarra: 20, // altura padrão da barra
+    raioBarra: 10, // arredondamento das barras
+    corFundoBarra: 0xffffff, // cor de fundo da barra
+    corBordaBarra: 0x222222, // cor da borda da barra
+    fixaNaCamera: true // define se a HUD fica fixa na câmera
 }
 
 
-// ==============================
-// Status atuais do pet
-// ==============================
+// ==================
+// STATUS BASE DO PET
+// ===================
 
-const statusPet = {
-    vida: 100,
-    fome: 100,
-    energia: 100,
+// Para cenas completas
+const statusPetCompleto = {
+    vida: 25, // valor inicial de vida
+    fome: 25, // valor inicial de fome
+    energia: 25, // valor inicial de energia
+}
+
+// Para cenas que usam só energia
+const statusPetEnergia = {
+    energia: 100, // valor inicial de energia
 }
 
 
-// ==============================
-// Preload da HUD
-// ==============================
+// ==============
+// PRELOAD DA HUD
+// ================
 
 function preloadHudAll(scene) {
-    scene.load.image('iconeVida', 'assets/icons/vida.png')
-    scene.load.image('iconeFome', 'assets/icons/fome.png')
-    scene.load.image('iconeEnergia', 'assets/icons/energia.png')
+    scene.load.image('iconeVida', 'assets/icons/vida.png') // carrega ícone de vida
+    scene.load.image('iconeFome', 'assets/icons/fome.png') // carrega ícone de fome
+    scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega ícone de energia
 }
+
 function preloadHudEnergia(scene) {
-    scene.load.image('iconeEnergia', 'assets/icons/energia.png')
+    scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega apenas ícone de energia
 }
 
 
-// ==============================
-// Criação da HUD
-// ==============================
+// ===============
+// CRIAÇÃO DA HUD
+// ===============
 
-function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia']) {
+function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia'], statusBase = statusPetCompleto) {
 
-    const configFinal = { ...statusHudConfig, ...config }
+    // ==========================
+    // CONFIGURAÇÃO FINAL DA HUD
+    // ===========================
+    const configFinal = { ...statusHudConfig, ...config } // mistura config padrão com config personalizada
 
-    const container = scene.add.container(0, 0)
+    // ============================
+    // CONTAINER PRINCIPAL DA HUD
+    // ============================
+    const container = scene.add.container(0, 0) // container que agrupa toda a HUD
 
-    // Fundo da HUD
-    const fundoHud = scene.add.graphics()
+    const fundoHud = scene.add.graphics() // gráfico de fundo da HUD
 
-    const alturaFundo = 80 + (statusVisiveis.length - 1) * configFinal.espacoEntreStatus
+    // calcula altura do fundo conforme quantidade de status
+    const alturaFundo = 80 + (statusVisiveis.length - 1) * configFinal.espacoEntreStatus 
 
-    fundoHud.fillStyle(0x000000, 0.4)
+    fundoHud.fillStyle(0x000000, 0.4) // define cor e transparência do fundo
     fundoHud.fillRoundedRect(
-        configFinal.posicaoInicialX - 40,
-        configFinal.posicaoInicialY - 40,
-        220,
-        alturaFundo,
-        15
+        configFinal.posicaoInicialX - 40, // posição X do fundo
+        configFinal.posicaoInicialY - 40, // posição Y do fundo
+        220, // largura do fundo
+        alturaFundo, // altura do fundo
+        15 // arredondamento do fundo
     )
 
-    container.add(fundoHud)
+    container.add(fundoHud) // adiciona fundo ao container
 
+    // ===========================
+    // OBJETO DE CONTROLE DA HUD
+    // ===========================
     const hud = {
-        container: container,
-        config: configFinal,
-        icones: {},
-        barras: {},
-        preenchimentos: {},
-        valoresAnimados: {}
+        container: container, // guarda container principal
+        config: configFinal, // guarda config final
+        icones: {}, // guarda ícones por status
+        barras: {}, // guarda fundos das barras
+        preenchimentos: {}, // guarda preenchimentos das barras
+        valoresAnimados: {}, // guarda valores usados na animação
+        statusBase: statusBase // guarda referência dos status base
     }
 
+    // =========================
+    // MAPA DE STATUS E ÍCONES
+    // =========================
     const mapaStatus = {
-        vida: 'iconeVida',
-        fome: 'iconeFome',
-        energia: 'iconeEnergia'
+        vida: 'iconeVida', // status vida usa ícone vida
+        fome: 'iconeFome', // status fome usa ícone fome
+        energia: 'iconeEnergia' // status energia usa ícone energia
     }
 
+    // =============================
+    // CRIAÇÃO DOS STATUS VISÍVEIS
+    // =============================
     statusVisiveis.forEach((chaveStatus, indice) => {
 
-        const posicaoY = configFinal.posicaoInicialY + indice * configFinal.espacoEntreStatus
+        const posicaoY = configFinal.posicaoInicialY + indice * configFinal.espacoEntreStatus // calcula posição vertical do status
 
         const icone = scene.add.image(
-            configFinal.posicaoInicialX,
-            posicaoY,
-            mapaStatus[chaveStatus]
+            configFinal.posicaoInicialX, // posição X do ícone
+            posicaoY, // posição Y do ícone
+            mapaStatus[chaveStatus] // textura do ícone
         )
-        .setOrigin(0.5)
-        .setScale(configFinal.escalaIcone)
+        .setOrigin(0.5) // centraliza origem
+        .setScale(configFinal.escalaIcone) // aplica escala
 
-        const fundoBarra = scene.add.graphics()
+        const fundoBarra = scene.add.graphics() // cria fundo da barra
 
         desenharFundoBarra(
-            fundoBarra,
-            configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone,
-            posicaoY,
-            configFinal.larguraBarra,
-            configFinal.alturaBarra,
-            configFinal.raioBarra,
-            configFinal.corFundoBarra,
-            configFinal.corBordaBarra
+            fundoBarra, // gráfico usado no fundo
+            configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone, // posição X da barra
+            posicaoY, // posição Y da barra
+            configFinal.larguraBarra, // largura da barra
+            configFinal.alturaBarra, // altura da barra
+            configFinal.raioBarra, // raio de arredondamento
+            configFinal.corFundoBarra, // cor do fundo
+            configFinal.corBordaBarra // cor da borda
         )
 
-        const preenchimentoBarra = scene.add.graphics()
+        const preenchimentoBarra = scene.add.graphics() // cria preenchimento da barra
 
         desenharPreenchimentoBarra(
-            preenchimentoBarra,
-            configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone,
-            posicaoY,
-            configFinal.larguraBarra,
-            configFinal.alturaBarra,
-            configFinal.raioBarra,
-            pegarCorStatus(statusPet[chaveStatus]),
-            statusPet[chaveStatus]
+            preenchimentoBarra, // gráfico usado no preenchimento
+            configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone, // posição X da barra
+            posicaoY, // posição Y da barra
+            configFinal.larguraBarra, // largura máxima
+            configFinal.alturaBarra, // altura
+            configFinal.raioBarra, // raio de arredondamento
+            pegarCorStatus(statusBase[chaveStatus]), // cor inicial conforme valor
+            statusBase[chaveStatus] // valor inicial do status
         )
 
-        container.add([icone, fundoBarra, preenchimentoBarra])
+        container.add([icone, fundoBarra, preenchimentoBarra]) // adiciona elementos ao container
 
-        hud.icones[chaveStatus] = icone
-        hud.barras[chaveStatus] = fundoBarra
-        hud.preenchimentos[chaveStatus] = preenchimentoBarra
-        hud.valoresAnimados[chaveStatus] = statusPet[chaveStatus]
+        hud.icones[chaveStatus] = icone // salva ícone no objeto hud
+        hud.barras[chaveStatus] = fundoBarra // salva fundo da barra
+        hud.preenchimentos[chaveStatus] = preenchimentoBarra // salva preenchimento da barra
+        hud.valoresAnimados[chaveStatus] = statusBase[chaveStatus] // salva valor inicial animado
     })
 
+    // ==================================
+    // CONFIGURAÇÃO DE FIXAÇÃO NA CÂMERA
+    // ==================================
     if (configFinal.fixaNaCamera) {
-        container.setScrollFactor(0)
+        container.setScrollFactor(0) // fixa HUD na câmera
     }
 
-    container.setDepth(999)
+    container.setDepth(999) // define profundidade da HUD
 
-    return hud
+    return hud // retorna objeto completo da HUD
 }
 
 
-// ==============================
-// Desenha fundo da barra
-// ==============================
+// ========================
+// DESENHA FUNDO DA BARRA
+// ========================
 
 function desenharFundoBarra(
     graphics,
@@ -169,32 +179,32 @@ function desenharFundoBarra(
     corFundo,
     corBorda
 ) {
-    graphics.clear()
+    graphics.clear() // limpa desenho anterior
 
-    graphics.lineStyle(3, corBorda, 1)
-    graphics.fillStyle(corFundo, 1)
+    graphics.lineStyle(3, corBorda, 1) // define estilo da borda
+    graphics.fillStyle(corFundo, 1) // define cor do fundo
 
     graphics.fillRoundedRect(
-        posicaoX,
-        posicaoY - altura / 2,
-        largura,
-        altura,
-        raio
+        posicaoX, // posição X
+        posicaoY - altura / 2, // posição Y centralizada
+        largura, // largura da barra
+        altura, // altura da barra
+        raio // raio de arredondamento
     )
 
     graphics.strokeRoundedRect(
-        posicaoX,
-        posicaoY - altura / 2,
-        largura,
-        altura,
-        raio
+        posicaoX, // posição X
+        posicaoY - altura / 2, // posição Y centralizada
+        largura, // largura da barra
+        altura, // altura da barra
+        raio // raio de arredondamento
     )
 }
 
 
-// ==============================
-// Desenha preenchimento da barra
-// ==============================
+// ===============================
+// DESENHA PREENCHIMENTO DA BARRA
+// ===============================
 
 function desenharPreenchimentoBarra(
     graphics,
@@ -206,166 +216,149 @@ function desenharPreenchimentoBarra(
     cor,
     valor
 ) {
-    graphics.clear()
+    graphics.clear() // limpa desenho anterior
 
-    const valorSeguro = Phaser.Math.Clamp(valor, 0, 100)
-    const larguraPreenchimento = valorSeguro / 100 * largura
+    const valorSeguro = Phaser.Math.Clamp(valor, 0, 100) // limita valor entre 0 e 100
+    const larguraPreenchimento = valorSeguro / 100 * largura // calcula largura proporcional
 
-    if (larguraPreenchimento <= 0) return
+    if (larguraPreenchimento <= 0) return // não desenha se estiver vazio
 
-    graphics.fillStyle(cor, 1)
+    graphics.fillStyle(cor, 1) // define cor do preenchimento
 
     graphics.fillRoundedRect(
-        posicaoX,
-        posicaoY - altura / 2,
-        larguraPreenchimento,
-        altura,
-        raio
+        posicaoX, // posição X
+        posicaoY - altura / 2, // posição Y centralizada
+        larguraPreenchimento, // largura preenchida
+        altura, // altura da barra
+        raio // raio de arredondamento
     )
 }
 
 
-// ==============================
-// Define cor conforme valor
-// ==============================
+// ===========================
+// DEFINE COR CONFORME VALOR
+// ===========================
 
 function pegarCorStatus(valor) {
-
     if (valor >= 70) {
-        return 0x16a34a
+        return 0x16a34a // verde para valor alto
     }
 
     if (valor >= 35) {
-        return 0xf97316
+        return 0xf97316 // laranja para valor médio
     }
 
-    return 0xef4444
+    return 0xef4444 // vermelho para valor baixo
 }
 
 
-// ==============================
-// Redesenha um status
-// ==============================
+// =====================
+// REDESENHA UM STATUS
+// =====================
 
 function redesenharHudStatus(scene, hud, nomeStatus, valor) {
-
-    const cor = pegarCorStatus(valor)
+    const cor = pegarCorStatus(valor) // pega cor com base no valor
 
     desenharPreenchimentoBarra(
-        hud.preenchimentos[nomeStatus],
-        hud.config.posicaoInicialX + hud.config.distanciaBarraDoIcone,
-        hud.icones[nomeStatus].y,
-        hud.config.larguraBarra,
-        hud.config.alturaBarra,
-        hud.config.raioBarra,
-        cor,
-        valor
+        hud.preenchimentos[nomeStatus], // gráfico do preenchimento
+        hud.config.posicaoInicialX + hud.config.distanciaBarraDoIcone, // posição X da barra
+        hud.icones[nomeStatus].y, // posição Y baseada no ícone
+        hud.config.larguraBarra, // largura máxima
+        hud.config.alturaBarra, // altura da barra
+        hud.config.raioBarra, // raio da barra
+        cor, // cor atual
+        valor // valor atual
     )
 }
 
 
-// ==============================
-// Atualiza um status com animação
-// ==============================
+// ================================
+// ATUALIZA UM STATUS COM ANIMAÇÃO
+// ================================
 
 function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
+    const valorFinal = Phaser.Math.Clamp(novoValor, 0, 100) // limita valor final
+    const valorInicial = hud.valoresAnimados[nomeStatus] // pega valor atual animado
 
-    const valorFinal = Phaser.Math.Clamp(novoValor, 0, 100)
-    const valorInicial = hud.valoresAnimados[nomeStatus]
-
-    statusPet[nomeStatus] = valorFinal
+    hud.statusBase[nomeStatus] = valorFinal // atualiza valor base do status
 
     const controleAnimacao = {
-        valor: valorInicial
+        valor: valorInicial // objeto intermediário usado pelo tween
     }
 
     scene.tweens.add({
-        targets: controleAnimacao,
-        valor: valorFinal,
-        duration: 500,
-        ease: 'Sine.easeOut',
+        targets: controleAnimacao, // alvo da animação
+        valor: valorFinal, // valor final da animação
+        duration: 500, // duração em ms
+        ease: 'Sine.easeOut', // tipo de easing
         onUpdate: () => {
-            hud.valoresAnimados[nomeStatus] = controleAnimacao.valor
-            redesenharHudStatus(scene, hud, nomeStatus, controleAnimacao.valor)
+            hud.valoresAnimados[nomeStatus] = controleAnimacao.valor // atualiza valor intermediário
+            redesenharHudStatus(scene, hud, nomeStatus, controleAnimacao.valor) // redesenha durante animação
         },
         onComplete: () => {
-            hud.valoresAnimados[nomeStatus] = valorFinal
-            redesenharHudStatus(scene, hud, nomeStatus, valorFinal)
+            hud.valoresAnimados[nomeStatus] = valorFinal // garante valor final correto
+            redesenharHudStatus(scene, hud, nomeStatus, valorFinal) // redesenha no valor final
         }
     })
 }
 
 
-// ==============================
-// Atualiza todos os status
-// ==============================
+// =========================
+// ATUALIZA TODOS OS STATUS
+// =========================
 
 function atualizarHudCompleta(scene, hud) {
-    atualizarHudStatus(scene, hud, 'vida', statusPet.vida)
-    atualizarHudStatus(scene, hud, 'fome', statusPet.fome)
-    atualizarHudStatus(scene, hud, 'energia', statusPet.energia)
+    atualizarHudStatus(scene, hud, 'vida', hud.statusBase.vida) // atualiza vida
+    atualizarHudStatus(scene, hud, 'fome', hud.statusBase.fome) // atualiza fome
+    atualizarHudStatus(scene, hud, 'energia', hud.statusBase.energia) // atualiza energia
 }
 
 function atualizarHudEnergia(scene, hud) {
-    atualizarHudStatus(scene, hud, 'energia', scene.energia)
+    atualizarHudStatus(scene, hud, 'energia', hud.statusBase.energia) // atualiza apenas energia
+}
+
+
+// ==============================
+// MUDANÇAS DE STATUS
+// ==============================
+
+// STATUS COMPLETO
+function statusVazioCompleto() {
+    statusPetCompleto.vida = 25 // define vida baixa
+    statusPetCompleto.fome = 25 // define fome baixa
+    statusPetCompleto.energia = 25 // define energia baixa
+}
+
+function statusCheioCompleto() {
+    statusPetCompleto.vida = 100 // define vida cheia
+    statusPetCompleto.fome = 100 // define fome cheia
+    statusPetCompleto.energia = 100 // define energia cheia
+}
+
+// STATUS SÓ ENERGIA
+function statusVazioEnergia() {
+    statusPetEnergia.energia = 25 // define energia baixa
+}
+
+function statusCheioEnergia() {
+    statusPetEnergia.energia = 100 // define energia cheia
 }
 
 // ==============================
-// Mudanças de status do pet
+// DRENAGEM POR TIPO DE RAÇÃO
 // ==============================
 
-function statusVazio() {
-    statusPet.vida = 25;
-    statusPet.fome = 25;
-    statusPet.energia = 25;
-}
-
-function statusCheio() {
-    statusPet.vida = 100;
-    statusPet.fome = 100;
-    statusPet.energia = 100;
-}
-
-function statusColisao(scene, hud = null) {
-    statusPet.energia -=5;
-    atualizarHudEnergia(scene, hud);
-}
-
+// Standard
 function statusDuranteGameStandard(scene, hud = null) {
-    if (statusPet.energia > 0) {
-        scene.time.delayedCall(1000, () => {
-            statusPet.energia = Phaser.Math.Clamp(statusPet.energia - (100 / 30), 0, 100)
-
-            if (hud) {
-                atualizarHudEnergia(scene, hud)
-            }
-        })
-        return
-    }
+    scene.perdaEnergiaPorSegundo = 100 / 30 // energia total acaba em 30 segundos
 }
 
+// Premium
 function statusDuranteGamePremium(scene, hud = null) {
-    if (statusPet.energia > 0) {
-        scene.time.delayedCall(1000, () => {
-            statusPet.energia = Phaser.Math.Clamp(statusPet.energia - (100 / 60), 0, 100)
-
-            if (hud) {
-                atualizarHudEnergia(scene, hud)
-            }
-        })
-        return
-    }
+    scene.perdaEnergiaPorSegundo = 100 / 60 // energia total acaba em 1 minuto
 }
 
+// Super Premium
 function statusDuranteGameSuperPremium(scene, hud = null) {
-    if (statusPet.energia > 0) {
-        scene.time.delayedCall(1000, () => {
-            statusPet.energia = Phaser.Math.Clamp(statusPet.energia - (100 / 90), 0, 100)
-
-            if (hud) {
-                atualizarHudEnergia(scene, hud)
-            }
-        })
-        return
-    }
+    scene.perdaEnergiaPorSegundo = 100 / 90 // energia total acaba em 1 minuto e 30 segundos
 }
