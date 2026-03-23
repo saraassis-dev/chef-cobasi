@@ -86,7 +86,6 @@ class CaldeiraoInterativo extends ElementoInterativo {
                         localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
 
                         // Direciona o jogo para o minigame após o pet comer
-                        // console.log("Iniciando miniGame...");
                         this.scene.scene.start('miniGame');
                         this.scene.scene.stop('cozinha');
                     }
