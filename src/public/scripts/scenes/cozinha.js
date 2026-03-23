@@ -147,6 +147,12 @@ class cozinha extends Phaser.Scene {
             // Retorno do Minigame Premium: Mostra Feedback (Etapa 24)
             gameState.linhaAtual = 23;
             this.exibirProximoDialogo(4);
+        } else if (this.racaoAtual.tipo === 'superPremium' && gameState.linhaAtual >= 34) {
+            // Retorno do Minigame Super Premium: Mostra Final (Etapa 35, 36, 37)
+            gameState.linhaAtual = 35;
+            this.exibirProximoDialogo(3, () => {
+                this.scene.start('desfecho');
+            });
         } else {
             // Caso já tenha passado dos diálogos iniciais desta fase, esconde a caixa
             this.textoInstrucao.setVisible(false);
@@ -355,7 +361,7 @@ class cozinha extends Phaser.Scene {
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
     }
 
-    exibirProximoDialogo(linesNumber) {
+    exibirProximoDialogo(linesNumber, onComplete = null) {
         // Calculamos o ponto de parada: linha atual + quantidade desejada
         const limiteLinhas = gameState.linhaAtual + linesNumber;
 
@@ -370,9 +376,14 @@ class cozinha extends Phaser.Scene {
                 // Agenda a próxima linha
                 this.time.delayedCall(5000, mostrarLinha);
             } else {
-                // Quando atingir o limite de 4 linhas, esconde o texto
+                // Quando atingir o limite, esconde o texto
                 this.textoInstrucao.setVisible(false);
                 this.dialogoFinalizado = true;
+
+                // Se houver um callback de finalização, executa-o
+                if (onComplete && typeof onComplete === 'function') {
+                    onComplete();
+                }
             }
         };
 

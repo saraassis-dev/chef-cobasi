@@ -53,7 +53,8 @@ const loadGame = () => {
             hallCobasi,
             loja,
             cozinha,
-            miniGame
+            miniGame,
+            desfecho
         ]
     };
 
