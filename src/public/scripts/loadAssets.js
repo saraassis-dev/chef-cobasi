@@ -8,11 +8,11 @@ const ingredientes = [
     { nome: 'gorduraFrango', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/gorduraFrango.png', armario: 'standard' },
 
     // Premium
-    { nome: 'milhoMoidoPremium', nomeExibicao: 'Milho Moído Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium' },
-    { nome: 'gorduraFrangoPremium', nomeExibicao: 'Gordura de Frango Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium' },
-    { nome: 'fibrasPremium', nomeExibicao: 'Fibras Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fibras.png', armario: 'premium' },
-    { nome: 'farinhaVisserasFrangoPremium', nomeExibicao: 'Farinha de Vísceras de Frango Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVisserasFrango.png', armario: 'premium' },
-    { nome: 'fareloCarnePremium', nomeExibicao: 'Farelo de Carne Premium', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium' },
+    { nome: 'milhoMoidoPremium', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium' },
+    { nome: 'gorduraFrangoPremium', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium' },
+    { nome: 'fibrasPremium', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoPremium/fibras.png', armario: 'premium' },
+    { nome: 'farinhaVisserasFrangoPremium', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVisserasFrango.png', armario: 'premium' },
+    { nome: 'fareloCarnePremium', nomeExibicao: 'Farelo de Carne', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium' },
 
     // Super Premium
     { nome: 'carne', nomeExibicao: 'Carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },

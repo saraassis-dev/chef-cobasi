@@ -65,8 +65,8 @@ class cozinha extends Phaser.Scene {
             { etapa: 3, ingredienteNome: 'farinhaVisserasFrango', texto: `Farinha de vísceras de frango\nFonte de proteína aproveitada do frango, ajuda na nutrição básica do animal.` },
             { etapa: 4, ingredienteNome: 'fareloOsso', texto: `Farelo de osso\nRico em minerais como cálcio e fósforo, auxilia na formação dos ossos.` },
             { etapa: 5, ingredienteNome: 'fareloSoja', texto: `Farelo de soja\nProteína vegetal que complementa a alimentação, com menor valor biológico que a carne.` },
-            { etapa: 6, ingredienteNome: 'milhoMoido', texto: `Milho moído\nFonte de energia (carboidrato), ajuda a manter o animal ativo.` },
-            { etapa: 7, ingredienteNome: 'acucar', texto: `Açúcar\nAumenta a palatabilidade, deixando a ração mais atrativa.` },
+            { etapa: 6, ingredienteNome: 'milhoMoido', texto: `Milho moído\nFonte de carboidrato utilizada para fornecer energia, porém não é um componente essencial na dieta de cães e gatos.` },
+            { etapa: 7, ingredienteNome: 'acucar', texto: `Açúcar\nIngrediente dispensável na alimentação dos pets, podendo causar problemas como obesidade, diabetes e alterações metabólicas.` },
             { etapa: 8, ingredienteNome: 'gorduraFrango', texto: `Gordura de frango\nFonte de energia e sabor, contribuindo para aceitação da ração.` },
 
             // Pré-minigame Standard
@@ -75,21 +75,24 @@ class cozinha extends Phaser.Scene {
             { etapa: 11, ingredienteNome: null, texto: `Esta ração é o suficiente para uma refeição, mas a ração de entrada tem baixa absorção (muito cocô) e como consequência, não tem um aproveitamento tão grande para gerar bastante energia, vamos ver na prática!` },
             { etapa: 12, ingredienteNome: null, texto: `Viu? Mesmo com uma alimentação completa, ele (a) cansa rápido e a fome volta logo. Vamos tentar um cuidado diferente?` },
 
+
             // Premium
             { etapa: 13, ingredienteNome: null, texto: `Agora, vamos incrementar um cuidado um pouco mais especial com a ração Premium! Ingredientes selecionados dão mais energia para brincar.` },
             { etapa: 14, ingredienteNome: null, texto: `Pegue os ingredientes necessários para a produção da ração Premium.` },
             { etapa: 15, ingredienteNome: null, texto: `Muito bem! agora pegue cada ingrediente e o coloque no caldeirão.` },
+
             { etapa: 16, ingredienteNome: 'fareloCarnePremium', texto: `Farelo de carne\nProteína de origem animal processada, mais nutritiva que fontes vegetais.` },
             { etapa: 17, ingredienteNome: 'farinhaVisserasFrangoPremium', texto: `Farinha de vísceras de frango\nComplementa a proteína da ração com bom aproveitamento nutricional.` },
-            { etapa: 18, ingredienteNome: 'milhoMoidoPremium', texto: `Milho moído\nFornece energia para o dia a dia do animal.` },
+            { etapa: 18, ingredienteNome: 'milhoMoidoPremium', texto: `Milho moído\nFornece energia ao animal, mas seu uso é dispensável, já que pets não necessitam de carboidratos na dieta.` },
             { etapa: 19, ingredienteNome: 'fibrasPremium', texto: `Fibras\nAuxiliam no funcionamento intestinal e digestão.` },
             { etapa: 20, ingredienteNome: 'gorduraFrangoPremium', texto: `Gordura de frango\nMelhora o sabor e fornece energia de qualidade.` },
-
             // Pré-minigame Premium
             { etapa: 21, ingredienteNome: null, texto: `Parabéns, ${localStorage.getItem('nomePlayer')}!! Você produziu uma ração premium!` },
             { etapa: 22, ingredienteNome: null, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
+            // Pós-minigame Premium
             { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
             { etapa: 24, ingredienteNome: null, texto: `Muito bem! a/o ${localStorage.getItem('nomePet')} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
+
 
             // Super Premium
             { etapa: 25, ingredienteNome: null, texto: `Por fim, vamos ver a ração Super Premium.` },
@@ -109,33 +112,45 @@ class cozinha extends Phaser.Scene {
             { etapa: 37, ingredienteNome: null, texto: `AU AU!!` }
         ];
 
-        // Controla qual linha do diálogo está sendo exibida
-        this.linhaAtual = 0;
+        // Controla qual linha do diálogo está sendo exibida.
+        // Se já existir no gameState, não reseta (persiste entre cenas).
+        if (gameState.linhaAtual === undefined) {
+            gameState.linhaAtual = 0;
+        }
+
         this.dialogoFinalizado = false;
         this.narrativaCompleta = false;
 
-        // Caixa de texto inicial
-        // Use a variável 'width' que você já definiu na linha 38
-        this.textoInstrucao = this.add.text(width / 2 * 0.45, height / 2, this.narrativa[0].texto, {
+        // Caixa de texto inicial - usa a linha atual salva
+        this.textoInstrucao = this.add.text(width / 2 * 0.35, height / 2, this.narrativa[gameState.linhaAtual].texto, {
             fontSize: '30px',
             fontFamily: 'pixel-font',
             fill: '#ffffff',
             backgroundColor: '#000000',
             padding: 15,
             align: 'center',
-            wordWrap: { width: 600, useAdvancedWrap: true }, // Controla a largura do texto
+            wordWrap: { width: 600, useAdvancedWrap: true },
             lineSpacing: 8
         })
             .setOrigin(0.5)
             .setDepth(101);
 
-        this.linhaAtual++;
-        // Inicia a sequência - mostra as linhas 1, 2, 3 (intro + instrução inicial)
-        this.exibirProximoDialogo(3);
-
-        // Muta o narrativeManager para controle de fluxo
-        this.narrativaManager = new NarrativeManager(this);
-
+        // Lógica de diálogos iniciais/retorno:
+        if (this.racaoAtual.tipo === 'standard' && gameState.linhaAtual === 0) {
+            // Início do jogo: Mostra Intro Standard (Etapas 0, 1, 2)
+            this.exibirProximoDialogo(3);
+        } else if (this.racaoAtual.tipo === 'premium' && (gameState.linhaAtual >= 9 && gameState.linhaAtual <= 12)) {
+            // Retorno do Minigame Standard: Mostra Feedback (Etapa 12)
+            gameState.linhaAtual = 12;
+            this.exibirProximoDialogo(2);
+        } else if (this.racaoAtual.tipo === 'superPremium' && (gameState.linhaAtual >= 21 && gameState.linhaAtual <= 24)) {
+            // Retorno do Minigame Premium: Mostra Feedback (Etapa 24)
+            gameState.linhaAtual = 23;
+            this.exibirProximoDialogo(4);
+        } else {
+            // Caso já tenha passado dos diálogos iniciais desta fase, esconde a caixa
+            this.textoInstrucao.setVisible(false);
+        }
 
         // Animações
         this.anims.create({
@@ -313,7 +328,7 @@ class cozinha extends Phaser.Scene {
         if (this.textosIngredientes && this.textosIngredientes[nomeIngrediente]) {
             let txtObj = this.textosIngredientes[nomeIngrediente];
 
-            // Verifica se já tem o checkmark! Se não, coloca o símbolo de validado, pinta de verde, e desenha um "risco" (strikethrough) sobreposto.
+            // Verifica se já tem o checkmark Se não, coloca o símbolo de validado, pinta de verde, e desenha um "risco" (strikethrough) sobreposto.
             if (!txtObj.text.startsWith('✅')) {
                 txtObj.setText('✅ ' + txtObj.text);
                 txtObj.setColor('#55ff55');
@@ -341,19 +356,19 @@ class cozinha extends Phaser.Scene {
     }
 
     exibirProximoDialogo(linesNumber) {
-        // Calculamos o ponto de parada apenas na primeira chamada
-        const limiteLinhas = this.linhaAtual + linesNumber;
+        // Calculamos o ponto de parada: linha atual + quantidade desejada
+        const limiteLinhas = gameState.linhaAtual + linesNumber;
 
         const mostrarLinha = () => {
             if (!this || !this.textoInstrucao) return;
 
-            if (this.linhaAtual < limiteLinhas && this.linhaAtual < this.narrativa.length) {
+            if (gameState.linhaAtual < limiteLinhas && gameState.linhaAtual < this.narrativa.length) {
                 this.textoInstrucao.setVisible(true);
-                this.textoInstrucao.setText(this.narrativa[this.linhaAtual].texto);
-                this.linhaAtual++;
+                this.textoInstrucao.setText(this.narrativa[gameState.linhaAtual].texto);
+                gameState.linhaAtual++;
 
                 // Agenda a próxima linha
-                this.time.delayedCall(4000, mostrarLinha);
+                this.time.delayedCall(5000, mostrarLinha);
             } else {
                 // Quando atingir o limite de 4 linhas, esconde o texto
                 this.textoInstrucao.setVisible(false);

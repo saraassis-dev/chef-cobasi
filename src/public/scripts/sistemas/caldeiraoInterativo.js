@@ -85,7 +85,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
                         // Direciona o jogo para o minigame após o pet comer
                         this.scene.scene.start('miniGame');
-                        this.scene.scene.stop('cozinha');
+                        // this.scene.scene.stop('cozinha');
 
                         gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
                         localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
@@ -150,7 +150,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
             }
 
             // Força o ponteiro para a linha de conclusão correta
-            this.scene.linhaAtual = linhaConclusao;
+            gameState.linhaAtual = linhaConclusao;
 
             // Chama a função para ler as próximas linhas da conclusão
             if (typeof this.scene.exibirProximoDialogo === 'function') {
