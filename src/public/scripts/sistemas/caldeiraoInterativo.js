@@ -103,11 +103,6 @@ class CaldeiraoInterativo extends ElementoInterativo {
         // Se for o primeiro ingrediente, descobre a receita e ajusta o total exigido
         if (this.ingredientesColocados === 0 && typeof ingredientes !== 'undefined') {
             const tipoReceita = this.scene.racaoAtual.tipo;
-
-            console.log('tipoReceita: ', tipoReceita);
-            console.log('ingredientes: ', ingredientes[0].armario);
-
-
             const qtdExigida = ingredientes.filter(i => i.armario === tipoReceita).length;
             this.setTotalIngredientes(qtdExigida);
             console.log(`Receita detectada: ${tipoReceita} (${qtdExigida} ingredientes exigidos)`);
@@ -127,15 +122,22 @@ class CaldeiraoInterativo extends ElementoInterativo {
         // Troca a textura do caldeirão para a imagem correspondente
         this.sprite.setTexture(this.texturasCaldeirao[indiceImagem]);
 
-        // Se for a última imagem (indicando que a receita está completa), 
-        // espera um pouco e depois retorna para a imagem principal do caldeirão (sem efeito/pronto)
+        // Dentro de colocarIngrediente, na verificação da última imagem:
         if (indiceImagem === this.texturasCaldeirao.length - 1) {
+            // Força o ponteiro para o índice 9 (Parabéns!! Você produziu...)
+            this.scene.linhaAtual = 9;
+
+            // Chama a função para ler as próximas 4 linhas (9, 10, 11, 12)
+            if (typeof this.scene.exibirProximoDialogo === 'function') {
+                this.scene.exibirProximoDialogo(4);
+            }
+
             this.scene.time.addEvent({
-                delay: 1500, // 1000 milissegundos = 1 segundo
+                delay: 1500,
                 callback: () => {
                     this.sprite.setTexture(this.texturasCaldeirao[indiceImagem - 1]);
                 },
-                callbackScope: this // Garante que o 'this' dentro da função seja o CaldeiraoInterativo
+                callbackScope: this
             });
         }
 

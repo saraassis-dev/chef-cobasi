@@ -20,6 +20,7 @@ class IngredienteInterativo extends ElementoInterativo {
         });
 
         this.dados = dadosIngrediente; // standard, premium, etc.
+        this.textura = textura;
 
         this.isHeld = false;
         // Adiciona um listener para o evento de update da cena
@@ -76,6 +77,14 @@ class IngredienteInterativo extends ElementoInterativo {
         this.podeInteragir = false;
         if (this.iconeE) {
             this.iconeE.setVisible(false);
+        }
+
+        const narrativaDoIngrediente = this.scene.narrativa.find(txt => txt.ingredienteNome == this.textura);
+        if (narrativaDoIngrediente) {
+            this.scene.textoInstrucao.setVisible(true);
+            // console.log(narrativaDoIngrediente);
+            this.scene.textoInstrucao.setText(narrativaDoIngrediente.texto);
+            this.scene.linhaAtual++;
         }
 
         // Remove o ingrediente como alvo atual de interação da cena (para não continuar detectando apertos da tecla E)

@@ -18,7 +18,6 @@ class ArmarioInterativo extends ElementoInterativo {
 
         this.racaoAtual = { tipo: dadosArmario.tipo, armario: null }; // Define dinamicamente pelo tipo do armário
         this.dados = dadosArmario; // standard, premium, superPremium
-        this.setDepth(0); // <--- Defina um depth fixo e menor que 200
         scene.physics.add.collider(scene.player, this.sprite);
     }
 
