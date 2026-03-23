@@ -6,9 +6,6 @@ class miniGame extends Phaser.Scene {
     }
 
     preload() {
-        // Pega os valores direto do gameState
-        //const petEscolhido = gameState.pet;
-
         this.load.image('fundoGame', 'assets/ambient/parados/miniGame/fundoMinigame.png'); // fundo do mini game
         this.load.image('tronco', 'assets/ambient/parados/miniGame/tronco.png'); // obstáculo tronco
         this.load.image('pedra', 'assets/ambient/parados/miniGame/pedra.png'); // obstáculo pedra
@@ -17,14 +14,8 @@ class miniGame extends Phaser.Scene {
         this.load.image('osso', 'assets/ambient/parados/miniGame/osso.png'); // coletável osso
         this.load.image('seta', 'assets/icons/seta.png'); // botão de iniciar/voltar
 
-        /*
-        this.load.spritesheet('pet', `assets/Personagens/${petEscolhido}Costas.png`, {
-            frameWidth: 200,
-            frameHeight: 200
-        });
-        */
 
-        preloadCharacters(this); // carrega sprites e configs dos personagens
+        preloadCharacterMiniGame(this); // carrega sprites e configs dos pets
         preloadHudEnergia(this); // carrega HUD de energia
     }
 
@@ -79,24 +70,24 @@ class miniGame extends Phaser.Scene {
         // ===============
         // CRIAÇÃO DO PET
         // ===============
-        this.pet = this.physics.add.sprite(width * 0.5, height * 0.75, 'pet').setScale(0.7).setDepth(1000); // cria o pet
+        this.pet = this.physics.add.sprite(width * 0.5, height * 0.75, 'petCostas').setScale(0.7).setDepth(1000); // cria o pet
         this.pet.body.setAllowGravity(false); // pet sem gravidade
         this.pet.setImmovable(true); // pet não é empurrado
 
-        this.pet.body.setSize(200, 160); // ajusta largura e altura da hitbox
-        this.pet.body.setOffset(0, 15); // ajusta posição da hitbox
+        this.pet.body.setSize(120, 200); // ajusta largura e altura da hitbox
+        this.pet.body.setOffset(165, 110); // ajusta posição da hitbox
 
-        createCharacterAnimations(this); // cria animações do pet
+        createCharacterAnimationsMiniGame(this); // cria animações do pet
 
         // começa parado
-        this.pet.play('petIdle'); // toca animação idle
+        this.pet.play('petIdleMiniGame'); // toca animação idle
 
         this.petEstaVermelho = false; // controla efeito visual de dano
 
         // =============
         //      HUD
         // =============
-        //statusCheioEnergia(); // reseta energia no início
+        statusCheioEnergia(); // reseta energia no início
 
         this.hud = criarHud(this, {}, ['energia'], statusPetEnergia); // cria HUD com energia
         atualizarHudEnergia(this, this.hud); // atualiza HUD visualmente
@@ -604,7 +595,7 @@ class miniGame extends Phaser.Scene {
         // TELA INICIAL 
         // =============
         if (!this.jogoIniciado) {
-            this.pet.play('petIdle', true); // mantém animação idle
+            this.pet.play('petIdleMiniGame', true); // mantém animação idle
             return; // não continua update
         }
 
@@ -634,15 +625,18 @@ class miniGame extends Phaser.Scene {
         let deslocamentoY = this.velocidadeDescida; // deslocamento vertical no frame
 
         if (this.keys.A.isDown) {
-            deslocamentoX = -this.velocidadeLateral; // move para esquerda
-            this.pet.setFlipX(true); // vira sprite
+            deslocamentoX = -this.velocidadeLateral; // move parapreloadCharacterMiniGame esquerda
+            this.pet.setAngle(-45); // vira sprite para a esquerda
+            this.pet.play('petWalkMiniGame', true);
         }
         else if (this.keys.D.isDown) {
             deslocamentoX = this.velocidadeLateral; // move para direita
-            this.pet.setFlipX(false); // vira sprite
+            this.pet.setAngle(45); // vira sprite para direita
+            this.pet.play('petWalkMiniGame', true);
         }
         else {
-            this.pet.play('petIdle', true); // sem movimento lateral, fica idle
+            this.pet.setAngle(0); // vira sprite para frente
+            this.pet.play('petWalkMiniGame', true); // sem movimento lateral, fica idle
         }
 
         // ==============================
