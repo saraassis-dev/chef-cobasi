@@ -19,9 +19,6 @@ class telaInicial extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
-        // Som de fundo da cena
-        AudioManager.tocarFundo('assets/sons/fundoCenas.mp3');
-
         // fundo cobrindo toda a tela
         this.fundo = this.add.image(0, 0, 'telaInicio')
             .setDisplaySize(width, height)
@@ -55,6 +52,7 @@ class telaInicial extends Phaser.Scene {
         });
 
         this.botaoInicio.on('pointerdown', () => {
+        Som.tocarLoja(); // ✅ toca após clique do usuário
         AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
         this.scene.stop('telaInicial');
         this.scene.start('selecaoPersonagem');

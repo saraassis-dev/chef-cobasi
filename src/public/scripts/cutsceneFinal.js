@@ -5,7 +5,7 @@ class desfecho extends Phaser.Scene {
         super({ key: 'desfecho' })
     }
 
-    
+
     preload() {
         // Carrega o asset da imagem de fundo
         this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoaDesfecho.png');
@@ -13,17 +13,12 @@ class desfecho extends Phaser.Scene {
         // ===========
         // Personagem
         // ===========
-        
-       
-
         preloadCharacters(this);
 
         // =========
         // tecla E
         // =========
-
         this.load.image('teclaE', 'assets/icons/teclaE.png')
-
     }
 
     create() {
@@ -36,16 +31,13 @@ class desfecho extends Phaser.Scene {
         // =====================================
         // Definindo fala caso seja cao ou gato
         // =====================================
-
         if (this.tipoPet === "gato") {
-        falaPet = "MIAU";
+            falaPet = "MIAU";
         } else {
-        falaPet = "AU AU";
-          }
+            falaPet = "AU AU";
+        }
 
-
-
-
+        Som.tocarDesfecho(); // toca ao entrar na cena
 
         //Aqui defino o tamanho da cena
         const width = this.scale.width;
@@ -90,11 +82,8 @@ class desfecho extends Phaser.Scene {
         settarPersonagensCena(this, width, height)
 
 
-        //(GPT)
         // Chama funções separadas para montar a cena
         // Isso deixa o código mais organizado
-
-
         // Faz a câmera entrar com fade suave quando a cutscene começa
         this.cameras.main.fadeIn(800, 0, 0, 0);
 
@@ -105,25 +94,18 @@ class desfecho extends Phaser.Scene {
             this.atualizarTextoEChecarAcoes();
         });
 
-
-        //(GPT)
-
-
         // ===========================
         // Roteiro do pensamento tutor
         // ===========================
         // Início do diálogo principal da cena
         this.dialogo = [
-            { nome: this.nomePlayer, texto: `Que experiência que tivemos hoje ${localStorage.getItem('nomePet')}...`},
+            { nome: this.nomePlayer, texto: `Que experiência que tivemos hoje ${localStorage.getItem('nomePet')}...` },
             { nome: this.nomePlayer, texto: `Agora sei os benefícios de cada ração... ` },
             { nome: this.nomePlayer, texto: `E minha concepção sobre cada umas delas agora é certa...` },
             { nome: this.nomePlayer, texto: `E quais são os impactos dela a longo prazo na sua vida!` },
             { nome: this.nomePlayer, texto: `Você gostou do dia hoje?` },
-            { nome: this.nomePet, texto: falaPet},
-            { nome: this.nomePlayer, texto: `É isso mesmo ${localStorage.getItem('nomePet')}! `},
-
-
-
+            { nome: this.nomePet, texto: falaPet },
+            { nome: this.nomePlayer, texto: `É isso mesmo ${localStorage.getItem('nomePet')}! ` },
         ];
 
         this.linhaAtual = 0
@@ -167,36 +149,36 @@ class desfecho extends Phaser.Scene {
             .setScale(0.3)
             .setDepth(102)
             .setVisible(false)
-            
-    this.teclaDeInteracao.on('down', () => {
-        if (this.dialogoFinalizado) return;
 
-        if (!this.balaoGrafico.visible) return;
+        this.teclaDeInteracao.on('down', () => {
+            if (this.dialogoFinalizado) return;
 
-        if (this.textoDigitando) {
-            if (this.timerDigitacao) {
-                this.timerDigitacao.remove(false);
-                this.timerDigitacao = null;
+            if (!this.balaoGrafico.visible) return;
+
+            if (this.textoDigitando) {
+                if (this.timerDigitacao) {
+                    this.timerDigitacao.remove(false);
+                    this.timerDigitacao = null;
+                }
+
+                this.textoBalao.setText(this.textoCompletoAtual);
+                this.textoBalao.setWordWrapWidth(380, true);
+                this.posicionarBalao();
+                this.textoDigitando = false;
+                return;
             }
 
-            this.textoBalao.setText(this.textoCompletoAtual);
-            this.textoBalao.setWordWrapWidth(380, true);
-            this.posicionarBalao();
-            this.textoDigitando = false;
-            return;
-        }
+            this.linhaAtual++;
 
-        this.linhaAtual++;
+            if (this.linhaAtual < this.dialogo.length) {
+                this.atualizarTextoEChecarAcoes();
+            } else {
+                this.dialogoFinalizado = true;
+                this.esconderBalao();
+            }
+        });
 
-        if (this.linhaAtual < this.dialogo.length) {
-            this.atualizarTextoEChecarAcoes();
-        } else {
-            this.dialogoFinalizado = true;
-            this.esconderBalao();
-        }
-    });
 
-        
 
     }
 
@@ -213,11 +195,11 @@ class desfecho extends Phaser.Scene {
         // ================================
         if (fala.nome === this.nomePet) {
             if (this.tipoPet === "gato") {
-             AudioManager.tocarMiau('assets/sons/somGato.mp3');
-        } else {
-        AudioManager.tocarAu('assets/sons/latido.mp3');
+                AudioManager.tocarMiau('assets/sons/somGato.mp3');
+            } else {
+                AudioManager.tocarAu('assets/sons/latido.mp3');
+            }
         }
-}
 
 
         // Monta o texto completo com nome + fala
@@ -238,7 +220,7 @@ class desfecho extends Phaser.Scene {
         // Inicia o efeito de digitação
         this.iniciarDigitacao(textoFinal, fala.nome);
 
-        
+
 
     }
 
@@ -277,9 +259,10 @@ class desfecho extends Phaser.Scene {
                     this.textoDigitando = false;
                     this.timerDigitacao = null;
                     this.posicionarTeclaE();
-                    this.iconeTeclaE.setVisible(true);}
-                
-                
+                    this.iconeTeclaE.setVisible(true);
+                }
+
+
 
 
 
@@ -299,17 +282,17 @@ class desfecho extends Phaser.Scene {
         let personagemFalando;
 
         if (nomeFalante === this.nomePlayer) {
-        personagemFalando = this.player;
-    } else if (nomeFalante === this.nomePet) {
-        personagemFalando = this.pet;
-    } else {
-        personagemFalando = this.player;
-    }
+            personagemFalando = this.player;
+        } else if (nomeFalante === this.nomePet) {
+            personagemFalando = this.pet;
+        } else {
+            personagemFalando = this.player;
+        }
 
-    // Posiciona o balao acima de quem esta falando
-    const x = personagemFalando.x - 420;
-    const y = personagemFalando.y - 150;
-       
+        // Posiciona o balao acima de quem esta falando
+        const x = personagemFalando.x - 420;
+        const y = personagemFalando.y - 150;
+
 
         // Desenha o balao
         this.desenharBalao(x, y, largura, altura);

@@ -40,6 +40,8 @@ class cozinha extends Phaser.Scene {
 
     create() {
         const { width, height } = this.scale;
+        Som.tocarFundo(); // ✅ toca ao entrar na cena
+
         this.grupoInterativos = [];
 
         this.sincronizarProgresso();

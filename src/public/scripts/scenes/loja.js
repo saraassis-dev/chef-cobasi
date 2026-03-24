@@ -24,7 +24,7 @@ class loja extends Phaser.Scene {
 
         const { width, height } = this.scale;
 
-        AudioManager.tocarFundo('assets/sons/fundoCenas.mp3');
+        Som.tocarLoja(); // ✅ toca ao entrar na cena
 
         // Fundo
         this.add.image(width / 2, height / 2, 'piso').setDisplaySize(width, height);
