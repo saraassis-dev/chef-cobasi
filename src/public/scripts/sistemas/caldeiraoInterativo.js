@@ -40,55 +40,53 @@ class CaldeiraoInterativo extends ElementoInterativo {
             if (this.ingredientesColocados == this.totalExigido) {
                 // Feedback visual da produção e inserção da ração no pote
                 this.sprite.setTexture('caldeirao_0');
-                this.scene.tigela.setTexture('caldeirao_0');
+                this.scene.tigela.setTexture('tigelaCheia');
 
-                // Musa o status da racaoAtual para a seguinte (libera o armário)
-                switch (this.scene.racaoAtual.tipo) {
-                    case 'standard':
-                        this.scene.racaoAtual.tipo = 'premium';
-                        break;
-                    case 'premium':
-                        this.scene.racaoAtual.tipo = 'superPremium';
-                        break;
-                    case 'superPremium':
-                        break;
-                    default:
-                        break;
-                }
+                gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
+                localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
 
                 // Atualiza o painel visual da cozinha com a nova Ração pra construir
                 if (typeof this.scene.atualizarPainelReceita === 'function') {
                     this.scene.atualizarPainelReceita();
                 }
 
-                // PET VAI ATÉ A TIGELA INGERIR A RAÇÃO
-                const paradaPet = this.scene.tigela.x - 85;
+                const destinoX = this.scene.tigela.x - 85;
+                const destinoY = this.scene.tigela.y - 20;
 
-                // Toca a animação correspondente dependendo de onde o pet está
-                if (this.scene.pet.x < paradaPet) {
-                    this.scene.pet.play('petRight');
-                } else {
-                    this.scene.pet.play('petLeft');
-                }
+                this.scene.pet.play('petIdle', true);
 
-                // Movimento do pet
-                this.scene.tweens.add({
-                    targets: this.scene.pet,
-                    x: paradaPet,
-                    duration: 3000,
-                    ease: 'Linear',
-                    onComplete: () => {
-                        // PET se alimenta e inicia o minigame
-                        this.scene.tigela.setTexture('tigelaVazia');
-                        // Faz o pet voltar a posição 'Idle'
-                        this.scene.pet.play('petIdle');
-                        gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
-                        localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
+                this.scene.time.delayedCall(200, () => {
+                    if (!this.scene.pet || !this.scene.pet.active) return;
 
-                        // Direciona o jogo para o minigame após o pet comer
-                        this.scene.scene.start('miniGame');
-                        this.scene.scene.stop('cozinha');
-                    }
+                    this.scene.pet.setFlipX(this.scene.pet.x > destinoX);
+                    this.scene.pet.play('petWalk', true);
+
+                    this.scene.tweens.add({
+                        targets: this.scene.pet,
+                        x: destinoX,
+                        y: destinoY,
+                        duration: 3000,
+                        ease: 'Linear',
+                        onComplete: () => {
+                            this.scene.pet.play('petIdle', true);
+
+                            if (typeof this.scene.atualizarStatusPorRacao === 'function') {
+                                this.scene.atualizarStatusPorRacao();
+                            }
+
+                            this.scene.time.delayedCall(1000, () => {
+                                if (this.scene.tigela && this.scene.tigela.active) {
+                                    this.scene.tigela.setTexture('tigelaVazia');
+                                }
+                            });
+
+                            this.scene.time.delayedCall(2500, () => {
+                                if (this.scene.scene.isActive('cozinha')) {
+                                    this.scene.scene.start('miniGame');
+                                }
+                            });
+                        }
+                    });
                 });
 
                 // Reseta a contagem do caldeirão para a próxima receita
@@ -125,6 +123,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
             let linhaConclusao;
             let linhasParaExibir;
 
+            // Desativa a interação e esconde o ícone de interação "E" local durante a transição
+            this.podeInteragir = false;
+            this.iconeE.setVisible(false);
+
+
             switch (this.scene.racaoAtual.tipo) {
                 case 'standard':
                     linhaConclusao = 9;   // "Parabéns!! Você produziu uma ração standard!"
@@ -144,7 +147,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
             }
 
             // Força o ponteiro para a linha de conclusão correta
-            this.scene.linhaAtual = linhaConclusao;
+            gameState.linhaAtual = linhaConclusao;
 
             // Chama a função para ler as próximas linhas da conclusão
             if (typeof this.scene.exibirProximoDialogo === 'function') {
@@ -155,6 +158,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 delay: 1500,
                 callback: () => {
                     this.sprite.setTexture(this.texturasCaldeirao[indiceImagem - 1]);
+                    // Reativa a interação e mostra o ícone se o player ainda estiver perto
+                    this.podeInteragir = true;
+                    if (this.playerPerto) {
+                        this.iconeE.setVisible(true);
+                    }
                 },
                 callbackScope: this
             });

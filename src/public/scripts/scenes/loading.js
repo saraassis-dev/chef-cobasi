@@ -9,6 +9,13 @@ class loading extends Phaser.Scene {
     }
 
     create() {
+        // Reset controlado do jogo
+        localStorage.clear();
+        localStorage.setItem('tipoRacaoAtual', 'standard');
+        localStorage.setItem('superPremiumConcluida', 'false');
+        localStorage.setItem('jogoIniciado', 'true');
+        
+
         // Padrao do tamanho da tela 1920x1080
         const { width, height } = this.scale;
 
@@ -29,6 +36,7 @@ class loading extends Phaser.Scene {
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
             this.scene.start('telaInicial');
+            // this.scene.start('cozinha');
         });
     }
 }

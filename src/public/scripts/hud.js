@@ -85,13 +85,14 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     // OBJETO DE CONTROLE DA HUD
     // ===========================
     const hud = {
-        container: container, // guarda container principal
-        config: configFinal, // guarda config final
-        icones: {}, // guarda ícones por status
-        barras: {}, // guarda fundos das barras
-        preenchimentos: {}, // guarda preenchimentos das barras
-        valoresAnimados: {}, // guarda valores usados na animação
-        statusBase: statusBase // guarda referência dos status base
+        container: container,
+        config: configFinal,
+        icones: {},
+        barras: {},
+        preenchimentos: {},
+        valoresAnimados: {},
+        statusBase: statusBase,
+        tweensStatus: {}
     }
 
     // =========================
@@ -216,21 +217,35 @@ function desenharPreenchimentoBarra(
     cor,
     valor
 ) {
-    graphics.clear() // limpa desenho anterior
+    graphics.clear()
 
-    const valorSeguro = Phaser.Math.Clamp(valor, 0, 100) // limita valor entre 0 e 100
-    const larguraPreenchimento = valorSeguro / 100 * largura // calcula largura proporcional
+    const valorSeguro = Phaser.Math.Clamp(valor, 0, 100)
+    const larguraPreenchimento = valorSeguro / 100 * largura
 
-    if (larguraPreenchimento <= 0) return // não desenha se estiver vazio
+    if (larguraPreenchimento <= 0) return
 
-    graphics.fillStyle(cor, 1) // define cor do preenchimento
+    graphics.fillStyle(cor, 1)
+
+    // impede o raio de ficar maior que a barra suporta
+    const raioSeguro = Math.min(raio, larguraPreenchimento / 2, altura / 2)
+
+    // se a barra estiver muito pequena, desenha retângulo normal
+    if (larguraPreenchimento < altura) {
+        graphics.fillRect(
+            posicaoX,
+            posicaoY - altura / 2,
+            larguraPreenchimento,
+            altura
+        )
+        return
+    }
 
     graphics.fillRoundedRect(
-        posicaoX, // posição X
-        posicaoY - altura / 2, // posição Y centralizada
-        larguraPreenchimento, // largura preenchida
-        altura, // altura da barra
-        raio // raio de arredondamento
+        posicaoX,
+        posicaoY - altura / 2,
+        larguraPreenchimento,
+        altura,
+        raioSeguro
     )
 }
 
@@ -257,17 +272,18 @@ function pegarCorStatus(valor) {
 // =====================
 
 function redesenharHudStatus(scene, hud, nomeStatus, valor) {
-    const cor = pegarCorStatus(valor) // pega cor com base no valor
+    const valorVisual = Math.max(0, valor)
+    const cor = pegarCorStatus(valorVisual)
 
     desenharPreenchimentoBarra(
-        hud.preenchimentos[nomeStatus], // gráfico do preenchimento
-        hud.config.posicaoInicialX + hud.config.distanciaBarraDoIcone, // posição X da barra
-        hud.icones[nomeStatus].y, // posição Y baseada no ícone
-        hud.config.larguraBarra, // largura máxima
-        hud.config.alturaBarra, // altura da barra
-        hud.config.raioBarra, // raio da barra
-        cor, // cor atual
-        valor // valor atual
+        hud.preenchimentos[nomeStatus],
+        hud.config.posicaoInicialX + hud.config.distanciaBarraDoIcone,
+        hud.icones[nomeStatus].y,
+        hud.config.larguraBarra,
+        hud.config.alturaBarra,
+        hud.config.raioBarra,
+        cor,
+        valorVisual
     )
 }
 
@@ -277,29 +293,52 @@ function redesenharHudStatus(scene, hud, nomeStatus, valor) {
 // ================================
 
 function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
-    const valorFinal = Phaser.Math.Clamp(novoValor, 0, 100) // limita valor final
-    const valorInicial = hud.valoresAnimados[nomeStatus] // pega valor atual animado
+    const valorFinal = Phaser.Math.Clamp(novoValor, 0, 100)
+    const valorInicial = hud.valoresAnimados[nomeStatus]
 
-    hud.statusBase[nomeStatus] = valorFinal // atualiza valor base do status
+    hud.statusBase[nomeStatus] = valorFinal
 
-    const controleAnimacao = {
-        valor: valorInicial // objeto intermediário usado pelo tween
+    // se já estiver no mesmo valor, não faz nada
+    if (Math.abs(valorInicial - valorFinal) < 0.01) {
+        return
     }
 
-    scene.tweens.add({
-        targets: controleAnimacao, // alvo da animação
-        valor: valorFinal, // valor final da animação
-        duration: 500, // duração em ms
-        ease: 'Sine.easeOut', // tipo de easing
+    // mata tween anterior desse status
+    if (hud.tweensStatus[nomeStatus]) {
+        hud.tweensStatus[nomeStatus].stop()
+        hud.tweensStatus[nomeStatus] = null
+    }
+
+    const controleAnimacao = {
+        valor: valorInicial
+    }
+
+    hud.tweensStatus[nomeStatus] = scene.tweens.add({
+        targets: controleAnimacao,
+        valor: valorFinal,
+        duration: 180,
+        ease: 'Linear',
         onUpdate: () => {
-            hud.valoresAnimados[nomeStatus] = controleAnimacao.valor // atualiza valor intermediário
-            redesenharHudStatus(scene, hud, nomeStatus, controleAnimacao.valor) // redesenha durante animação
+            hud.valoresAnimados[nomeStatus] = controleAnimacao.valor
+            redesenharHudStatus(scene, hud, nomeStatus, controleAnimacao.valor)
         },
         onComplete: () => {
-            hud.valoresAnimados[nomeStatus] = valorFinal // garante valor final correto
-            redesenharHudStatus(scene, hud, nomeStatus, valorFinal) // redesenha no valor final
+            hud.valoresAnimados[nomeStatus] = valorFinal
+            redesenharHudStatus(scene, hud, nomeStatus, valorFinal)
+            hud.tweensStatus[nomeStatus] = null
         }
     })
+}
+
+function pararTweensHud(hud) {
+    if (!hud || !hud.tweensStatus) return
+
+    for (const nomeStatus in hud.tweensStatus) {
+        if (hud.tweensStatus[nomeStatus]) {
+            hud.tweensStatus[nomeStatus].stop()
+            hud.tweensStatus[nomeStatus] = null
+        }
+    }
 }
 
 
