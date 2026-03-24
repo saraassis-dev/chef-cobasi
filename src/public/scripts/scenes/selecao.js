@@ -158,7 +158,7 @@ class selecaoPersonagem extends Phaser.Scene {
             AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
         });
 
-         botaoDireita.on('pointerdown', () => {
+        botaoDireita.on('pointerdown', () => {
             AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
         });
 
@@ -284,7 +284,8 @@ class selecaoPet extends Phaser.Scene {
         // Campo de texto para nome do pet
         this.inputNomePet = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input 
-            type="text" 
+            type="text"
+            maxlength="20"
             name="nameField" 
             placeholder="Nome do pet..." 
             class="input-container"
@@ -327,7 +328,7 @@ class selecaoPet extends Phaser.Scene {
             const nomeDigitado = this.inputNomePet.getChildByName('nameField').value;
 
             AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
-            
+
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
             gameState.petName = nomeDigitado;
