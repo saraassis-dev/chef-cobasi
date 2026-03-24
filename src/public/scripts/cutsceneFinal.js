@@ -30,6 +30,20 @@ class desfecho extends Phaser.Scene {
         // Recupera informações salvas da cena anterior
         this.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
         this.nomePet = localStorage.getItem('nomePet') || "Pet";
+        this.tipoPet = localStorage.getItem('petEscolhido') || "cachorro";
+        let falaPet = "";
+
+        // =====================================
+        // Definindo fala caso seja cao ou gato
+        // =====================================
+
+        if (this.tipoPet === "gato") {
+        falaPet = "MIAU";
+        } else {
+        falaPet = "AU AU";
+          }
+
+
 
 
 
@@ -105,7 +119,7 @@ class desfecho extends Phaser.Scene {
             { nome: this.nomePlayer, texto: `E minha concepção sobre cada umas delas agora é certa...` },
             { nome: this.nomePlayer, texto: `E quais são os impactos dela a longo prazo na sua vida!` },
             { nome: this.nomePlayer, texto: `Você gostou do dia hoje?` },
-            { nome: this.nomePet, texto: `AU AU`},
+            { nome: this.nomePet, texto: falaPet},
             { nome: this.nomePlayer, texto: `É isso mesmo ${localStorage.getItem('nomePet')}! `},
 
 
@@ -193,6 +207,18 @@ class desfecho extends Phaser.Scene {
     atualizarTextoEChecarAcoes() {
         // Pega a fala atual do roteiro
         let fala = this.dialogo[this.linhaAtual];
+
+        // ================================
+        // tocando som do gato ou cachorro
+        // ================================
+        if (fala.nome === this.nomePet) {
+            if (this.tipoPet === "gato") {
+             AudioManager.tocarMiau('assets/sons/somGato.mp3');
+        } else {
+        AudioManager.tocarAu('assets/sons/latido.mp3');
+        }
+}
+
 
         // Monta o texto completo com nome + fala
         const textoFinal = fala.nome + ":\n" + fala.texto;
