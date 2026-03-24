@@ -24,8 +24,7 @@ class selecaoPersonagem extends Phaser.Scene {
         const width = this.scale.width;   // largura do jogo
         const height = this.scale.height;  // altura do jogo
 
-        // Som de fundo da cena
-        AudioManager.tocarFundo('assets/sons/fundoCenas.mp3');
+        Som.tocarLoja();
 
         // Fundo cobrindo toda a tela
         this.imagemFundo = this.add.image(0, 0, 'fundoSelecao')

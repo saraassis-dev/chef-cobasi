@@ -26,6 +26,8 @@ class miniGame extends Phaser.Scene {
         const width = this.scale.width; // largura da tela
         const height = this.scale.height; // altura da tela
 
+        Som.tocarGame(); // ✅ toca ao entrar na cena
+
         this.larguraCena = width; // salva largura da cena
         this.alturaCena = height; // salva altura da cena
 

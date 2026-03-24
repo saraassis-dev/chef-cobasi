@@ -1,20 +1,18 @@
-const AudioManager = {
-  atual: null, // guarda o som de fundo tocando no momento
+const Som = {
+  atual: null,
 
-  // Toca música de fundo (troca automaticamente de tela pra tela)
-  tocarFundo(fundoCenas) {
+  tocar(arquivo) {
     if (this.atual) {
       this.atual.pause();
       this.atual.currentTime = 0;
     }
-    this.atual = new Audio(fundoCenas);
+    this.atual = new Audio(arquivo);
     this.atual.loop = true;
     this.atual.volume = 0.5;
     this.atual.play();
   },
 
-  // Para o som de fundo
-  pararFundo() {
+  parar() {
     if (this.atual) {
       this.atual.pause();
       this.atual.currentTime = 0;
@@ -22,20 +20,25 @@ const AudioManager = {
     }
   },
 
-  // Toca efeito sonoro (clique, pulo, dano, etc)
+  tocarFundo()    { this.tocar('assets/sons/fundoCenas.mp3'); },
+  tocarLoja()     { this.tocar('assets/sons/fundoLoja.mp3'); },
+  tocarGame()     { this.tocar('assets/sons/fundoMinigame.mp3'); },
+  tocarDesfecho() { this.tocar('assets/sons/fundoDesfecho.mp3'); },
+};
+
+const AudioManager = {
   tocarEfeito(clickBotao) {
     const audio = new Audio(clickBotao);
     audio.play();
   },
 
-  tocarAu(latido){
+  tocarAu(latido) {
     const audio = new Audio(latido);
     audio.play();
   },
 
-  tocarMiau(somGato){
+  tocarMiau(somGato) {
     const audio = new Audio(somGato);
     audio.play();
   }
-
 };

@@ -18,6 +18,9 @@ class hallCobasi extends Phaser.Scene {
     }
 
     create() {
+
+        Som.tocarLoja(); // ✅ toca ao entrar na cena
+
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
         this.nomePet = gameState.petName;

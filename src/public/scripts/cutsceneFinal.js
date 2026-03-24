@@ -30,7 +30,8 @@ class desfecho extends Phaser.Scene {
         // Recupera informações salvas da cena anterior
         this.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
         this.nomePet = localStorage.getItem('nomePet') || "Pet";
-
+        
+        Som.tocarDesfecho(); // ✅ toca ao entrar na cena
 
 
         //Aqui defino o tamanho da cena
