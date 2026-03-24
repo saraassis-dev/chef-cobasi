@@ -137,7 +137,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
             // Desativa a interação e esconde o ícone de interação "E" local durante a transição
             this.podeInteragir = false;
             this.iconeE.setVisible(false);
-
+            AudioManager.tocarPlim('assets/sons/panelaCheia.mp3');
 
             switch (this.scene.racaoAtual.tipo) {
                 case 'standard':
