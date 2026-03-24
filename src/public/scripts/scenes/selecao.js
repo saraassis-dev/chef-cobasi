@@ -37,7 +37,7 @@ class selecaoPersonagem extends Phaser.Scene {
             .setScale(1);
 
         // Lista dos personagens com:
-        // id = nome salvo no gameState / localStorage
+        // id = nome salvo no gameState
         // key = nome da imagem carregada no preload
         const personagens = [
             { id: 'mulherPreta', key: 'mulherPretaSelecao' },
@@ -185,8 +185,6 @@ class selecaoPersonagem extends Phaser.Scene {
 
             gameState.player = personagens[this.indiceAtual].id;
             gameState.playerName = nomeDigitado;
-            localStorage.setItem('playerEscolhido', gameState.player);
-            localStorage.setItem('nomePlayer', gameState.playerName);
 
             AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
 
@@ -332,8 +330,6 @@ class selecaoPet extends Phaser.Scene {
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
             gameState.petName = nomeDigitado;
-            localStorage.setItem('petEscolhido', gameState.pet);
-            localStorage.setItem('nomePet', gameState.petName);
 
             this.scene.stop('selecaoPet');
             this.scene.start('jardim');

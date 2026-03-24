@@ -8,11 +8,16 @@ const getValidPet = (p) => ['cachorro', 'gato'].includes(p) ? p : 'cachorro';
 const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
-    // Carrega do localStorage ou inicia com valor seguro se não existir/for inválido (ex: 'dog' antigo)
-    player: getValidPlayer(localStorage.getItem('playerEscolhido')),
-    playerName: localStorage.getItem('nomePlayer') || 'Jogador',
-    pet: getValidPet(localStorage.getItem('petEscolhido')),
-    petName: localStorage.getItem('nomePet') || 'Pet'
+
+    player: getValidPlayer('mulherPreta'),
+    playerName: 'Jogador',
+    pet: getValidPet('cachorro'),
+    petName: 'Pet',
+
+    tipoRacaoAtual: 'standard',
+    superPremiumConcluida: false,
+    jogoIniciado: true,
+    linhaAtual: 0
 };
 
 // Carrega as configurações do jogo

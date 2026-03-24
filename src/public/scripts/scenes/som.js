@@ -40,5 +40,11 @@ const AudioManager = {
   tocarMiau(somGato) {
     const audio = new Audio(somGato);
     audio.play();
+  },
+
+  tocarPlim(panelaCheia) {
+    const audio = new Audio(panelaCheia);
+    audio.play();
   }
+
 };
