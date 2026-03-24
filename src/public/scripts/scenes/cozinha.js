@@ -46,7 +46,7 @@ class cozinha extends Phaser.Scene {
 
         this.sincronizarProgresso();
         this.configurarStatusIniciais();
-        
+
         // Inserção elementos
         this.add.image(0, 0, 'backgroundLoja')
             .setDepth(0)
@@ -68,6 +68,7 @@ class cozinha extends Phaser.Scene {
         this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
         atualizarHudCompleta(this, this.hud);
 
+        this.tipoPet = localStorage.getItem('petEscolhido') || "cachorro";
         this.narrativa = [
             { etapa: 0, ingredienteNome: null, texto: `Vamos primeiro, conhecer os processos que envolvem a ração Standard (ou de entrada).` },
             { etapa: 1, ingredienteNome: null, texto: `Pegue no armário os ingredientes necessários para a produção da ração standard.` },
@@ -102,7 +103,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 21, ingredienteNome: null, texto: `Parabéns, ${localStorage.getItem('nomePlayer')}!! Você produziu uma ração premium!` },
             { etapa: 22, ingredienteNome: null, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
             // Pós-minigame Premium
-            { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
+            { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Aqui, o tamanho do cocô é menor. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
             { etapa: 24, ingredienteNome: null, texto: `Muito bem! a/o ${localStorage.getItem('nomePet')} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
 
 
@@ -121,7 +122,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${localStorage.getItem('nomePet')} na prática` },
             { etapa: 35, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${localStorage.getItem('nomePet')} continua cheio de energia mesmo depois de uma atividade intensa!` },
             { etapa: 36, ingredienteNome: null, texto: `Parabéns ${localStorage.getItem('nomePlayer')}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${localStorage.getItem('nomePet')} tem toda a energia do mundo para viver o essencial ao seu lado.` },
-            { etapa: 37, ingredienteNome: null, texto: `AU AU!!` }
+            { etapa: 37, ingredienteNome: null, texto: this.tipoPet === "gato" ? "MIAU" : "AU AU" }
         ];
 
         // Controla qual linha do diálogo está sendo exibida.
@@ -310,12 +311,12 @@ class cozinha extends Phaser.Scene {
             statusPetCompleto.vida = 25;
             statusPetCompleto.fome = 25;
             statusPetCompleto.energia = 25;
-        } 
+        }
         else if (this.racaoAtual.tipo === 'premium') {
             statusPetCompleto.vida = 50;
             statusPetCompleto.fome = 50;
             statusPetCompleto.energia = 0;
-        } 
+        }
         else if (this.racaoAtual.tipo === 'superPremium') {
             if (this.superPremiumConcluida) {
                 statusPetCompleto.vida = 100;
@@ -407,12 +408,12 @@ class cozinha extends Phaser.Scene {
             statusPetCompleto.vida = 50;
             statusPetCompleto.fome = 50;
             statusPetCompleto.energia = 100;
-        } 
+        }
         else if (this.racaoAtual.tipo === 'premium') {
             statusPetCompleto.vida = 75;
             statusPetCompleto.fome = 75;
             statusPetCompleto.energia = 100;
-        } 
+        }
         else if (this.racaoAtual.tipo === 'superPremium') {
             statusPetCompleto.vida = 100;
             statusPetCompleto.fome = 100;
@@ -454,7 +455,7 @@ class cozinha extends Phaser.Scene {
                 gameState.linhaAtual++;
 
                 // Agenda a próxima linha
-                this.time.delayedCall(5000, mostrarLinha);
+                this.time.delayedCall(8000, mostrarLinha);
             } else {
                 // Quando atingir o limite, esconde o texto
                 this.textoInstrucao.setVisible(false);
