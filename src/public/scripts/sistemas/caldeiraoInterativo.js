@@ -43,7 +43,6 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 this.scene.tigela.setTexture('tigelaCheia');
 
                 gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
-                localStorage.setItem('tipoRacaoAtual', this.scene.racaoAtual.tipo);
 
                 // Atualiza o painel visual da cozinha com a nova Ração pra construir
                 if (typeof this.scene.atualizarPainelReceita === 'function') {

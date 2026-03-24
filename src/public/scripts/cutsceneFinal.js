@@ -28,9 +28,9 @@ class desfecho extends Phaser.Scene {
 
     create() {
         // Recupera informações salvas da cena anterior
-        this.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
-        this.nomePet = localStorage.getItem('nomePet') || "Pet";
-        this.tipoPet = localStorage.getItem('petEscolhido') || "cachorro";
+        this.nomePlayer = gameState.playerName || "Você";
+        this.nomePet = gameState.petName || "Pet";
+        this.tipoPet = gameState.pet || "cachorro";
         let falaPet = "";
 
         // =====================================
@@ -114,16 +114,13 @@ class desfecho extends Phaser.Scene {
         // ===========================
         // Início do diálogo principal da cena
         this.dialogo = [
-            { nome: this.nomePlayer, texto: `Que experiência que tivemos hoje ${localStorage.getItem('nomePet')}...`},
+            { nome: this.nomePlayer, texto: `Que experiência que tivemos hoje ${this.nomePet}...`},
             { nome: this.nomePlayer, texto: `Agora sei os benefícios de cada ração... ` },
             { nome: this.nomePlayer, texto: `E minha concepção sobre cada umas delas agora é certa...` },
             { nome: this.nomePlayer, texto: `E quais são os impactos dela a longo prazo na sua vida!` },
             { nome: this.nomePlayer, texto: `Você gostou do dia hoje?` },
             { nome: this.nomePet, texto: falaPet},
-            { nome: this.nomePlayer, texto: `É isso mesmo ${localStorage.getItem('nomePet')}! `},
-
-
-
+            { nome: this.nomePlayer, texto: `É isso mesmo ${this.nomePet}! `},
         ];
 
         this.linhaAtual = 0

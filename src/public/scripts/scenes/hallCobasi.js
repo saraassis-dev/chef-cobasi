@@ -241,8 +241,7 @@ class hallCobasi extends Phaser.Scene {
 
         // Texto exibido dentro do balão
         this.textoBalao = this.add.text(0, 0, '', {
-            fontSize: '22px', // Controla o tamanho da letra
-            //fontFamily: 'PixelOperator',
+            fontSize: '25px', // Controla o tamanho da letra
             color: '#ffffff',
             align: 'left',
             wordWrap: { width: 380, useAdvancedWrap: true }, // Controla a largura do texto
@@ -259,7 +258,7 @@ class hallCobasi extends Phaser.Scene {
         this.textoCompletoAtual = ""; // guarda a fala completa atual
         this.textoDigitando = false;  // informa se o texto está sendo digitado
         this.timerDigitacao = null;   // timer da digitação
-        this.velocidadeTexto = 25;  // quanto menor, mais rápido o texto aparece
+        this.velocidadeTexto = 35;  // quanto menor, mais rápido o texto aparece
 
         // Controle para fazer o ícone E piscar
         this.podePiscarE = false;
@@ -391,11 +390,16 @@ class hallCobasi extends Phaser.Scene {
     //  ==================
 
     // Define a posição do balão de acordo com o personagem que está falando
+    // Define a posição do balão de acordo com o personagem que está falando
     posicionarBalao(nomeFalante) {
         let personagem;
 
+        // Valor padrão da altura do balão (igual ao original: -40)
+        let ajusteY = -40;
+
         if (nomeFalante === "Atendente") {
             personagem = this.npc;
+            ajusteY = -10; // Ajuste específico: deixa o balão um pouco mais para baixo só para o atendente
         } else if (nomeFalante === this.nomePlayer) {
             personagem = this.player;
         } else if (nomeFalante === this.nomePet) {
@@ -412,7 +416,9 @@ class hallCobasi extends Phaser.Scene {
         // Posiciona o balão à esquerda do personagem
         const distanciaX = 300;
         const x = personagem.x - distanciaX;
-        const y = personagem.y - 40;
+
+        // Aplica o ajuste de altura (antes era fixo: personagem.y - 40)
+        const y = personagem.y + ajusteY;
 
         // Desenha o balão na posição calculada
         this.desenharBalao(x, y, largura, altura);
