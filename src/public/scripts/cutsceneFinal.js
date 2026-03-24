@@ -13,17 +13,12 @@ class desfecho extends Phaser.Scene {
         // ===========
         // Personagem
         // ===========
-
-
-
         preloadCharacters(this);
 
         // =========
         // tecla E
         // =========
-
         this.load.image('teclaE', 'assets/icons/teclaE.png')
-
     }
 
     create() {
@@ -36,16 +31,13 @@ class desfecho extends Phaser.Scene {
         // =====================================
         // Definindo fala caso seja cao ou gato
         // =====================================
-
         if (this.tipoPet === "gato") {
             falaPet = "MIAU";
         } else {
             falaPet = "AU AU";
         }
 
-
-
-
+        Som.tocarDesfecho(); // toca ao entrar na cena
 
         //Aqui defino o tamanho da cena
         const width = this.scale.width;
@@ -90,11 +82,8 @@ class desfecho extends Phaser.Scene {
         settarPersonagensCena(this, width, height)
 
 
-        //(GPT)
         // Chama funções separadas para montar a cena
         // Isso deixa o código mais organizado
-
-
         // Faz a câmera entrar com fade suave quando a cutscene começa
         this.cameras.main.fadeIn(800, 0, 0, 0);
 
@@ -104,10 +93,6 @@ class desfecho extends Phaser.Scene {
 
             this.atualizarTextoEChecarAcoes();
         });
-
-
-        //(GPT)
-
 
         // ===========================
         // Roteiro do pensamento tutor
@@ -121,9 +106,6 @@ class desfecho extends Phaser.Scene {
             { nome: this.nomePlayer, texto: `Você gostou do dia hoje?` },
             { nome: this.nomePet, texto: falaPet },
             { nome: this.nomePlayer, texto: `É isso mesmo ${localStorage.getItem('nomePet')}! ` },
-
-
-
         ];
 
         this.linhaAtual = 0
