@@ -166,7 +166,7 @@ class jardim extends Phaser.Scene {
                         this.player.setVelocityX(this.velocidadePlayer);
                         this.player.setFlipX(false);
                         this.player.anims.play('walkRight', true);
-                        this.mudarTextoEPasso("Tutorial Concluído! Pode explorar.", true);
+                        this.mudarTextoEPasso("Tutorial Concluído!.", true);
                         estaAndando = true;
                     }
                     break;
@@ -186,8 +186,8 @@ class jardim extends Phaser.Scene {
             if (!this.mensagemModoLivreExibida) {
                 this.mensagemModoLivreExibida = true; // Trava para repetir diversas vezes
 
-                this.time.delayedCall(5000, () => {
-                    this.textoInstrucao.setText("Siga para direita para continuar.");
+                this.time.delayedCall(2000, () => {
+                    this.textoInstrucao.setText("Siga pela direita para continuar.");
                     this.textoInstrucao.setVisible(true); // Faz o texto reaparecer
                 });
             }
