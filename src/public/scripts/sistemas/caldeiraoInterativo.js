@@ -30,6 +30,17 @@ class CaldeiraoInterativo extends ElementoInterativo {
         ];
     }
 
+    // Sobrescreve a entrada na área para filtrar quando o ícone "E" deve aparecer
+    aoEntrar() {
+        const temIngrediente = this.scene.player && this.scene.player.ingredienteSegurado;
+        const prontoParaPet = this.ingredientesColocados === this.totalExigido;
+
+        // Só ativa a interação se tiver algo para fazer (por ingrediente ou dar pro pet)
+        if (temIngrediente || prontoParaPet) {
+            super.aoEntrar();
+        }
+    }
+
     toggleCaldeirao() {
         const player = this.scene.player;
 
@@ -177,6 +188,14 @@ class CaldeiraoInterativo extends ElementoInterativo {
         // Destrói o ingrediente (remove do jogo)
         player.ingredienteSegurado.destroy();
         player.ingredienteSegurado = null;
+
+        // Como o player agora está sem ingrediente, esconde o ícone "E" 
+        // e reseta o estado de proximidade para que o filtro do aoEntrar() possa rodar novamente
+        this.iconeE.setVisible(false);
+        this.playerPerto = false;
+        if (this.scene.elementoAlvo === this) {
+            this.scene.elementoAlvo = null;
+        }
     }
 
     setTotalIngredientes(total) {
