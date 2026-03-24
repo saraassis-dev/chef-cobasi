@@ -68,6 +68,7 @@ class cozinha extends Phaser.Scene {
         this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
         atualizarHudCompleta(this, this.hud);
 
+        this.tipoPet = localStorage.getItem('petEscolhido') || "cachorro";
         this.narrativa = [
             { etapa: 0, ingredienteNome: null, texto: `Vamos primeiro, conhecer os processos que envolvem a ração Standard (ou de entrada).` },
             { etapa: 1, ingredienteNome: null, texto: `Pegue no armário os ingredientes necessários para a produção da ração standard.` },
@@ -121,7 +122,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${localStorage.getItem('nomePet')} na prática` },
             { etapa: 35, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${localStorage.getItem('nomePet')} continua cheio de energia mesmo depois de uma atividade intensa!` },
             { etapa: 36, ingredienteNome: null, texto: `Parabéns ${localStorage.getItem('nomePlayer')}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${localStorage.getItem('nomePet')} tem toda a energia do mundo para viver o essencial ao seu lado.` },
-            { etapa: 37, ingredienteNome: null, texto: `AU AU!!` }
+            { etapa: 37, ingredienteNome: null, texto: this.tipoPet === "gato" ? "MIAU" : "AU AU" }
         ];
 
         // Controla qual linha do diálogo está sendo exibida.
