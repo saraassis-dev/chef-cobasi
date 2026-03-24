@@ -12,6 +12,7 @@ class cozinha extends Phaser.Scene {
             : 'standard';
 
         this.racaoAtual = { tipo: tipoInicial, armario: null };
+        this.superPremiumConcluida = false;
     }
 
     preload() {
@@ -41,6 +42,9 @@ class cozinha extends Phaser.Scene {
         const { width, height } = this.scale;
         this.grupoInterativos = [];
 
+        this.sincronizarProgresso();
+        this.configurarStatusIniciais();
+        
         // Inserção elementos
         this.add.image(0, 0, 'backgroundLoja')
             .setDepth(0)
@@ -55,6 +59,12 @@ class cozinha extends Phaser.Scene {
         this.bancada = this.add.image(width / 2 * 1.505, height * 0.7, 'bancada')
             .setDepth(3)
             .setScale(0.37);
+
+        // ==========
+        //     HUD
+        // ==========
+        this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
+        atualizarHudCompleta(this, this.hud);
 
         this.narrativa = [
             { etapa: 0, ingredienteNome: null, texto: `Vamos primeiro, conhecer os processos que envolvem a ração Standard (ou de entrada).` },
@@ -269,6 +279,54 @@ class cozinha extends Phaser.Scene {
         this.atualizarPainelReceita();
     }
 
+    sincronizarProgresso() {
+        const tiposValidos = ['standard', 'premium', 'superPremium'];
+
+        let tipoSalvo = gameState.tipoRacaoAtual ?? localStorage.getItem('tipoRacaoAtual');
+        let superPremiumConcluidaSalva = gameState.superPremiumConcluida;
+
+        if (superPremiumConcluidaSalva === undefined || superPremiumConcluidaSalva === null) {
+            superPremiumConcluidaSalva = localStorage.getItem('superPremiumConcluida') === 'true';
+        }
+
+        if (!tiposValidos.includes(tipoSalvo)) {
+            tipoSalvo = 'standard';
+        }
+
+        this.racaoAtual.tipo = tipoSalvo;
+        this.superPremiumConcluida = !!superPremiumConcluidaSalva;
+
+        gameState.tipoRacaoAtual = this.racaoAtual.tipo;
+        gameState.superPremiumConcluida = this.superPremiumConcluida;
+
+        localStorage.setItem('tipoRacaoAtual', this.racaoAtual.tipo);
+        localStorage.setItem('superPremiumConcluida', String(this.superPremiumConcluida));
+    }
+
+    configurarStatusIniciais() {
+        if (this.racaoAtual.tipo === 'standard') {
+            statusPetCompleto.vida = 25;
+            statusPetCompleto.fome = 25;
+            statusPetCompleto.energia = 25;
+        } 
+        else if (this.racaoAtual.tipo === 'premium') {
+            statusPetCompleto.vida = 50;
+            statusPetCompleto.fome = 50;
+            statusPetCompleto.energia = 0;
+        } 
+        else if (this.racaoAtual.tipo === 'superPremium') {
+            if (this.superPremiumConcluida) {
+                statusPetCompleto.vida = 100;
+                statusPetCompleto.fome = 100;
+                statusPetCompleto.energia = 100;
+            } else {
+                statusPetCompleto.vida = 75;
+                statusPetCompleto.fome = 75;
+                statusPetCompleto.energia = 0;
+            }
+        }
+    }
+
     atualizarPainelReceita() {
         if (this.painelReceita) {
             this.painelReceita.destroy();
@@ -340,6 +398,26 @@ class cozinha extends Phaser.Scene {
                 txtObj.setColor('#55ff55');
             }
         }
+    }
+
+    atualizarStatusPorRacao() {
+        if (this.racaoAtual.tipo === 'standard') {
+            statusPetCompleto.vida = 50;
+            statusPetCompleto.fome = 50;
+            statusPetCompleto.energia = 100;
+        } 
+        else if (this.racaoAtual.tipo === 'premium') {
+            statusPetCompleto.vida = 75;
+            statusPetCompleto.fome = 75;
+            statusPetCompleto.energia = 100;
+        } 
+        else if (this.racaoAtual.tipo === 'superPremium') {
+            statusPetCompleto.vida = 100;
+            statusPetCompleto.fome = 100;
+            statusPetCompleto.energia = 100;
+        }
+
+        atualizarHudCompleta(this, this.hud);
     }
 
     update() {

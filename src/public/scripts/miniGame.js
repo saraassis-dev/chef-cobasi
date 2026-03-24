@@ -62,7 +62,7 @@ class miniGame extends Phaser.Scene {
         // CRIAÇÃO INICIAL DOS OBJETOS DO CENÁRIO
         // =======================================
         for (let i = 0; i < quantidade; i++) {
-            const espacamentoInicial = 300; // distância inicial entre objetos
+            const espacamentoInicial = 450; // distância inicial entre objetos
             const yInicial = -(i * espacamentoInicial) - Phaser.Math.Between(200, 400); // posição inicial acima da tela
             this.criarObjetoCenario(yInicial); // cria objeto inicial
         }
@@ -70,12 +70,12 @@ class miniGame extends Phaser.Scene {
         // ===============
         // CRIAÇÃO DO PET
         // ===============
-        this.pet = this.physics.add.sprite(width * 0.5, height * 0.75, 'petCostas').setScale(0.7).setDepth(1000); // cria o pet
+        this.pet = this.physics.add.sprite(width * 0.5, height * 0.8, 'petCostas').setScale(1.5).setDepth(1000); // cria o pet
         this.pet.body.setAllowGravity(false); // pet sem gravidade
         this.pet.setImmovable(true); // pet não é empurrado
 
-        this.pet.body.setSize(120, 200); // ajusta largura e altura da hitbox
-        this.pet.body.setOffset(165, 110); // ajusta posição da hitbox
+        this.pet.body.setSize(57, 110); // ajusta largura e altura da hitbox
+        this.pet.body.setOffset(70, 40); // ajusta posição da hitbox
 
         createCharacterAnimationsMiniGame(this); // cria animações do pet
 
@@ -456,40 +456,41 @@ class miniGame extends Phaser.Scene {
         let y; // posição y do objeto
         let posicaoValida = false; // controle para evitar sobreposição
         let tentativas = 0; // contador de tentativas
-        const distanciaMinima = 320; // distância mínima entre objetos
+        const distanciaMinima = 450; // distância mínima entre objetos
 
         // ========================
         // BUSCA DE POSIÇÃO VÁLIDA
         // ========================
-        while (!posicaoValida && tentativas < 30) {
-            const xPet = this.pet ? this.pet.x : this.larguraCena * 0.5; // usa x do pet como referência
+        while (!posicaoValida && tentativas < 50) {
+            const xPet = this.pet ? this.pet.x : this.larguraCena * 0.5;
 
-            // 60% de chance de nascer perto do eixo X do pet
             if (Math.random() < 0.6) {
-                // gera x perto do pet
                 x = Phaser.Math.Between(
                     Math.max(120, xPet - 120),
                     Math.min(this.larguraCena - 120, xPet + 120)
                 );
             } else {
-                x = Phaser.Math.Between(120, this.larguraCena - 120); // gera x em qualquer parte válida
+                x = Phaser.Math.Between(120, this.larguraCena - 120);
             }
 
-            // define y personalizado ou aleatório
             y = yPersonalizado !== null ? yPersonalizado : -Phaser.Math.Between(200, 400);
 
-            posicaoValida = true; // assume válido inicialmente
+            posicaoValida = true;
 
             for (let obj of this.objetosCenario) {
-                const distancia = Phaser.Math.Distance.Between(x, y, obj.x, obj.y); // calcula distância até outro objeto
+                if (!obj.active) continue;
 
-                if (distancia < distanciaMinima) {
-                    posicaoValida = false; // invalida se estiver muito perto
-                    break; // interrompe loop
+                const distanciaX = Math.abs(x - obj.x);
+                const distanciaY = Math.abs(y - obj.y);
+
+                // exige separação horizontal e vertical mínima
+                if (distanciaX < 180 && distanciaY < 220) {
+                    posicaoValida = false;
+                    break;
                 }
             }
 
-            tentativas++; // soma tentativa
+            tentativas++;
         }
 
         let obstaculo; // variável auxiliar para obstáculo
@@ -574,6 +575,27 @@ class miniGame extends Phaser.Scene {
         if (this.jogoEncerrado) return;
 
         this.jogoEncerrado = true;
+
+        const tipoRacaoAtual = localStorage.getItem('tipoRacaoAtual');
+
+        if (tipoRacaoAtual === 'standard') {
+            gameState.tipoRacaoAtual = 'premium';
+            gameState.superPremiumConcluida = false;
+            localStorage.setItem('tipoRacaoAtual', 'premium');
+            localStorage.setItem('superPremiumConcluida', 'false');
+        } 
+        else if (tipoRacaoAtual === 'premium') {
+            gameState.tipoRacaoAtual = 'superPremium';
+            gameState.superPremiumConcluida = false;
+            localStorage.setItem('tipoRacaoAtual', 'superPremium');
+            localStorage.setItem('superPremiumConcluida', 'false');
+        } 
+        else if (tipoRacaoAtual === 'superPremium') {
+            gameState.tipoRacaoAtual = 'superPremium';
+            gameState.superPremiumConcluida = true;
+            localStorage.setItem('tipoRacaoAtual', 'superPremium');
+            localStorage.setItem('superPremiumConcluida', 'true');
+        }
 
         this.overlayPreto.setVisible(true);
         this.textoGameOver.setText('FIM DE JOGO\n\nPontuação final: ' + this.pontuacao);

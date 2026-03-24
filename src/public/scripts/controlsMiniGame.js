@@ -8,8 +8,8 @@ function preloadCharacterMiniGame(scene) {
 
     // Carrega a spritesheet do pet
     scene.load.spritesheet('petCostas', `assets/personagens/${petEscolhido}Costas.png`, {
-        frameWidth: 450,
-        frameHeight: 450
+        frameWidth: 200,
+        frameHeight: 200
     });
 }
 
