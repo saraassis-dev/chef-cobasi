@@ -52,7 +52,8 @@ class selecaoPersonagem extends Phaser.Scene {
         // Input de texto para nome
         this.inputNomePlayer = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input
-            type="text" 
+            type="text"
+            maxlength="20"
             name="nameField" 
             placeholder="Nome do personagem..." 
             class="input-container"
