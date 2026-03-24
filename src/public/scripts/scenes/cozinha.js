@@ -100,12 +100,11 @@ class cozinha extends Phaser.Scene {
             { etapa: 19, ingredienteNome: 'fibrasPremium', texto: `Fibras\nAuxiliam no funcionamento intestinal e digestão.` },
             { etapa: 20, ingredienteNome: 'gorduraFrangoPremium', texto: `Gordura de frango\nMelhora o sabor e fornece energia de qualidade.` },
             // Pré-minigame Premium
-            { etapa: 21, ingredienteNome: null, texto: `Parabéns, ${localStorage.getItem('nomePlayer')}!! Você produziu uma ração premium!` },
+            { etapa: 21, ingredienteNome: null, texto: `Parabéns, ${gameState.playerName}!! Você produziu uma ração premium!` },
             { etapa: 22, ingredienteNome: null, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
             // Pós-minigame Premium
-            { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Aqui, o tamanho do cocô é menor. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
-            { etapa: 24, ingredienteNome: null, texto: `Muito bem! a/o ${localStorage.getItem('nomePet')} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
-
+            { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
+            { etapa: 24, ingredienteNome: null, texto: `Muito bem! a/o ${gameState.petName} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
 
             // Super Premium
             { etapa: 25, ingredienteNome: null, texto: `Por fim, vamos ver a ração Super Premium.` },
@@ -119,10 +118,10 @@ class cozinha extends Phaser.Scene {
             { etapa: 33, ingredienteNome: 'FarinhaVisserasDeFrango', texto: `Farinha de vísceras de frango\nComplementa a proteína com bom aproveitamento nutricional.` },
 
             // Finalização
-            { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${localStorage.getItem('nomePet')} na prática` },
-            { etapa: 35, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${localStorage.getItem('nomePet')} continua cheio de energia mesmo depois de uma atividade intensa!` },
-            { etapa: 36, ingredienteNome: null, texto: `Parabéns ${localStorage.getItem('nomePlayer')}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${localStorage.getItem('nomePet')} tem toda a energia do mundo para viver o essencial ao seu lado.` },
-            { etapa: 37, ingredienteNome: null, texto: this.tipoPet === "gato" ? "MIAU" : "AU AU" }
+            { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${gameState.petName} na prática` },
+            { etapa: 35, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${gameState.petName} continua cheio de energia mesmo depois de uma atividade intensa!` },
+            { etapa: 36, ingredienteNome: null, texto: `Parabéns ${gameState.playerName}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${gameState.petName} tem toda a energia do mundo para viver o essencial ao seu lado.` },
+            { etapa: 37, ingredienteNome: null, texto: `AU AU!!` }
         ];
 
         // Controla qual linha do diálogo está sendo exibida.
@@ -285,12 +284,8 @@ class cozinha extends Phaser.Scene {
     sincronizarProgresso() {
         const tiposValidos = ['standard', 'premium', 'superPremium'];
 
-        let tipoSalvo = gameState.tipoRacaoAtual ?? localStorage.getItem('tipoRacaoAtual');
+        let tipoSalvo = gameState.tipoRacaoAtual;
         let superPremiumConcluidaSalva = gameState.superPremiumConcluida;
-
-        if (superPremiumConcluidaSalva === undefined || superPremiumConcluidaSalva === null) {
-            superPremiumConcluidaSalva = localStorage.getItem('superPremiumConcluida') === 'true';
-        }
 
         if (!tiposValidos.includes(tipoSalvo)) {
             tipoSalvo = 'standard';
@@ -301,9 +296,6 @@ class cozinha extends Phaser.Scene {
 
         gameState.tipoRacaoAtual = this.racaoAtual.tipo;
         gameState.superPremiumConcluida = this.superPremiumConcluida;
-
-        localStorage.setItem('tipoRacaoAtual', this.racaoAtual.tipo);
-        localStorage.setItem('superPremiumConcluida', String(this.superPremiumConcluida));
     }
 
     configurarStatusIniciais() {
@@ -313,18 +305,18 @@ class cozinha extends Phaser.Scene {
             statusPetCompleto.energia = 25;
         }
         else if (this.racaoAtual.tipo === 'premium') {
-            statusPetCompleto.vida = 50;
-            statusPetCompleto.fome = 50;
+            statusPetCompleto.vida = 40;
+            statusPetCompleto.fome = 40;
             statusPetCompleto.energia = 0;
         }
         else if (this.racaoAtual.tipo === 'superPremium') {
             if (this.superPremiumConcluida) {
-                statusPetCompleto.vida = 100;
-                statusPetCompleto.fome = 100;
+                statusPetCompleto.vida = 90;
+                statusPetCompleto.fome = 90;
                 statusPetCompleto.energia = 100;
             } else {
-                statusPetCompleto.vida = 75;
-                statusPetCompleto.fome = 75;
+                statusPetCompleto.vida = 65;
+                statusPetCompleto.fome = 65;
                 statusPetCompleto.energia = 0;
             }
         }
@@ -405,18 +397,18 @@ class cozinha extends Phaser.Scene {
 
     atualizarStatusPorRacao() {
         if (this.racaoAtual.tipo === 'standard') {
-            statusPetCompleto.vida = 50;
-            statusPetCompleto.fome = 50;
+            statusPetCompleto.vida = 40;
+            statusPetCompleto.fome = 40;
             statusPetCompleto.energia = 100;
         }
         else if (this.racaoAtual.tipo === 'premium') {
-            statusPetCompleto.vida = 75;
-            statusPetCompleto.fome = 75;
+            statusPetCompleto.vida = 65;
+            statusPetCompleto.fome = 65;
             statusPetCompleto.energia = 100;
         }
         else if (this.racaoAtual.tipo === 'superPremium') {
-            statusPetCompleto.vida = 100;
-            statusPetCompleto.fome = 100;
+            statusPetCompleto.vida = 90;
+            statusPetCompleto.fome = 90;
             statusPetCompleto.energia = 100;
         }
 

@@ -97,7 +97,7 @@ class miniGame extends Phaser.Scene {
         // ===================================
         // CONFIGURAÇÃO DO CONSUMO DE ENERGIA
         // ===================================
-        const tipoRacaoAtual = localStorage.getItem('tipoRacaoAtual');
+        const tipoRacaoAtual = gameState.tipoRacaoAtual;
 
         switch (tipoRacaoAtual) {
             case 'standard':
@@ -439,8 +439,7 @@ class miniGame extends Phaser.Scene {
     criarObjetoCenario(yPersonalizado = null) {
 
         // lista base de tipos
-        // esta escrito duas vezes para ter mais chance dos obstaculos aparecerem
-        const tipos = ['pedra', 'tronco', 'arbusto', 'pedra', 'tronco', 'arbusto'];
+        const tipos = ['pedra', 'tronco', 'arbusto'];
 
         if (this.petEscolhido == 'cachorro') {
             tipos.push('osso'); // adiciona osso para cachorro
@@ -578,25 +577,19 @@ class miniGame extends Phaser.Scene {
 
         this.jogoEncerrado = true;
 
-        const tipoRacaoAtual = localStorage.getItem('tipoRacaoAtual');
+        const tipoRacaoAtual = gameState.tipoRacaoAtual;
 
         if (tipoRacaoAtual === 'standard') {
             gameState.tipoRacaoAtual = 'premium';
             gameState.superPremiumConcluida = false;
-            localStorage.setItem('tipoRacaoAtual', 'premium');
-            localStorage.setItem('superPremiumConcluida', 'false');
         } 
         else if (tipoRacaoAtual === 'premium') {
             gameState.tipoRacaoAtual = 'superPremium';
             gameState.superPremiumConcluida = false;
-            localStorage.setItem('tipoRacaoAtual', 'superPremium');
-            localStorage.setItem('superPremiumConcluida', 'false');
         } 
         else if (tipoRacaoAtual === 'superPremium') {
             gameState.tipoRacaoAtual = 'superPremium';
             gameState.superPremiumConcluida = true;
-            localStorage.setItem('tipoRacaoAtual', 'superPremium');
-            localStorage.setItem('superPremiumConcluida', 'true');
         }
 
         this.overlayPreto.setVisible(true);

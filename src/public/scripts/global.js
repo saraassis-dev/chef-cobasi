@@ -1,9 +1,13 @@
 function getSelecaoInfos(scene) {
-    scene.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
-    scene.nomePet = localStorage.getItem('nomePet') || "Pet";
-    let tipoPet = localStorage.getItem('petEscolhido') || "cachorro"; // padrão = cachorro
+    scene.nomePlayer = gameState.playerName || "Você";
+    scene.nomePet = gameState.petName || "Pet";
+    let tipoPet = gameState.pet || "cachorro";
 
-    return { nomePlayer, nomePet, tipoPet };
+    return {
+        nomePlayer: scene.nomePlayer,
+        nomePet: scene.nomePet,
+        tipoPet: tipoPet
+    };
 }
 
 function settarPersonagensCena(scene, width, height) {
