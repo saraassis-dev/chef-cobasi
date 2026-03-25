@@ -124,60 +124,75 @@ gamificada desenvolvida para a Cobasi.
 
 **Tarefas (Customer jobs):**
 
-Escolher e adquirir a alimentação mais adequada para o animal de estimação, garantindo sua nutrição diária. Buscar formas de garantir a saúde, qualidade de vida e longevidade do pet através da alimentação. Expressar afeto e responsabilidade pelo animal por meio de escolhas de cuidado conscientes e bem fundamentadas, transformando a decisão de compra em um ato de carinho.
-
+- Escolher e adquirir a alimentação mais adequada para o animal de estimação, garantindo sua nutrição diária.
+- Buscar formas de garantir a saúde, qualidade de vida e longevidade do pet por meio da alimentação.
+- Expressar afeto e responsabilidade pelo animal por meio de escolhas de cuidado conscientes e bem fundamentadas, transformando a decisão de compra em um ato de carinho.
 
 **Dores (Pains):**
 
-Insegurança e confusão diante da vasta gama de opções e categorias de ração (Standard, Premium, Super Premium). Dificuldade em compreender termos e conceitos técnicos de nutrição animal presentes nos rótulos dos produtos. Sensação de incapacidade de avaliar se a ração escolhida realmente faz diferença na saúde do pet, já que os efeitos nutricionais só se tornam visíveis semanas ou meses após a mudança alimentar.
+- Insegurança e confusão diante da vasta gama de opções e categorias de ração (Standard, Premium, Super Premium).
+- Dificuldade em compreender termos e conceitos técnicos de nutrição animal presentes nos rótulos dos produtos.
+- Sensação de incapacidade de avaliar se a ração escolhida realmente faz diferença na saúde do pet, já que os efeitos nutricionais só se tornam visíveis semanas ou meses após a mudança alimentar.
 
 **Ganhos Esperados (Gains):**
 
-Ter clareza e segurança no momento de escolher a ração, sabendo exatamente o que diferencia cada categoria e por que isso importa para a saúde do pet. Compreender o que está escrito nos rótulos dos produtos sem precisar recorrer a fontes externas ou depender do atendimento na loja. Ver o reflexo da alimentação na disposição, energia e saúde visível do animal, confirmando que a escolha feita foi a certa. Sentir-se um tutor informado, capaz e responsável, alguém que cuida bem do pet não por instinto, mas por conhecimento.
-
+- Ter clareza e segurança no momento de escolher a ração, sabendo exatamente o que diferencia cada categoria e por que isso importa para a saúde do pet.
+- Compreender o que está escrito nos rótulos dos produtos sem precisar recorrer a fontes externas ou depender do atendimento na loja.
+- Ver o reflexo da alimentação na disposição, energia e saúde visível do animal, confirmando que a escolha feita foi a certa.
+- Sentir-se um tutor informado, capaz e responsável, alguém que cuida bem do pet não por instinto, mas por conhecimento.
 
 ### 1.1.4.2. Proposta de valor
 
 **Produtos e serviços:**
 
-Um serious game acessível via navegador em plataformas desktop e mobile, sem necessidade de instalação, desenhado especificamente para a educação nutricional de tutores de cães e gatos.
+Um serious game acessível via navegador em plataformas desktop e mobile, sem necessidade de instalação, desenvolvido especificamente para a educação nutricional de tutores de cães e gatos.
 
 **Aliviadores de Dor (Pain Relievers):**
 
-A mecânica de cozinha interativa do jogo coloca o tutor em contato direto com os ingredientes que compõem cada categoria de ração, transformando conceitos técnicos de rótulo em experiência prática e visual. Ao preparar as três receitas em sequência (Standard, Premium e Super Premium), o jogador compreende de forma autônoma o que diferencia cada categoria, eliminando a confusão e a insegurança no momento da compra sem depender de atendimento especializado.
+- A mecânica de culinária interativa traduz ingredientes técnicos de rótulo em elementos visuais e manipuláveis, eliminando a barreira de compreensão sem exigir leitura prévia.
+
+- Ao preparar as três receitas em sequência, o jogador constrói de forma autônoma o critério de comparação entre categorias, dispensando a dependência de atendimento especializado no ponto de venda.
+
+- O feedback imediato do HUD torna visíveis, em tempo real, os efeitos nutricionais que a vida real só mostra semanas depois, aliviando a frustração pela ausência de resultados observáveis.
 
 **Criadores de Ganho (Gain Creators):**
 
-Ao completar cada receita, o jogo exibe em tempo real o impacto nutricional no HUD do pet — barras de vitalidade, energia, fome e absorção que sobem ou descem conforme a qualidade da ração preparada. Esse feedback imediato entrega ao tutor a confirmação visual que a vida real não oferece em semanas: a diferença entre categorias se torna concreta e memorável. Ao final da experiência, o questionário pós-jogo permite que o tutor comprove para si mesmo que aprendeu, saindo da sessão com a confiança de quem agora consegue justificar a escolha da ração, não apenas intui-la.
+- As barras de vitalidade, energia, fome e absorção do pet sobem ou descem de forma proporcional à qualidade da ração preparada, entregando ao tutor a confirmação visual de que a diferença entre categorias é real e mensurável.
+- A progressão narrativa do jogo do hall da Cobasi à cena de desfecho cria uma experiência emocional que associa a marca ao bem-estar do pet e ao sentimento de ser um tutor responsável.
+
+### 1.1.4.3 Fit
+
+| Dor/Ganho do cliente | Elemento do Jogo que Responde |
+| Confusão entre categorias de ração | Desejo de sentir-se um tutor responsável |
+| Dificuldade com termos técnicos dos rótulos       |  Ingredientes visuais e nomeados no minigame de culinária      |
+| Ausência de resultado visível no curto prazo       |   HUD com barras nutricionais em tempo real      |
+| Dependência do atendimento especializado      |  Aprendizado autônomo e verificado pelo questionário pós-jogo      |
+| Desejo de sentir-se um tutor responsável | Narrativa emocional com desfecho centrado no vínculo tutor-pet |
+
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
-  A solução desenvolvida consiste em um jogo educativo digital que funciona como uma ferramenta de 
-engajamento e conscientização para os clientes e tutores de pets da loja Cobasi. A proposta visa educar 
-o consumidor sobre a importância da nutrição animal, demonstrando na prática as vantagens de investir em 
-alimentos de maior qualidade, como as rações Premium e Super Premium. No jogo, os participantes vivenciam 
-o processo de fabricação dessas rações em minigames interativos e, logo em seguida, visualizam o impacto
-direto que cada categoria de alimento tem no desempenho e na saúde do seu próprio pet virtual. Essa 
-abordagem não apenas garante que o tutor acerte na hora da compra, assim  entendendo exatamente o que 
-está levando e por que aquele produto é melhor, mas também gera um cenário de benefício mútuo: o cliente
-aprende a cuidar melhor do seu animal, e a Cobasi consegue realizar vendas mais qualificadas e de maior
-valor agregado.
+ 
+**O Problema**
 
-  O jogo será desenvolvido em JavaScript utilizando o framework Phaser, integrado a uma estrutura web 
-em HTML, e contará com um ciclo de 3 fases principais de fabricação e teste (Standard, Premium e Super
-Premium). A experiência imerge o jogador em ambientes familiares da marca, como os corredores da loja
-e áreas de interação com especialistas, adotando uma perspectiva que favorece a exploração fluida via
-teclado (comandos W, A, S, D). Durante a jogabilidade, a interface gráfica (HUD) exibirá os diálogos 
-instrutivos da atendente, os itens necessários para as receitas no minigame de cooking e os 
-indicadores de desempenho físico do pet, refletindo em tempo real os benefícios nutricionais 
-da ração escolhida.
+Atualmente, nota-se que muitos tutores de pets possuem dificuldades em compreender as reais diferenças nutricionais entre as categorias de ração (Standard, Premium e Super Premium). Essa desinformação frequentemente resulta em decisões de compra baseadas primordialmente no preço, o que compromete a saúde ideal do animal a longo prazo e limita o potencial da Cobasi em concretizar vendas de maior valor agregado.
 
-   A arquitetura do projeto adotará o paradigma de programação orientada a objetos, com cenas independentes
-gerenciadas pelo Phaser para facilitar as transições entre os diferentes ambientes (Jardim de Tutorial,
-Hall da Loja, Cozinha e Minigame de Ação) e o controle do estado do jogo. Os conteúdos educativos sobre
-os produtos da Cobasi e os atributos de cada ração serão integrados por meio de assets visuais e 
-textuais carregados dinamicamente. Além disso, o sistema garantirá que os dados inseridos na 
-personalização inicial (como o nome e a espécie do pet) e o progresso das fases sejam persistidos 
-durante a sessão, viabilizando o ciclo completo de aprendizado proposto pela solução.
+**A Solução Proposta**
+
+Para mitigar essa desinformação, a solução desenvolvida consiste em um jogo educativo digital voltado para os clientes e tutores da Cobasi. A proposta é uma ferramenta gamificada de engajamento que educa o consumidor sobre a importância da nutrição animal de forma lúdica, demonstrando na prática as vantagens de investir em alimentos de alta qualidade.
+
+**Como a Solução Deverá ser Utilizada**
+
+O jogo será acessado via navegador (estrutura web em HTML) e desenvolvido em JavaScript utilizando o framework Phaser, adotando o paradigma de programação orientada a objetos. A experiência imerge o jogador em ambientes familiares da marca, como os corredores da loja, por meio de uma exploração fluida controlada pelo teclado (comandos W, A, S, D).
+O uso central do jogo divide-se em um ciclo de 3 fases principais de fabricação (Standard, Premium e Super Premium). O participante personaliza seu jogador e pet no início da sessão e interage com a atendente que convida a experiência de aprender mais sobre rações. Em seguida, ele coleta ingredientes e joga minigames de cooking para fabricar a ração. Durante a jogabilidade, a interface gráfica (HUD) exibe diálogos instrutivos e os itens necessários para as receitas. O sistema garante que o progresso seja persistido durante toda a sessão, facilitando as transições entre os cenários (Jardim de Tutorial, Hall da Loja, Cozinha e Minigame de testes de ração).
+
+**Os Benefícios Trazidos pela Solução**
+
+Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamente o indicador de energia e o impacto direto que cada categoria de ração gera na saúde do seu pet virtual. Essa abordagem cria um cenário de benefício mútuo:
+
+**Para o cliente:** Ele aprende a cuidar melhor do seu animal, entendendo com clareza o que está comprando e por que um produto superpremium é a melhor escolha, garantindo assertividade na compra.
+
+**Para a Cobasi:** A marca consegue converter o aprendizado do usuário em vendas mais qualificadas, promovendo o aumento do ticket médio (migração para linhas Premium/Super Premium) e fidelizando o consumidor através de uma experiência inovadora de marca.
+
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
 

@@ -442,9 +442,9 @@ class miniGame extends Phaser.Scene {
         const tipos = ['pedra', 'tronco', 'arbusto'];
 
         if (this.petEscolhido == 'cachorro') {
-            tipos.push('osso'); // adiciona osso para cachorro
+            tipos.push('osso', 'osso'); // adiciona osso para cachorro
         } else {
-            tipos.push('rato'); // adiciona rato para gato
+            tipos.push('rato', 'rato'); // adiciona rato para gato
         }
 
         let tipo = Phaser.Utils.Array.GetRandom(tipos); // sorteia tipo do objeto
@@ -544,7 +544,7 @@ class miniGame extends Phaser.Scene {
             // ================
         } else if (tipo == 'rato') {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
-                .setScale(0.6)
+                .setScale(0.8)
                 .refreshBody(); // cria rato
 
             coletavel.tipoObjeto = 'rato'; // marca tipo
@@ -558,7 +558,7 @@ class miniGame extends Phaser.Scene {
             // ================
         } else {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
-                .setScale(1.5)
+                .setScale(2)
                 .refreshBody(); // cria osso
 
             coletavel.tipoObjeto = 'osso'; // marca tipo

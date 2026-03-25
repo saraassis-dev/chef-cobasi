@@ -389,15 +389,15 @@ function statusCheioEnergia() {
 
 // Standard
 function statusDuranteGameStandard(scene, hud = null) {
-    scene.perdaEnergiaPorSegundo = 100 / 30 // energia total acaba em 30 segundos
+    scene.perdaEnergiaPorSegundo = 100 / 20 // energia total acaba em 20 segundos
 }
 
 // Premium
 function statusDuranteGamePremium(scene, hud = null) {
-    scene.perdaEnergiaPorSegundo = 100 / 60 // energia total acaba em 1 minuto
+    scene.perdaEnergiaPorSegundo = 100 / 40 // energia total acaba em 40 segundos
 }
 
 // Super Premium
 function statusDuranteGameSuperPremium(scene, hud = null) {
-    scene.perdaEnergiaPorSegundo = 100 / 90 // energia total acaba em 1 minuto e 30 segundos
+    scene.perdaEnergiaPorSegundo = 100 / 60 // energia total acaba em 60 segundos
 }

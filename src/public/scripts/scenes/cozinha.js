@@ -32,6 +32,9 @@ class cozinha extends Phaser.Scene {
         this.load.image('caldeirao_5', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoCinco.png');
         this.load.image('tigelaVazia', 'assets/ambient/moveis/cozinha/poteRacaoVazia.png');
         this.load.image('tigelaCheia', 'assets/ambient/moveis/cozinha/poteRacaoCheia.png');
+        this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
+        this.load.image('cachorroSentado', 'assets/personagens/parados/cachorroSelecao.png');
+        this.load.image('gatoSentado', 'assets/personagens/parados/gatoSelecao.png');
 
         preloadCharacters(this);
         carregarAssetsCozinha(this);
@@ -62,13 +65,25 @@ class cozinha extends Phaser.Scene {
             .setDepth(3)
             .setScale(0.37);
 
+        this.camaCao = this.add.image(width * 0.1, height * 0.5, 'camaCao').setDepth(0);
+
         // ==========
         //     HUD
         // ==========
         this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
         atualizarHudCompleta(this, this.hud);
 
-        this.tipoPet = localStorage.getItem('petEscolhido') || "cachorro";
+        this.tipoPet = gameState.pet;
+
+        // Define os sons/textos do pet dependendo se ele é gato ou cachorro
+        let somPet = "";
+
+        //fala do gato e cachorro
+        if (this.tipoPet === 'gato') {
+            somPet = "Miau miau!";
+        } else {
+            somPet = "Au au!";
+        }
         this.narrativa = [
             { etapa: 0, ingredienteNome: null, texto: `Vamos primeiro, conhecer os processos que envolvem a ração Standard (ou de entrada).` },
             { etapa: 1, ingredienteNome: null, texto: `Pegue no armário os ingredientes necessários para a produção da ração standard.` },
@@ -121,7 +136,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${gameState.petName} na prática` },
             { etapa: 35, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${gameState.petName} continua cheio de energia mesmo depois de uma atividade intensa!` },
             { etapa: 36, ingredienteNome: null, texto: `Parabéns ${gameState.playerName}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${gameState.petName} tem toda a energia do mundo para viver o essencial ao seu lado.` },
-            { etapa: 37, ingredienteNome: null, texto: `AU AU!!` }
+            { etapa: 37, ingredienteNome: null, texto: somPet }
         ];
 
         // Controla qual linha do diálogo está sendo exibida.
@@ -196,6 +211,22 @@ class cozinha extends Phaser.Scene {
 
         this.player.play('frontIdle');
         this.pet.play('petIdle');
+
+
+        // Escalas do pet para usar durante o movimento matemático
+        this.pet.escalaAndando = 0.6;
+        this.pet.escalaSentado = 0.35;
+
+        this.time.delayedCall(1000, () => {
+            // Matematica
+            moverElementoBidimensional(
+                this,                  // scene
+                this.pet,              // elemento (pet)
+                { x: this.pet.x, y: this.pet.y },   // posição inicial
+                { x: this.camaCao.x, y: this.camaCao.y - 20}, // destino (anda pra direita)
+                2                      // duração (segundos)
+            );
+        });
         // =======================================
 
         this.caldeirao = new CaldeiraoInterativo(this, width / 2 * 1.1, height * 0.84, 'caldeirao_0');

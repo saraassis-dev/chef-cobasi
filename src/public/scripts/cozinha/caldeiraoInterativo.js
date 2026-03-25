@@ -64,11 +64,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 const destinoY = this.scene.tigela.y - 20;
 
                 this.scene.pet.play('petIdle', true);
-
-                this.scene.time.delayedCall(200, () => {
                     if (!this.scene.pet || !this.scene.pet.active) return;
 
                     this.scene.pet.setFlipX(this.scene.pet.x > destinoX);
+                    this.scene.pet.setTexture('pet');
+                    this.scene.pet.setScale(this.scene.pet.escalaAndando);
                     this.scene.pet.play('petWalk', true);
 
                     this.scene.tweens.add({
@@ -78,6 +78,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
                         duration: 3000,
                         ease: 'Linear',
                         onComplete: () => {
+                            this.scene.pet.setScale(this.scene.pet.escalaAndando);
                             this.scene.pet.play('petIdle', true);
 
                             if (typeof this.scene.atualizarStatusPorRacao === 'function') {
@@ -97,7 +98,6 @@ class CaldeiraoInterativo extends ElementoInterativo {
                             });
                         }
                     });
-                });
 
                 // Reseta a contagem do caldeirão para a próxima receita
                 this.ingredientesColocados = 0;
