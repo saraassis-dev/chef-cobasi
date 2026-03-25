@@ -90,7 +90,6 @@ class desfecho extends Phaser.Scene {
         // Espera um pouco antes de começar a primeira fala
         // para a entrada da cena não ficar brusca
         this.time.delayedCall(800, () => {
-
             this.atualizarTextoEChecarAcoes();
         });
 

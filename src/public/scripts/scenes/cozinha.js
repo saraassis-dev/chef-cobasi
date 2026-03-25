@@ -198,6 +198,11 @@ class cozinha extends Phaser.Scene {
         this.pet.play('petIdle');
         // =======================================
 
+        // Elementos da cena
+        this.cozinhaHitbox = this.add.zone(0, 0, width, 200).setOrigin(0);
+        this.physics.add.existing(this.cozinhaHitbox, true);
+        this.physics.add.collider(this.player, this.cozinhaHitbox);
+
         this.caldeirao = new CaldeiraoInterativo(this, width / 2 * 1.1, height * 0.84, 'caldeirao_0');
         this.caldeirao.setDepth(4);
         this.grupoInterativos.push(this.caldeirao);
