@@ -102,7 +102,8 @@ const mudarPosicaoIngredientes = (scene) => {
 
             ingrediente
                 .setPosition(ingredientesPosicoesBancada[index].x, ingredientesPosicoesBancada[index].y)
-                .setDepth(4);
+                .setDepth(4)
+                .setScale(1.3);
             ingrediente.tornarInteragivel();
         }
     }
