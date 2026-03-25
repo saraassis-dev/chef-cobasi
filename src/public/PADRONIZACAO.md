@@ -53,7 +53,7 @@ localStorage.setItem('nomePlayer', novoNome);
 ### Organização de Pastas
 *   `/public/assets/ambient/parados/`: Backgrounds e elementos estáticos de cenário.
 *   `/public/assets/ambient/moveis/`: Itens interativos ou animados do cenário.
-*   `/public/assets/Personagens/`: Sprites dos personagens.
+*   `/public/assets/personagens/`: Sprites dos personagens.
 *   `/public/scripts/`: Arquivos `.js` das cenas.
 
 ### Especificações de Imagem
