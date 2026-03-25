@@ -162,14 +162,12 @@ Um serious game acessível via navegador em plataformas desktop e mobile, sem ne
 
 ### 1.1.4.3 Fit
 
----|---
-Dor/Ganho do cliente | Elemento do Jogo que Responde
-Confusão entre categorias de ração | Desejo de sentir-se um tutor responsável
-Dificuldade com termos técnicos dos rótulos | Ingredientes visuais e nomeados no minigame de culinária
-Ausência de resultado visível no curto prazo | HUD com barras nutricionais em tempo real
-Dependência do atendimento especializado | Aprendizado autônomo e verificado pelo questionário pós-jogo
-Desejo de sentir-se um tutor responsável | Narrativa emocional com desfecho centrado no vínculo tutor-pet
-
+| Dor/Ganho do cliente | Elemento do Jogo que Responde |
+| Confusão entre categorias de ração | Desejo de sentir-se um tutor responsável |
+| Dificuldade com termos técnicos dos rótulos       |  Ingredientes visuais e nomeados no minigame de culinária      |
+| Ausência de resultado visível no curto prazo       |   HUD com barras nutricionais em tempo real      |
+| Dependência do atendimento especializado      |  Aprendizado autônomo e verificado pelo questionário pós-jogo      |
+| Desejo de sentir-se um tutor responsável | Narrativa emocional com desfecho centrado no vínculo tutor-pet |
 
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
