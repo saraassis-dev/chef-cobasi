@@ -197,15 +197,12 @@ Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamen
 ### 1.1.6. Matriz de Riscos (sprint 4)
 | Risco | Descrição | Probabilidade | Impacto | Nível de Risco | Ação de Mitigação | responsável |
 |----------|----------|-----------|---------|---------|---------|---------|
-| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farinha |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Frutas |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Glúten  |   <img src="documents/other/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
-| Osso |   <img src="documents/other/osso.png" width="200">  | adentrando a cozinha | produzir ração |
-| Salmão |   <img src="documents/other/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Carne fresca |   <img src="documents/other/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| R01 |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
+| R02 |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
+| R03 |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
+| R04 |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| R05 |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+
 
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
