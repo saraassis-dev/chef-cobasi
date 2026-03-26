@@ -10,14 +10,10 @@ class desfecho extends Phaser.Scene {
         // Carrega o asset da imagem de fundo
         this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoaDesfecho.png');
 
-        // ===========
         // Personagem
-        // ===========
         preloadCharacters(this);
 
-        // =========
         // tecla E
-        // =========
         this.load.image('teclaE', 'assets/icons/teclaE.png')
     }
 
@@ -28,9 +24,7 @@ class desfecho extends Phaser.Scene {
         this.tipoPet = gameState.pet || "cachorro";
         let falaPet = "";
 
-        // =====================================
         // Definindo fala caso seja cao ou gato
-        // =====================================
         if (this.tipoPet === "gato") {
             falaPet = "MIAU";
         } else {
@@ -55,9 +49,7 @@ class desfecho extends Phaser.Scene {
         //Adiciona o cachorro a tela
         this.pet
 
-        // =====================================
         // Setando o perosnagem e o pet na cena
-        // =====================================
 
         function settarPersonagensCena(scene, width, height) {
             // Cria o pet na cena com física usando a key nova carregada no controls.js
@@ -93,9 +85,7 @@ class desfecho extends Phaser.Scene {
             this.atualizarTextoEChecarAcoes();
         });
 
-        // ===========================
         // Roteiro do pensamento tutor
-        // ===========================
         // Início do diálogo principal da cena
         this.dialogo = [
             { nome: this.nomePlayer, texto: `Que experiência que tivemos hoje ${this.nomePet}...`},
@@ -111,10 +101,8 @@ class desfecho extends Phaser.Scene {
 
         this.linhaAtual = 0
 
-        // ========================
         // Desenhando balão de fala
-        // ========================
-
+        
         // Objeto gráfico que desenha o fundo do balão
         this.balaoGrafico = this.add.graphics().setDepth(100).setVisible(false);
 
@@ -131,9 +119,7 @@ class desfecho extends Phaser.Scene {
             .setVisible(false)
             .setOrigin(0.5);
 
-        // ==============================
         // Controle da digitação do texto
-        // ==============================
 
         this.textoCompletoAtual = ""; // guarda a fala completa atual
         this.textoDigitando = false;  // informa se o texto está sendo digitado
@@ -142,9 +128,7 @@ class desfecho extends Phaser.Scene {
         this.dialogoFinalizado = false; // controla o encerramento
         this.teclaDeInteracao = this.input.keyboard.addKey('E'); // registra a tecla E
 
-        // =====================
         // configurando tecla E
-        // =====================
 
         this.iconeTeclaE = this.add.image(0, 0, 'teclaE')
             .setScale(0.3)
@@ -183,17 +167,13 @@ class desfecho extends Phaser.Scene {
 
     }
 
-    // =============================
     // Atualiza as funções do balão
-    // =============================
 
     atualizarTextoEChecarAcoes() {
         // Pega a fala atual do roteiro
         let fala = this.dialogo[this.linhaAtual];
 
-        // ================================
         // tocando som do gato ou cachorro
-        // ================================
         if (fala.nome === this.nomePet) {
             if (this.tipoPet === "gato") {
                 AudioManager.tocarMiau('assets/sons/somGato.mp3');
@@ -225,9 +205,7 @@ class desfecho extends Phaser.Scene {
 
     }
 
-    // ===============================================
     // Faz a animação letra por letra no balão de fala
-    // ===============================================
 
     // Faz o texto aparecer letra por letra
     iniciarDigitacao(textoFinal, nomeFalante) {
@@ -270,9 +248,7 @@ class desfecho extends Phaser.Scene {
             }
         });
     }
-    //  ==================
     //    Balao de fala
-    //  ==================
 
     posicionarBalao(nomeFalante) {
         // Adapta o balao ao texto

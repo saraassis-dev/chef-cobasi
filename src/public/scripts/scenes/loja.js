@@ -24,7 +24,7 @@ class loja extends Phaser.Scene {
 
         const { width, height } = this.scale;
 
-        Som.tocarLoja(); // ✅ toca ao entrar na cena
+        Som.tocarLoja(); // toca ao entrar na cena
 
         // Fundo
         this.add.image(width / 2, height / 2, 'piso').setDisplaySize(width, height);

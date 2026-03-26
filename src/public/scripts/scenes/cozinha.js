@@ -239,7 +239,6 @@ class cozinha extends Phaser.Scene {
                 2                      // duração (segundos)
             );
         });
-        // =======================================
 
         // Elementos da cena
         this.cozinhaHitbox = this.add.zone(0, 0, width, 200).setOrigin(0);

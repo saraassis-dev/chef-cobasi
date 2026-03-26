@@ -1,10 +1,7 @@
 // Velocidade padrão utilizada para movimentação do player e do pet
 const defaultVelocity = 300;
 
-
-// =====================
 //      PRELOAD
-// =====================
 function preloadCharacters(scene) {
     // Valores padrão corrigidos conforme os arquivos existentes
     // Pega os valores direto do gameState
@@ -25,14 +22,10 @@ function preloadCharacters(scene) {
 }
 
 
-// =====================
 //      ANIMAÇÕES
-// =====================
 function createCharacterAnimations(scene) {
 
-    // =====================
     // ANIMAÇÕES DO PLAYER
-    // =====================
 
     // Verifica se a animação já existe para evitar recriação
     if (!scene.anims.exists('frontIdle')) {
@@ -98,9 +91,9 @@ function createCharacterAnimations(scene) {
     }
 
 
-    // =====================
+    // ==========
     // ANIMAÇÕES DO PET
-    // =====================
+    // ==========
 
     // Frame 1 = parado
     if (!scene.anims.exists('petIdle')) {
@@ -124,9 +117,7 @@ function createCharacterAnimations(scene) {
 }
 
 
-// =====================
 //      CONTROLES
-// =====================
 function configControls(scene) {
 
     // Define as teclas WASD como controles do jogo
@@ -139,9 +130,7 @@ function configControls(scene) {
 }
 
 
-// =====================
 //   AJUSTE DIAGONAL
-// =====================
 function normalizeVelocity(vx, vy, speed) {
 
     // Se estiver andando na diagonal
@@ -164,9 +153,7 @@ function normalizeVelocity(vx, vy, speed) {
 }
 
 
-// ====================
 //     PET SEGUINDO
-// ====================
 function petSeguindo(pet, player) {
 
     // Distância para começar a seguir
@@ -273,9 +260,7 @@ function petSeguindo(pet, player) {
 }
 
 
-// =====================
 //     PLAYER PARADO
-// =====================
 function animParado(player) {
     // Se existe uma animação atual
     if (player.anims.currentAnim) {
@@ -303,9 +288,7 @@ function animParado(player) {
 }
 
 
-// =====================
 // MOVIMENTO + ANIMAÇÃO
-// =====================
 function listeningControls(player, pet, keys) {
 
     // Zera completamente a velocidade do player antes de calcular o novo movimento
@@ -319,10 +302,7 @@ function listeningControls(player, pet, keys) {
     let dirX = 0;
     let dirY = 0;
 
-    // =====================
     // DETECÇÃO DAS TECLAS
-    // =====================
-
     // Se tecla esquerda estiver pressionada
     if (keys.left.isDown) dirX = -1;
 
@@ -341,9 +321,7 @@ function listeningControls(player, pet, keys) {
     // Verifica se existe movimento vertical
     const movingVertical = dirY !== 0;
 
-    // ===========================
     // SE O PLAYER ESTÁ SE MOVENDO
-    // ===========================
     if (movingHorizontal || movingVertical) {
 
         // Normaliza velocidade para evitar que diagonal fique mais rápida
@@ -352,9 +330,7 @@ function listeningControls(player, pet, keys) {
         // Aplica velocidade ao player
         player.setVelocity(velocity.vx, velocity.vy);
 
-        // ================================
         // PRIORIDADE PARA ANIMAÇÃO LATERAL
-        // ================================
 
         if (movingHorizontal) {
 
@@ -386,10 +362,7 @@ function listeningControls(player, pet, keys) {
         animParado(player);
     }
 
-    // =====================
     //    ATUALIZA O PET
-    // =====================
-
     // Se existir um pet no mapa
     if (pet) {
 
@@ -398,9 +371,7 @@ function listeningControls(player, pet, keys) {
     }
 }
 
-// ===================================
 //   SO O PLAYER GANHA MOVIMENTACAO
-// ===================================
 function listeningControlsPlayer(player, keys) {
     // Zera velocidade atual
     player.setVelocity(0);
@@ -433,9 +404,7 @@ function listeningControlsPlayer(player, keys) {
 }
 
 
-// ==========================
 //   MOVIMENTO POR FUNCAO
-// ==========================
 
 // Move personagem para direita
 function moveRight(player, pet) {

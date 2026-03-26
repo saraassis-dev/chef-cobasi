@@ -6,10 +6,10 @@ const Som = {
       this.atual.pause();
       this.atual.currentTime = 0;
     }
-    this.atual = new Audio(arquivo);
-    this.atual.loop = true;
-    this.atual.volume = 0.5;
-    this.atual.play();
+      this.atual = new Audio(arquivo);
+      this.atual.loop = true;
+      this.atual.volume = 0.5;
+      this.atual.play();
   },
 
   parar() {
