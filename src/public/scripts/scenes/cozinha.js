@@ -43,7 +43,7 @@ class cozinha extends Phaser.Scene {
 
     create() {
         const { width, height } = this.scale;
-        Som.tocarFundo(); // ✅ toca ao entrar na cena
+        Som.tocarFundo(); // toca ao entrar na cena
 
         this.grupoInterativos = [];
 
@@ -101,12 +101,13 @@ class cozinha extends Phaser.Scene {
             { etapa: 9, ingredienteNome: null, texto: `Parabéns!! Você produziu uma ração standard!` },
             { etapa: 10, ingredienteNome: null, texto: `Agora dê ao seu pet para que ele experimente a ração.` },
             { etapa: 11, ingredienteNome: null, texto: `Esta ração é o suficiente para uma refeição, mas a ração de entrada tem baixa absorção (muito cocô) e como consequência, não tem um aproveitamento tão grande para gerar bastante energia, vamos ver na prática!` },
+
+
+            // Volta Standard
             { etapa: 12, ingredienteNome: null, texto: `Viu? Mesmo com uma alimentação completa, ele (a) cansa rápido e a fome volta logo. Vamos tentar um cuidado diferente?` },
-
-
             // Premium
             { etapa: 13, ingredienteNome: null, texto: `Agora, vamos incrementar um cuidado um pouco mais especial com a ração Premium! Ingredientes selecionados dão mais energia para brincar.` },
-            { etapa: 14, ingredienteNome: null, texto: `Pegue os ingredientes necessários para a produção da ração Premium.` },
+            { etapa: 14, ingredienteNome: null, texto: `Vá ao armário do meio para a produção da próxima ração.` },
             { etapa: 15, ingredienteNome: null, texto: `Muito bem! agora pegue cada ingrediente e o coloque no caldeirão.` },
 
             { etapa: 16, ingredienteNome: 'fareloCarnePremium', texto: `Farelo de carne\nProteína de origem animal processada, mais nutritiva que fontes vegetais.` },
@@ -119,7 +120,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 22, ingredienteNome: null, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
             // Pós-minigame Premium
             { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
-            { etapa: 24, ingredienteNome: null, texto: `Muito bem! a/o ${gameState.petName} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
+            { etapa: 24, ingredienteNome: null, texto: `Muito bem! ${gameState.petName} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
 
             // Super Premium
             { etapa: 25, ingredienteNome: null, texto: `Por fim, vamos ver a ração Super Premium.` },
@@ -132,8 +133,9 @@ class cozinha extends Phaser.Scene {
             { etapa: 32, ingredienteNome: 'vitaminas', texto: `Vitaminas (A, D, E, K3, B1, B2, B12)\nEssenciais para visão, ossos, metabolismo e imunidade.` },
             { etapa: 33, ingredienteNome: 'FarinhaVisserasDeFrango', texto: `Farinha de vísceras de frango\nComplementa a proteína com bom aproveitamento nutricional.` },
 
-            // Finalização
+            // Pré-minigame Super Premium
             { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${gameState.petName} na prática` },
+            // Finalização
             { etapa: 35, ingredienteNome: null, texto: `Impressionante! Com a alta absorção da ração, ${gameState.petName} continua cheio de energia mesmo depois de uma atividade intensa!` },
             { etapa: 36, ingredienteNome: null, texto: `Parabéns ${gameState.playerName}!! Você descobriu que cada refeição é um gesto de amor. Agora, ${gameState.petName} tem toda a energia do mundo para viver o essencial ao seu lado.` },
             { etapa: 37, ingredienteNome: null, texto: somPet }
@@ -148,19 +150,29 @@ class cozinha extends Phaser.Scene {
         this.dialogoFinalizado = false;
         this.narrativaCompleta = false;
 
-        // Caixa de texto inicial - usa a linha atual salva
-        this.textoInstrucao = this.add.text(width / 2 * 0.35, height / 2, this.narrativa[gameState.linhaAtual].texto, {
-            fontSize: '30px',
+        // Container para descrição do ingrediente (Fundo, icone e texto)
+        this.containerDescricao = this.add.container(width * 0.15, height * 0.4)
+            .setDepth(2000)
+            .setVisible(false);
+
+        const bgDesc = this.add.rectangle(20, 0, 500, 200, 0x000000, 0.7)
+            .setStrokeStyle(3, 0xffffff);
+
+        this.iconDescricao = this.add.image(-170, 0, '...') // Placeholder inicial
+            .setScale(0.15);
+
+        this.textoDescricao = this.add.text(-120, 0, '', {
+            fontSize: '24px',
             fontFamily: 'pixel-font',
             fill: '#ffffff',
-            backgroundColor: '#000000',
-            padding: 15,
-            align: 'center',
-            wordWrap: { width: 600, useAdvancedWrap: true },
-            lineSpacing: 8
-        })
-            .setOrigin(0.5)
-            .setDepth(101);
+            wordWrap: { width: 380, useAdvancedWrap: true },
+            lineSpacing: 10
+        }).setOrigin(0, 0.5);
+
+        this.containerDescricao.add([bgDesc, this.iconDescricao, this.textoDescricao]);
+
+        const dialogBox = new DialogBox(this);
+        this.textoInstrucao = dialogBox;
 
         // Lógica de diálogos iniciais/retorno:
         if (this.racaoAtual.tipo === 'standard' && gameState.linhaAtual === 0) {
@@ -169,11 +181,11 @@ class cozinha extends Phaser.Scene {
         } else if (this.racaoAtual.tipo === 'premium' && (gameState.linhaAtual >= 9 && gameState.linhaAtual <= 12)) {
             // Retorno do Minigame Standard: Mostra Feedback (Etapa 12)
             gameState.linhaAtual = 12;
-            this.exibirProximoDialogo(2);
+            this.exibirProximoDialogo(3);
         } else if (this.racaoAtual.tipo === 'superPremium' && (gameState.linhaAtual >= 21 && gameState.linhaAtual <= 24)) {
             // Retorno do Minigame Premium: Mostra Feedback (Etapa 24)
             gameState.linhaAtual = 23;
-            this.exibirProximoDialogo(4);
+            this.exibirProximoDialogo(5);
         } else if (this.racaoAtual.tipo === 'superPremium' && gameState.linhaAtual >= 34) {
             // Retorno do Minigame Super Premium: Mostra Final (Etapa 35, 36, 37)
             gameState.linhaAtual = 35;
@@ -229,6 +241,11 @@ class cozinha extends Phaser.Scene {
         });
         // =======================================
 
+        // Elementos da cena
+        this.cozinhaHitbox = this.add.zone(0, 0, width, 200).setOrigin(0);
+        this.physics.add.existing(this.cozinhaHitbox, true);
+        this.physics.add.collider(this.player, this.cozinhaHitbox);
+
         this.caldeirao = new CaldeiraoInterativo(this, width / 2 * 1.1, height * 0.84, 'caldeirao_0');
         this.caldeirao.setDepth(4);
         this.grupoInterativos.push(this.caldeirao);
@@ -266,6 +283,11 @@ class cozinha extends Phaser.Scene {
         // Evento de clique do botão de interação "E"
         let teclaInteracao = this.input.keyboard.addKey('E');
         teclaInteracao.on('down', () => {
+            // Se o diálogo estiver visível, não permite interagir (avança o diálogo com E no DialogBox)
+            if (this.textoInstrucao && this.textoInstrucao.container && this.textoInstrucao.container.visible) {
+                return;
+            }
+
             if (this.elementoAlvo) {
                 this.elementoAlvo.onInteragir();
             }
@@ -447,7 +469,16 @@ class cozinha extends Phaser.Scene {
     }
 
     update() {
-        listeningControls(this.player, null, this.keys);
+        // Pausa o movimento se o diálogo estiver visível
+        if (this.textoInstrucao && this.textoInstrucao.container && this.textoInstrucao.container.visible) {
+            // Garante que o player pare de se mover visualmente
+            if (this.player.body.velocity.x !== 0 || this.player.body.velocity.y !== 0) {
+                this.player.body.setVelocity(0);
+                this.player.play('frontIdle', true);
+            }
+        } else {
+            listeningControls(this.player, null, this.keys);
+        }
 
         // Destranca o armário cujo tipo bate com a ração atual, caso ainda esteja trancado.
         // Feito ANTES do checkSair para garantir que o unlock não bloqueie outras lógicas.
@@ -463,34 +494,42 @@ class cozinha extends Phaser.Scene {
 
         // Cada objeto checa sua própria zona de saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
+
+        this.textoInstrucao.update();
     }
 
     exibirProximoDialogo(linesNumber, onComplete = null) {
-        // Calculamos o ponto de parada: linha atual + quantidade desejada
-        const limiteLinhas = gameState.linhaAtual + linesNumber;
-
-        const mostrarLinha = () => {
-            if (!this || !this.textoInstrucao) return;
-
-            if (gameState.linhaAtual < limiteLinhas && gameState.linhaAtual < this.narrativa.length) {
-                this.textoInstrucao.setVisible(true);
-                this.textoInstrucao.setText(this.narrativa[gameState.linhaAtual].texto);
-                gameState.linhaAtual++;
-
-                // Agenda a próxima linha
-                this.time.delayedCall(8000, mostrarLinha);
-            } else {
-                // Quando atingir o limite, esconde o texto
-                this.textoInstrucao.setVisible(false);
-                this.dialogoFinalizado = true;
-
-                // Se houver um callback de finalização, executa-o
-                if (onComplete && typeof onComplete === 'function') {
-                    onComplete();
-                }
+        // Coleta as mensagens da narrativa para passar ao DialogBox
+        const mensagens = [];
+        for (let i = 0; i < linesNumber; i++) {
+            const index = gameState.linhaAtual + i;
+            if (index < this.narrativa.length) {
+                mensagens.push(this.narrativa[index].texto);
             }
-        };
+        }
 
-        mostrarLinha();
+        if (mensagens.length > 0) {
+            this.textoInstrucao.startDialog(mensagens, () => {
+                gameState.linhaAtual += mensagens.length;
+                this.dialogoFinalizado = true;
+                if (onComplete) onComplete();
+            });
+        } else {
+            if (onComplete) onComplete();
+        }
+    }
+
+    atualizarDescricaoIngrediente(nomeTextura, texto) {
+        if (!this.containerDescricao) return;
+
+        this.iconDescricao.setTexture(nomeTextura);
+        this.textoDescricao.setText(texto);
+        this.containerDescricao.setVisible(true);
+    }
+
+    esconderDescricaoIngrediente() {
+        if (this.containerDescricao) {
+            this.containerDescricao.setVisible(false);
+        }
     }
 }
