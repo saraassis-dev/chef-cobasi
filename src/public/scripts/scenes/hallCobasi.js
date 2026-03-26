@@ -19,7 +19,7 @@ class hallCobasi extends Phaser.Scene {
 
     create() {
 
-        Som.tocarLoja(); // ✅ toca ao entrar na cena
+        Som.tocarLoja(); //  toca ao entrar na cena
 
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
@@ -61,7 +61,7 @@ class hallCobasi extends Phaser.Scene {
         this.add.image(width * 0.1, height * 0.55, 'camaCao');
 
         // Vaso de planta
-        this.add.image(width * 0.35, height * 0.18, 'planta').setScale(1.5);
+        this.add.image(width * 0.35, height * 0.1, 'planta').setScale(1.5);
 
         // Ponto de exclamacao npc
         this.exclamacaoNPC = this.add.image(width * 0.48, height * 0.05, 'exclamacao').setScale(0.35);
@@ -201,7 +201,10 @@ class hallCobasi extends Phaser.Scene {
         this.hitboxObstaculos.add(this.add.zone(width * 0.78, height * 0.15, 200, 100).setOrigin(0.5));
 
         // Hitbox invisível da planta
-        this.hitboxObstaculos.add(this.add.zone(width * 0.35, height * 0.18, 90, 150).setOrigin(0.5));
+        this.hitboxObstaculos.add(this.add.zone(width * 0.35, height * 0.1, 90, 150).setOrigin(0.5));
+
+        // Hitbox invisível da camaCao
+        this.hitboxObstaculos.add(this.add.zone(width * 0.1, height * 0.55, 145, 95).setOrigin(0.5));
 
         // Aplicamos a física de colisão ao player e ao pet com os obstáculos
         this.physics.add.collider(this.player, this.hitboxObstaculos);

@@ -41,22 +41,22 @@ class loja extends Phaser.Scene {
         this.add.image(width * 0.05, height * 0.55, 'aquario').setScale(0.9);
 
         // PORTA
-        this.add.image(width * 0.09, height * 0.068, 'porta').setDisplaySize(1500, 1055);
+        this.add.image(width * 0.15, height * 0.068, 'porta').setDisplaySize(1500, 1055);
 
         // PLANTAS (mais decoração)
-        this.add.image(width * 0.05, height * 0.85, 'planta').setDisplaySize(400, 400);
-        this.add.image(width * 0.39, height * 0.15, 'planta').setDisplaySize(350, 350);
-        this.add.image(width * 0.95, height * 0.85, 'planta').setDisplaySize(350, 350);
-        this.add.image(width * 0.90, height * 0.15, 'planta').setDisplaySize(300, 300);
+        this.add.image(width * 0.95, height * 0.1, 'planta').setDisplaySize(300, 300); // planta superior esquerdo
+        this.add.image(width * 0.05, height * 0.1, 'planta').setDisplaySize(350, 350); // planta superior direito
+        this.add.image(width * 0.95, height * 0.925, 'planta').setDisplaySize(350, 350); // planta inferior direito
+        this.add.image(width * 0.05, height * 0.925, 'planta').setDisplaySize(400, 400); // planta inferior esquerdo
 
         // CARRINHOS (fileira tipo supermercado)
-        this.add.image(width * 0.18, height * 0.18, 'carrinho').setDisplaySize(180, 180);
-        this.add.image(width * 0.22, height * 0.18, 'carrinho').setDisplaySize(180, 180);
-        this.add.image(width * 0.26, height * 0.18, 'carrinho').setDisplaySize(180, 180);
-        this.add.image(width * 0.30, height * 0.18, 'carrinho').setDisplaySize(180, 180);
+        this.add.image(width * 0.28, height * 0.1, 'carrinho').setDisplaySize(180, 180);
+        this.add.image(width * 0.32, height * 0.1, 'carrinho').setDisplaySize(180, 180);
+        this.add.image(width * 0.36, height * 0.1, 'carrinho').setDisplaySize(180, 180);
+        this.add.image(width * 0.40, height * 0.1, 'carrinho').setDisplaySize(180, 180);
 
         // EXCLAMAÇÃO
-        this.exclamacaoPorta = this.add.image(width * 0.085, height * 0.06, 'exclamacao').setScale(0.35);
+        this.exclamacaoPorta = this.add.image(width * 0.145, height * 0.06, 'exclamacao').setScale(0.35);
 
         this.tweens.add({
             targets: this.exclamacaoPorta,
@@ -68,14 +68,14 @@ class loja extends Phaser.Scene {
         });
 
         // PET
-        this.pet = this.physics.add.sprite(width * 0.90, height * 0.9, 'pet').setScale(0.6);
+        this.pet = this.physics.add.sprite(width * 0.85, height * 0.9, 'pet').setScale(0.6);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
         this.pet.body.setSize(135, 18);
         this.pet.body.setOffset(48, 145);
 
         // PLAYER
-        this.player = this.physics.add.sprite(width * 0.92, height * 0.9, 'player').setScale(1);
+        this.player = this.physics.add.sprite(width * 0.87, height * 0.9, 'player').setScale(1);
         this.player.body.setAllowGravity(false);
         this.player.setCollideWorldBounds(true);
         this.player.body.setSize(45, 20);
@@ -97,12 +97,13 @@ class loja extends Phaser.Scene {
         this.obstaculos.add(this.add.zone(width * 0.86, height * 0.5, 165, 600).setOrigin(0.5));
 
         // PLANTAS
-        this.obstaculos.add(this.add.zone(width * 0.05, height * 0.85, 120, 150).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.39, height * 0.15, 120, 150).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.95, height * 0.85, 120, 150).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.95, height * 0.1, 120, 150).setOrigin(0.5)); // planta superior direito
+        this.obstaculos.add(this.add.zone(width * 0.05, height * 0.1, 120, 150).setOrigin(0.5)); // planta superior esquerdo
+        this.obstaculos.add(this.add.zone(width * 0.05, height * 0.925, 120, 150).setOrigin(0.5)); // planta inferior esquerdo
+        this.obstaculos.add(this.add.zone(width * 0.95, height * 0.925, 120, 150).setOrigin(0.5)); //planta inferior direito
 
         // CARRINHOS
-        this.obstaculos.add(this.add.zone(width * 0.24, height * 0.18, 390, 100).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.34, height * 0.1, 390, 100).setOrigin(0.5));
 
         // BRINQUEDOS
         this.obstaculos.add(this.add.zone(width * 0.30, height * 0.55, 250, 270).setOrigin(0.5));
@@ -117,7 +118,7 @@ class loja extends Phaser.Scene {
         this.physics.add.collider(this.pet, this.obstaculos);
 
         // PORTA HITBOX
-        this.hitboxPorta = this.add.zone(width * 0.09, height * 0.108, 140, 100).setOrigin(0.5);
+        this.hitboxPorta = this.add.zone(width * 0.15, height * 0.108, 140, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxPorta, true);
 
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {

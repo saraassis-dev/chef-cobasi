@@ -193,7 +193,7 @@ function petSeguindo(pet, player) {
     // Se não precisa seguir, fica parado
     if (!pet.querSeguir) {
         pet.setVelocity(0);
-        pet.setFlipX(false);
+        pet.setFlipX(pet.memoriaX < 0);
         pet.play('petIdle', true);
         return;
     }
