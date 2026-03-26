@@ -765,6 +765,46 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 | 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
 | 21 | Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
 | 22 | Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada ao passar pela porta |
+| 23 | Estar na tela da loja da Cobasi | Mover o personagem livremente pelo ambiente | O personagem se movimenta normalmente usando W, A, S e D |
+| 24 | Estar na tela da loja da Cobasi | Tentar interagir com elementos do cenário | Nenhuma interação específica ocorre, pois a tela possui apenas função de movimentação |
+| 25 | Estar na tela da loja da Cobasi | Mover o personagem até a porta dos fundos | O personagem alcança o ponto de transição da tela e passa automaticamente para a cozinha |
+| 26 | Entrar na cozinha pela primeira vez | Observar o ambiente da fase | A cozinha é carregada com bancada, panela e três armários visíveis |
+| 27 | Estar na cozinha | Mover o personagem até o primeiro armário | O personagem alcança a área de interação com o armário |
+| 28 | Estar próximo ao primeiro armário | Pressionar a tecla E | O armário é aberto |
+| 29 | Estar com o armário aberto | Pressionar a tecla E novamente | Os ingredientes aparecem sobre o balcão da cozinha |
+| 30 | Estar próximo ao balcão com ingredientes disponíveis | Pressionar a tecla E sobre um ingrediente | O personagem pega o ingrediente selecionado |
+| 31 | Estar segurando o ingrediente | Verificar se aparece a descrição do ingrediente | A descrição da função do ingrediente aparece na tela |
+| 32 | Estar segurando um ingrediente | Aproximar-se da panela e pressionar a tecla E | O ingrediente é colocado na panela |
+| 33 | Estar preparando a ração | Adicionar ingredientes sucessivamente na panela | A panela começa a encher progressivamente |
+| 34 | Adicionar todos os ingredientes necessários | Verificar o estado da panela | A panela fica cheia e a ração é considerada pronta |
+| 35 | Estar com a ração pronta | Pressionar a tecla E na panela | A ração é colocada no pote do pet |
+| 36 | Colocar a ração no pote | Aguardar a reação do pet | O pet se aproxima automaticamente e começa a comer |
+| 37 | O pet terminar de comer | Verificar a HUD do jogo | A HUD se adapta ao tipo de ração consumida |
+| 38 | Finalizar o consumo da ração | Aguardar transição de fase | O jogo transiciona automaticamente para o minigame |
+| 39 | Estar na primeira tela de instruções do minigame | Tentar clicar na seta vermelha antes do tempo mínimo | A seta permanece vermelha e não pode ser clicada |
+| 40 | Estar na tela de instruções e a seta ficar branca | Clicar na seta branca | O jogo avança para a próxima tela de instruções |
+| 41 | Estar na segunda tela de instruções do minigame | Aguardar tempo mínimo e clicar na seta | O minigame é iniciado |
+| 42 | Estar no minigame | Mover o pet usando as teclas A e D | O pet se movimenta lateralmente |
+| 43 | Durante o minigame | Colidir com um obstáculo (pedra, arbusto ou tronco) | A barra de energia diminui |
+| 44 | Durante o minigame | Coletar item correspondente ao pet (rato ou osso) | A pontuação do jogador aumenta |
+| 45 | Durante o minigame | Permanecer jogando por determinado tempo | A barra de energia diminui gradualmente |
+| 46 | Durante o minigame | O tempo passa até a barra de energia chegar a zero | O minigame termina automaticamente |
+| 47 | Finalizar o minigame | Verificar tela final do minigame | A pontuação final é exibida |
+| 48 | Finalizar o primeiro minigame | Aguardar transição | O jogo retorna para a cozinha |
+| 49 | Estar novamente na cozinha | Interagir com o segundo armário | O segundo armário abre com novos ingredientes |
+| 50 | Preparar a ração Premium | Repetir o processo de preparo | A ração Premium é preparada |
+| 51 | Finalizar o minigame da ração Premium | Aguardar transição | O jogo retorna novamente para a cozinha |
+| 52 | Estar na cozinha após a segunda fase | Interagir com o terceiro armário | O terceiro armário abre com novos ingredientes |
+| 53 | Preparar a ração Super Premium | Adicionar todos os ingredientes corretos | A ração Super Premium é finalizada |
+| 54 | Finalizar o minigame da ração Super Premium | Aguardar transição | O jogo retorna automaticamente para a cozinha |
+| 55 | Estar na cozinha após concluir todas as rações | Aguardar início do diálogo final | O personagem inicia a fala de conclusão |
+| 56 | Estar no diálogo final | Pressionar a tecla E repetidamente | As falas avançam até o término do diálogo |
+| 57 | Finalizar o diálogo final | Aguardar transição | Um efeito de fade é exibido |
+| 58 | Após o fade | Verificar carregamento da tela de desfecho | A tela de desfecho aparece |
+| 59 | Estar na tela de desfecho | Pressionar a tecla E | O diálogo final avança |
+| 60 | Finalizar o diálogo de desfecho | Pressionar a tecla E | O jogo avança para a tela final |
+| 61 | Estar na tela final do jogo | Verificar elementos da interface | A mensagem de fim de jogo aparece com botão de reiniciar |
+| 62 | Estar na tela final | Clicar no botão de reiniciar | O jogo reinicia e retorna para a tela inicial |
 
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
