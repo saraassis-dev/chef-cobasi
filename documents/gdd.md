@@ -425,7 +425,7 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
 
 <p align="center">
-  <img src="documents/other/jardim__1_.png" width="500">
+  <img src="documents/other/jardim_1_.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -450,10 +450,12 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela do interior da loja. </strong></p>
 
 <p align="center">
-  <img src="documents/other/interiorLoja.jpeg" width="500">
+  <img src="documents/other/interiorLoja.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
 
 
 ### 3.3.2. Navegação pelo mundo 
