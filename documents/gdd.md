@@ -9,14 +9,14 @@
 
 #### Nomes dos integrantes do grupo
 
-- [Beatriz Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
-- [Eduardo Totti](https://www.linkedin.com/in/eduardototti/)
-- Felipe Rabinovich
-- [Guilherme D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
-- [Isabella Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
-- [Lucas Bianchezzi](https://www.linkedin.com/in/lucasb-oliveira/)
-- [Mateus Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
-- [Sara Nunes](https://www.linkedin.com/in/saranunesdeassis/)
+- [Beatriz da Silva Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
+- [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
+- [Felipe Weisman Rabinovich]()
+- [Guilherme Bassetti D'Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
+- [Isabella Cristhini Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
+- [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
+- [Mateus Ramirez Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
+- [Sara Nunes de Assis](https://www.linkedin.com/in/saranunesdeassis/)
 
 
 ## Sumário
@@ -496,12 +496,17 @@ Conceptualização geral do fluxo visual do jogo.
 
 
 ### 3.3.5. Trilha sonora 
+As músicas e trilhas sonoras são uma parte essencial de um jogo. Elas são responsáveis por proporcionar melhor ambientação, imersão e emoção aos usuários. Por isso, é fundamental escolher os sons da maneira correta, para que o jogo se torne mais agradável e intuitivo.
 
-
+| # | Título	 | Ocorrência | Autoria | Descrição | Justificativa | Tipo |
+| -- | ---- | ---- | ---- | ------ | ---------- | ----  | 
+|        |        |      |        |        |        |        |
+|        |        |      |        |        |        |        |
+|        |        |      |        |        |        |        |
 
 ## 3.4. Inventário e Bestiário 
 
-### 3.4.1. Inventário  (imagens serão inseridas assim que o design estiver pronto)
+### 3.4.1. Inventário
 Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
 
 
@@ -515,8 +520,8 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 | Glúten  |   <img src="documents/assets/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
 | Osso |   <img src="documents/assets/osso.png" width="200">  | adentrando a cozinha | produzir ração |
 | Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Carne  |   <img src="documents/assets/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
 | Carne fresca |   <img src="documents/assets/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-
 
 ### 3.4.2. Bestiário
 Não se aplica.
@@ -572,7 +577,7 @@ no uso da cozinha para a criação de ração e no atendimento feito pela NPC da
 
 
 
-## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
+## 3.8. Implementação Matemática de Animação/Movimento
 
 
 
@@ -601,7 +606,7 @@ setDisplaySize, assegurando que a interface seja responsiva e mantenha a integri
 Nesta segunda etapa do projeto, o escopo de desenvolvimento foi focado na criação do fluxo pré-jogo, garantindo a personalização da experiência e a construção da base lógica que antecede a gameplay principal. O objetivo foi concretizar a captação de dados do jogador e estruturar a navegação inicial do sistema.
 
 ### 4.2.1. Descrição concreta do que foi entregue
-Arquitetura e Uso de Classes: Estruturámos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
+Arquitetura e Uso de Classes: Estruturamos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
 
 Interface e Interatividade (Atendendo ao RF #3 e RNF #4): Para cumprir o RF #3 (seleção inicial de personagens e pets), aprendemos a tornar a interface funcional criando botões interativos. Descobrimos que a captura de texto nativa no canvas é limitada. Portanto, para garantir o cumprimento rigoroso do RNF #4 (obrigatoriedade de definir um nome), aprendemos a integrar o Phaser com a DOM, criando caixas de texto via HTML (this.add.dom()) sobrepostas ao jogo. Isto permitiu capturar o input do teclado e bloquear o avanço caso os campos estivessem vazios.
 Gestão e Transições de Cenas (Atendendo ao RNF #5): Estruturámos o fluxo do jogo utilizando a gestão de cenas nativa do Phaser, garantindo o cumprimento do RNF #5 (transições suaves entre cada cena). Empregámos amplamente os métodos this.scene.start('NomeDaCena') para iniciar novas telas e fazer a passagem dos dados (nomes escolhidos), aliados ao this.scene.stop() para encerrar corretamente a cena anterior, otimizando o processamento do jogo.
@@ -646,7 +651,7 @@ Solução: Para superar essa barreira, a equipe adotou uma estratégia de nivela
 Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o período inicial de estudos e quebra da barreira do primeiro contato, a curva de aprendizado acelerou e o desenvolvimento fluiu de maneira constante, permitindo que a equipe entregasse todas as interfaces e lógicas propostas para a etapa.
 
 
-## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
+## 4.3. Desenvolvimento intermediário do jogo
 
 Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento das telas desenvolvidas anteriormente quanto para a expansão da narrativa e das mecânicas do jogo. O progresso desta etapa abrangeu o trajeto completo que vai desde o tutorial interativo até o interior da loja da Cobasi, cenário que antecede o início das fases principais.
 Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
@@ -723,16 +728,118 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 
 
 
-## 4.4. Desenvolvimento final do MVP (sprint 4)
+## 4.4. Desenvolvimento final do MVP 
+Na Sprint 4, nossos esforços foram direcionados para a entrega das cenas pendentes para finalização do MVP, ou seja, o núcleo de gameplay e o encerramento da narrativa do jogo. O progresso desta etapa abrangeu a cozinhas interativa que muda conforme a fase, o minigame de sobrevivência que muda a fase (Standard, Premium e Superpremium) o desfecho da narrativa e a cena final do jogo. Foi entregue também o sound design, ou seja, os sons foram adicionados no código.
+Com essas implementações, atendemos a sete requisitos funcionais: concluímos o arco narrativo com início, meio e fim (RF4), informamos o tutor sobre os três tipos de ração (RF7), desenvolvemos a mecânica de cozinha com interação de ingredientes (RF8), entregamos as três fases correspondentes a cada tipo de ração (RF10), implementamos os minigames com penalidades proporcionais à qualidade da ração escolhida (RF11), adicionamos o feedback educativo nutricional ao fim de cada fase (RF12) e construímos a cena final com o desfecho da jornada do tutor e seu pet (RF13).
 
 ### 4.4.1 Descrição concreta do que foi entregue
 
+Cozinha Interativa (Atendendo ao RF8 e RF10): A cena cozinha foi estruturada como uma classe Phaser que centraliza a progressão do jogo. O método sincronizarProgresso() recupera o gameState.tipoRacaoAtual a cada entrada na cena, garantindo que a fase correta seja carregada. A narrativa foi implementada como um array de objetos controlado pelo gameState.linhaAtual, persistindo os diálogos entre trocas de cena. O painel de receita é gerado dinamicamente via atualizarPainelReceita(), com checklist visual atualizado pelo método riscarIngrediente(). Ao concluir a receita, atualizarStatusPorRacao() eleva os atributos do pet e atualiza o HUD, atendendo também ao RF12.
+
+Minigame de Sobrevivência (Atendendo ao RF11): A cena miniGame implementa um runner com scroll simulado via tileSprite. Os obstáculos e coletáveis são gerados proceduralmente pelo método criarObjetoCenario(), com colisões detectadas via physics.add.overlap. A perda de energia por colisão e por tempo é configurada proporcionalmente ao tipo de ração consumida na fase, tornando o impacto nutricional tangível na jogabilidade.
+
+Sistema de Áudio: O objeto Som gerencia a troca automática de música entre cenas, enquanto o AudioManager dispara efeitos sonoros pontuais como latidos e miados conforme o pet escolhido.
+
+Cena de Desfecho (Atendendo ao RF4 e RF13): A cena desfecho apresenta um diálogo personalizado com os nomes do tutor e do pet, com balão de fala desenhado dinamicamente e efeito de digitação letra a letra via time.addEvent, encerrando a narrativa do jogo.
+
 ### 4.4.2 Evidências visuais
+
+<strong>Tela da Cozinha Standard</strong></p>
+
+Apresenta os ingredientes utilizados na produção da ração Standard, guiando o jogador pelo processo de montagem enquanto explica a função nutricional de cada componente.
+
+<p align="center">
+  <img src="documents/assets/cozinhaStandard.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela da Cozinha Premium</strong></p>
+
+Introduz os ingredientes da ração Premium com foco nas melhorias em relação à categoria anterior, reforçando o aprendizado progressivo sobre qualidade nutricional.
+
+<p align="center">
+  <img src="documents/assets/cozinhaPremium.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+<strong>Tela da Cozinha Super Premium</strong></p>
+
+Encerra o ciclo de produção apresentando os ingredientes de maior valor nutricional, consolidando o conhecimento acumulado nas fases anteriores.
+
+<p align="center">
+  <img src="documents/assets/cozinhaPremium.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+<strong>Tela de Instruções da Mecânica do Minigame</strong></p>
+
+Exibida ao ínicio de cada Minigame para ensinar o tutor quais são as mecânicas utilizadas no Minigame.
+
+<p align="center">
+  <img src="documents/assets/mecanicasMinigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Instruções do Minigame</strong></p>
+
+Exibida ao ínicio de cada Minigame para ensinar o tutor quais são os objetivos do jogador durante o Minigame.
+
+<p align="center">
+  <img src="documents/assets/instrucoesMinigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela do Minigame</strong></p>
+
+Coloca o pet em ação após cada refeição, permitindo que o jogador perceba na prática como a qualidade da ração influencia diretamente a energia e o desempenho do animal.
+<p align="center">
+  <img src="documents/assets/minigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Pontuação do Minigame</strong></p>
+
+Exibida ao fim de cada Minigame para informar a pontuação alcançada e desempenho do jogador no Minigame.
+
+<p align="center">
+  <img src="documents/assets/fimMinigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Encerramento da Cozinha</strong></p>
+
+Parabeniza o jogador pela jornada concluída e realiza a transição para o desfecho do jogo, fechando o arco educativo com a narrativa final.
+
+<p align="center">
+  <img src="documents/assets/encerramentoCozinha.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Desfecho da Narrativa</strong></p>
+
+Encerra a jornada com uma cena íntima entre o tutor e seu pet, onde o jogador reflete sobre as escolhas nutricionais feitas ao longo do jogo e visualiza o impacto delas na saúde e longevidade do animal.
+
+<p align="center">
+  <img src="documents/assets/desfechoJogo.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Fim de Jogo</strong></p>
+
+Marca o encerramento da experiência, exibindo uma mensagem de conclusão e permitindo ao jogador reiniciar a jornada para explorar novas escolhas nutricionais.
+
+<p align="center">
+  <img src="documents/assets/fimJogo.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
 
 ### 4.4.3 Dificuldades e Soluções
 
 
-## 4.5. Revisão do MVP (sprint 5)
+## 4.5. Revisão do MVP
 
 
 
