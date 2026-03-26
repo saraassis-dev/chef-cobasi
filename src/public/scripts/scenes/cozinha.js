@@ -35,6 +35,8 @@ class cozinha extends Phaser.Scene {
         this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
         this.load.image('cachorroSentado', 'assets/personagens/parados/cachorroSelecao.png');
         this.load.image('gatoSentado', 'assets/personagens/parados/gatoSelecao.png');
+        this.load.image('exclamacao', 'assets/icons/exclamacao.png');
+        this.load.image('geladeira', 'assets/ambient/parados/cozinha/geladeira.png');
 
         preloadCharacters(this);
         carregarAssetsCozinha(this);
@@ -64,6 +66,10 @@ class cozinha extends Phaser.Scene {
         this.bancada = this.add.image(width / 2 * 1.505, height * 0.7, 'bancada')
             .setDepth(3)
             .setScale(0.37);
+
+        this.add.image(width * 0.83, height / 5.3, 'geladeira')
+            .setDepth(3)
+            .setScale(0.6);
 
         this.camaCao = this.add.image(width * 0.1, height * 0.5, 'camaCao').setDepth(0);
 
@@ -212,6 +218,16 @@ class cozinha extends Phaser.Scene {
             repeat: 0
         });
 
+        // Animacao no exclamacao NPC
+        this.tweens.add({       // Animação de flutuação do botão
+            targets: this.exclamacao,
+            y: height * 0.07,  // move o botão para cima
+            duration: 1500,
+            repeat: -1,
+            yoyo: true,
+            ease: 'Sine.inOut'
+        });
+
 
         // =========== MOVIMENTAÇÃO =============
         this.input.keyboard.createCursorKeys();
@@ -276,6 +292,12 @@ class cozinha extends Phaser.Scene {
                     ingredientes: conf.ingredientes
                 }
             );
+
+            // Se este for o armário da ração atual, salva a referência para acessarmos as coordenadas
+            if (conf.nome === this.racaoAtual.tipo) {
+                this.racaoAtual.armario = armario;
+            }
+
             // Insere o objeto armario no container de elementos interativos
             this.grupoInterativos.push(armario);
         });
@@ -295,6 +317,7 @@ class cozinha extends Phaser.Scene {
 
         // Essa parte bloqueia o player totalmente na vertical
         this.hitboxes = this.physics.add.staticGroup();
+        // Inserção da hitbox da bancada (bancada lateral e horizontal)
         const piaHitBoxVertical = this.add.rectangle(
             width - 65,
             this.bancada.y,
@@ -317,6 +340,7 @@ class cozinha extends Phaser.Scene {
         this.hitboxes.add(piaHitBoxHorizontal);
         this.physics.add.collider(this.player, this.hitboxes);
 
+        // Inserção da tigela na cena
         this.tigela = this.physics.add.sprite(width / 2 * 0.93, height * 0.9, 'tigelaVazia')
             .setDepth(1)
             .setScale(0.6);
@@ -329,6 +353,14 @@ class cozinha extends Phaser.Scene {
         this.tigela.body.setImmovable(true);
         this.tigela.body.setAllowGravity(false);
         this.physics.add.collider(this.player, this.tigela);
+
+        // Adiciona a exclamação de orientação sobre o armário atual
+        if (this.racaoAtual.armario) {
+            this.exclamacaoOrientacao = this.add.image(this.racaoAtual.armario.xPos - 10, this.racaoAtual.armario.yPos - 170, 'exclamacao')
+                .setScale(0.35)
+                .setDepth(10)
+                .setVisible(true);
+        }
 
         // Renderiza o painel com as instruções
         this.atualizarPainelReceita();
