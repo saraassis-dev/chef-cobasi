@@ -15,9 +15,16 @@ class DialogBox {
         this.velocidadeTexto = 30;
         this.textoCompleto = "";
 
+        // 0. Criar o fundo de sobreposição (dim)
+        this.overlay = scene.add.graphics();
+        this.overlay.fillStyle(0x000000, 0.5);
+        this.overlay.fillRect(0, 0, scene.cameras.main.width, scene.cameras.main.height);
+        this.overlay.setDepth(999);
+        this.overlay.setVisible(false);
+
         // 1. Criar o fundo da caixa
         // Usamos uma posição inicial que será atualizada no showNextMessage
-        this.container = scene.add.container(0, 500).setDepth(1000).setVisible(false);
+        this.container = scene.add.container(0, scene.scale.height / 2).setDepth(1000).setVisible(false);
 
         this.background = scene.add.graphics();
 
@@ -48,6 +55,7 @@ class DialogBox {
         this.onComplete = onComplete;
         this.currentMessageIndex = 0;
         this.container.setVisible(true);
+        this.overlay.setVisible(true);
         this.showNextMessage();
     }
 
@@ -70,7 +78,7 @@ class DialogBox {
 
             // Reposiciona o container para manter centralizado
             this.container.x = (this.scene.cameras.main.width - boxWidth) / 2;
-            this.container.y = this.scene.cameras.main.height - boxHeight - 180;
+            this.container.y = this.scene.cameras.main.height / 2;
 
             // Reposiciona o hint
             this.hint.setPosition(boxWidth - 150, boxHeight - 35);
@@ -82,6 +90,7 @@ class DialogBox {
             this.currentMessageIndex++;
         } else {
             this.container.setVisible(false);
+            this.overlay.setVisible(false);
             if (this.onComplete) {
                 this.onComplete();
                 this.onComplete = null;
@@ -126,12 +135,14 @@ class DialogBox {
 
     setVisible(visible) {
         this.container.setVisible(visible);
+        this.overlay.setVisible(visible);
     }
 
     setText(message) {
         this.messages = [message];
         this.currentMessageIndex = 0;
         this.container.setVisible(true);
+        this.overlay.setVisible(true);
         this.showNextMessage();
     }
 

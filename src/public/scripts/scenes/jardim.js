@@ -25,7 +25,7 @@ class jardim extends Phaser.Scene {
         this.fundo = this.add.image(0, 0, 'jardim')
             .setDisplaySize(this.width, this.height)
             .setOrigin(0, 0);
-        
+
         // Som de fundo da cena
         Som.tocarLoja();
         Som.atual.volume = 0.2;
