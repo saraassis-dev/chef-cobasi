@@ -837,7 +837,9 @@ Marca o encerramento da experiência, exibindo uma mensagem de conclusão e perm
 
 
 ### 4.4.3 Dificuldades e Soluções
-
+A maior dificuldade desta sprint foi de natureza técnica e temporal. A complexidade das lógicas das cenas cozinha e miniGame exigiu um volume significativo de desenvolvimento em apenas uma semana, prazo determinado pela aplicação dos testes de usabilidade na Cobasi. Para contornar a restrição de tempo, a equipe se organizou para avançar diariamente ao máximo, priorizando o entendimento das lógicas a serem implementadas já nos primeiros dias da sprint, o que permitiu distribuir o trabalho de forma mais eficiente ao longo da semana.
+Do ponto de vista técnico, a principal complexidade esteve na construção da progressão de estado entre cenas. Foi necessário garantir que o gameState persistisse corretamente o tipo de ração, o progresso narrativo e os status do pet a cada transição entre cozinha e miniGame, sem que os dados fossem perdidos ou sobrescritos incorretamente. A solução foi centralizar a leitura e validação desse estado nos métodos sincronizarProgresso() e configurarStatusIniciais(), que são chamados a cada entrada na cena da cozinha.
+Outra dificuldade foi a implementação da movimentação do pet na cena de desfecho, que exigiu o uso de cálculos matemáticos para posicionar e animar os personagens de forma fluida. A solução adotada foi a função moverElementoBidimensional, que interpola a posição do pet entre a origem e o destino ao longo do tempo, garantindo uma entrada suave na cena sem depender de física ou colisões.
 
 ## 4.5. Revisão do MVP
 
