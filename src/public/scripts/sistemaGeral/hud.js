@@ -1,6 +1,5 @@
-// ==============================
 // CONFIG PADRÃO DA HUD
-// ==============================
+
 
 const statusHudConfig = {
     posicaoInicialX: 70, // posição inicial no eixo X
@@ -17,9 +16,7 @@ const statusHudConfig = {
 }
 
 
-// ==================
 // STATUS BASE DO PET
-// ===================
 
 // Para cenas completas
 const statusPetCompleto = {
@@ -34,9 +31,7 @@ const statusPetEnergia = {
 }
 
 
-// ==============
 // PRELOAD DA HUD
-// ================
 
 function preloadHudAll(scene) {
     scene.load.image('iconeVida', 'assets/icons/vida.png') // carrega ícone de vida
@@ -49,20 +44,14 @@ function preloadHudEnergia(scene) {
 }
 
 
-// ===============
 // CRIAÇÃO DA HUD
-// ===============
 
 function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia'], statusBase = statusPetCompleto) {
 
-    // ==========================
     // CONFIGURAÇÃO FINAL DA HUD
-    // ===========================
     const configFinal = { ...statusHudConfig, ...config } // mistura config padrão com config personalizada
 
-    // ============================
     // CONTAINER PRINCIPAL DA HUD
-    // ============================
     const container = scene.add.container(0, 0) // container que agrupa toda a HUD
 
     const fundoHud = scene.add.graphics() // gráfico de fundo da HUD
@@ -81,9 +70,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
 
     container.add(fundoHud) // adiciona fundo ao container
 
-    // ===========================
     // OBJETO DE CONTROLE DA HUD
-    // ===========================
     const hud = {
         container: container,
         config: configFinal,
@@ -95,18 +82,14 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
         tweensStatus: {}
     }
 
-    // =========================
     // MAPA DE STATUS E ÍCONES
-    // =========================
     const mapaStatus = {
         vida: 'iconeVida', // status vida usa ícone vida
         fome: 'iconeFome', // status fome usa ícone fome
         energia: 'iconeEnergia' // status energia usa ícone energia
     }
 
-    // =============================
     // CRIAÇÃO DOS STATUS VISÍVEIS
-    // =============================
     statusVisiveis.forEach((chaveStatus, indice) => {
 
         const posicaoY = configFinal.posicaoInicialY + indice * configFinal.espacoEntreStatus // calcula posição vertical do status
@@ -153,9 +136,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
         hud.valoresAnimados[chaveStatus] = statusBase[chaveStatus] // salva valor inicial animado
     })
 
-    // ==================================
     // CONFIGURAÇÃO DE FIXAÇÃO NA CÂMERA
-    // ==================================
     if (configFinal.fixaNaCamera) {
         container.setScrollFactor(0) // fixa HUD na câmera
     }
@@ -165,10 +146,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     return hud // retorna objeto completo da HUD
 }
 
-
-// ========================
 // DESENHA FUNDO DA BARRA
-// ========================
 
 function desenharFundoBarra(
     graphics,
@@ -203,10 +181,7 @@ function desenharFundoBarra(
 }
 
 
-// ===============================
 // DESENHA PREENCHIMENTO DA BARRA
-// ===============================
-
 function desenharPreenchimentoBarra(
     graphics,
     posicaoX,
@@ -250,9 +225,7 @@ function desenharPreenchimentoBarra(
 }
 
 
-// ===========================
 // DEFINE COR CONFORME VALOR
-// ===========================
 
 function pegarCorStatus(valor) {
     if (valor >= 70) {
@@ -267,9 +240,7 @@ function pegarCorStatus(valor) {
 }
 
 
-// =====================
 // REDESENHA UM STATUS
-// =====================
 
 function redesenharHudStatus(scene, hud, nomeStatus, valor) {
     const valorVisual = Math.max(0, valor)
@@ -288,9 +259,7 @@ function redesenharHudStatus(scene, hud, nomeStatus, valor) {
 }
 
 
-// ================================
 // ATUALIZA UM STATUS COM ANIMAÇÃO
-// ================================
 
 function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
     const valorFinal = Phaser.Math.Clamp(novoValor, 0, 100)
@@ -342,10 +311,7 @@ function pararTweensHud(hud) {
 }
 
 
-// =========================
 // ATUALIZA TODOS OS STATUS
-// =========================
-
 function atualizarHudCompleta(scene, hud) {
     atualizarHudStatus(scene, hud, 'vida', hud.statusBase.vida) // atualiza vida
     atualizarHudStatus(scene, hud, 'fome', hud.statusBase.fome) // atualiza fome
@@ -357,10 +323,7 @@ function atualizarHudEnergia(scene, hud) {
 }
 
 
-// ==============================
 // MUDANÇAS DE STATUS
-// ==============================
-
 // STATUS COMPLETO
 function statusVazioCompleto() {
     statusPetCompleto.vida = 25 // define vida baixa
@@ -383,9 +346,7 @@ function statusCheioEnergia() {
     statusPetEnergia.energia = 100 // define energia cheia
 }
 
-// ==============================
 // DRENAGEM POR TIPO DE RAÇÃO
-// ==============================
 
 // Standard
 function statusDuranteGameStandard(scene, hud = null) {

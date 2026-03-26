@@ -1,6 +1,4 @@
-// ======================================
 // PRELOAD DOS ELEMENTOS DE INSTRUÇÃO/UI
-// ======================================
 function preloadInstrusoesMiniGame(scene) {
     scene.load.image('seta', 'assets/icons/seta.png');
     scene.load.image('teclaA', 'assets/icons/teclaA.png');
@@ -13,9 +11,6 @@ function preloadInstrusoesMiniGame(scene) {
     scene.load.image('iconEnergia', 'assets/icons/energia.png');
 }
 
-// ==================
-//      BOTAO
-// ==================
 // Tamanho do Botao
 const escalaSetaNormal = 0.7;
 const escalaSetHover = 0.78;
@@ -88,9 +83,7 @@ function liberarBotaoVoltarMiniGame(scene, delay = 5000) {
     });
 }
 
-// =====================
-//      INSTRUCOES
-// =====================
+//      INSTRUSOES
 function criarTelaInstrucaoMiniGame(scene) {
     const width = scene.scale.width;
     const height = scene.scale.height;
@@ -330,9 +323,7 @@ function mostrarPaginaFuncionamentoMiniGame(scene) {
     liberarBotaoVoltarMiniGame(scene, 5000);
 }
 
-// =======================
 //      INICIAR JOGO
-// =======================
 function iniciarJogoMiniGame(scene) {
     if (scene.jogoIniciado) return;
 
@@ -369,9 +360,7 @@ function iniciarJogoMiniGame(scene) {
     scene.pet.play('petWalkMiniGame');
 }
 
-// =====================
 //      GAME OVER
-// =====================
 function criarGameOverMiniGame(scene) {
     const width = scene.scale.width;
     const height = scene.scale.height;
@@ -398,9 +387,7 @@ function criarGameOverMiniGame(scene) {
     ).setOrigin(0.5).setDepth(5001).setVisible(false);
 }
 
-// ======================
 //      ENCERRAMENTO
-// ======================
 function encerrarJogoMiniGame(scene) {
     if (scene.jogoEncerrado) return;
 
@@ -428,9 +415,7 @@ function encerrarJogoMiniGame(scene) {
     scene.botaoVoltar.setInteractive({ useHandCursor: true });
 }
 
-// ==========================
 //    INICIAR FIM DE JOGO
-// ==========================
 function iniciarFimDeJogoMiniGame(scene) {
     if (scene.jogoEncerrado || scene.fimDeJogoIniciando) return;
 

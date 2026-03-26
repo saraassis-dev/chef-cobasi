@@ -19,9 +19,7 @@ class miniGame extends Phaser.Scene {
     }
 
     create() {
-        // ==================
         // DIMENSÕES DA TELA
-        // ==================
         const width = this.scale.width; // largura da tela
         const height = this.scale.height; // altura da tela
 
@@ -30,21 +28,15 @@ class miniGame extends Phaser.Scene {
         this.larguraCena = width; // salva largura da cena
         this.alturaCena = height; // salva altura da cena
 
-        // ===========================
         // PET ESCOLHIDO PELO JOGADOR
-        // ===========================
         this.petEscolhido = gameState.pet; // pega pet salvo no estado do jogo
 
-        // ===============
         // FUNDO INFINITO
-        // ===============
         this.fundo = this.add.tileSprite(0, 0, width, height, 'fundoGame') // cria fundo repetível
             .setOrigin(0, 0) // origem no canto superior esquerdo
             .setScrollFactor(0); // fixa na câmera
 
-        // ========================
         // OBSTÁCULOS E COLETÁVEIS
-        // ========================
         const quantidade = 6; // quantidade inicial de objetos no cenário
 
         this.hitboxObstaculos = this.physics.add.group({
@@ -59,18 +51,14 @@ class miniGame extends Phaser.Scene {
 
         this.objetosCenario = []; // array que guarda todos os objetos ativos do cenário
 
-        // =======================================
         // CRIAÇÃO INICIAL DOS OBJETOS DO CENÁRIO
-        // =======================================
         for (let i = 0; i < quantidade; i++) {
             const espacamentoInicial = 450; // distância inicial entre objetos
             const yInicial = -(i * espacamentoInicial) - Phaser.Math.Between(200, 400); // posição inicial acima da tela
             this.criarObjetoCenario(yInicial); // cria objeto inicial
         }
 
-        // ===============
         // CRIAÇÃO DO PET
-        // ===============
         this.pet = this.physics.add.sprite(width * 0.5, height * 0.8, 'petCostas').setScale(1.5).setDepth(1000); // cria o pet
         this.pet.body.setAllowGravity(false); // pet sem gravidade
         this.pet.setImmovable(true); // pet não é empurrado
@@ -85,17 +73,13 @@ class miniGame extends Phaser.Scene {
 
         this.petEstaVermelho = false; // controla efeito visual de dano
 
-        // =============
         //      HUD
-        // =============
         statusCheioEnergia(); // reseta energia no início
 
         this.hud = criarHud(this, {}, ['energia'], statusPetEnergia); // cria HUD com energia
         atualizarHudEnergia(this, this.hud); // atualiza HUD visualmente
 
-        // ===================================
         // CONFIGURAÇÃO DO CONSUMO DE ENERGIA
-        // ===================================
         const tipoRacaoAtual = gameState.tipoRacaoAtual;
 
         switch (tipoRacaoAtual) {
@@ -112,9 +96,8 @@ class miniGame extends Phaser.Scene {
                 break;
         }
 
-        // =================
         //     PONTUAÇÃO
-        // =================
+
         this.fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
 
         this.fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
@@ -133,9 +116,8 @@ class miniGame extends Phaser.Scene {
             fill: '#ffffff'
         }).setScrollFactor(0).setDepth(1000);
 
-        // =======================
+
         // COLISÃO COM OBSTÁCULOS
-        // =======================
         this.physics.add.overlap(this.pet, this.hitboxObstaculos, (_, obstaculo) => {
             if (!obstaculo.body.enable || this.jogoEncerrado || this.fimDeJogoIniciando || !this.jogoIniciado) return; // ignora colisões inválidas
 
@@ -151,9 +133,7 @@ class miniGame extends Phaser.Scene {
 
             atualizarHudEnergia(this, this.hud);
 
-            // ======================
             // EFEITO VISUAL DE DANO
-            // ======================
             if (!this.petEstaVermelho) {
                 this.petEstaVermelho = true; // ativa flag de dano
                 this.pet.setTint(0xff0000); // deixa pet vermelho
@@ -167,9 +147,7 @@ class miniGame extends Phaser.Scene {
                 });
             }
 
-            // =================================
             // REDUÇÃO TEMPORÁRIA DE VELOCIDADE
-            // =================================
             this.velocidadeLateral = this.velocidadeLateralBase * 0.5; // reduz velocidade lateral
             this.velocidadeDescida = this.velocidadeDescidaBase * 0.5; // reduz velocidade de descida
             this.petLento = true; // marca pet como lento
@@ -192,9 +170,7 @@ class miniGame extends Phaser.Scene {
             }
         });
 
-        // ========================
         // COLISÃO COM COLETÁVEIS
-        // ========================
         this.physics.add.overlap(this.pet, this.hitboxColetaveis, (_, coletavel) => {
             if (!this.jogoIniciado || this.jogoEncerrado || this.fimDeJogoIniciando) return;
 
@@ -211,9 +187,7 @@ class miniGame extends Phaser.Scene {
             }
         });
 
-        // ==================
         // CONTROLE DO FUNDO
-        // ==================
         this.fakeScrollX = 0; // scroll horizontal simulado
         this.fakeScrollY = 0; // scroll vertical simulado
 
@@ -229,32 +203,193 @@ class miniGame extends Phaser.Scene {
         this.intervaloSpawn = 450; // tempo entre spawns
         this.proximoSpawn = this.time.now + this.intervaloSpawn; // instante do próximo spawn
 
-        // =====================
         // CONTROLES DO TECLADO
-        // =====================
         this.keys = this.input.keyboard.addKeys({
             A: Phaser.Input.Keyboard.KeyCodes.A, // mover para a esquerda
             D: Phaser.Input.Keyboard.KeyCodes.D, // mover para a direita
         });
 
-        // ==========================
-        // ESTADOS INICIAIS DO JOGO
-        // ==========================
+        // overlay escuro de game over
+        this.overlayPreto = this.add.rectangle(
+            width / 2,
+            height / 2,
+            width,
+            height,
+            0x000000,
+            0.6
+        ).setDepth(5000).setScrollFactor(0).setVisible(false);
+
+        // texto de game over
+        this.textoGameOver = this.add.text(
+            width / 2,
+            height / 2,
+            '',
+            {
+                fontSize: '128px',
+                fill: '#ffffff',
+                align: 'center',
+                fontFamily: 'pixel-font'
+            }
+        ).setOrigin(0.5).setDepth(5001).setScrollFactor(0).setVisible(false);
+
         this.jogoEncerrado = false; // estado de encerramento do jogo
         this.fimDeJogoIniciando = false;
         this.contadorEnergia = 0; // contador para perda de energia por tempo
 
-        // ===========================
-        // UI DE INSTRUÇÃO / GAME OVER
-        // ===========================
+        // Ui de instrução
         criarGameOverMiniGame(this);
         criarBotaoVoltarMiniGame(this);
         criarTelaInstrucaoMiniGame(this);
+
+        // botão interativo de voltar / iniciar
+        this.botaoVoltar = this.add.image(width * 0.9, height * 0.85, 'seta')
+            .setScrollFactor(0)
+            .setDepth(7000)
+            .setScale(0.7)
+            .setInteractive({ useHandCursor: true });
+
+        // aumenta no hover    
+        this.botaoVoltar.on('pointerover', () => {
+            this.botaoVoltar.setScale(0.78);
+        });
+
+        // volta ao tamanho normal
+        this.botaoVoltar.on('pointerout', () => {
+            this.botaoVoltar.setScale(0.7);
+        });
+
+        // botão de iniciar ou trocar de cena
+        this.botaoVoltar.on('pointerdown', () => {
+            if (!this.jogoIniciado) {
+                this.iniciarJogo();
+            } else if (this.jogoEncerrado) {
+                this.hitboxObstaculos.clear(true, true);
+                this.hitboxColetaveis.clear(true, true);
+                this.objetosCenario = [];
+
+                this.scene.stop('miniGame');
+                this.scene.start('cozinha');
+            }
+        });
+
+        // TELA DE INSTRUÇÃO
+        this.jogoIniciado = false; // jogo começa pausado na tela de instruções
+
+        // overlay das instruções
+        this.overlayInstrucao = this.add.rectangle(
+            width / 2,
+            height / 2,
+            width,
+            height,
+            0x000000,
+            0.7
+        ).setDepth(6000).setScrollFactor(0);
+
+        // TÍTULO DAS INSTRUÇÕES
+        // título principal
+        this.textoInstrucao = this.add.text(
+            width / 2,
+            height * 0.15,
+            'INSTRUÇÕES',
+            {
+                fontSize: '128px',
+                fill: '#ffffff',
+                align: 'center',
+                wordWrap: { width: width - 120 },
+                fontFamily: 'pixel-font'
+            }
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
+
+        // BLOCO DE MOVIMENTAÇÃO
+
+        // subtítulo de movimentação
+        this.textoIntroducaoMovimento = this.add.text(
+            width / 2,
+            height * 0.35,
+            'MOVIMENTAÇÃO',
+            {
+                fontSize: '96px',
+                fill: '#ffffff',
+                align: 'center',
+                wordWrap: { width: width - 120 },
+                fontFamily: 'pixel-font'
+            }
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
+
+        // instrução de movimento
+        this.textoMovimento = this.add.text(
+            width / 2,
+            height * 0.45,
+            'Utilize as teclas "A" e "D" para o pet ir para os lados',
+            {
+                fontSize: '80px',
+                fill: '#ffffff',
+                align: 'center',
+                wordWrap: { width: width - 120 },
+                fontFamily: 'pixel-font'
+            }
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
+
+        // BLOCO DE OBJETIVO DO MINI GAME
+        // subtítulo do objetivo
+        this.textoIntroducaoObjetivo = this.add.text(
+            width / 2,
+            height * 0.6,
+            'FUNCIONAMENTO DO MINI GAME',
+            {
+                fontSize: '96px',
+                fill: '#ffffff',
+                align: 'center',
+                wordWrap: { width: width - 120 },
+                fontFamily: 'pixel-font'
+            }
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
+
+        let pet = ""; // texto que define o item coletável
+
+        if (this.petEscolhido == 'cachorro') {
+            pet = "ossos"; // cachorro coleta ossos
+        } else {
+            pet = "ratos"; // gato coleta ratos
+        }
+
+        // instrução do objetivo
+        this.textoObjetivo = this.add.text(
+            width / 2,
+            height * 0.7,
+            `Desvie dos obstáculos e colete o máximo de ${pet} antes que a barra de energia acabe`,
+            {
+                fontSize: '80px',
+                fill: '#ffffff',
+                align: 'center',
+                wordWrap: { width: width - 120 },
+                fontFamily: 'pixel-font'
+            }
+        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
     }
 
-    // ==============================
+    // INICIAR O JOGO
+    iniciarJogo() {
+        if (this.jogoIniciado) return; // evita iniciar duas vezes
+
+        this.jogoIniciado = true; // marca como iniciado
+
+        this.overlayInstrucao.setVisible(false); // esconde overlay
+        this.textoInstrucao.setVisible(false); // esconde título
+        this.textoIntroducaoMovimento.setVisible(false); // esconde subtítulo movimento
+        this.textoMovimento.setVisible(false); // esconde instrução movimento
+        this.textoIntroducaoObjetivo.setVisible(false); // esconde subtítulo objetivo
+        this.textoObjetivo.setVisible(false); // esconde texto objetivo
+
+        this.botaoVoltar.setVisible(false); // esconde botão
+        this.botaoVoltar.disableInteractive(); // desativa interação do botão
+
+        this.contadorEnergia = 0; // reinicia contador de energia
+
+        this.pet.play('petWalkMiniGame');
+    }
+
     // CRIAÇÃO DE OBJETOS DO CENÁRIO
-    // ==============================
     criarObjetoCenario(yPersonalizado = null) {
 
         // lista base de tipos
@@ -278,9 +413,7 @@ class miniGame extends Phaser.Scene {
         let tentativas = 0; // contador de tentativas
         const distanciaMinima = 450; // distância mínima entre objetos
 
-        // ========================
         // BUSCA DE POSIÇÃO VÁLIDA
-        // ========================
         while (!posicaoValida && tentativas < 50) {
             const xPet = this.pet ? this.pet.x : this.larguraCena * 0.5;
 
@@ -316,9 +449,7 @@ class miniGame extends Phaser.Scene {
         let obstaculo; // variável auxiliar para obstáculo
         let coletavel; // variável auxiliar para coletável
 
-        // =================
         // CRIAÇÃO DA PEDRA
-        // =================
         if (tipo == 'pedra') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaPedra)
@@ -330,9 +461,7 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
-            // ==================
             // CRIAÇÃO DO TRONCO
-            // ==================
         } else if (tipo == 'tronco') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaTronco)
@@ -344,9 +473,7 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
-            // ===================
             // CRIAÇÃO DO ARBUSTO
-            // ===================
         } else if (tipo == 'arbusto') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaArbusto)
@@ -358,9 +485,7 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
-            // ================
             // CRIAÇÃO DO RATO
-            // ================
         } else if (tipo == 'rato') {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
                 .setScale(0.8)
@@ -372,9 +497,7 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(coletavel); // adiciona ao array
 
-            // ================
             // CRIAÇÃO DO OSSO
-            // ================
         } else {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
                 .setScale(2)
@@ -388,6 +511,80 @@ class miniGame extends Phaser.Scene {
         }
     }
 
+    // ENCERRAR O JOGO
+    encerrarJogo() {
+        if (this.jogoEncerrado) return;
+
+        this.jogoEncerrado = true;
+
+        const tipoRacaoAtual = gameState.tipoRacaoAtual;
+
+        if (tipoRacaoAtual === 'standard') {
+            gameState.tipoRacaoAtual = 'premium';
+            gameState.superPremiumConcluida = false;
+        }
+        else if (tipoRacaoAtual === 'premium') {
+            gameState.tipoRacaoAtual = 'superPremium';
+            gameState.superPremiumConcluida = false;
+        }
+        else if (tipoRacaoAtual === 'superPremium') {
+            gameState.tipoRacaoAtual = 'superPremium';
+            gameState.superPremiumConcluida = true;
+        }
+
+        this.overlayPreto.setVisible(true);
+        this.textoGameOver.setText('FIM DE JOGO\n\nPontuação final: ' + this.pontuacao);
+        this.textoGameOver.setVisible(true);
+
+        this.botaoVoltar.setVisible(true);
+        this.botaoVoltar.setInteractive({ useHandCursor: true });
+    }
+
+    // INICIAR O FIM DE JOGO
+    iniciarFimDeJogo() {
+        if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
+
+        this.fimDeJogoIniciando = true;
+
+        this.velocidadeDescida = 0;
+        this.velocidadeLateral = 0;
+        this.proximoSpawn = Infinity;
+
+        pararTweensHud(this.hud);
+
+        if (this.timerVelocidade) {
+            this.timerVelocidade.remove(false);
+            this.timerVelocidade = null;
+        }
+
+        if (this.keys) {
+            this.keys.A.reset();
+            this.keys.D.reset();
+        }
+
+        if (this.pet && this.pet.anims) {
+            this.pet.anims.stop();
+            this.pet.setAngle(0);
+        }
+
+        if (this.pet && this.pet.body) {
+            this.pet.body.enable = false;
+        }
+
+        for (let i = this.objetosCenario.length - 1; i >= 0; i--) {
+            const obj = this.objetosCenario[i];
+            if (!obj) continue;
+
+            if (obj.body) {
+                obj.body.enable = false;
+            }
+        }
+
+        this.time.delayedCall(30, () => {
+            this.encerrarJogo();
+        });
+    }
+
     update(_, delta) {
 
         // interrompe update se o jogo acabou
@@ -395,16 +592,12 @@ class miniGame extends Phaser.Scene {
             return;
         }
 
-        // =============
         // TELA INICIAL 
-        // =============
         if (!this.jogoIniciado) {
             return; // não continua update
         }
 
-        // ==============================
         // CONTROLE DE ENERGIA POR TEMPO
-        // ==============================
         this.contadorEnergia += delta; // soma tempo decorrido
 
         if (this.contadorEnergia >= 1000) {
@@ -421,9 +614,7 @@ class miniGame extends Phaser.Scene {
             atualizarHudEnergia(this, this.hud); // atualiza HUD
         }
 
-        // ==================
         // MOVIMENTO NORMAL
-        // ==================
         let deslocamentoX = 0; // deslocamento lateral no frame
         let deslocamentoY = this.velocidadeDescida; // deslocamento vertical no frame
 
@@ -439,18 +630,14 @@ class miniGame extends Phaser.Scene {
             this.pet.setAngle(0); // vira sprite para frente
         }
 
-        // ==============================
         // ATUALIZAÇÃO DO FUNDO INFINITO
-        // ==============================
         this.fakeScrollX += deslocamentoX; // soma scroll horizontal
         this.fakeScrollY -= deslocamentoY; // soma scroll vertical
 
         this.fundo.tilePositionX = this.fakeScrollX; // move textura no eixo X
         this.fundo.tilePositionY = this.fakeScrollY; // move textura no eixo Y
 
-        // ========================
         // PONTUAÇÃO POR DISTÂNCIA
-        // ========================
         this.distanciaAndada += deslocamentoY; // acumula distância andada
 
         while (this.distanciaAndada >= this.distanciaParaPontuar) {
@@ -459,9 +646,7 @@ class miniGame extends Phaser.Scene {
             this.placar.setText('Pontos: ' + this.pontuacao); // atualiza placar
         }
 
-        // ====================================
         // MOVIMENTAÇÃO DOS OBJETOS DO CENÁRIO
-        // ====================================
         for (let i = this.objetosCenario.length - 1; i >= 0; i--) {
             let obj = this.objetosCenario[i]; // pega objeto atual
 
@@ -479,9 +664,7 @@ class miniGame extends Phaser.Scene {
             }
         }
 
-        // ==========================
         // SPAWN CONTÍNUO DE OBJETOS
-        // ==========================
         if (this.time.now >= this.proximoSpawn) {
             this.criarObjetoCenario(); // cria novo objeto
             this.proximoSpawn = this.time.now + this.intervaloSpawn; // agenda próximo spawn

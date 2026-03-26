@@ -44,9 +44,7 @@ class hallCobasi extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
-        // =====================
         // Criação dos elementos visuais
-        // =====================
 
         // Fundo da cena
         this.add.image(width / 2, height / 2, 'fundoHall').setDisplaySize(width, height);
@@ -121,9 +119,7 @@ class hallCobasi extends Phaser.Scene {
         // Configura os controles a partir do arquivo controls.js
         this.keys = configControls(this);
 
-        // =====================
         // Hitboxes invisíveis
-        // =====================
 
         // Zona invisível ao redor do NPC para detectar proximidade
         this.npcHitbox = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
@@ -211,9 +207,7 @@ class hallCobasi extends Phaser.Scene {
         this.physics.add.collider(this.player, this.hitboxObstaculos);
         this.physics.add.collider(this.pet, this.hitboxObstaculos);
 
-        // =====================
         // Roteiro de diálogos
-        // =====================
 
         // Início do diálogo principal da cena
         this.dialogo = [
@@ -235,9 +229,7 @@ class hallCobasi extends Phaser.Scene {
 
         this.dialogoFinalizado = false;
 
-        // =======================
         // Balão de fala desenhado
-        // =======================
 
         // Objeto gráfico que desenha o fundo do balão
         this.balaoGrafico = this.add.graphics().setDepth(100).setVisible(false);
@@ -254,9 +246,7 @@ class hallCobasi extends Phaser.Scene {
             .setVisible(false)
             .setOrigin(0.5);
 
-        // ==============================
         // Controle da digitação do texto
-        // ==============================
 
         this.textoCompletoAtual = ""; // guarda a fala completa atual
         this.textoDigitando = false;  // informa se o texto está sendo digitado
@@ -304,9 +294,7 @@ class hallCobasi extends Phaser.Scene {
         });
     }
 
-    // =====================
     // Atualiza fala e ações
-    // =====================
     atualizarTextoEChecarAcoes() {
     
         // Pega a fala atual do roteiro
@@ -388,9 +376,7 @@ class hallCobasi extends Phaser.Scene {
             }
         });
     }
-    //  ==================
     //    Balao de fala
-    //  ==================
 
     // Define a posição do balão de acordo com o personagem que está falando
     // Define a posição do balão de acordo com o personagem que está falando
