@@ -13,7 +13,7 @@
 - [Eduardo Totti](https://www.linkedin.com/in/eduardototti/)
 - Felipe Rabinovich
 - [Guilherme D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
-- Isabella Assis.
+- [Isabella Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
 - [Lucas Bianchezzi](https://www.linkedin.com/in/lucasb-oliveira/)
 - [Mateus Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
 - [Sara Nunes](https://www.linkedin.com/in/saranunesdeassis/)
@@ -40,11 +40,11 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprints 1 a 4)
+# <a name="c1"></a>1. Introdução 
 
 ## 1.1. Plano Estratégico do Projeto
 
-### 1.1.1. Contexto da indústria (sprint 2)
+### 1.1.1. Contexto da indústria
 A indústria pet no Brasil é a terceira maior do mundo e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de muitos pet shops independentes e indústrias de ração e medicamentos. As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
 
 
@@ -115,7 +115,7 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 - Trabalho em equipe
 
 
-### 1.1.4. Proposta de Valor (sprint 4)
+### 1.1.4. Proposta de Valor
 A Proposta de Valor do jogo "Cobasi Chef: A Receita do Afeto" foi estruturada utilizando a ferramenta Value Proposition Canvas. 
 O objetivo é evidenciar o alinhamento perfeito (Fit) entre as necessidades do consumidor do mercado pet brasileiro e a solução educativa 
 gamificada desenvolvida para a Cobasi.
@@ -162,7 +162,9 @@ Um serious game acessível via navegador em plataformas desktop e mobile, sem ne
 
 ### 1.1.4.3 Fit
 
+
 | Dor/Ganho do cliente | Elemento do Jogo que Responde |
+| ------ | ------ |
 | Confusão entre categorias de ração | Desejo de sentir-se um tutor responsável |
 | Dificuldade com termos técnicos dos rótulos       |  Ingredientes visuais e nomeados no minigame de culinária      |
 | Ausência de resultado visível no curto prazo       |   HUD com barras nutricionais em tempo real      |
@@ -170,7 +172,7 @@ Um serious game acessível via navegador em plataformas desktop e mobile, sem ne
 | Desejo de sentir-se um tutor responsável | Narrativa emocional com desfecho centrado no vínculo tutor-pet |
 
 
-### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
+### 1.1.5. Descrição da Solução Desenvolvida 
  
 **O Problema**
 
@@ -194,18 +196,18 @@ Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamen
 **Para a Cobasi:** A marca consegue converter o aprendizado do usuário em vendas mais qualificadas, promovendo o aumento do ticket médio (migração para linhas Premium/Super Premium) e fidelizando o consumidor através de uma experiência inovadora de marca.
 
 
-### 1.1.6. Matriz de Riscos (sprint 4)
+### 1.1.6. Matriz de Riscos
 | Risco | Descrição | Probabilidade | Impacto | Nível de Risco | Ação de Mitigação | responsável |
 |----------|----------|-----------|---------|---------|---------|---------|
-| R01 |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
-| R02 |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
-| R03 |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
-| R04 |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| R05 |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| R01 |  <img src="documents/assets/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
+| R02 |   <img src="documents/assets/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
+| R03 |   <img src="documents/assets/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
+| R04 |   <img src="documents/assets/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| R05 |   <img src="documents/assets/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
 
 
 
-### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
+### 1.1.7. Objetivos, Metas e Indicadores
 **Objetivos do projeto**
 
 Educar os tutores de cães e gatos sobre as diferenças e os impactos nutricionais das rações Standard, Premium e Super Premium por meio de uma experiência gamificada. O intuito é engajar o cliente de forma lúdica, facilitando uma jornada de compra consciente e reforçando a imagem da Cobasi como autoridade no bem-estar pet.
@@ -357,11 +359,11 @@ No serious game desenvolvido para a Cobasi, o jogador terá a possibilidade de s
 Os personagens disponíveis foram criados para refletir a diversidade de clientes. O jogador pode escolher entre quatro personagens diferentes para prosseguir na experiência, sendo duas mulheres e dois homens. Além disso, há duas opções de pet disponíveis para acompanhar o tutor: cachorro ou gato.
 
 <p align="center">
-  <img src="documents/other/tutores.png" width="700">
+  <img src="documents/assets/tutores.png" width="700">
 </p>
 
 <p align="center">
-  <img src="documents/other/pet.png" width="700">
+  <img src="documents/assets/pet.png" width="700">
 </p>
 
 
@@ -369,7 +371,7 @@ Os personagens disponíveis foram criados para refletir a diversidade de cliente
 O jogo contém um NPC que é importante para o desdobrar da história, sendo a atendente, que convida o tutor a viver a experiência de conhecer o processo por trás das rações.
 
 <p align="center">
-  <img src="documents/other/npc.png" width="350">
+  <img src="documents/assets/npc.png" width="350">
 </p>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
@@ -395,13 +397,13 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela de carregamento do jogo. </strong></p>
 
 <p align="center">
-  <img src="documents/other/loading.png" width="500">
+  <img src="documents/assets/loading.png" width="500">
 </p>
 
 <p align="center"><strong>Esta é a tela de iniciar o jogo. </strong></p>
 
 <p align="center">
-  <img src="documents/other/telaInicial.png" width="500">
+  <img src="documents/assets/telaInicial.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -409,7 +411,7 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela de seleção do tutor e preenchimento do nome. </strong></p>
 
 <p align="center">
-  <img src="documents/other/selecionePersonagem.png" width="500">
+  <img src="documents/assets/selecionePersonagem.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -417,7 +419,7 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela de seleção do pet - cachorro ou gato e preenchimento do nome. </strong></p>
 
 <p align="center">
-  <img src="documents/other/selecionePet.png" width="500">
+  <img src="documents/assets/selecionePet.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -425,7 +427,7 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
 
 <p align="center">
-  <img src="documents/other/jardim_1_.png" width="500">
+  <img src="documents/assets/jardim_1_.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -433,7 +435,7 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela de introdução a narrativa. </strong></p>
 
 <p align="center">
-  <img src="documents/other/introducao-narrativa.png" width="500">
+  <img src="documents/assets/introducao-narrativa.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -441,7 +443,7 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Está é a tela do hall de atendimento da Cobasi. </strong></p>
 
 <p align="center">
-  <img src="documents/other/hall-cobasi.png" width="500">
+  <img src="documents/assets/hall-cobasi.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -450,7 +452,7 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela do interior da loja. </strong></p>
 
 <p align="center">
-  <img src="documents/other/interiorLoja.png" width="500">
+  <img src="documents/assets/interiorLoja.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -489,16 +491,15 @@ Não se aplica.
 ### 3.3.4. Concept Art 
 
 Conceptualização geral do fluxo visual do jogo.
-![GENERAL_INTRO_CONCEPT_ART](documents/other/conceptualArtGeneralIdea.jpeg)
+![GENERAL_INTRO_CONCEPT_ART](documents/assets/conceptualArtGeneralIdea.jpeg)
 
 
 
-### 3.3.5. Trilha sonora (sprint 4)
+### 3.3.5. Trilha sonora 
 
 
 
-
-## 3.4. Inventário e Bestiário (sprint 3)
+## 3.4. Inventário e Bestiário 
 
 ### 3.4.1. Inventário  (imagens serão inseridas assim que o design estiver pronto)
 Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
@@ -506,15 +507,15 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 
 | Item | Ilustração | Meios de obtenção | Função |
 |----------|----------|-----------|---------|
-| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farinha |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Frutas |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Glúten  |   <img src="documents/other/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
-| Osso |   <img src="documents/other/osso.png" width="200">  | adentrando a cozinha | produzir ração |
-| Salmão |   <img src="documents/other/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Carne fresca |   <img src="documents/other/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de carne |  <img src="documents/assets/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de osso |   <img src="documents/assets/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de soja |   <img src="documents/assets/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farinha |   <img src="documents/assets/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Frutas |   <img src="documents/assets/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Glúten  |   <img src="documents/assets/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
+| Osso |   <img src="documents/assets/osso.png" width="200">  | adentrando a cozinha | produzir ração |
+| Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Carne fresca |   <img src="documents/assets/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
 
 
 ### 3.4.2. Bestiário
@@ -524,10 +525,10 @@ Não se aplica.
 
 Apresentamos o Game Flow das cenas entregues até o momento, o qual será atualizado a cada sprint. Esta versão contempla as cenas introdutórias e o desenvolvimento intermediário do jogo. Para visualizar o diagrama com melhor resolução, acesse o link do Canva a seguir: https://www.canva.com/design/DAHDkRWEoz0/TgtCNMoW2HYo0xD4Ir_HxA/edit?utm_content=DAHDkRWEoz0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
-![GAMEFLOW_JOGO](documents/other/print1.jpg)
-![GAMEFLOW_JOGO](documents/other/sprint2.jpg)
-![GAMEFLOW_JOGO](documents/other/sprint3.jpg)
-![GAMEFLOW_JOGO](documents/other/print4.jpg)
+![GAMEFLOW_JOGO](documents/assets/print1.jpg)
+![GAMEFLOW_JOGO](documents/assets/sprint2.jpg)
+![GAMEFLOW_JOGO](documents/assets/sprint3.jpg)
+![GAMEFLOW_JOGO](documents/assets/print4.jpg)
 
 
 ## 3.6. Regras do jogo 
@@ -586,7 +587,7 @@ A fachada da loja representa o início da jornada do tutor, marcando a motivaç�
 <p align="center"><strong>Figura 1: Tela Inicial</strong></p>
 
 <p align="center">
-  <img src="documents/other/telaInicial.png" width="700">
+  <img src="documents/assets/telaInicial.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -611,27 +612,27 @@ Abaixo estão os registros das implementações realizadas nesta sprint, evidenc
 
 <p align="center"><strong>Seleção de Personagem</strong></p>
 <p align="center">
-<img src="documents/other/selecionePersonagem.png" width="700">
+<img src="documents/assets/selecionePersonagem.png" width="700">
 </p>
 
 <p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
 <p align="center"><strong>Seleção do Pet</strong></p>
 <p align="center">
-<img src="documents/other/selecionePet.png" width="700">
+<img src="documents/assets/selecionePet.png" width="700">
 </p>
 <p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
 <p align="center"><strong>Protótipo da Tela de Mecânicas</strong></p>
 <p align="center">
-<img src="documents/other/mecanicas.png" width="700">
+<img src="documents/assets/mecanicas.png" width="700">
 </p>
 <p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
 
 
 <p align="center"><strong>Tela de Carregamento</strong></p>
 <p align="center">
-<img src="documents/other/loading.png" width="700">
+<img src="documents/assets/loading.png" width="700">
 </p> 
 <p align="center"><em>Descrição: Tela de Carregamento para o jogo renderizar</em></p>
 
@@ -665,7 +666,7 @@ Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sis
 
 Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/jardim__1_.png" width="700">
+  <img src="documents/assets/jardim_1_.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -674,7 +675,7 @@ Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena
 
 Atua como o ponto de partida da história, conectando o jogador ao universo do game. Essa cena marca a transição fluida entre a etapa de instruções técnicas e a imersão total na trama principal do jogo.
 <p align="center">
-  <img src="documents/other/introducao-narrativa.png" width="700">
+  <img src="documents/assets/introducao-narrativa.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -683,7 +684,7 @@ Atua como o ponto de partida da história, conectando o jogador ao universo do g
 
 Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por meio dessa conversa, o NPC fornece instruções contextuais e prepara o jogador para os desafios seguintes, introduzindo de forma clara os objetivos e as tarefas que ele precisará cumprir.
 <p align="center">
-  <img src="documents/other/hall-cobasi.png" width="700">
+  <img src="documents/assets/hall-cobasi.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -692,7 +693,7 @@ Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por mei
 
 Trata-se de um ambiente interativo que representa o interior da loja. Ao avançar para a porta dos fundos, o jogador é conduzido à cozinha, que atua como a primeira fase principal do jogo. Neste novo cenário, o usuário passará por interações preparatórias antes de iniciar as mecânicas de produção das rações.
 <p align="center">
-  <img src="documents/other/interiorLoja.jpeg" width="700">
+  <img src="documents/assets/interiorLoja.jpeg" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
