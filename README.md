@@ -6,6 +6,7 @@
 <br>
 
 # Cobasi Chef: A Receita do Afeto
+[Confira o jogo Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
 
 ## Grupo 04 Patas
 
@@ -35,8 +36,6 @@
 O jogo **Cobasi Chef: A Receita do Afeto** é um *serious game* projetado para educar tutores de cães e gatos sobre os fundamentos da nutrição animal. Através de uma narrativa envolvente e mecânicas de simulação, o jogador assume o papel de um tutor que descobre as reais diferenças entre as categorias de ração: Standard, Premium e Super Premium.
 
 A experiência imerge o usuário em ambientes familiares da marca, como os corredores da loja e uma cozinha experimental, onde ele deve coletar ingredientes e preparar receitas. O impacto de cada escolha nutricional é visualizado em tempo real por meio de um HUD que monitora a vitalidade, energia e saúde do pet. O objetivo final é demonstrar que o investimento em alimentação de alta qualidade se traduz diretamente em longevidade e bem-estar para o animal, fortalecendo a confiança do tutor e sua conexão emocional com a marca Cobasi.
-
-[Confira o jogo Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
 
 
 ## 📁 Estrutura de pastas
