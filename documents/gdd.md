@@ -195,8 +195,8 @@ Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamen
 
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
-| Item | Ilustração | Meios de obtenção | Função |
-|----------|----------|-----------|---------|
+| Risco | Descrição | Probabilidade | Impacto | Nível de Risco | Ação de Mitigação | responsável |
+|----------|----------|-----------|---------|---------|---------|---------|
 | Farelo de carne |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
 | Farelo de osso |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
 | Farelo de soja |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
