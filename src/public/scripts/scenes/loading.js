@@ -29,7 +29,7 @@ class loading extends Phaser.Scene {
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
             // this.scene.start('telaInicial');
-            this.scene.start('cozinha');
+            this.scene.start('selecaoPersonagem');
         });
     }
 }

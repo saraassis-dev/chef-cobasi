@@ -12,9 +12,8 @@ class miniGame extends Phaser.Scene {
         this.load.image('arbusto', 'assets/ambient/parados/arbusto.png'); // obstáculo arbusto
         this.load.image('rato', 'assets/ambient/parados/miniGame/rato.png'); // coletável rato
         this.load.image('osso', 'assets/ambient/parados/miniGame/osso.png'); // coletável osso
-        this.load.image('seta', 'assets/icons/seta.png'); // botão de iniciar/voltar
 
-
+        preloadInstrusoesMiniGame(this); // carrega imagens das intrusoes e game over
         preloadCharacterMiniGame(this); // carrega sprites e configs dos pets
         preloadHudEnergia(this); // carrega HUD de energia
     }
@@ -146,7 +145,7 @@ class miniGame extends Phaser.Scene {
             obstaculo.body.enable = false;
 
             if (statusPetEnergia.energia <= 0) {
-                this.iniciarFimDeJogo();
+                iniciarFimDeJogoMiniGame(this);
                 return;
             }
 
@@ -189,7 +188,7 @@ class miniGame extends Phaser.Scene {
             });
 
             if (statusPetEnergia.energia <= 0) {
-                this.iniciarFimDeJogo(); // encerra se energia zerar
+                iniciarFimDeJogoMiniGame(this); // encerra se energia zerar
             }
         });
 
@@ -238,199 +237,19 @@ class miniGame extends Phaser.Scene {
             D: Phaser.Input.Keyboard.KeyCodes.D, // mover para a direita
         });
 
-        // ===============
-        //    GAME OVER
-        // ===============
-
-        // overlay escuro de game over
-        this.overlayPreto = this.add.rectangle(
-            width / 2,
-            height / 2,
-            width,
-            height,
-            0x000000,
-            0.6
-        ).setDepth(5000).setScrollFactor(0).setVisible(false);
-
-        // texto de game over
-        this.textoGameOver = this.add.text(
-            width / 2,
-            height / 2,
-            '',
-            {
-                fontSize: '128px',
-                fill: '#ffffff',
-                align: 'center',
-                fontFamily: 'pixel-font'
-            }
-        ).setOrigin(0.5).setDepth(5001).setScrollFactor(0).setVisible(false);
-
+        // ==========================
+        // ESTADOS INICIAIS DO JOGO
+        // ==========================
         this.jogoEncerrado = false; // estado de encerramento do jogo
         this.fimDeJogoIniciando = false;
         this.contadorEnergia = 0; // contador para perda de energia por tempo
 
         // ===========================
-        // BOTÃO DE VOLTAR / INICIAR
+        // UI DE INSTRUÇÃO / GAME OVER
         // ===========================
-
-        // botão interativo
-        this.botaoVoltar = this.add.image(width * 0.9, height * 0.85, 'seta')
-            .setScrollFactor(0)
-            .setDepth(7000)
-            .setScale(0.7)
-            .setInteractive({ useHandCursor: true });
-
-        // aumenta no hover    
-        this.botaoVoltar.on('pointerover', () => {
-            this.botaoVoltar.setScale(0.78);
-        });
-
-        // volta ao tamanho normal
-        this.botaoVoltar.on('pointerout', () => {
-            this.botaoVoltar.setScale(0.7);
-        });
-
-        // botão de iniciar ou trocar de cena
-        this.botaoVoltar.on('pointerdown', () => {
-            if (!this.jogoIniciado) {
-                this.iniciarJogo();
-            } else if (this.jogoEncerrado) {
-                this.hitboxObstaculos.clear(true, true);
-                this.hitboxColetaveis.clear(true, true);
-                this.objetosCenario = [];
-
-                this.scene.stop('miniGame');
-                this.scene.start('cozinha');
-            }
-        });
-
-        // ==================
-        // TELA DE INSTRUÇÃO
-        // ===================
-        this.jogoIniciado = false; // jogo começa pausado na tela de instruções
-
-        // overlay das instruções
-        this.overlayInstrucao = this.add.rectangle(
-            width / 2,
-            height / 2,
-            width,
-            height,
-            0x000000,
-            0.7
-        ).setDepth(6000).setScrollFactor(0);
-
-        // =======================
-        // TÍTULO DAS INSTRUÇÕES
-        // =======================
-
-        // título principal
-        this.textoInstrucao = this.add.text(
-            width / 2,
-            height * 0.15,
-            'INSTRUÇÕES',
-            {
-                fontSize: '128px',
-                fill: '#ffffff',
-                align: 'center',
-                wordWrap: { width: width - 120 },
-                fontFamily: 'pixel-font'
-            }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
-
-        // =====================
-        // BLOCO DE MOVIMENTAÇÃO
-        // =====================
-
-        // subtítulo de movimentação
-        this.textoIntroducaoMovimento = this.add.text(
-            width / 2,
-            height * 0.35,
-            'MOVIMENTAÇÃO',
-            {
-                fontSize: '96px',
-                fill: '#ffffff',
-                align: 'center',
-                wordWrap: { width: width - 120 },
-                fontFamily: 'pixel-font'
-            }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
-
-        // instrução de movimento
-        this.textoMovimento = this.add.text(
-            width / 2,
-            height * 0.45,
-            'Utilize as teclas "A" e "D" para o pet ir para os lados',
-            {
-                fontSize: '80px',
-                fill: '#ffffff',
-                align: 'center',
-                wordWrap: { width: width - 120 },
-                fontFamily: 'pixel-font'
-            }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
-
-        // ===============================
-        // BLOCO DE OBJETIVO DO MINI GAME
-        // ===============================
-
-        // subtítulo do objetivo
-        this.textoIntroducaoObjetivo = this.add.text(
-            width / 2,
-            height * 0.6,
-            'FUNCIONAMENTO DO MINI GAME',
-            {
-                fontSize: '96px',
-                fill: '#ffffff',
-                align: 'center',
-                wordWrap: { width: width - 120 },
-                fontFamily: 'pixel-font'
-            }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
-
-        let pet = ""; // texto que define o item coletável
-
-        if (this.petEscolhido == 'cachorro') {
-            pet = "ossos"; // cachorro coleta ossos
-        } else {
-            pet = "ratos"; // gato coleta ratos
-        }
-
-        // instrução do objetivo
-        this.textoObjetivo = this.add.text(
-            width / 2,
-            height * 0.7,
-            `Desvie dos obstáculos e colete o máximo de ${pet} antes que a barra de energia acabe`,
-            {
-                fontSize: '80px',
-                fill: '#ffffff',
-                align: 'center',
-                wordWrap: { width: width - 120 },
-                fontFamily: 'pixel-font'
-            }
-        ).setOrigin(0.5).setDepth(6001).setScrollFactor(0);
-    }
-
-    // ===============
-    // INICIAR O JOGO
-    // ================
-    iniciarJogo() {
-        if (this.jogoIniciado) return; // evita iniciar duas vezes
-
-        this.jogoIniciado = true; // marca como iniciado
-
-        this.overlayInstrucao.setVisible(false); // esconde overlay
-        this.textoInstrucao.setVisible(false); // esconde título
-        this.textoIntroducaoMovimento.setVisible(false); // esconde subtítulo movimento
-        this.textoMovimento.setVisible(false); // esconde instrução movimento
-        this.textoIntroducaoObjetivo.setVisible(false); // esconde subtítulo objetivo
-        this.textoObjetivo.setVisible(false); // esconde texto objetivo
-
-        this.botaoVoltar.setVisible(false); // esconde botão
-        this.botaoVoltar.disableInteractive(); // desativa interação do botão
-
-        this.contadorEnergia = 0; // reinicia contador de energia
-
-        this.pet.play('petWalkMiniGame');
+        criarGameOverMiniGame(this);
+        criarBotaoVoltarMiniGame(this);
+        criarTelaInstrucaoMiniGame(this);
     }
 
     // ==============================
@@ -569,93 +388,12 @@ class miniGame extends Phaser.Scene {
         }
     }
 
-    // ================
-    // ENCERRAR O JOGO
-    // ================
-    encerrarJogo() {
-        if (this.jogoEncerrado) return;
-
-        this.jogoEncerrado = true;
-
-        const tipoRacaoAtual = gameState.tipoRacaoAtual;
-
-        if (tipoRacaoAtual === 'standard') {
-            gameState.tipoRacaoAtual = 'premium';
-            gameState.superPremiumConcluida = false;
-        } 
-        else if (tipoRacaoAtual === 'premium') {
-            gameState.tipoRacaoAtual = 'superPremium';
-            gameState.superPremiumConcluida = false;
-        } 
-        else if (tipoRacaoAtual === 'superPremium') {
-            gameState.tipoRacaoAtual = 'superPremium';
-            gameState.superPremiumConcluida = true;
-        }
-
-        this.overlayPreto.setVisible(true);
-        this.textoGameOver.setText('FIM DE JOGO\n\nPontuação final: ' + this.pontuacao);
-        this.textoGameOver.setVisible(true);
-
-        this.botaoVoltar.setVisible(true);
-        this.botaoVoltar.setInteractive({ useHandCursor: true });
-    }
-
-    // ======================
-    // INICIAR O FIM DE JOGO
-    // ======================
-    iniciarFimDeJogo() {
-        if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
-
-        this.fimDeJogoIniciando = true;
-
-        this.velocidadeDescida = 0;
-        this.velocidadeLateral = 0;
-        this.proximoSpawn = Infinity;
-
-        pararTweensHud(this.hud);
-
-        if (this.timerVelocidade) {
-            this.timerVelocidade.remove(false);
-            this.timerVelocidade = null;
-        }
-
-        if (this.keys) {
-            this.keys.A.reset();
-            this.keys.D.reset();
-        }
-
-        if (this.pet && this.pet.anims) {
-            this.pet.anims.stop();
-            this.pet.setAngle(0);
-        }
-
-        if (this.pet && this.pet.body) {
-            this.pet.body.enable = false;
-        }
-
-        for (let i = this.objetosCenario.length - 1; i >= 0; i--) {
-            const obj = this.objetosCenario[i];
-            if (!obj) continue;
-
-            if (obj.body) {
-                obj.body.enable = false;
-            }
-        }
-
-        this.time.delayedCall(30, () => {
-            this.encerrarJogo();
-        });
-    }
-
     update(_, delta) {
 
         // interrompe update se o jogo acabou
         if (this.jogoEncerrado || this.fimDeJogoIniciando) {
             return;
         }
-        // if (this.jogoEncerrado) {
-        //     return;
-        // }
 
         // =============
         // TELA INICIAL 
@@ -676,7 +414,7 @@ class miniGame extends Phaser.Scene {
             if (statusPetEnergia.energia < 0) statusPetEnergia.energia = 0; // impede negativo
 
             if (statusPetEnergia.energia <= 0) {
-                this.iniciarFimDeJogo(); // encerra se energia zerar
+                iniciarFimDeJogoMiniGame(this); // encerra se energia zerar
                 return;
             }
 
