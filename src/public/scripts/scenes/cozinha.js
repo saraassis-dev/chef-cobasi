@@ -242,7 +242,11 @@ class cozinha extends Phaser.Scene {
         // =======================================
 
         // Elementos da cena
-        this.cozinhaHitbox = this.add.zone(0, 0, width, 200).setOrigin(0);
+        this.camaCaoHitbox = this.add.zone(width * 0.06, height * 0.455, 145, 95).setOrigin(0);
+        this.physics.add.existing(this.camaCaoHitbox, true);
+        this.physics.add.collider(this.player, this.camaCaoHitbox);
+
+        this.cozinhaHitbox = this.add.zone(0, 0, width, 150).setOrigin(0);
         this.physics.add.existing(this.cozinhaHitbox, true);
         this.physics.add.collider(this.player, this.cozinhaHitbox);
 
