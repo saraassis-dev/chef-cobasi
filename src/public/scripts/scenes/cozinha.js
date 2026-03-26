@@ -151,7 +151,7 @@ class cozinha extends Phaser.Scene {
         this.narrativaCompleta = false;
 
         // Container para descrição do ingrediente (Fundo, icone e texto)
-        this.containerDescricao = this.add.container(width * 0.15, height * 0.4)
+        this.containerDescricao = this.add.container(width * 0.13, height * 0.335)
             .setDepth(2000)
             .setVisible(false);
 
@@ -235,7 +235,7 @@ class cozinha extends Phaser.Scene {
                 this,                  // scene
                 this.pet,              // elemento (pet)
                 { x: this.pet.x, y: this.pet.y },   // posição inicial
-                { x: this.camaCao.x, y: this.camaCao.y - 20}, // destino (anda pra direita)
+                { x: this.camaCao.x, y: this.camaCao.y - 20 }, // destino (anda pra direita)
                 2                      // duração (segundos)
             );
         });
