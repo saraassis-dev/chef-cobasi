@@ -80,10 +80,8 @@ class IngredienteInterativo extends ElementoInterativo {
         }
 
         const narrativaDoIngrediente = this.scene.narrativa.find(txt => txt.ingredienteNome == this.textura);
-        if (narrativaDoIngrediente) {
-            this.scene.textoInstrucao.setVisible(true);
-            this.scene.textoInstrucao.setText(narrativaDoIngrediente.texto);
-            this.scene.linhaAtual++;
+        if (narrativaDoIngrediente && this.scene.atualizarDescricaoIngrediente) {
+            this.scene.atualizarDescricaoIngrediente(this.textura, narrativaDoIngrediente.texto);
         }
 
         // Remove o ingrediente como alvo atual de interação da cena (para não continuar detectando apertos da tecla E)

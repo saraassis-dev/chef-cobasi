@@ -129,6 +129,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
         // Dentro de colocarIngrediente, na verificação da última imagem:
         if (indiceImagem === this.texturasCaldeirao.length - 1) {
+            // Esconde a descrição do ingrediente se for o último
+            if (this.scene.esconderDescricaoIngrediente) {
+                this.scene.esconderDescricaoIngrediente();
+            }
+
             // Define a linha de conclusão baseado no tipo de ração atual
             let linhaConclusao;
             let linhasParaExibir;
@@ -141,15 +146,15 @@ class CaldeiraoInterativo extends ElementoInterativo {
             switch (this.scene.racaoAtual.tipo) {
                 case 'standard':
                     linhaConclusao = 9;   // "Parabéns!! Você produziu uma ração standard!"
-                    linhasParaExibir = 4; // Linhas 9, 10, 11, 12
+                    linhasParaExibir = 3; // Linhas 9, 10 e 11
                     break;
                 case 'premium':
                     linhaConclusao = 21;  // "Parabéns, X!! Você produziu uma ração premium!"
-                    linhasParaExibir = 4; // Linhas 21, 22, 23, 24
+                    linhasParaExibir = 2 // Linhas 21 e 22
                     break;
                 case 'superPremium':
                     linhaConclusao = 34;  // "Parabéns!! Você acabou de produzir uma ração super premium!"
-                    linhasParaExibir = 4; // Linhas 34, 35, 36, 37
+                    linhasParaExibir = 1; // Linha 34
                     break;
                 default:
                     linhaConclusao = 9;

@@ -30,7 +30,6 @@ class ArmarioInterativo extends ElementoInterativo {
                 this.dados.estaAberto = false;
 
             } else {
-                // cozinhaRemoveIngredientesNaCena(this.scene, this.racaoAtual);
                 // Enviar para bancada
                 mudarPosicaoIngredientes(this.scene);
                 this.dados.ingredientesJaColetados = true;
@@ -44,11 +43,11 @@ class ArmarioInterativo extends ElementoInterativo {
             this.sprite.on('animationupdate', (anim, frame) => {
                 // Só spawna ingredientes quando:
                 // A animação de abertura chegou a 80%
-                //  Os ingredientes deste armário ainda não foram coletados
+                // Os ingredientes deste armário ainda não foram coletados
                 // O tipo deste armário é o mesmo que a ração ATUAL DA CENA
-                //    (impede armários antigos de spawnar quando a ração já avançou)
+                // (impede armários antigos de spawnar quando a ração já avançou)
                 const tipoRacaoAtual = this.scene.racaoAtual.tipo;
-                const esteArmarioEhOAtual = tipoRacaoAtual === this.dados.tipo;
+                const esteArmarioEhOAtual = tipoRacaoAtual === this.dados.tipo && !gameState.superPremiumConcluida;
 
                 if (anim.key === 'openCupboard' && frame.progress >= 0.8 && !this.dados.ingredientesJaColetados && esteArmarioEhOAtual) {
                     // Remove o listener para não disparar mais de uma vez
