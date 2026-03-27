@@ -30,7 +30,6 @@ class ArmarioInterativo extends ElementoInterativo {
             if (this.dados.ingredientesJaColetados) {
                 this.sprite.play('closeCupboard', true);
                 this.dados.estaAberto = false;
-
             } else {
                 // Enviar para bancada
                 mudarPosicaoIngredientes(this.scene);
@@ -94,10 +93,10 @@ class ArmarioInterativo extends ElementoInterativo {
 
         // Atualiza o tipo da ração na cena
         this.scene.racaoAtual.tipo = tipo;
-
+        
         // Define a linha inicial e usa o sistema de diálogos da cena
         if (typeof this.scene.exibirProximoDialogo === 'function') {
-            this.scene.exibirProximoDialogo(1); // Mostra as 3 linhas da intro (ex: 13, 14, 15)
+            this.scene.exibirProximoDialogo(1); // Passa 1 para avançar uma linha (a linha inicial de cada ração já está configurada no array de diálogos)
         }
     }
 

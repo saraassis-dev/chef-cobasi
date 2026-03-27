@@ -191,7 +191,7 @@ class cozinha extends Phaser.Scene {
         } else if (this.racaoAtual.tipo === 'superPremium' && (gameState.linhaAtual >= 21 && gameState.linhaAtual <= 24)) {
             // Retorno do Minigame Premium: Mostra Feedback (Etapa 24)
             gameState.linhaAtual = 23;
-            this.exibirProximoDialogo(5);
+            this.exibirProximoDialogo(4);
         } else if (this.racaoAtual.tipo === 'superPremium' && gameState.linhaAtual >= 34) {
             // Retorno do Minigame Super Premium: Mostra Final (Etapa 35, 36, 37)
             gameState.linhaAtual = 35;

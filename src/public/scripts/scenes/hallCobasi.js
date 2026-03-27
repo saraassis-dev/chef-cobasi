@@ -457,7 +457,6 @@ class hallCobasi extends Phaser.Scene {
     }
 
     update() {
-        //console.log(tipoPet);
         // Faz a tecla E piscar quando pode avançar o dialogo
         if (this.playerPertoNPC && this.podePiscarE) {
             this.tempoPiscaE += 1;
