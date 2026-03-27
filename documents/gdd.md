@@ -550,12 +550,10 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 | Farelo de osso |   <img src="documents/assets/fareloOsso.png" width="100">  | abrindo o ármario | produzir ração |
 | Farelo de soja |   <img src="documents/assets/fareloSoja.png" width="100">  | abrindo o ármario | produzir ração |
 | Farinha |   <img src="documents/assets/farinhaCobasi.png" width="100">  |abrindo o ármario | produzir ração |
-| Glúten  |   <img src="documents/assets/glutenMilho.png" width="100">  | abrindo o ármario | produzir ração |
-| Osso |   <img src="documents/assets/osso.png" width="200">  | abrindo o ármario | produzir ração |
 | Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | abrindo o ármario | produzir ração |
-| Carne  |   <img src="documents/assets/carneCobasi.png" width="100">  | abrindo o ármario | produzir ração |
+| Carne  |   <img src="documents/assets/CARNE.png" width="100">  | abrindo o ármario | produzir ração |
 | Açúcar |   <img src="documents/assets/acucar.png" width="100">  | abrindo o ármario | produzir ração |
-| Milho moído |   <img src="documents/assets/milho.png" width="100">  | abrindo o ármario | produzir ração |
+| Milho moído |   <img src="documents/assets/milhoMoido.png" width="100">  | abrindo o ármario | produzir ração |
 | Farinha de vísceras |   <img src="documents/assets/visceras.png" width="100">  | abrindo o ármario | produzir ração |
 | Gordura de frango |   <img src="documents/assets/gordura.png" width="100">  | abrindo o ármario | produzir ração |
 | Fibras |   <img src="documents/assets/fibras.png" width="100">  | abrindo o ármario | produzir ração |
@@ -853,7 +851,7 @@ Exibida ao fim de cada Minigame para informar a pontuação alcançada e desempe
 Parabeniza o jogador pela jornada concluída e realiza a transição para o desfecho do jogo, fechando o arco educativo com a narrativa final.
 
 <p align="center">
-  <img src="documents/assets/encerramentoCozinha.png" width="700">
+  <img src="documents/assets/encerramentoCozinha.jpeg" width="700">
 </p>
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
@@ -871,7 +869,7 @@ Encerra a jornada com uma cena íntima entre o tutor e seu pet, onde o jogador r
 Marca o encerramento da experiência, exibindo uma mensagem de conclusão e permitindo ao jogador reiniciar a jornada para explorar novas escolhas nutricionais.
 
 <p align="center">
-  <img src="documents/assets/fimJogo.png" width="700">
+  <img src="documents/assets/fimJogo.jpeg" width="700">
 </p>
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
