@@ -2,7 +2,6 @@
 Matematica ART 8 e ART 10
 
 esta sendo utilizada na cozinha.js
-entre as linha 215 ate 225
 */
 
 // FUNÇÃO PRINCIPAL 
@@ -34,7 +33,7 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
     // fórmula: v = Δs / t
     const vx = (sxFinal - sx0) / tTotal;
 
-    // ----- EIXO Y (MOVIMENTO UNIFORMEMENTE VARIADO) -----
+    //  EIXO Y (MOVIMENTO UNIFORMEMENTE VARIADO) 
     // no eixo Y existe aceleração (efeito de "pulo" ou curva)
 
     // velocidade inicial no eixo Y (começa parado verticalmente)
