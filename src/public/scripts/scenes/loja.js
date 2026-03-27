@@ -5,6 +5,7 @@ class loja extends Phaser.Scene {
         super({ key: 'loja' });
     }
 
+    // precarrega os assets para a cena
     preload() {
         this.load.image('piso', 'assets/ambient/parados/backgroundLoja.png');
         this.load.image('armarioDeEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
@@ -20,42 +21,42 @@ class loja extends Phaser.Scene {
         preloadCharacters(this);
     }
 
+    // cria a cena, adicionando os elementos visuais, personagens e colisoes
     create() {
-
         const { width, height } = this.scale;
 
-        Som.tocarLoja(); // toca ao entrar na cena
+        Som.tocarLoja(); // toca som ao entrar na cena
 
-        // Fundo
+        // adiciona o fundo da loja
         this.add.image(width / 2, height / 2, 'piso').setDisplaySize(width, height);
 
-        // ARMÁRIOS (alinhados)
+        // adiciona os assets da estante
         this.add.image(width * 0.48, height * 0.5, 'armarioDeEntrada').setDisplaySize(500, 800);
         this.add.image(width * 0.67, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
         this.add.image(width * 0.86, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
 
-        // BRINQUEDOS (mais centralizado)
+        // adiciona o asset dos brinquedos (estante central)
         this.add.image(width * 0.30, height * 0.52, 'brinquedos').setScale(0.22);
 
-        // AQUÁRIO (lado esquerdo)
+        // adiciona o asset do aquario
         this.add.image(width * 0.05, height * 0.55, 'aquario').setScale(0.9);
 
-        // PORTA
+        // adiciona o asset da porta
         this.add.image(width * 0.15, height * 0.068, 'porta').setDisplaySize(1500, 1055);
 
-        // PLANTAS (mais decoração)
+        // adiciona as plantas decorativas
         this.add.image(width * 0.95, height * 0.1, 'planta').setDisplaySize(300, 300); // planta superior esquerdo
         this.add.image(width * 0.05, height * 0.1, 'planta').setDisplaySize(350, 350); // planta superior direito
         this.add.image(width * 0.95, height * 0.925, 'planta').setDisplaySize(350, 350); // planta inferior direito
         this.add.image(width * 0.05, height * 0.925, 'planta').setDisplaySize(400, 400); // planta inferior esquerdo
 
-        // CARRINHOS (fileira tipo supermercado)
+        // adiciona os carrinhos
         this.add.image(width * 0.28, height * 0.1, 'carrinho').setDisplaySize(180, 180);
         this.add.image(width * 0.32, height * 0.1, 'carrinho').setDisplaySize(180, 180);
         this.add.image(width * 0.36, height * 0.1, 'carrinho').setDisplaySize(180, 180);
         this.add.image(width * 0.40, height * 0.1, 'carrinho').setDisplaySize(180, 180);
 
-        // EXCLAMAÇÃO
+        // Adiciona a exclamacao na porta com animacao de flutuacao
         this.exclamacaoPorta = this.add.image(width * 0.145, height * 0.06, 'exclamacao').setScale(0.35);
 
         this.tweens.add({
@@ -67,14 +68,15 @@ class loja extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
-        // PET
+        // Personagens comecam fora da tela
+        // pet
         this.pet = this.physics.add.sprite(width * 0.85, height * 0.9, 'pet').setScale(0.6);
         this.pet.body.setAllowGravity(false);
         this.pet.setCollideWorldBounds(true);
         this.pet.body.setSize(135, 18);
         this.pet.body.setOffset(48, 145);
 
-        // PLAYER
+        // player
         this.player = this.physics.add.sprite(width * 0.87, height * 0.9, 'player').setScale(1);
         this.player.body.setAllowGravity(false);
         this.player.setCollideWorldBounds(true);

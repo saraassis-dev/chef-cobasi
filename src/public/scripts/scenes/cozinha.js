@@ -15,6 +15,7 @@ class cozinha extends Phaser.Scene {
         this.superPremiumConcluida = false;
     }
 
+    // Precarrega os assets para a cena
     preload() {
         this.load.image('cozinha', 'assets/ambient/parados/cozinha/cozinha.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png');
@@ -43,6 +44,7 @@ class cozinha extends Phaser.Scene {
         preloadHudAll(this);
     }
 
+    // Cria a cena, adicionando os elementos visuais, personagens e colisoes
     create() {
         const { width, height } = this.scale;
         Som.tocarFundo(); // toca ao entrar na cena
@@ -52,7 +54,7 @@ class cozinha extends Phaser.Scene {
         this.sincronizarProgresso();
         this.configurarStatusIniciais();
 
-        // Inserção elementos
+        // Insercao de elementos
         this.add.image(0, 0, 'backgroundLoja')
             .setDepth(0)
             .setDisplaySize(width, height)
@@ -73,15 +75,12 @@ class cozinha extends Phaser.Scene {
 
         this.camaCao = this.add.image(width * 0.1, height * 0.5, 'camaCao').setDepth(0);
 
-        // ==========
-        //     HUD
-        // ==========
         this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
         atualizarHudCompleta(this, this.hud);
 
         this.tipoPet = gameState.pet;
 
-        // Define os sons/textos do pet dependendo se ele é gato ou cachorro
+        // Define os sons/textos do pet dependendo se ele e gato ou cachorro
         let somPet = "";
 
         //fala do gato e cachorro
@@ -103,7 +102,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 7, ingredienteNome: 'acucar', texto: `Açúcar\nIngrediente dispensável na alimentação dos pets, podendo causar problemas como obesidade, diabetes e alterações metabólicas.` },
             { etapa: 8, ingredienteNome: 'gorduraFrango', texto: `Gordura de frango\nFonte de energia e sabor, contribuindo para aceitação da ração.` },
 
-            // Pré-minigame Standard
+            // Pre-minigame Standard
             { etapa: 9, ingredienteNome: null, texto: `Parabéns!! Você produziu uma ração standard!` },
             { etapa: 10, ingredienteNome: null, texto: `Agora dê ao seu pet para que ele experimente a ração.` },
             { etapa: 11, ingredienteNome: null, texto: `Esta ração é o suficiente para uma refeição, mas a ração de entrada tem baixa absorção (muito cocô) e como consequência, não tem um aproveitamento tão grande para gerar bastante energia, vamos ver na prática!` },
@@ -121,10 +120,10 @@ class cozinha extends Phaser.Scene {
             { etapa: 18, ingredienteNome: 'milhoMoidoPremium', texto: `Milho moído\nFornece energia ao animal, mas seu uso é dispensável, já que pets não necessitam de carboidratos na dieta.` },
             { etapa: 19, ingredienteNome: 'fibrasPremium', texto: `Fibras\nAuxiliam no funcionamento intestinal e digestão.` },
             { etapa: 20, ingredienteNome: 'gorduraFrangoPremium', texto: `Gordura de frango\nMelhora o sabor e fornece energia de qualidade.` },
-            // Pré-minigame Premium
+            // Pre-minigame Premium
             { etapa: 21, ingredienteNome: null, texto: `Parabéns, ${gameState.playerName}!! Você produziu uma ração premium!` },
             { etapa: 22, ingredienteNome: null, texto: `Dê ao seu pet para que ele possa experimentar a ração Premium.` },
-            // Pós-minigame Premium
+            // Pos-minigame Premium
             { etapa: 23, ingredienteNome: null, texto: `Ração Premium! Perceba que o tamanho do cocô reduziu. Isso acontece porque esta ração permite melhor digestão e mais vitalidade. Ela vai aguentar brincar muito mais!` },
             { etapa: 24, ingredienteNome: null, texto: `Muito bem! ${gameState.petName} parece com um pouco mais de energia, né? Mas ainda podemos atingir o nível máximo de amor e longevidade.` },
 
@@ -229,7 +228,7 @@ class cozinha extends Phaser.Scene {
         });
 
 
-        // =========== MOVIMENTAÇÃO =============
+        // MOVIMENTAÇÃO 
         this.input.keyboard.createCursorKeys();
         createCharacterAnimations(this);
         settarPersonagensCena(this, this.scale.width, this.scale.height);

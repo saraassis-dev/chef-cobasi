@@ -3,6 +3,7 @@ class introducaoNarrativa extends Phaser.Scene {
         super({ key: 'introducaoNarrativa' });
     }
 
+    // Carrega os assets necessarios para a cena
     preload() {
         this.load.image('fundoCobasiExpandida', 'assets/ambient/parados/introducao/telaIntroducaoNarrativa.png');
 
@@ -10,16 +11,17 @@ class introducaoNarrativa extends Phaser.Scene {
         this.load.image("nuvem2", "assets/ambient/moveis/nuvem2.png");
         this.load.image("nuvem3", "assets/ambient/moveis/nuvem3.png");
 
-        // Carrega as spritesheets de animação
+        //Carrega as spritesheets de animação
+        // Carrega player e pet usando o mesmo sistema do resto do jogo
         preloadCharacters(this);
-
     }
 
+    // Cria a cena, adicionando o fundo, as nuvens e os personagens
     create() {
         const width = this.scale.width;
         const height = this.scale.height;
 
-        Som.tocarLoja(); // toca ao entrar na cena
+        Som.tocarLoja(); // toca som ao entrar na cena
 
         this.add.image(width / 2, height / 2, 'fundoCobasiExpandida')
             .setDisplaySize(width, height);

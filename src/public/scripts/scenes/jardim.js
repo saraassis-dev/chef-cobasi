@@ -3,6 +3,7 @@ class jardim extends Phaser.Scene {
         super({ key: 'jardim' });
     }
 
+    // Carrega os assets para a cena
     preload() {
         this.load.image("jardim", "assets/ambient/parados/jardim/fundoJardim.png");
         this.load.image("arvore", "assets/ambient/parados/arvore.png");
@@ -12,6 +13,7 @@ class jardim extends Phaser.Scene {
         preloadCharacters(this);
     }
 
+    // Cria a cena, adicionando o fundo, os obstáculos, player e o pet
     create() {
         // Cria as animações do player e do pet a partir do controls.js
         createCharacterAnimations(this);
@@ -47,11 +49,11 @@ class jardim extends Phaser.Scene {
         this.player.body.setSize(45, 20);
         this.player.body.setOffset(80, 160);
 
-        // Define animações iniciais paradas
+        // Define animacoes iniciais paradas
         this.player.play('frontIdle');
         this.pet.play('petIdle');
 
-        //Adiciona as árvores à cena
+        //Adiciona as arvores a cena
         this.add.image(this.width * 0.12, this.height * 0.17, 'arvore').setDisplaySize(305, 305);
         this.add.image(this.width * 0.03, this.height * 0.14, 'arvore').setDisplaySize(300, 300);
         this.add.image(this.width * 0.2, this.height * 0.15, 'arvore').setDisplaySize(250, 250);
@@ -71,8 +73,7 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.09, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
         this.add.image(this.width * 0.94, this.height * 0.86, 'arvore').setDisplaySize(260, 260);
 
-
-        //Adiciona os arbustos à cena
+        //Adiciona os arbustos a cena
         this.add.image(this.width * 0.41, this.height * 0.05, 'arbusto').setDisplaySize(140, 140);
         this.add.image(this.width * 0.41, this.height * 0.1, 'arbusto').setDisplaySize(140, 140);
         this.add.image(this.width * 0.41, this.height * 0.15, 'arbusto').setDisplaySize(140, 140);
@@ -85,7 +86,7 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.59, this.height * 0.25, 'arbusto').setDisplaySize(140, 140);
 
 
-        // Configuração do Tutorial
+        // Configuracao do Tutorial
         this.passoTutorial = -1;
         this.temporizadorIniciado = false;
         this.mensagemModoLivreExibida = false;
@@ -96,7 +97,7 @@ class jardim extends Phaser.Scene {
             fontSize: '40px', fontFamily: 'pixel-font', fill: '#ffffff', backgroundColor: '#00373a', padding: 15, align: 'center'
         }).setOrigin(0.5);
 
-        // Espera alguns segundos para que seja feita a leitura da primeira mensaagem (anterior)
+        // Espera alguns segundos para que seja feita a leitura da primeira mensagem (anterior)
         this.time.delayedCall(4000, () => {
             this.textoInstrucao.setText("Pressione a tecla W para andar para cima.");
             this.passoTutorial = 0;
@@ -119,14 +120,14 @@ class jardim extends Phaser.Scene {
 
         this.hitboxObstaculos.add(this.add.zone(this.width * 0.5, this.height * 0.09, 1920, 100).setOrigin(0.5));
 
-        // Aplica colisão ao player e pet
+        // Aplica colisao ao player e pet
         this.physics.add.collider(this.player, this.hitboxObstaculos);
         this.physics.add.collider(this.pet, this.hitboxObstaculos);
     }
 
     update() {
         if (this.passoTutorial < 4) {
-            this.player.setVelocity(0); // Para o player se não apertar a tecla certa
+            this.player.setVelocity(0); // Para o player se nao apertar a tecla certa
             let estaAndando = false;
 
             // Usamos o passoTutorial como chave do switch
@@ -179,7 +180,7 @@ class jardim extends Phaser.Scene {
             }
         }
 
-        // MODO LIVRE (Após o Tutorial)
+        // MODO LIVRE (Apos o Tutorial)
         else if (this.passoTutorial >= 4) {
             this.player.setVelocity(0);
 
@@ -192,7 +193,7 @@ class jardim extends Phaser.Scene {
                 });
             }
 
-            // Animações do modo livre APENAS para o Player (O Pet age sozinho lá embaixo)
+            // Animacoes do modo livre APENAS para o Player (O Pet age sozinho lá embaixo)
             if (this.keys.up.isDown) {
                 this.player.setVelocityY(-this.velocidadePlayer); // Move o player para cima
                 this.player.setFlipX(false);
@@ -214,32 +215,32 @@ class jardim extends Phaser.Scene {
                 this.player.play('frontIdle', true);
             }
 
-            // TRANSIÇÃO DE CENA (Quando encostar na borda direita)
+            // TRANSICAO DE CENA (Quando encostar na borda direita)
             if (this.player.x >= this.width - 100) {
                 this.scene.stop('jardim');
                 this.scene.start('introducaoNarrativa');
             }
         }
 
-        // INTELIGÊNCIA DO PET (Segue o tutor sempre)
+        // INTELIGENCIA DO PET (Segue o tutor sempre)
 
         // Calcula a distância entre o tutor e o pet
         const distancia = Phaser.Math.Distance.Between(this.player.x, this.player.y, this.pet.x, this.pet.y);
 
         if (distancia > 60) {
-            // Calcula a direção normalizada
+            // Calcula a direcao normalizada
             const angulo = Phaser.Math.Angle.Between(
                 this.pet.x, this.pet.y,
                 this.player.x, this.player.y
             );
 
-            const velocidadePet = 150; // ajuste conforme necessário
+            const velocidadePet = 150; // ajuste conforme necessario
 
-            // Move via física — colisão funciona!
+            // Move via fisica — colisao funciona!
             this.pet.setVelocityX(Math.cos(angulo) * velocidadePet);
             this.pet.setVelocityY(Math.sin(angulo) * velocidadePet);
 
-            // Lógica para espelhar o pet
+            // Logica para espelhar o pet
             if (Math.abs(this.player.x - this.pet.x) > 5) {
                 this.pet.setFlipX(this.player.x < this.pet.x);
             }
@@ -250,6 +251,7 @@ class jardim extends Phaser.Scene {
             this.pet.setVelocity(0);
             this.pet.anims.stop();
             this.pet.play('petIdle', true);
+
         }
 
     }
@@ -260,7 +262,7 @@ class jardim extends Phaser.Scene {
 
         this.temporizadorIniciado = true;
 
-        // Define um tempo de leitura até passar para a próxima tarefa  
+        // Define um tempo de leitura ate passar para a proxima tarefa  
         this.time.delayedCall(1700, () => {
             this.passoTutorial++;
             this.textoInstrucao.setText(novoTexto);
