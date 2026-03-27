@@ -469,7 +469,7 @@ O jogo se passa em uma cozinha secreta no interior da Cobasi, em que o jogador Ã
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
 <p align="center">
-  <img src="documents/assets/minigame.png" width="500">
+  <img src="documents/assets/minigame.jpeg" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
