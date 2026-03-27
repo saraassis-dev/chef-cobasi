@@ -197,6 +197,15 @@ Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamen
 
 
 ### 1.1.6. Matriz de Riscos
+
+
+<p align="center">
+  <img src="documents/assets/matrizRiscos.png" width="500">
+</p>
+
+<p align="center"><em>Matriz de Riscos - Feito pelos autores, 2026</em></p>
+
+
   A Matriz de Riscos consiste em um método para analisar quais são os potenciais riscos de um projeto, 
 determinando seus possíveis impactos e probabilidades de ocorrência. Tal análise permite que o projeto 
 tenha uma visão de fora, ajudando a criar medidas preventivas e tratando-as em seu estágio inicial 
@@ -218,6 +227,8 @@ Como plano de ação, o foco será em estudos dirigidos semanais e pareamento de
 Por fim, o risco (R03) da falta de interesse do tutor no jogo educativo ou na mecânica de cozinhar 
 (50% de chance e impacto muito alto) será combatido implementando recompensas reais no final da jornada 
 e minigames que atendam a outros perfis de público.
+
+
 
 | Risco | Descrição | Probabilidade | Impacto | Ação de Mitigação |
 |----------|----------|-----------|---------|---------|
@@ -247,7 +258,7 @@ partir do que já foi desenvolvido pela nossa equipe.
 
 
 
-| oportunidades | Descrição | Probabilidade | Impacto | Plano de Ação e Resposta |
+| Oportunidades | Descrição | Probabilidade | Impacto | Plano de Ação e Resposta |
 |----------|----------|-----------|---------|---------|
 | Op01 | design feito à mão | 90% | muito alto | Agregar valor ao jogo e definir a veracidade do nosso projeto |
 | Op02 | códigos estruturados e testados | 90% | muito alto | Gerenciar a entrega do jogo para possíveis parceiras com um projeto de estrutura e funcionamento estáveis |
