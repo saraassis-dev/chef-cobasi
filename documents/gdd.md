@@ -1,4 +1,4 @@
-<img src="../assets/logointeli.png">
+<img src="../assets/logoInteli.png">
 
 
 # GDD - Game Design Document - Módulo 1 - Inteli
@@ -200,7 +200,7 @@ Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamen
 
 
 <p align="center">
-  <img src="documents/assets/matrizRiscos.png" width="500">
+  <img src="documents/assets/matrizRiscos.png" width="700">
 </p>
 
 <p align="center"><em>Matriz de Riscos - Feito pelos autores, 2026</em></p>
