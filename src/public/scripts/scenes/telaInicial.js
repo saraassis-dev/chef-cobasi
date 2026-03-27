@@ -52,7 +52,7 @@ class telaInicial extends Phaser.Scene {
         });
 
         this.botaoInicio.on('pointerdown', () => {
-        Som.tocarLoja(); // ✅ toca após clique do usuário
+        Som.tocarLoja(); //  toca após clique do usuário
         AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
         this.scene.stop('telaInicial');
         this.scene.start('selecaoPersonagem');

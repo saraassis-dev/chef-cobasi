@@ -67,9 +67,9 @@ class cozinha extends Phaser.Scene {
 
         this.camaCao = this.add.image(width * 0.1, height * 0.5, 'camaCao').setDepth(0);
 
-        // ==========
+        // 
         //     HUD
-        // ==========
+        // 
         this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
         atualizarHudCompleta(this, this.hud);
 
@@ -213,7 +213,7 @@ class cozinha extends Phaser.Scene {
         });
 
 
-        // =========== MOVIMENTAÇÃO =============
+        // MOVIMENTAÇÃO
         this.input.keyboard.createCursorKeys();
         createCharacterAnimations(this);
         settarPersonagensCena(this, this.scale.width, this.scale.height);
@@ -239,7 +239,6 @@ class cozinha extends Phaser.Scene {
                 2                      // duração (segundos)
             );
         });
-        // =======================================
 
         // Elementos da cena
         this.camaCaoHitbox = this.add.zone(width * 0.06, height * 0.455, 145, 95).setOrigin(0);

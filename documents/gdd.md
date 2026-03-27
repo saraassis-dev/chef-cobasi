@@ -9,14 +9,14 @@
 
 #### Nomes dos integrantes do grupo
 
-- [Beatriz Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
-- [Eduardo Totti](https://www.linkedin.com/in/eduardototti/)
-- Felipe Rabinovich
-- [Guilherme D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
-- Isabella Assis.
-- [Lucas Bianchezzi](https://www.linkedin.com/in/lucasb-oliveira/)
-- [Mateus Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
-- [Sara Nunes](https://www.linkedin.com/in/saranunesdeassis/)
+- [Beatriz da Silva Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
+- [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
+- [Felipe Weisman Rabinovich]()
+- [Guilherme Bassetti D'Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
+- [Isabella Cristhini Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
+- [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
+- [Mateus Ramirez Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
+- [Sara Nunes de Assis](https://www.linkedin.com/in/saranunesdeassis/)
 
 
 ## Sumário
@@ -40,11 +40,11 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprints 1 a 4)
+# <a name="c1"></a>1. Introdução 
 
 ## 1.1. Plano Estratégico do Projeto
 
-### 1.1.1. Contexto da indústria (sprint 2)
+### 1.1.1. Contexto da indústria
 A indústria pet no Brasil é a terceira maior do mundo e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de muitos pet shops independentes e indústrias de ração e medicamentos. As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
 
 
@@ -115,7 +115,7 @@ Tornar-se o principal ecossistema integrado para pets, casa e jardim no Brasil, 
 - Trabalho em equipe
 
 
-### 1.1.4. Proposta de Valor (sprint 4)
+### 1.1.4. Proposta de Valor
 A Proposta de Valor do jogo "Cobasi Chef: A Receita do Afeto" foi estruturada utilizando a ferramenta Value Proposition Canvas. 
 O objetivo é evidenciar o alinhamento perfeito (Fit) entre as necessidades do consumidor do mercado pet brasileiro e a solução educativa 
 gamificada desenvolvida para a Cobasi.
@@ -162,7 +162,9 @@ Um serious game acessível via navegador em plataformas desktop e mobile, sem ne
 
 ### 1.1.4.3 Fit
 
+
 | Dor/Ganho do cliente | Elemento do Jogo que Responde |
+| ------ | ------ |
 | Confusão entre categorias de ração | Desejo de sentir-se um tutor responsável |
 | Dificuldade com termos técnicos dos rótulos       |  Ingredientes visuais e nomeados no minigame de culinária      |
 | Ausência de resultado visível no curto prazo       |   HUD com barras nutricionais em tempo real      |
@@ -170,7 +172,7 @@ Um serious game acessível via navegador em plataformas desktop e mobile, sem ne
 | Desejo de sentir-se um tutor responsável | Narrativa emocional com desfecho centrado no vínculo tutor-pet |
 
 
-### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
+### 1.1.5. Descrição da Solução Desenvolvida 
  
 **O Problema**
 
@@ -194,21 +196,69 @@ Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamen
 **Para a Cobasi:** A marca consegue converter o aprendizado do usuário em vendas mais qualificadas, promovendo o aumento do ticket médio (migração para linhas Premium/Super Premium) e fidelizando o consumidor através de uma experiência inovadora de marca.
 
 
-### 1.1.6. Matriz de Riscos (sprint 4)
-| Item | Ilustração | Meios de obtenção | Função |
-|----------|----------|-----------|---------|
-| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farinha |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Frutas |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Glúten  |   <img src="documents/other/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
-| Osso |   <img src="documents/other/osso.png" width="200">  | adentrando a cozinha | produzir ração |
-| Salmão |   <img src="documents/other/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Carne fresca |   <img src="documents/other/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+### 1.1.6. Matriz de Riscos
+  A Matriz de Riscos consiste em um método para analisar quais são os potenciais riscos de um projeto, 
+determinando seus possíveis impactos e probabilidades de ocorrência. Tal análise permite que o projeto 
+tenha uma visão de fora, ajudando a criar medidas preventivas e tratando-as em seu estágio inicial 
+(PMI, 2021).
+
+  Iniciando a pesquisa sobre as ameaças (riscos negativos) do nosso projeto, mapeamos desafios técnicos 
+e de escopo estrutural. O primeiro deles (R01) é a incompatibilidade do jogo com dispositivos móveis, 
+que possui 90% de probabilidade e impacto moderado; para mitigá-lo, realizaremos testes de responsividade
+e adicionaremos uma tela de aviso recomendando o uso em computadores. Outro ponto crítico (R04) são as 
+alterações constantes devido a feedbacks, que podem comprometer os prazos (90% de probabilidade e impacto
+intermediário). A solução para isso é o foco inicial dos desenvolvedores nas funções essenciais (MVP),
+adicionando novidades posteriormente. Além disso, há o risco (R05) de o jogo não atender completamente
+aos requisitos de acessibilidade logo de início (50% de probabilidade e impacto baixo), o que será 
+resolvido desenvolvendo funções inclusivas em atualizações futuras.
+
+  No âmbito da equipe e do engajamento, enfrentamos o risco (R02) de a qualidade final ser afetada pelo 
+curto prazo de aprendizado da equipe com as ferramentas, com 50% de probabilidade e impacto muito alto. 
+Como plano de ação, o foco será em estudos dirigidos semanais e pareamento de tarefas (pair programming).
+Por fim, o risco (R03) da falta de interesse do tutor no jogo educativo ou na mecânica de cozinhar 
+(50% de chance e impacto muito alto) será combatido implementando recompensas reais no final da jornada 
+e minigames que atendam a outros perfis de público.
+
+| Risco | Descrição | Probabilidade | Impacto | Ação de Mitigação |
+|----------|----------|-----------|---------|---------|
+| R01 | Incompatibilidade do jogo com dispositivos móveis (celulares/tablets) | 90% | moderado | Realizar testes de responsividade e adicionar tela de aviso recomendando o uso em computadores |
+| R02 | A qualidade do jogo ser afetada pelo curto prazo de aprendizado da equipe | 50% | muito alto | Focar em estudos dirigidos semanais e pareamento de tarefas (pair programming) |
+| R03 | Falta de interesse do tutor no jogo educativo ou na mecânica de cozinhar | 50% | muito alto | Implementar recompensas reais no final do jogo e minigames atendendo outros públicos |
+| R04 | alterações constantes devido a feedbacks pode comprometer prazos | 90% | intermediário | Os desenvolvedores focarem nas funções essenciais e que devem ter no jogo, posteriormente adicionando funções novas |
+| R05 | o jogo pode não atender completamente os requisitos de acessibilidade  | 50% | baixo | desenvolver posteriormente funções inclusivas para quaisquer tipos de deficiência |
 
 
-### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
+  Na matriz de riscos, os eventos também podem ser considerados benéficos. Estes são classificados como 
+oportunidades, representando ganhos diretos para o produto, para a equipe ou para a organização parceira.
+
+  No campo criativo, identificamos oportunidades valiosas para destacar o produto no mercado. O design feito 
+à mão (Op01) tem 90% de probabilidade de agregar um enorme valor ao jogo, com impacto muito alto na 
+percepção de veracidade e autenticidade do projeto. Aliado a isso, a narrativa construída do zero 
+(Op04), com 50% de probabilidade e impacto intermediário, possibilita mudanças e incrementos em uma 
+história totalmente autêntica e original.
+
+  Do ponto de vista técnico e de entrega corporativa (focando em possíveis parceiras como a Cobasi), 
+temos três grandes trunfos, todos com 90% de probabilidade e impacto muito alto. O primeiro (Op02) é a 
+entrega de códigos estruturados e testados, garantindo um funcionamento estável. O segundo (Op03) é o 
+código altamente manutenível, planejado para ser extremamente fácil de editar, permitindo que empresas 
+parceiras tenham liberdade para implementar alterações. Por fim, a documentação completa (Op05) garantirá
+que a empresa que adquirir o jogo entenda todo o processo e realize modificações com total autonomia a 
+partir do que já foi desenvolvido pela nossa equipe.
+
+
+
+| oportunidades | Descrição | Probabilidade | Impacto | Plano de Ação e Resposta |
+|----------|----------|-----------|---------|---------|
+| Op01 | design feito à mão | 90% | muito alto | Agregar valor ao jogo e definir a veracidade do nosso projeto |
+| Op02 | códigos estruturados e testados | 90% | muito alto | Gerenciar a entrega do jogo para possíveis parceiras com um projeto de estrutura e funcionamento estáveis |
+| Op03 | código manutenível | 90% | muito alto | Realizar a entrega do projeto de modo que ele seja extremamente fácil de editar, fazendo alterações ou implementando, para as empresas parceiras terem maior liberdade |
+| Op04 | Narrativa feita do zero | 50% | intermediário | Possibilitar mudanças e incrementos na história do jogo que é totalmente autentica |
+| Op05 | documentação  | 90% | muito alto | Possibilitar a empresa que adquirir o jogo toda a documentação realizada pelos desenvolvedores do jogo, permitindo-lhes entender o processo e realizar modificações a partir do que já foi desenvolvido | 
+
+
+
+
+### 1.1.7. Objetivos, Metas e Indicadores
 **Objetivos do projeto**
 
 Educar os tutores de cães e gatos sobre as diferenças e os impactos nutricionais das rações Standard, Premium e Super Premium por meio de uma experiência gamificada. O intuito é engajar o cliente de forma lúdica, facilitando uma jornada de compra consciente e reforçando a imagem da Cobasi como autoridade no bem-estar pet.
@@ -360,11 +410,11 @@ No serious game desenvolvido para a Cobasi, o jogador terá a possibilidade de s
 Os personagens disponíveis foram criados para refletir a diversidade de clientes. O jogador pode escolher entre quatro personagens diferentes para prosseguir na experiência, sendo duas mulheres e dois homens. Além disso, há duas opções de pet disponíveis para acompanhar o tutor: cachorro ou gato.
 
 <p align="center">
-  <img src="documents/other/tutores.png" width="700">
+  <img src="documents/assets/tutores.png" width="700">
 </p>
 
 <p align="center">
-  <img src="documents/other/pet.png" width="700">
+  <img src="documents/assets/pet.png" width="700">
 </p>
 
 
@@ -372,7 +422,7 @@ Os personagens disponíveis foram criados para refletir a diversidade de cliente
 O jogo contém um NPC que é importante para o desdobrar da história, sendo a atendente, que convida o tutor a viver a experiência de conhecer o processo por trás das rações.
 
 <p align="center">
-  <img src="documents/other/npc.png" width="350">
+  <img src="documents/assets/npc.png" width="350">
 </p>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
@@ -392,59 +442,13 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 
 
 ## 3.3. Mundo do jogo 
+O jogo se passa em uma cozinha secreta no interior da Cobasi, em que o jogador é convidado a viver uma experiência única de descoberta por trás de cada ração ao produzi-lás e testá~las no minigame.
 
 ### 3.3.1. Locações Principais e/ou Mapas 
 
-<p align="center"><strong>Esta é a tela de carregamento do jogo. </strong></p>
 
 <p align="center">
-  <img src="documents/other/loading.png" width="500">
-</p>
-
-<p align="center"><strong>Esta é a tela de iniciar o jogo. </strong></p>
-
-<p align="center">
-  <img src="documents/other/telaInicial.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de seleção do tutor e preenchimento do nome. </strong></p>
-
-<p align="center">
-  <img src="documents/other/selecionePersonagem.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de seleção do pet - cachorro ou gato e preenchimento do nome. </strong></p>
-
-<p align="center">
-  <img src="documents/other/selecionePet.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
-
-<p align="center">
-  <img src="documents/other/jardim__1_.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de introdução a narrativa. </strong></p>
-
-<p align="center">
-  <img src="documents/other/introducao-narrativa.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Está é a tela do hall de atendimento da Cobasi. </strong></p>
-
-<p align="center">
-  <img src="documents/other/hall-cobasi.png" width="500">
+  <img src="documents/assets/hall-cobasi.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -453,10 +457,29 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 <p align="center"><strong>Esta é a tela do interior da loja. </strong></p>
 
 <p align="center">
-  <img src="documents/other/interiorLoja.jpeg" width="500">
+  <img src="documents/assets/interiorLoja.png" width="500">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center">
+  <img src="documents/assets/cozinhaStandard.jpeg" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center">
+  <img src="documents/assets/minigame.jpeg" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center">
+  <img src="documents/assets/desfechoJogo.jpeg" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
 
 
 ### 3.3.2. Navegação pelo mundo 
@@ -490,32 +513,52 @@ Não se aplica.
 ### 3.3.4. Concept Art 
 
 Conceptualização geral do fluxo visual do jogo.
-![GENERAL_INTRO_CONCEPT_ART](documents/other/conceptualArtGeneralIdea.jpeg)
+![GENERAL_INTRO_CONCEPT_ART](documents/assets/conceptualArtGeneralIdea.jpeg)
 
 
 
-### 3.3.5. Trilha sonora (sprint 4)
+### 3.3.5. Trilha sonora 
+As músicas e trilhas sonoras são uma parte essencial de um jogo. Elas são responsáveis por proporcionar melhor ambientação, imersão e emoção aos usuários. Por isso, é fundamental escolher os sons da maneira correta, para que o jogo se torne mais agradável e intuitivo.
 
+| # | Título	 | Ocorrência | Autoria | Descrição | Justificativa | Tipo |
+| -- | ---- | ---- | ---- | ------ | ---------- | ----  | 
+|   1 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   2 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   3 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   4 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   5 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   6 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   7 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   8 |    Música da Cozinha  |  Tela das Cozinhas  |        OpenGameArt      |  A trilha sonora da cena da cozinha apresenta um ritmo mais acelerado e energético, com uma atmosfera divertida e alegre que reforça o dinamismo da atividade proposta. Sua composição utiliza uma progressão melódica bem definida, que cria uma sensação contínua de avanço e movimento, estimulando o jogador a se manter ativo e focado.      | A trilha sonora escolhida para a cena de criação das rações foi definida com o objetivo de reforçar o caráter dinâmico e interativo desse momento do jogo. Por apresentar um ritmo mais acelerado e energético, ela estimula a ação e o foco do jogador, acompanhando o processo de seleção e combinação de ingredientes.    | Trilha Sonora     |
+|   9 |    Música do Minigame |  Tela dos Minigames   |        OpenGameArt      | Apresenta um ritmo rápido e altamente energético, criando uma atmosfera animada que intensifica o envolvimento do jogador. Sua velocidade e variações constantes contribuem para um senso de urgência, elevando o nível de tensão de forma positiva e estimulante.       |  Essa combinação faz com que o jogador se mantenha focado em pontuar e melhorar seu desempenho, reforçando a sensação de dinamismo e competitividade típica de minigames.      |   Trilha Sonora     |
+|   10|    Música do Desfecho   |  Tela do Desfecho   |        OpenGameArt      | O som do desfecho apresenta um ritmo mais lento e uma composição suave, com uma atmosfera calma e introspectiva. A melodia conduz de forma sutil, priorizando a emoção e a sensação de encerramento, reforçando o caráter reflexivo da cena.     | A escolha dessa trilha se justifica por seu alinhamento com o propósito narrativo do momento: representar a reflexão do tutor sobre sua jornada e os aprendizados adquiridos. Ao adotar um tom mais tranquilo e introspectivo, a música favorece a assimilação da experiência vivida.       |   Trilha Sonora     |
+|   11|    Botões |  Botão de iniciar e setas de progredir cena |        OpenGameArt      |   Som de clique     | Esse efeito sonoro foi selecionado para oferecer um feedback auditivo claro e satisfatório ao jogador, reforçando a interação com a interface. Trata-se de um áudio curto e suave, pensado para não causar incômodo, mas ainda assim comunicar de forma eficiente que a ação foi realizada. Essa escolha busca transmitir uma sensação de resposta imediata, confirmando que o comando foi reconhecido com sucesso pelo sistema.       |  Efeito sonoro      |
+| 12 | Panela enchendo     | Quando ingredientes são adicionados na panela   | OpenGameArt   | Som de líquidos/ingredientes sendo adicionados, com textura suave e contínua. | Reforça a ação do jogador com um feedback auditivo claro, aumentando a sensação de progresso e interação.        | Efeito sonoro  |
+| 13 | Receita finalizada  | Quando a ração está pronta                      | OpenGameArt   | Som leve e satisfatório de conclusão, com tom positivo e recompensador.  | Indica finalização da tarefa e gera sensação de conquista, reforçando o feedback positivo ao jogador.             | Efeito sonoro |
+| 14 | Latido              | Momentos em que há latido do cachorro           | Pentâmera     | Som de latido expressivo e natural, com tom amigável.                     | Contribui para a ambientação e reforça a presença dos animais, criando maior imersão e conexão emocional.         | Efeito sonoro |
+| 15 | Miado              | Momentos em que há miado do gato                | OpenGameArt   | Som de miado suave e característico, com variações sutis.                 | Enriquece a ambientação sonora e reforça a identidade do universo pet, aumentando a imersão do jogador.           | Efeito sonoro |
 
+## 3.4. Inventário e Bestiário 
 
-
-## 3.4. Inventário e Bestiário (sprint 3)
-
-### 3.4.1. Inventário  (imagens serão inseridas assim que o design estiver pronto)
+### 3.4.1. Inventário
 Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os ingredientes utilizados na Cozinha no momento da produção dos diferentes tipos de rações.
 
 
 | Item | Ilustração | Meios de obtenção | Função |
 |----------|----------|-----------|---------|
-| Farelo de carne |  <img src="documents/other/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de osso |   <img src="documents/other/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de soja |   <img src="documents/other/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farinha |   <img src="documents/other/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Frutas |   <img src="documents/other/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Glúten  |   <img src="documents/other/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
-| Osso |   <img src="documents/other/osso.png" width="200">  | adentrando a cozinha | produzir ração |
-| Salmão |   <img src="documents/other/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Carne fresca |   <img src="documents/other/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de carne |  <img src="documents/assets/fareloCarne.png" width="100">  | abrindo o ármario | produzir ração |
+| Farelo de osso |   <img src="documents/assets/fareloOsso.png" width="100">  | abrindo o ármario | produzir ração |
+| Farelo de soja |   <img src="documents/assets/fareloSoja.png" width="100">  | abrindo o ármario | produzir ração |
+| Farinha |   <img src="documents/assets/farinhaCobasi.png" width="100">  |abrindo o ármario | produzir ração |
+| Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | abrindo o ármario | produzir ração |
+| Carne  |   <img src="documents/assets/CARNE.png" width="100">  | abrindo o ármario | produzir ração |
+| Açúcar |   <img src="documents/assets/acucar.png" width="100">  | abrindo o ármario | produzir ração |
+| Milho moído |   <img src="documents/assets/milhoMoido.png" width="100">  | abrindo o ármario | produzir ração |
+| Farinha de vísceras |   <img src="documents/assets/visceras.png" width="100">  | abrindo o ármario | produzir ração |
+| Gordura de frango |   <img src="documents/assets/gordura.png" width="100">  | abrindo o ármario | produzir ração |
+| Fibras |   <img src="documents/assets/fibras.png" width="100">  | abrindo o ármario | produzir ração |
+| Mirtilo |   <img src="documents/assets/mirtilo.png" width="100">  | abrindo o ármario | produzir ração |
+| Vitaminas |   <img src="documents/assets/vitamina.png" width="100">  | abrindo o ármario | produzir ração |
 
 
 ### 3.4.2. Bestiário
@@ -525,10 +568,10 @@ Não se aplica.
 
 Apresentamos o Game Flow das cenas entregues até o momento, o qual será atualizado a cada sprint. Esta versão contempla as cenas introdutórias e o desenvolvimento intermediário do jogo. Para visualizar o diagrama com melhor resolução, acesse o link do Canva a seguir: https://www.canva.com/design/DAHDkRWEoz0/TgtCNMoW2HYo0xD4Ir_HxA/edit?utm_content=DAHDkRWEoz0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
-![GAMEFLOW_JOGO](documents/other/print1.jpg)
-![GAMEFLOW_JOGO](documents/other/sprint2.jpg)
-![GAMEFLOW_JOGO](documents/other/sprint3.jpg)
-![GAMEFLOW_JOGO](documents/other/print4.jpg)
+![GAMEFLOW_JOGO](documents/assets/print1.jpg)
+![GAMEFLOW_JOGO](documents/assets/sprint2.jpg)
+![GAMEFLOW_JOGO](documents/assets/sprint3.jpg)
+![GAMEFLOW_JOGO](documents/assets/print4.jpg)
 
 
 ## 3.6. Regras do jogo 
@@ -572,7 +615,7 @@ no uso da cozinha para a criação de ração e no atendimento feito pela NPC da
 
 
 
-## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
+## 3.8. Implementação Matemática de Animação/Movimento
 
 
 
@@ -587,7 +630,7 @@ A fachada da loja representa o início da jornada do tutor, marcando a motivaç�
 <p align="center"><strong>Figura 1: Tela Inicial</strong></p>
 
 <p align="center">
-  <img src="documents/other/telaInicial.png" width="700">
+  <img src="documents/assets/telaInicial.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -601,7 +644,7 @@ setDisplaySize, assegurando que a interface seja responsiva e mantenha a integri
 Nesta segunda etapa do projeto, o escopo de desenvolvimento foi focado na criação do fluxo pré-jogo, garantindo a personalização da experiência e a construção da base lógica que antecede a gameplay principal. O objetivo foi concretizar a captação de dados do jogador e estruturar a navegação inicial do sistema.
 
 ### 4.2.1. Descrição concreta do que foi entregue
-Arquitetura e Uso de Classes: Estruturámos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
+Arquitetura e Uso de Classes: Estruturamos o código do jogo utilizando o conceito de Classes (Orientação a Objetos). Isto permitiu-nos criar um código mais modular e limpo, onde cada cena (Ecrã Inicial, Seleção, etc.) e entidade principal possui o seu próprio escopo e regras bem definidas.
 
 Interface e Interatividade (Atendendo ao RF #3 e RNF #4): Para cumprir o RF #3 (seleção inicial de personagens e pets), aprendemos a tornar a interface funcional criando botões interativos. Descobrimos que a captura de texto nativa no canvas é limitada. Portanto, para garantir o cumprimento rigoroso do RNF #4 (obrigatoriedade de definir um nome), aprendemos a integrar o Phaser com a DOM, criando caixas de texto via HTML (this.add.dom()) sobrepostas ao jogo. Isto permitiu capturar o input do teclado e bloquear o avanço caso os campos estivessem vazios.
 Gestão e Transições de Cenas (Atendendo ao RNF #5): Estruturámos o fluxo do jogo utilizando a gestão de cenas nativa do Phaser, garantindo o cumprimento do RNF #5 (transições suaves entre cada cena). Empregámos amplamente os métodos this.scene.start('NomeDaCena') para iniciar novas telas e fazer a passagem dos dados (nomes escolhidos), aliados ao this.scene.stop() para encerrar corretamente a cena anterior, otimizando o processamento do jogo.
@@ -612,27 +655,27 @@ Abaixo estão os registros das implementações realizadas nesta sprint, evidenc
 
 <p align="center"><strong>Seleção de Personagem</strong></p>
 <p align="center">
-<img src="documents/other/selecionePersonagem.png" width="700">
+<img src="documents/assets/selecionePersonagem.png" width="700">
 </p>
 
 <p align="center"><em>Descrição: Interface de escolha do tutor. Destaque para o campo de texto implementado para garantir a nomeação obrigatória antes de prosseguir.</em></p>
 
 <p align="center"><strong>Seleção do Pet</strong></p>
 <p align="center">
-<img src="documents/other/selecionePet.png" width="700">
+<img src="documents/assets/selecionePet.png" width="700">
 </p>
 <p align="center"><em>Descrição: Tela subsequente onde o jogador define a espécie do pet (cão ou gato) e insere seu nome, estabelecendo o vínculo afetivo inicial.</em></p>
 
 <p align="center"><strong>Protótipo da Tela de Mecânicas</strong></p>
 <p align="center">
-<img src="documents/other/mecanicas.png" width="700">
+<img src="documents/assets/mecanicas.png" width="700">
 </p>
 <p align="center"><em>Descrição: Interface visual inicial dos comandos. Esta tela serviu como estudo de design antes da equipe decidir substituí-la por um tutorial prático e interativo no próprio ambiente do jogo.</em></p>
 
 
 <p align="center"><strong>Tela de Carregamento</strong></p>
 <p align="center">
-<img src="documents/other/loading.png" width="700">
+<img src="documents/assets/loading.png" width="700">
 </p> 
 <p align="center"><em>Descrição: Tela de Carregamento para o jogo renderizar</em></p>
 
@@ -646,7 +689,7 @@ Solução: Para superar essa barreira, a equipe adotou uma estratégia de nivela
 Resultado: Essa abordagem colaborativa foi extremamente bem-sucedida. Após o período inicial de estudos e quebra da barreira do primeiro contato, a curva de aprendizado acelerou e o desenvolvimento fluiu de maneira constante, permitindo que a equipe entregasse todas as interfaces e lógicas propostas para a etapa.
 
 
-## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
+## 4.3. Desenvolvimento intermediário do jogo
 
 Durante a Sprint 3, nossos esforços foram direcionados tanto para o refinamento das telas desenvolvidas anteriormente quanto para a expansão da narrativa e das mecânicas do jogo. O progresso desta etapa abrangeu o trajeto completo que vai desde o tutorial interativo até o interior da loja da Cobasi, cenário que antecede o início das fases principais.
 Com essas implementações, atendemos a três requisitos funcionais: estruturamos a base da narrativa do jogo (RF4), criamos a cena de introdução dos personagens no hall da Cobasi (RF5) e desenvolvemos o sistema de diálogo onde a atendente (NPC) convida o tutor a conhecer o processo das rações (RF6).
@@ -666,7 +709,7 @@ Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sis
 
 Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena demonstra na prática o funcionamento do mapeamento de teclas (WASD), garantindo que o usuário domine a principal mecânica de movimentação e interação do jogo de forma intuitiva.
 <p align="center">
-  <img src="documents/other/jardim__1_.png" width="700">
+  <img src="documents/assets/jardim_1_.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -675,7 +718,7 @@ Desenvolvida estrategicamente para facilitar o aprendizado do jogador. Esta cena
 
 Atua como o ponto de partida da história, conectando o jogador ao universo do game. Essa cena marca a transição fluida entre a etapa de instruções técnicas e a imersão total na trama principal do jogo.
 <p align="center">
-  <img src="documents/other/introducao-narrativa.png" width="700">
+  <img src="documents/assets/introducao-narrativa.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -684,7 +727,7 @@ Atua como o ponto de partida da história, conectando o jogador ao universo do g
 
 Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por meio dessa conversa, o NPC fornece instruções contextuais e prepara o jogador para os desafios seguintes, introduzindo de forma clara os objetivos e as tarefas que ele precisará cumprir.
 <p align="center">
-  <img src="documents/other/hall-cobasi.png" width="700">
+  <img src="documents/assets/hall-cobasi.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -693,7 +736,7 @@ Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por mei
 
 Trata-se de um ambiente interativo que representa o interior da loja. Ao avançar para a porta dos fundos, o jogador é conduzido à cozinha, que atua como a primeira fase principal do jogo. Neste novo cenário, o usuário passará por interações preparatórias antes de iniciar as mecânicas de produção das rações.
 <p align="center">
-  <img src="documents/other/interiorLoja.jpeg" width="700">
+  <img src="documents/assets/interiorLoja.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
@@ -723,16 +766,122 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 
 
 
-## 4.4. Desenvolvimento final do MVP (sprint 4)
+## 4.4. Desenvolvimento final do MVP 
+Na Sprint 4, nossos esforços foram direcionados para a entrega das cenas pendentes para finalização do MVP, ou seja, o núcleo de gameplay e o encerramento da narrativa do jogo. O progresso desta etapa abrangeu a cozinhas interativa que muda conforme a fase, o minigame de sobrevivência que muda a fase (Standard, Premium e Superpremium) o desfecho da narrativa e a cena final do jogo. Foi entregue também o sound design, ou seja, os sons foram adicionados no código.
+Com essas implementações, atendemos a sete requisitos funcionais: concluímos o arco narrativo com início, meio e fim (RF4), informamos o tutor sobre os três tipos de ração (RF7), desenvolvemos a mecânica de cozinha com interação de ingredientes (RF8), entregamos as três fases correspondentes a cada tipo de ração (RF10), implementamos os minigames com penalidades proporcionais à qualidade da ração escolhida (RF11), adicionamos o feedback educativo nutricional ao fim de cada fase (RF12) e construímos a cena final com o desfecho da jornada do tutor e seu pet (RF13).
 
 ### 4.4.1 Descrição concreta do que foi entregue
 
+Cozinha Interativa (Atendendo ao RF8 e RF10): A cena cozinha foi estruturada como uma classe Phaser que centraliza a progressão do jogo. O método sincronizarProgresso() recupera o gameState.tipoRacaoAtual a cada entrada na cena, garantindo que a fase correta seja carregada. A narrativa foi implementada como um array de objetos controlado pelo gameState.linhaAtual, persistindo os diálogos entre trocas de cena. O painel de receita é gerado dinamicamente via atualizarPainelReceita(), com checklist visual atualizado pelo método riscarIngrediente(). Ao concluir a receita, atualizarStatusPorRacao() eleva os atributos do pet e atualiza o HUD, atendendo também ao RF12.
+
+Minigame de Sobrevivência (Atendendo ao RF11): A cena miniGame implementa um runner com scroll simulado via tileSprite. Os obstáculos e coletáveis são gerados proceduralmente pelo método criarObjetoCenario(), com colisões detectadas via physics.add.overlap. A perda de energia por colisão e por tempo é configurada proporcionalmente ao tipo de ração consumida na fase, tornando o impacto nutricional tangível na jogabilidade.
+
+Sistema de Áudio: O objeto Som gerencia a troca automática de música entre cenas, enquanto o AudioManager dispara efeitos sonoros pontuais como latidos e miados conforme o pet escolhido.
+
+Cena de Desfecho (Atendendo ao RF4 e RF13): A cena desfecho apresenta um diálogo personalizado com os nomes do tutor e do pet, com balão de fala desenhado dinamicamente e efeito de digitação letra a letra via time.addEvent, encerrando a narrativa do jogo.
+
 ### 4.4.2 Evidências visuais
 
+<strong>Tela da Cozinha Standard</strong></p>
+
+Apresenta os ingredientes utilizados na produção da ração Standard, guiando o jogador pelo processo de montagem enquanto explica a função nutricional de cada componente.
+
+<p align="center">
+  <img src="documents/assets/cozinhaStandard.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela da Cozinha Premium</strong></p>
+
+Introduz os ingredientes da ração Premium com foco nas melhorias em relação à categoria anterior, reforçando o aprendizado progressivo sobre qualidade nutricional.
+
+<p align="center">
+  <img src="documents/assets/cozinhaPremium.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+<strong>Tela da Cozinha Super Premium</strong></p>
+
+Encerra o ciclo de produção apresentando os ingredientes de maior valor nutricional, consolidando o conhecimento acumulado nas fases anteriores.
+
+<p align="center">
+  <img src="documents/assets/cozinhaPremium.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+<strong>Tela de Instruções da Mecânica do Minigame</strong></p>
+
+Exibida ao ínicio de cada Minigame para ensinar o tutor quais são as mecânicas utilizadas no Minigame.
+
+<p align="center">
+  <img src="documents/assets/mecanicasMinigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Instruções do Minigame</strong></p>
+
+Exibida ao ínicio de cada Minigame para ensinar o tutor quais são os objetivos do jogador durante o Minigame.
+
+<p align="center">
+  <img src="documents/assets/instrucoesMinigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela do Minigame</strong></p>
+
+Coloca o pet em ação após cada refeição, permitindo que o jogador perceba na prática como a qualidade da ração influencia diretamente a energia e o desempenho do animal.
+<p align="center">
+  <img src="documents/assets/minigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Pontuação do Minigame</strong></p>
+
+Exibida ao fim de cada Minigame para informar a pontuação alcançada e desempenho do jogador no Minigame.
+
+<p align="center">
+  <img src="documents/assets/fimMinigame.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Encerramento da Cozinha</strong></p>
+
+Parabeniza o jogador pela jornada concluída e realiza a transição para o desfecho do jogo, fechando o arco educativo com a narrativa final.
+
+<p align="center">
+  <img src="documents/assets/encerramentoCozinha.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Tela de Desfecho da Narrativa</strong></p>
+
+Encerra a jornada com uma cena íntima entre o tutor e seu pet, onde o jogador reflete sobre as escolhas nutricionais feitas ao longo do jogo e visualiza o impacto delas na saúde e longevidade do animal.
+
+<p align="center">
+  <img src="documents/assets/desfechoJogo.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Fim de Jogo</strong></p>
+
+Marca o encerramento da experiência, exibindo uma mensagem de conclusão e permitindo ao jogador reiniciar a jornada para explorar novas escolhas nutricionais.
+
+<p align="center">
+  <img src="documents/assets/fimJogo.jpeg" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
 ### 4.4.3 Dificuldades e Soluções
+A maior dificuldade desta sprint foi de natureza técnica e temporal. A complexidade das lógicas das cenas cozinha e miniGame exigiu um volume significativo de desenvolvimento em apenas uma semana, prazo determinado pela aplicação dos testes de usabilidade na Cobasi. Para contornar a restrição de tempo, a equipe se organizou para avançar diariamente ao máximo, priorizando o entendimento das lógicas a serem implementadas já nos primeiros dias da sprint, o que permitiu distribuir o trabalho de forma mais eficiente ao longo da semana.
+Do ponto de vista técnico, a principal complexidade esteve na construção da progressão de estado entre cenas. Foi necessário garantir que o gameState persistisse corretamente o tipo de ração, o progresso narrativo e os status do pet a cada transição entre cozinha e miniGame, sem que os dados fossem perdidos ou sobrescritos incorretamente. A solução foi centralizar a leitura e validação desse estado nos métodos sincronizarProgresso() e configurarStatusIniciais(), que são chamados a cada entrada na cena da cozinha.
+Outra dificuldade foi a implementação da movimentação do pet na cena de desfecho, que exigiu o uso de cálculos matemáticos para posicionar e animar os personagens de forma fluida. A solução adotada foi a função moverElementoBidimensional, que interpola a posição do pet entre a origem e o destino ao longo do tempo, garantindo uma entrada suave na cena sem depender de física ou colisões.
 
+Para próxima sprint esperamos fazer as melhorias necessárias após os testes de jogabilidade e revisar o MVP.
 
-## 4.5. Revisão do MVP (sprint 5)
+## 4.5. Revisão do MVP
 
 
 
@@ -768,6 +917,46 @@ Para a movimentação do pet, abandonámos a movimentação rígida e passámos 
 | 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
 | 21 | Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
 | 22 | Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada ao passar pela porta |
+| 23 | Estar na tela da loja da Cobasi | Mover o personagem livremente pelo ambiente | O personagem se movimenta normalmente usando W, A, S e D |
+| 24 | Estar na tela da loja da Cobasi | Tentar interagir com elementos do cenário | Nenhuma interação específica ocorre, pois a tela possui apenas função de movimentação |
+| 25 | Estar na tela da loja da Cobasi | Mover o personagem até a porta dos fundos | O personagem alcança o ponto de transição da tela e passa automaticamente para a cozinha |
+| 26 | Entrar na cozinha pela primeira vez | Observar o ambiente da fase | A cozinha é carregada com bancada, panela e três armários visíveis |
+| 27 | Estar na cozinha | Mover o personagem até o primeiro armário | O personagem alcança a área de interação com o armário |
+| 28 | Estar próximo ao primeiro armário | Pressionar a tecla E | O armário é aberto |
+| 29 | Estar com o armário aberto | Pressionar a tecla E novamente | Os ingredientes aparecem sobre o balcão da cozinha |
+| 30 | Estar próximo ao balcão com ingredientes disponíveis | Pressionar a tecla E sobre um ingrediente | O personagem pega o ingrediente selecionado |
+| 31 | Estar segurando o ingrediente | Verificar se aparece a descrição do ingrediente | A descrição da função do ingrediente aparece na tela |
+| 32 | Estar segurando um ingrediente | Aproximar-se da panela e pressionar a tecla E | O ingrediente é colocado na panela |
+| 33 | Estar preparando a ração | Adicionar ingredientes sucessivamente na panela | A panela começa a encher progressivamente |
+| 34 | Adicionar todos os ingredientes necessários | Verificar o estado da panela | A panela fica cheia e a ração é considerada pronta |
+| 35 | Estar com a ração pronta | Pressionar a tecla E na panela | A ração é colocada no pote do pet |
+| 36 | Colocar a ração no pote | Aguardar a reação do pet | O pet se aproxima automaticamente e começa a comer |
+| 37 | O pet terminar de comer | Verificar a HUD do jogo | A HUD se adapta ao tipo de ração consumida |
+| 38 | Finalizar o consumo da ração | Aguardar transição de fase | O jogo transiciona automaticamente para o minigame |
+| 39 | Estar na primeira tela de instruções do minigame | Tentar clicar na seta vermelha antes do tempo mínimo | A seta permanece vermelha e não pode ser clicada |
+| 40 | Estar na tela de instruções e a seta ficar branca | Clicar na seta branca | O jogo avança para a próxima tela de instruções |
+| 41 | Estar na segunda tela de instruções do minigame | Aguardar tempo mínimo e clicar na seta | O minigame é iniciado |
+| 42 | Estar no minigame | Mover o pet usando as teclas A e D | O pet se movimenta lateralmente |
+| 43 | Durante o minigame | Colidir com um obstáculo (pedra, arbusto ou tronco) | A barra de energia diminui |
+| 44 | Durante o minigame | Coletar item correspondente ao pet (rato ou osso) | A pontuação do jogador aumenta |
+| 45 | Durante o minigame | Permanecer jogando por determinado tempo | A barra de energia diminui gradualmente |
+| 46 | Durante o minigame | O tempo passa até a barra de energia chegar a zero | O minigame termina automaticamente |
+| 47 | Finalizar o minigame | Verificar tela final do minigame | A pontuação final é exibida |
+| 48 | Finalizar o primeiro minigame | Aguardar transição | O jogo retorna para a cozinha |
+| 49 | Estar novamente na cozinha | Interagir com o segundo armário | O segundo armário abre com novos ingredientes |
+| 50 | Preparar a ração Premium | Repetir o processo de preparo | A ração Premium é preparada |
+| 51 | Finalizar o minigame da ração Premium | Aguardar transição | O jogo retorna novamente para a cozinha |
+| 52 | Estar na cozinha após a segunda fase | Interagir com o terceiro armário | O terceiro armário abre com novos ingredientes |
+| 53 | Preparar a ração Super Premium | Adicionar todos os ingredientes corretos | A ração Super Premium é finalizada |
+| 54 | Finalizar o minigame da ração Super Premium | Aguardar transição | O jogo retorna automaticamente para a cozinha |
+| 55 | Estar na cozinha após concluir todas as rações | Aguardar início do diálogo final | O personagem inicia a fala de conclusão |
+| 56 | Estar no diálogo final | Pressionar a tecla E repetidamente | As falas avançam até o término do diálogo |
+| 57 | Finalizar o diálogo final | Aguardar transição | Um efeito de fade é exibido |
+| 58 | Após o fade | Verificar carregamento da tela de desfecho | A tela de desfecho aparece |
+| 59 | Estar na tela de desfecho | Pressionar a tecla E | O diálogo final avança |
+| 60 | Finalizar o diálogo de desfecho | Pressionar a tecla E | O jogo avança para a tela final |
+| 61 | Estar na tela final do jogo | Verificar elementos da interface | A mensagem de fim de jogo aparece com botão de reiniciar |
+| 62 | Estar na tela final | Clicar no botão de reiniciar | O jogo reinicia e retorna para a tela inicial |
 
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
