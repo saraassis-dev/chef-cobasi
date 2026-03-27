@@ -442,56 +442,10 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 
 
 ## 3.3. Mundo do jogo 
+O jogo se passa em uma cozinha secreta no interior da Cobasi, em que o jogador é convidado a viver uma experiência única de descoberta por trás de cada ração ao produzi-lás e testá~las no minigame.
 
 ### 3.3.1. Locações Principais e/ou Mapas 
 
-<p align="center"><strong>Esta é a tela de carregamento do jogo. </strong></p>
-
-<p align="center">
-  <img src="documents/assets/loading.png" width="500">
-</p>
-
-<p align="center"><strong>Esta é a tela de iniciar o jogo. </strong></p>
-
-<p align="center">
-  <img src="documents/assets/telaInicial.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de seleção do tutor e preenchimento do nome. </strong></p>
-
-<p align="center">
-  <img src="documents/assets/selecionePersonagem.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de seleção do pet - cachorro ou gato e preenchimento do nome. </strong></p>
-
-<p align="center">
-  <img src="documents/assets/selecionePet.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de tutorial das mecânicas do jogo, um jardim próximo a Cobasi. </strong></p>
-
-<p align="center">
-  <img src="documents/assets/jardim_1_.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Esta é a tela de introdução a narrativa. </strong></p>
-
-<p align="center">
-  <img src="documents/assets/introducao-narrativa.png" width="500">
-</p>
-
-<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
-
-<p align="center"><strong>Está é a tela do hall de atendimento da Cobasi. </strong></p>
 
 <p align="center">
   <img src="documents/assets/hall-cobasi.png" width="500">
@@ -508,6 +462,23 @@ segundo a pesquisa da COMAC pelo grupo Radar Pet.
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
+<p align="center">
+  <img src="documents/assets/cozinhaStandard.jpeg" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center">
+  <img src="documents/assets/minigame.png" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<p align="center">
+  <img src="documents/assets/desfechoJogo.jpeg" width="500">
+</p>
+
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
 
 
@@ -575,16 +546,22 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 
 | Item | Ilustração | Meios de obtenção | Função |
 |----------|----------|-----------|---------|
-| Farelo de carne |  <img src="documents/assets/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de osso |   <img src="documents/assets/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farelo de soja |   <img src="documents/assets/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
-| Farinha |   <img src="documents/assets/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Frutas |   <img src="documents/assets/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Glúten  |   <img src="documents/assets/glutenMilho.png" width="100">  | adentrando a cozinha | produzir ração |
-| Osso |   <img src="documents/assets/osso.png" width="200">  | adentrando a cozinha | produzir ração |
-| Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Carne  |   <img src="documents/assets/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| Carne fresca |   <img src="documents/assets/carneCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+| Farelo de carne |  <img src="documents/assets/fareloCarne.png" width="100">  | abrindo o ármario | produzir ração |
+| Farelo de osso |   <img src="documents/assets/fareloOsso.png" width="100">  | abrindo o ármario | produzir ração |
+| Farelo de soja |   <img src="documents/assets/fareloSoja.png" width="100">  | abrindo o ármario | produzir ração |
+| Farinha |   <img src="documents/assets/farinhaCobasi.png" width="100">  |abrindo o ármario | produzir ração |
+| Glúten  |   <img src="documents/assets/glutenMilho.png" width="100">  | abrindo o ármario | produzir ração |
+| Osso |   <img src="documents/assets/osso.png" width="200">  | abrindo o ármario | produzir ração |
+| Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | abrindo o ármario | produzir ração |
+| Carne  |   <img src="documents/assets/carneCobasi.png" width="100">  | abrindo o ármario | produzir ração |
+| Açúcar |   <img src="documents/assets/acucar.png" width="100">  | abrindo o ármario | produzir ração |
+| Milho moído |   <img src="documents/assets/milho.png" width="100">  | abrindo o ármario | produzir ração |
+| Farinha de vísceras |   <img src="documents/assets/visceras.png" width="100">  | abrindo o ármario | produzir ração |
+| Gordura de frango |   <img src="documents/assets/gordura.png" width="100">  | abrindo o ármario | produzir ração |
+| Fibras |   <img src="documents/assets/fibras.png" width="100">  | abrindo o ármario | produzir ração |
+| Mirtilo |   <img src="documents/assets/mirtilo.png" width="100">  | abrindo o ármario | produzir ração |
+| Vitaminas |   <img src="documents/assets/vitamina.png" width="100">  | abrindo o ármario | produzir ração |
+
 
 ### 3.4.2. Bestiário
 Não se aplica.
