@@ -551,9 +551,8 @@ As músicas e trilhas sonoras são uma parte essencial de um jogo. Elas são res
 
 | # | Título	 | Ocorrência | Autoria | Descrição | Justificativa | Tipo |
 | -- | ---- | ---- | ---- | ------ | ---------- | ----  | 
-|        |        |      |        |        |        |        |
-|        |        |      |        |        |        |        |
-|        |        |      |        |        |        |        |
+|   1 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve <b> e acolhedora, ideal para primeiros momentos do jogo. <b> Ele tem um ritmo suave e contínuo, <b> que não pressiona o jogador, mas ao mesmo tempo <b> mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+
 
 ## 3.4. Inventário e Bestiário 
 
