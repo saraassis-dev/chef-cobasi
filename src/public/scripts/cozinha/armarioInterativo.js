@@ -17,6 +17,8 @@ class ArmarioInterativo extends ElementoInterativo {
         });
 
         this.dados = dadosArmario; // Dados fixos do armário: tipo, estado de bloqueio, etc.
+        this.xPos = dadosArmario.xPos;
+        this.yPos = dadosArmario.yPos;
 
         scene.physics.add.collider(scene.player, this.sprite);
     }
@@ -39,6 +41,11 @@ class ArmarioInterativo extends ElementoInterativo {
             this.sprite.play('openCupboard', true);
             this.dados.estaAberto = true;
 
+            // Esconde a exclamação de orientação da cena, se existir
+            if (this.scene.exclamacaoOrientacao) {
+                this.scene.exclamacaoOrientacao.setVisible(false);
+            }
+
             // Escuta o evento de atualização de animação no sprite do armário
             this.sprite.on('animationupdate', (anim, frame) => {
                 // Só spawna ingredientes quando:
@@ -53,8 +60,8 @@ class ArmarioInterativo extends ElementoInterativo {
                     // Remove o listener para não disparar mais de uma vez
                     this.sprite.off('animationupdate');
 
-                    // Passa a referência dos dados deste armário para a racao atual da cena
-                    this.scene.racaoAtual.armario = this.dados;
+                    // Passa a referência deste armário (instância) para a racao atual da cena
+                    this.scene.racaoAtual.armario = this;
                     cozinhaAddIngredientesNaCena(this.scene, this.scene.racaoAtual);
 
                     this.dados.jaCozinhado = false;
@@ -89,7 +96,6 @@ class ArmarioInterativo extends ElementoInterativo {
         this.scene.racaoAtual.tipo = tipo;
 
         // Define a linha inicial e usa o sistema de diálogos da cena
-        // gameState.linhaAtual = linhaInicial;
         if (typeof this.scene.exibirProximoDialogo === 'function') {
             this.scene.exibirProximoDialogo(1); // Mostra as 3 linhas da intro (ex: 13, 14, 15)
         }

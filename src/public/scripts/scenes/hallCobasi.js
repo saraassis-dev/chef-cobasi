@@ -293,7 +293,7 @@ class hallCobasi extends Phaser.Scene {
 
     // Atualiza fala e acoes
     atualizarTextoEChecarAcoes() {
-    
+
         // Pega a fala atual do roteiro
         let fala = this.dialogo[this.linhaAtual];
 
