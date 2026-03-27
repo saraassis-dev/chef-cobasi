@@ -736,7 +736,7 @@ Apresenta um sistema de diálogo interativo entre a atendente e o tutor. Por mei
 
 Trata-se de um ambiente interativo que representa o interior da loja. Ao avançar para a porta dos fundos, o jogador é conduzido à cozinha, que atua como a primeira fase principal do jogo. Neste novo cenário, o usuário passará por interações preparatórias antes de iniciar as mecânicas de produção das rações.
 <p align="center">
-  <img src="documents/assets/interiorLoja.jpeg" width="700">
+  <img src="documents/assets/interiorLoja.png" width="700">
 </p>
 
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
