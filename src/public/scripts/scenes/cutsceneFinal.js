@@ -29,9 +29,9 @@ class desfecho extends Phaser.Scene {
 
     create() {
         // Recupera informações salvas da cena anterior
-        this.nomePlayer = localStorage.getItem('nomePlayer') || "Você";
-        this.nomePet = localStorage.getItem('nomePet') || "Pet";
-        this.tipoPet = localStorage.getItem('petEscolhido') || "cachorro";
+        this.nomePlayer = gameState.playerName || "Você";
+        this.nomePet = gameState.petName || "Pet";
+        this.tipoPet = gameState.pet || "cachorro";
         let falaPet = "";
 
         // =====================================
