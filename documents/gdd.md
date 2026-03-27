@@ -197,13 +197,64 @@ Após a etapa de fabricação nos minigames, o usuário visualiza instantaneamen
 
 
 ### 1.1.6. Matriz de Riscos
-| Risco | Descrição | Probabilidade | Impacto | Nível de Risco | Ação de Mitigação | responsável |
-|----------|----------|-----------|---------|---------|---------|---------|
-| R01 |  <img src="documents/assets/fareloCarne.png" width="100">  | adentrando a cozinha | produzir ração |
-| R02 |   <img src="documents/assets/fareloOsso.png" width="100">  | adentrando a cozinha | produzir ração |
-| R03 |   <img src="documents/assets/fareloSoja.png" width="100">  | adentrando a cozinha | produzir ração |
-| R04 |   <img src="documents/assets/farinhaCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
-| R05 |   <img src="documents/assets/frutasCobasi.png" width="100">  | adentrando a cozinha | produzir ração |
+  A Matriz de Riscos consiste em um método para analisar quais são os potenciais riscos de um projeto, 
+determinando seus possíveis impactos e probabilidades de ocorrência. Tal análise permite que o projeto 
+tenha uma visão de fora, ajudando a criar medidas preventivas e tratando-as em seu estágio inicial 
+(PMI, 2021).
+
+  Iniciando a pesquisa sobre as ameaças (riscos negativos) do nosso projeto, mapeamos desafios técnicos 
+e de escopo estrutural. O primeiro deles (R01) é a incompatibilidade do jogo com dispositivos móveis, 
+que possui 90% de probabilidade e impacto moderado; para mitigá-lo, realizaremos testes de responsividade
+e adicionaremos uma tela de aviso recomendando o uso em computadores. Outro ponto crítico (R04) são as 
+alterações constantes devido a feedbacks, que podem comprometer os prazos (90% de probabilidade e impacto
+intermediário). A solução para isso é o foco inicial dos desenvolvedores nas funções essenciais (MVP),
+adicionando novidades posteriormente. Além disso, há o risco (R05) de o jogo não atender completamente
+aos requisitos de acessibilidade logo de início (50% de probabilidade e impacto baixo), o que será 
+resolvido desenvolvendo funções inclusivas em atualizações futuras.
+
+  No âmbito da equipe e do engajamento, enfrentamos o risco (R02) de a qualidade final ser afetada pelo 
+curto prazo de aprendizado da equipe com as ferramentas, com 50% de probabilidade e impacto muito alto. 
+Como plano de ação, o foco será em estudos dirigidos semanais e pareamento de tarefas (pair programming).
+Por fim, o risco (R03) da falta de interesse do tutor no jogo educativo ou na mecânica de cozinhar 
+(50% de chance e impacto muito alto) será combatido implementando recompensas reais no final da jornada 
+e minigames que atendam a outros perfis de público.
+
+| Risco | Descrição | Probabilidade | Impacto | Ação de Mitigação |
+|----------|----------|-----------|---------|---------|
+| R01 | Incompatibilidade do jogo com dispositivos móveis (celulares/tablets) | 90% | moderado | Realizar testes de responsividade e adicionar tela de aviso recomendando o uso em computadores |
+| R02 | A qualidade do jogo ser afetada pelo curto prazo de aprendizado da equipe | 50% | muito alto | Focar em estudos dirigidos semanais e pareamento de tarefas (pair programming) |
+| R03 | Falta de interesse do tutor no jogo educativo ou na mecânica de cozinhar | 50% | muito alto | Implementar recompensas reais no final do jogo e minigames atendendo outros públicos |
+| R04 | alterações constantes devido a feedbacks pode comprometer prazos | 90% | intermediário | Os desenvolvedores focarem nas funções essenciais e que devem ter no jogo, posteriormente adicionando funções novas |
+| R05 | o jogo pode não atender completamente os requisitos de acessibilidade  | 50% | baixo | desenvolver posteriormente funções inclusivas para quaisquer tipos de deficiência |
+
+
+  Na matriz de riscos, os eventos também podem ser considerados benéficos. Estes são classificados como 
+oportunidades, representando ganhos diretos para o produto, para a equipe ou para a organização parceira.
+
+  No campo criativo, identificamos oportunidades valiosas para destacar o produto no mercado. O design feito 
+à mão (Op01) tem 90% de probabilidade de agregar um enorme valor ao jogo, com impacto muito alto na 
+percepção de veracidade e autenticidade do projeto. Aliado a isso, a narrativa construída do zero 
+(Op04), com 50% de probabilidade e impacto intermediário, possibilita mudanças e incrementos em uma 
+história totalmente autêntica e original.
+
+  Do ponto de vista técnico e de entrega corporativa (focando em possíveis parceiras como a Cobasi), 
+temos três grandes trunfos, todos com 90% de probabilidade e impacto muito alto. O primeiro (Op02) é a 
+entrega de códigos estruturados e testados, garantindo um funcionamento estável. O segundo (Op03) é o 
+código altamente manutenível, planejado para ser extremamente fácil de editar, permitindo que empresas 
+parceiras tenham liberdade para implementar alterações. Por fim, a documentação completa (Op05) garantirá
+que a empresa que adquirir o jogo entenda todo o processo e realize modificações com total autonomia a 
+partir do que já foi desenvolvido pela nossa equipe.
+
+
+
+| oportunidades | Descrição | Probabilidade | Impacto | Plano de Ação e Resposta |
+|----------|----------|-----------|---------|---------|
+| Op01 | design feito à mão | 90% | muito alto | Agregar valor ao jogo e definir a veracidade do nosso projeto |
+| Op02 | códigos estruturados e testados | 90% | muito alto | Gerenciar a entrega do jogo para possíveis parceiras com um projeto de estrutura e funcionamento estáveis |
+| Op03 | código manutenível | 90% | muito alto | Realizar a entrega do projeto de modo que ele seja extremamente fácil de editar, fazendo alterações ou implementando, para as empresas parceiras terem maior liberdade |
+| Op04 | Narrativa feita do zero | 50% | intermediário | Possibilitar mudanças e incrementos na história do jogo que é totalmente autentica |
+| Op05 | documentação  | 90% | muito alto | Possibilitar a empresa que adquirir o jogo toda a documentação realizada pelos desenvolvedores do jogo, permitindo-lhes entender o processo e realizar modificações a partir do que já foi desenvolvido | 
+
 
 
 
