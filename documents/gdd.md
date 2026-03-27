@@ -893,70 +893,70 @@ Para próxima sprint esperamos fazer as melhorias necessárias após os testes d
   <p>Esta seção detalha os casos de teste elaborados para validar as funcionalidades do jogo. Nas tabelas a seguir, os principais cenários estão organizados passo a passo, descrevendo o estado inicial do sistema (pré-condições), as interações realizadas pelo jogador (ações) e as respostas esperadas (pós-condições). Essa estrutura permite verificar de forma objetiva como o jogo deve se comportar em diferentes situações.</p>
 </div>
 
-| Nº | pré-condição | descrição do teste | Pós condição |
-| :--- | :--- | :---: | ---: |
-| 1 | Abrir o jogo | Iniciar na tela de loading | A tela de loading é exibida corretamente com a logo do jogo |
-| 2 | Tela de carregamento finalizada | Redirecionar automaticamente para a tela inicial | A tela inicial aparece com a imagem de fundo e o botão iniciar |
-| 3 | Estar na tela inicial | Clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
-| 4 | Estar na tela de seleção de personagens | Selecionar um dos 4 personagens | O personagem escolhido é marcado como selecionado e fica salvo para uso posterior |
-| 5 | Estar na tela de seleção de personagens | Tentar avançar sem inserir o nome | A seta de avançar permanece na cor vermelha e inativa, impedindo a ação |
-| 6 | Estar na tela de seleção de personagens | Inserir um nome no campo disponível | O nome é registrado e a seta de avançar muda para a cor branca, tornando-se clicável |
-| 7 | Estar na tela de seleção de personagens com personagem escolhido e nome preenchido | Clicar na seta branca para avançar | O jogo avança para a tela de seleção de pets |
-| 8 | Estar na tela de seleção de pets | Selecionar um dos pets disponíveis | O pet é marcado como selecionado e fica salvo para uso posterior |
-| 9 | Estar na tela de seleção de pets sem inserir nome | Tentar avançar sem inserir o nome | A seta de avançar permanece na cor vermelha e inativa, impedindo a ação |
-| 10 | Estar na tela de seleção de pets | Inserir um nome para o pet | O nome é registrado e a seta de avançar muda para a cor branca, tornando-se clicável |
-| 11 | Estar na tela de seleção de pets com pet escolhido e nome preenchido | Clicar na seta branca para avançar | O jogo avança para a tela do tutorial |
-| 12 | Estar no tutorial | Pressionar corretamente todas as teclas na sequência indicada (W, S, A, D) | O tutorial progride corretamente após cada ação correta |
-| 13 | Estar no tutorial | Pressionar uma tecla diferente da solicitada | O personagem não se movimenta |
-| 14 | Completar a sequência de teclas do tutorial | Verificar se o jogo entra no modo livre de movimentação | O jogador pode movimentar o personagem livremente usando W, S, A e D |
-| 15 | Estar no modo livre do tutorial | Mover o personagem para a direita até o final do eixo X como indicado | O jogo inicia automaticamente a introdução a narrativa |
-| 16 | Início da introdução a narrativa | Verificar se o personagem e o pet aparecem correndo para dentro da loja da Cobasi | A animação é exibida corretamente sem interação do jogador |
-| 17 | Estar na introdução a narrativa | Tentar pressionar teclas ou realizar ações | Nenhuma interação do jogador é permitida e a tela avança para dentro da Cobasi |
-| 18 | Estar no hall | Mover o personagem até o balcão da atendente | O personagem chega ao ponto de interação com o balcão |
-| 19 | Estar próximo ao balcão | Pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
-| 20 | Estar no diálogo | Pressionar e continuar pressionando E até o final do diálogo | O diálogo termina corretamente e o jogador recupera o controle total de movimentação do personagem|
-| 21 | Estar no hall após diálogo | Afastar-se do balcão e retornar | O diálogo reinicia quando o jogador pressiona E novamente |
-| 22 | Finalizar o diálogo | Seguir até a porta dos fundos | A próxima cena do jogo é iniciada ao passar pela porta |
-| 23 | Estar na tela da loja da Cobasi | Mover o personagem livremente pelo ambiente | O personagem se movimenta normalmente usando W, A, S e D |
-| 24 | Estar na tela da loja da Cobasi | Tentar interagir com elementos do cenário | Nenhuma interação específica ocorre, pois a tela possui apenas função de movimentação |
-| 25 | Estar na tela da loja da Cobasi | Mover o personagem até a porta dos fundos | O personagem alcança o ponto de transição da tela e passa automaticamente para a cozinha |
-| 26 | Entrar na cozinha pela primeira vez | Observar o ambiente da fase | A cozinha é carregada com bancada, panela e três armários visíveis |
-| 27 | Estar na cozinha | Mover o personagem até o primeiro armário | O personagem alcança a área de interação com o armário |
-| 28 | Estar próximo ao primeiro armário | Pressionar a tecla E | O armário é aberto |
-| 29 | Estar com o armário aberto | Pressionar a tecla E novamente | Os ingredientes aparecem sobre o balcão da cozinha |
-| 30 | Estar próximo ao balcão com ingredientes disponíveis | Pressionar a tecla E sobre um ingrediente | O personagem pega o ingrediente selecionado |
-| 31 | Estar segurando o ingrediente | Verificar se aparece a descrição do ingrediente | A descrição da função do ingrediente aparece na tela |
-| 32 | Estar segurando um ingrediente | Aproximar-se da panela e pressionar a tecla E | O ingrediente é colocado na panela |
-| 33 | Estar preparando a ração | Adicionar ingredientes sucessivamente na panela | A panela começa a encher progressivamente |
-| 34 | Adicionar todos os ingredientes necessários | Verificar o estado da panela | A panela fica cheia e a ração é considerada pronta |
-| 35 | Estar com a ração pronta | Pressionar a tecla E na panela | A ração é colocada no pote do pet |
-| 36 | Colocar a ração no pote | Aguardar a reação do pet | O pet se aproxima automaticamente e começa a comer |
-| 37 | O pet terminar de comer | Verificar a HUD do jogo | A HUD se adapta ao tipo de ração consumida |
-| 38 | Finalizar o consumo da ração | Aguardar transição de fase | O jogo transiciona automaticamente para o minigame |
-| 39 | Estar na primeira tela de instruções do minigame | Tentar clicar na seta vermelha antes do tempo mínimo | A seta permanece vermelha e não pode ser clicada |
-| 40 | Estar na tela de instruções e a seta ficar branca | Clicar na seta branca | O jogo avança para a próxima tela de instruções |
-| 41 | Estar na segunda tela de instruções do minigame | Aguardar tempo mínimo e clicar na seta | O minigame é iniciado |
-| 42 | Estar no minigame | Mover o pet usando as teclas A e D | O pet se movimenta lateralmente |
-| 43 | Durante o minigame | Colidir com um obstáculo (pedra, arbusto ou tronco) | A barra de energia diminui |
-| 44 | Durante o minigame | Coletar item correspondente ao pet (rato ou osso) | A pontuação do jogador aumenta |
-| 45 | Durante o minigame | Permanecer jogando por determinado tempo | A barra de energia diminui gradualmente |
-| 46 | Durante o minigame | O tempo passa até a barra de energia chegar a zero | O minigame termina automaticamente |
-| 47 | Finalizar o minigame | Verificar tela final do minigame | A pontuação final é exibida |
-| 48 | Finalizar o primeiro minigame | Aguardar transição | O jogo retorna para a cozinha |
-| 49 | Estar novamente na cozinha | Interagir com o segundo armário | O segundo armário abre com novos ingredientes |
-| 50 | Preparar a ração Premium | Repetir o processo de preparo | A ração Premium é preparada |
-| 51 | Finalizar o minigame da ração Premium | Aguardar transição | O jogo retorna novamente para a cozinha |
-| 52 | Estar na cozinha após a segunda fase | Interagir com o terceiro armário | O terceiro armário abre com novos ingredientes |
-| 53 | Preparar a ração Super Premium | Adicionar todos os ingredientes corretos | A ração Super Premium é finalizada |
-| 54 | Finalizar o minigame da ração Super Premium | Aguardar transição | O jogo retorna automaticamente para a cozinha |
-| 55 | Estar na cozinha após concluir todas as rações | Aguardar início do diálogo final | O personagem inicia a fala de conclusão |
-| 56 | Estar no diálogo final | Pressionar a tecla E repetidamente | As falas avançam até o término do diálogo |
-| 57 | Finalizar o diálogo final | Aguardar transição | Um efeito de fade é exibido |
-| 58 | Após o fade | Verificar carregamento da tela de desfecho | A tela de desfecho aparece |
-| 59 | Estar na tela de desfecho | Pressionar a tecla E | O diálogo final avança |
-| 60 | Finalizar o diálogo de desfecho | Pressionar a tecla E | O jogo avança para a tela final |
-| 61 | Estar na tela final do jogo | Verificar elementos da interface | A mensagem de fim de jogo aparece com botão de reiniciar |
-| 62 | Estar na tela final | Clicar no botão de reiniciar | O jogo reinicia e retorna para a tela inicial |
+| Nº | Pré-condição | Descrição do teste | Pós-condição |
+|----|--------------|--------------------|--------------|
+| 1 | O jogador abrir o jogo | Iniciar na tela de loading | A tela de loading é exibida corretamente com a logo do jogo |
+| 2 | O jogo finalizar o carregamento | Observar o redirecionamento automático | A tela inicial aparece com a imagem de fundo e o botão iniciar |
+| 3 | O personagem estar na tela inicial | O jogador clicar no botão iniciar | O jogo avança para a tela de seleção de personagens |
+| 4 | O personagem estar na tela de seleção | O jogador selecionar um dos 4 personagens | O personagem escolhido é marcado e salvo para uso posterior |
+| 5 | O personagem estar na tela de seleção | O jogador tentar avançar sem inserir o nome | A seta permanece vermelha e inativa, impedindo a ação |
+| 6 | O personagem estar na tela de seleção | O jogador inserir um nome no campo disponível | O nome é registrado e a seta de avançar torna-se branca e clicável |
+| 7 | O personagem estar selecionado e com nome preenchido | O jogador clicar na seta branca para avançar | O jogo avança para a tela de seleção de pets |
+| 8 | O jogador estar na tela de seleção de pets | O jogador selecionar um dos pets disponíveis | O pet é marcado e salvo para uso posterior |
+| 9 | O pet estar selecionado, mas sem nome inserido | O jogador tentar avançar | A seta permanece vermelha e inativa, impedindo a ação |
+| 10 | O jogador estar na tela de seleção de pets | O jogador inserir um nome para o pet | O nome é registrado e a seta de avançar torna-se branca e clicável |
+| 11 | O pet estar selecionado e com nome preenchido | O jogador clicar na seta branca para avançar | O jogo avança para a tela do tutorial |
+| 12 | O personagem estar no tutorial | O jogador pressionar as teclas na sequência (W, S, A, D) como indicado | O tutorial progride corretamente após cada ação correta |
+| 13 | O personagem estar no tutorial | O jogador pressionar uma tecla diferente da solicitada | O personagem não realiza movimentos e o tutorial não avança |
+| 14 | O personagem completar a sequência do tutorial | O jogador testar a movimentação livre | O personagem movimenta-se livremente usando W, S, A e D |
+| 15 | O personagem estar no modo livre do tutorial | O jogador mover o personagem até o limite direito do eixo X | O jogo inicia automaticamente a animação da introdução narrativa |
+| 16 | A introdução narrativa ser iniciada | O jogador observar o personagem e o pet | O personagem e o pet correm para dentro da loja Cobasi automaticamente |
+| 17 | O personagem estar na animação de introdução | O jogador tentar pressionar teclas de comando | Nenhuma interação ocorre e a cena transiciona para o interior da loja |
+| 18 | O personagem estar no hall da loja | O jogador mover o personagem até o balcão da atendente | O personagem alcança o ponto de colisão/interação com o balcão |
+| 19 | O personagem estar próximo ao balcão | O jogador pressionar a tecla E | O diálogo entre o personagem e a atendente é iniciado |
+| 20 | O personagem estar em diálogo | O jogador pressionar E repetidamente até o fim | O diálogo encerra e desbloqueia a porta para a próxima fase |
+| 21 | O diálogo ter sido finalizado previamente | O personagem se afastar e retornar ao balcão com a tecla E | O diálogo com a atendente reinicia |
+| 22 | O personagem estar no hall após o diálogo | O jogador mover o personagem até a porta dos fundos da loja | O personagem passa pela porta e a cena da Loja Cobasi (interna) carrega |
+| 23 | O personagem estar no ambiente interno da Cobasi | O jogador mover o personagem pelo cenário | O personagem se movimenta livremente usando W, A, S e D |
+| 24 | O personagem estar no ambiente interno da Cobasi | O jogador tentar interagir com prateleiras ou objetos | Nenhuma interação ocorre (função exclusiva de movimentação) |
+| 25 | O personagem estar no ambiente interno da Cobasi | O jogador mover o personagem até a porta da cozinha | O personagem atravessa o ponto de transição e entra na cozinha |
+| 26 | O personagem entrar na cozinha pela primeira vez | O jogador observar o cenário | A cozinha exibe bancada, panela e os três armários corretamente |
+| 27 | O personagem estar na cozinha | O jogador mover o personagem até o primeiro armário | O personagem atinge a área de interação do armário |
+| 28 | O personagem estar próximo ao primeiro armário | O jogador pressionar a tecla E | A animação de abertura do armário é executada |
+| 29 | O personagem estar com o armário aberto | O jogador pressionar a tecla E novamente | Os ingredientes do armário aparecem sobre o balcão |
+| 30 | O personagem estar próximo aos ingredientes | O jogador pressionar a tecla E sobre um item | O personagem segura o ingrediente selecionado |
+| 31 | O personagem estar segurando um ingrediente | O jogador verificar a interface (UI) | A descrição da função do ingrediente aparece na tela |
+| 32 | O personagem estar segurando um ingrediente | O jogador aproximar-se da panela e pressionar E | O ingrediente é depositado na panela |
+| 33 | O personagem estar preparando a ração | O jogador adicionar ingredientes sequencialmente | O nível visual de preenchimento da panela aumenta |
+| 34 | O personagem adicionar todos os itens necessários | O jogador verificar o estado da panela | A panela indica que a ração está pronta (visual ou aviso) |
+| 35 | O personagem estar com a ração pronta | O jogador pressionar a tecla E na panela | A ração é transferida para o pote do pet |
+| 36 | A ração estar no pote | O jogador aguardar a reação do pet | O pet caminha até o pote e inicia a animação de comer |
+| 37 | O pet terminar de comer | O jogador verificar a HUD de status | A HUD atualiza os atributos baseada no tipo de ração consumida |
+| 38 | O pet terminar a refeição | O jogador aguardar a transição automática | O jogo carrega a tela de instruções do minigame |
+| 39 | O personagem estar na primeira tela de instruções | O jogador tentar clicar na seta antes do tempo programado | A seta permanece vermelha e o clique é ignorado |
+| 40 | O tempo mínimo de instrução passar (seta branca) | O jogador clicar na seta branca | O jogo avança para a segunda tela de instruções |
+| 41 | O personagem estar na segunda tela de instruções | O jogador clicar na seta branca após o tempo mínimo | O minigame de corrida/coleta é iniciado |
+| 42 | O personagem estar no minigame | O jogador usar as teclas A e D para mover o pet | O pet desloca-se lateralmente para desviar ou coletar |
+| 43 | O pet estar em movimento no minigame | O jogador colidir com pedra, arbusto ou tronco | A barra de energia do pet sofre uma redução imediata |
+| 44 | O pet estar em movimento no minigame | O jogador coletar o item específico (Rato para gato/Osso para cão) | A pontuação do jogador é incrementada |
+| 45 | O minigame estar em execução | O jogador observar a barra de energia com o tempo | A energia diminui gradualmente conforme a duração da corrida |
+| 46 | A energia do pet chegar a zero | O jogador observar o encerramento | O minigame para e o jogo processa o resultado final |
+| 47 | O minigame ser encerrado | O jogador verificar a tela de pontuação | A pontuação total acumulada é exibida de forma clara |
+| 48 | A tela de pontuação ser finalizada | O jogador aguardar a transição automática | O personagem e o pet retornam para o cenário da cozinha |
+| 49 | O personagem estar novamente na cozinha | O jogador interagir com o segundo armário (E) | O armário abre e disponibiliza ingredientes para a ração Premium |
+| 50 | O personagem estar com ingredientes Premium | O jogador repetir o processo de preparo e alimentação | A ração Premium é produzida e o pet inicia o segundo minigame |
+| 51 | O segundo minigame ser finalizado | O jogador aguardar o retorno automático | O personagem e o pet retornam à cozinha para a fase final |
+| 52 | O personagem estar na cozinha após a fase 2 | O jogador interagir com o terceiro armário (E) | O armário abre e libera ingredientes para a ração Super Premium |
+| 53 | O personagem estar com ingredientes Super Premium | O jogador completar o preparo da ração | A ração Super Premium é finalizada e o terceiro minigame ocorre |
+| 54 | O terceiro minigame ser finalizado | O jogador aguardar a transição de volta | O personagem e o pet retornam à cozinha para o encerramento |
+| 55 | O personagem concluir as três rações | O jogador aguardar o início da cena final | O personagem inicia automaticamente o diálogo de conclusão |
+| 56 | O personagem estar no diálogo final | O jogador pressionar a tecla E para avançar as falas | As caixas de texto progridem até a última fala do personagem |
+| 57 | O diálogo final ser concluído | O jogador aguardar o efeito visual | Um efeito de "fade out" (escurecimento) é aplicado na tela |
+| 58 | O efeito de fade finalizar | O jogador observar a nova tela | A tela de desfecho/epílogo é carregada com sucesso |
+| 59 | O personagem estar na tela de desfecho | O jogador pressionar a tecla E | O texto de encerramento da narrativa avança |
+| 60 | O texto de desfecho terminar | O jogador pressionar a tecla E | O jogo transiciona para a tela de Créditos/Final |
+| 61 | O personagem estar na tela final | O jogador verificar os botões da interface | A mensagem de "Fim de Jogo" aparece junto ao botão de reiniciar |
+| 62 | O personagem estar na tela final | O jogador clicar no botão de reiniciar | O jogo limpa o progresso atual e retorna para a tela inicial |
 
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
