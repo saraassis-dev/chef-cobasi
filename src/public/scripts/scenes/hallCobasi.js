@@ -121,11 +121,9 @@ class hallCobasi extends Phaser.Scene {
         // Zona invisível ao redor do NPC para detectar proximidade
         this.npcHitbox = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
         this.physics.add.existing(this.npcHitbox, true);
-
-        // Variavel que indica se o player esta perto do NPC
+        
         this.playerPertoNPC = false;
 
-        // Detecta quando o jogador entra na area de interação do NPC
         this.physics.add.overlap(this.player, this.npcHitbox, () => {
             this.playerPertoNPC = true;
 
@@ -141,7 +139,6 @@ class hallCobasi extends Phaser.Scene {
                 this.playerPertoNPC = false;
                 this.letraE.setVisible(false);
 
-                // Guarda: so chama esconderBalao se o balao ja foi criado
                 if (this.balaoGrafico) {
                     this.esconderBalao();
                 }

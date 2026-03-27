@@ -6,6 +6,7 @@ const getValidPet = (p) => ['cachorro', 'gato'].includes(p) ? p : 'cachorro';
 
 // Objeto Global
 const gameState = {
+    // Resolução padrão de jogos e tela de computador
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
 
@@ -47,7 +48,7 @@ const loadGame = () => {
             }
         },
 
-        // define as cenas do jogo
+        // Lista de cenas que tem no jogo em ordem que aparecem
         scene: [
             loading,
             telaInicial,

@@ -2,20 +2,19 @@
 Matematica ART 8 e ART 10
 
 esta sendo utilizada na cozinha.js
-entre as linha 215 ate 225
 */
 
-// ======== FUNÇÃO PRINCIPAL ========
+//  FUNÇÃO PRINCIPAL 
 // Responsável por mover um elemento em 2D utilizando:
 // - Movimento Uniforme (MU) no eixo X
 // - Movimento Uniformemente Variado (MUV) no eixo Y
 function moverElementoBidimensional(scene, elemento, posInicial, posFinal, duracaoSegundos, onComplete = null) {
 
-    // ======== ESTADO DO JOGO ========
+    //  ESTADO DO JOGO 
     // identifica qual pet está selecionado (para definir sprite final)
     const petEscolhido = gameState.pet;
 
-    // ======== POSIÇÃO INICIAL ========
+    //  POSIÇÃO INICIAL 
     // garante que o elemento começa exatamente na posição inicial
     elemento.x = posInicial.x;
     elemento.y = posInicial.y;
@@ -31,14 +30,14 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
     // tempo total do movimento (em segundos)
     const tTotal = duracaoSegundos;
 
-    // ======== CÁLCULOS DE MOVIMENTO ========
+    //  CÁLCULOS DE MOVIMENTO 
 
-    // ----- EIXO X (MOVIMENTO UNIFORME) -----
+    //  EIXO X (MOVIMENTO UNIFORME) 
     // no eixo X não há aceleração, então a velocidade é constante
     // fórmula: v = Δs / t
     const vx = (sxFinal - sx0) / tTotal;
 
-    // ----- EIXO Y (MOVIMENTO UNIFORMEMENTE VARIADO) -----
+    //  EIXO Y (MOVIMENTO UNIFORMEMENTE VARIADO) 
     // no eixo Y existe aceleração (efeito de "pulo" ou curva)
 
     // velocidade inicial no eixo Y (começa parado verticalmente)
@@ -48,7 +47,7 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
     // fórmula derivada de: s = s0 + v0*t + (1/2)*a*t²
     const ay = (2 * (syFinal - sy0)) / (tTotal * tTotal);
 
-    // ======== CONTROLE DE TEMPO E ANIMAÇÃO ========
+    //  CONTROLE DE TEMPO E ANIMAÇÃO 
 
     // variável que controla o tempo atual da animação
     let t = 0;
@@ -56,11 +55,11 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
     // flag para garantir que a animação de andar começa apenas uma vez
     let animacaoAndandoIniciada = false;
 
-    // ======== FUNÇÃO DE ATUALIZAÇÃO (LOOP FRAME A FRAME) ========
+    //  FUNÇÃO DE ATUALIZAÇÃO (LOOP FRAME A FRAME) 
     // essa função é chamada a cada frame do jogo
     function atualizarMovimento(time, delta) {
 
-        // ----- ATUALIZAÇÃO DO TEMPO -----
+        //  ATUALIZAÇÃO DO TEMPO 
         // delta vem em milissegundos, então convertemos para segundos
         t += delta / 1000;
 
@@ -72,11 +71,11 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
         // guarda posição anterior para detectar direção (flip do sprite)
         const xAnterior = elemento.x;
 
-        // ======== CÁLCULO DA POSIÇÃO NO EIXO X ========
+        //  CÁLCULO DA POSIÇÃO NO EIXO X 
         // fórmula do MU: s = s0 + v*t
         const sx = sx0 + vx * t;
 
-        // ======== CÁLCULO DA POSIÇÃO NO EIXO Y ========
+        //  CÁLCULO DA POSIÇÃO NO EIXO Y 
 
         // velocidade instantânea no eixo Y
         // fórmula: v = v0 + a*t
@@ -86,14 +85,14 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
         // fórmula: s = s0 + v0*t + (1/2)*a*t²
         const sy = sy0 + vy0 * t + 0.5 * ay * Math.pow(t, 2);  // pow = elevado
 
-        // ======== APLICAÇÃO DA POSIÇÃO NO ELEMENTO ========
+        //  APLICAÇÃO DA POSIÇÃO NO ELEMENTO 
         elemento.x = sx;
         elemento.y = sy;
 
         // garante que o personagem está com escala de "andando"
         elemento.setScale(elemento.escalaAndando);
 
-        // ======== INÍCIO DA ANIMAÇÃO DE ANDAR ========
+        //  INÍCIO DA ANIMAÇÃO DE ANDAR 
         // executa apenas uma vez no início do movimento
         if (!animacaoAndandoIniciada) {
 
@@ -108,7 +107,7 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
             animacaoAndandoIniciada = true;
         }
 
-        // ======== CONTROLE DE DIREÇÃO (FLIP DO SPRITE) ========
+        //  CONTROLE DE DIREÇÃO (FLIP DO SPRITE) 
         // se está indo para esquerda → flip
         if (sx < xAnterior) {
             elemento.setFlipX(true);
@@ -118,7 +117,7 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
             elemento.setFlipX(false);
         }
 
-        // ======== LOGS PARA DEBUG ========
+        //  LOGS PARA DEBUG 
 
         // movimento no eixo X
         console.log(
@@ -130,7 +129,7 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
             `[MUV - eixo Y] t=${t.toFixed(2)}s | ay=${ay.toFixed(2)} | vy=${vy.toFixed(2)} | sy=${sy.toFixed(2)}`
         );
 
-        // ======== FINALIZAÇÃO DO MOVIMENTO ========
+        //  FINALIZAÇÃO DO MOVIMENTO 
         if (t >= tTotal) {
 
             // remove o listener para parar de atualizar
@@ -145,7 +144,7 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
                 elemento.anims.stop();
             }
 
-            // ======== DEFINE SPRITE FINAL (SENTADO) ========
+            //  DEFINE SPRITE FINAL (SENTADO) 
             if (petEscolhido === 'cachorro') {
                 elemento.setTexture('cachorroSentado');
             } else {
@@ -165,7 +164,7 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
         }
     }
 
-    // ======== INICIA O LOOP DE MOVIMENTO ========
+    //  INICIA O LOOP DE MOVIMENTO 
     // conecta a função ao update do Phaser
     scene.events.on('update', atualizarMovimento);
 }
