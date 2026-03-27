@@ -18,10 +18,10 @@ class hallCobasi extends Phaser.Scene {
         preloadCharacters(this);
     }
 
-    // cria os elementos da cena
+    // Cria os elementos da cena
     create() {
 
-        Som.tocarLoja(); //toca ao entrar na cena
+        Som.tocarLoja(); // Toca ao entrar na cena
 
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
@@ -32,7 +32,7 @@ class hallCobasi extends Phaser.Scene {
         let somPet1 = "";
         let somPet2 = "";
 
-        //fala do gato e cachorro
+        // Define a fala do pet (gato e cachorro)
         if (this.tipoPet === 'gato') {
             somPet1 = "Miau!";
             somPet2 = "Miau miau!";
@@ -45,7 +45,6 @@ class hallCobasi extends Phaser.Scene {
         // Obtem largura e altura da tela para posicionamento responsivo
         const width = this.scale.width;
         const height = this.scale.height;
-
 
         // Fundo da cena
         this.add.image(width / 2, height / 2, 'fundoHall').setDisplaySize(width, height);
@@ -105,7 +104,7 @@ class hallCobasi extends Phaser.Scene {
         this.player.body.setAllowGravity(false); // desativa gravidade
         this.player.setCollideWorldBounds(true); // impede sair da tela
 
-        //posicao da hitbox do player
+        // Posicao da hitbox do player
         this.player.body.setSize(45, 20);
         this.player.body.setOffset(80, 160);
 

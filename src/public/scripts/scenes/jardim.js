@@ -250,7 +250,6 @@ class jardim extends Phaser.Scene {
             this.pet.setVelocity(0);
             this.pet.anims.stop();
             this.pet.play('petIdle', true);
-
         }
 
     }
