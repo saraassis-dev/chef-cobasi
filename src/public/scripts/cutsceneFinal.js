@@ -10,10 +10,11 @@ class desfecho extends Phaser.Scene {
         // Carrega o asset da imagem de fundo
         this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoaDesfecho.png');
 
-        // ===========
-        // Personagem
-        // ===========
-        
+      
+        // =======================
+        // botão voltar ao inicio
+        // =======================
+
        
 
         preloadCharacters(this);
@@ -63,6 +64,10 @@ class desfecho extends Phaser.Scene {
         //Adiciona o cachorro a tela
         this.pet
 
+        // ===========
+        // PERSONAGEM
+        // ===========
+        
         // =====================================
         // Setando o perosnagem e o pet na cena
         // =====================================
@@ -90,13 +95,13 @@ class desfecho extends Phaser.Scene {
         settarPersonagensCena(this, width, height)
 
 
-        //(GPT)
-        // Chama funções separadas para montar a cena
-        // Isso deixa o código mais organizado
+       // ========
+       // Fade In
+       // ========
 
 
         // Faz a câmera entrar com fade suave quando a cutscene começa
-        this.cameras.main.fadeIn(800, 0, 0, 0);
+        this.cameras.main.fadeIn(3000, 0, 0, 0);
 
         // Espera um pouco antes de começar a primeira fala
         // para a entrada da cena não ficar brusca
@@ -106,7 +111,7 @@ class desfecho extends Phaser.Scene {
         });
 
 
-        //(GPT)
+    
 
 
         // ===========================
@@ -181,7 +186,7 @@ class desfecho extends Phaser.Scene {
 
             this.textoBalao.setText(this.textoCompletoAtual);
             this.textoBalao.setWordWrapWidth(380, true);
-            this.posicionarBalao();
+            this.posicionarBalao(this.dialogo[this.linhaAtual].nome);
             this.textoDigitando = false;
             return;
         }
@@ -192,13 +197,77 @@ class desfecho extends Phaser.Scene {
             this.atualizarTextoEChecarAcoes();
         } else {
             this.dialogoFinalizado = true;
-            this.esconderBalao();
+            this.mostrarTelaFinal();
         }
     });
 
-        
+    // ==================
+    // texto FIM DE JOGO    
+    // ==================
+    
+    this.textoFim = this.add.text(this.width / 2, this.height * 0.35, 'FIM DO JOGO', {
+    fontSize: '80px',
+    fontFamily: 'Arial',
+    color: '#ffffff',
+    stroke: '#000000',
+    strokeThickness: 15
+    })
+    .setOrigin(0.5)
+    .setDepth(120)
+    .setVisible(false);
+
+    // ==========================
+    // adicionando o botao a cena
+    // ==========================
+    // Adicionando o botao
+    this.fundoBotaoVoltar = this.add.rectangle(this.width / 2, this.height * 0.72, 360, 90, 0xffaa500)
+    .setStrokeStyle(4, 0x5c4033)
+    .setDepth(120)
+    .setVisible(false);
+    // =====================
+    // texto dentro do botao
+    // =====================
+    this.textoBotaoVoltar = this.add.text(this.width / 2, this.height * 0.72, 'Voltar ao inicio', {
+        fontSize: '34px',
+        fontFamily: 'Arial',
+        color: '#000000'
+    })
+    .setOrigin(0.5)
+    .setDepth(121)
+    .setVisible(false);
+
+    
+    this.fundoBotaoVoltar.on('pointerdown', () => {
+    this.scene.stop('desfecho');
+    this.scene.start('telaInicial');
+});
+
+  
+  
+   // Tornando o botao clicavel
+    this.fundoBotaoVoltar.setInteractive({ useHandCursor: true });
+    
+    this.fundoBotaoVoltar.on('pointerover', () => {
+        this.fundoBotaoVoltar.setFillStyle(0xe0e0e0);
+    });
+
+    this.fundoBotaoVoltar.on('pointerout', () => {
+        this.fundoBotaoVoltar.setFillStyle(0xffa500);
+    });
+
+
+    // Fundo escuro
+    this.painelFinal = this.add.rectangle(this.width / 2, this.height / 2, this.width, this.height, 0x000000, 0)
+    .setDepth(115)
+    .setVisible(false);
+
+
+    
 
     }
+
+   
+
 
     // =============================
     // Atualiza as funções do balão
@@ -217,7 +286,7 @@ class desfecho extends Phaser.Scene {
         } else {
         AudioManager.tocarAu('assets/sons/latido.mp3');
         }
-}
+        }
 
 
         // Monta o texto completo com nome + fala
@@ -385,6 +454,38 @@ class desfecho extends Phaser.Scene {
         this.textoDigitando = false;
 
     }
+    
+    // =========================
+    // Criando a funcao do botao
+    // =========================
+
+    mostrarTelaFinal() {
+    this.esconderBalao();
+    this.painelFinal.setVisible(true);
+
+    this.tweens.add({
+        targets: [this.player, this.pet],
+        alpha: 0,
+        duration: 1500,
+        ease: 'Sine.Out'
+    });
+
+    this.tweens.add({
+        targets: this.painelFinal,
+        alpha: 0.65,
+        duration: 1500,
+        ease: 'Sine.Out',
+        onComplete: () => {
+            this.textoFim.setVisible(true);
+            this.fundoBotaoVoltar.setVisible(true);
+            this.textoBotaoVoltar.setVisible(true);
+
+        }
+    });
+}
+
+
+
     update() {
 
         // Se o balão estiver aberto, ele acompanha o personagem que fala
