@@ -373,7 +373,6 @@ class desfecho extends Phaser.Scene {
                 this.textoFim.setVisible(true);
                 this.fundoBotaoVoltar.setVisible(true);
                 this.textoBotaoVoltar.setVisible(true);
-
             }
         });
     }
