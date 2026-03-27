@@ -1,4 +1,4 @@
-<img src="../assets/logoInteli.png">
+<img src="documents/assets/logoInteli.png">
 
 
 # GDD - Game Design Document - Módulo 1 - Inteli
