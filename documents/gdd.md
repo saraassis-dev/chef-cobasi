@@ -787,7 +787,7 @@ Cena de Desfecho (Atendendo ao RF4 e RF13): A cena desfecho apresenta um diálog
 Apresenta os ingredientes utilizados na produção da ração Standard, guiando o jogador pelo processo de montagem enquanto explica a função nutricional de cada componente.
 
 <p align="center">
-  <img src="documents/assets/cozinhaStandard.png" width="700">
+  <img src="documents/assets/cozinhaStandard.jpeg" width="700">
 </p>
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
@@ -796,7 +796,7 @@ Apresenta os ingredientes utilizados na produção da ração Standard, guiando 
 Introduz os ingredientes da ração Premium com foco nas melhorias em relação à categoria anterior, reforçando o aprendizado progressivo sobre qualidade nutricional.
 
 <p align="center">
-  <img src="documents/assets/cozinhaPremium.png" width="700">
+  <img src="documents/assets/cozinhaPremium.jpeg" width="700">
 </p>
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
@@ -806,7 +806,7 @@ Introduz os ingredientes da ração Premium com foco nas melhorias em relação 
 Encerra o ciclo de produção apresentando os ingredientes de maior valor nutricional, consolidando o conhecimento acumulado nas fases anteriores.
 
 <p align="center">
-  <img src="documents/assets/cozinhaPremium.png" width="700">
+  <img src="documents/assets/cozinhaPremium.jpeg" width="700">
 </p>
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
@@ -860,7 +860,7 @@ Parabeniza o jogador pela jornada concluída e realiza a transição para o desf
 Encerra a jornada com uma cena íntima entre o tutor e seu pet, onde o jogador reflete sobre as escolhas nutricionais feitas ao longo do jogo e visualiza o impacto delas na saúde e longevidade do animal.
 
 <p align="center">
-  <img src="documents/assets/desfechoJogo.png" width="700">
+  <img src="documents/assets/desfechoJogo.jpeg" width="700">
 </p>
 <p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
 
@@ -878,6 +878,8 @@ Marca o encerramento da experiência, exibindo uma mensagem de conclusão e perm
 A maior dificuldade desta sprint foi de natureza técnica e temporal. A complexidade das lógicas das cenas cozinha e miniGame exigiu um volume significativo de desenvolvimento em apenas uma semana, prazo determinado pela aplicação dos testes de usabilidade na Cobasi. Para contornar a restrição de tempo, a equipe se organizou para avançar diariamente ao máximo, priorizando o entendimento das lógicas a serem implementadas já nos primeiros dias da sprint, o que permitiu distribuir o trabalho de forma mais eficiente ao longo da semana.
 Do ponto de vista técnico, a principal complexidade esteve na construção da progressão de estado entre cenas. Foi necessário garantir que o gameState persistisse corretamente o tipo de ração, o progresso narrativo e os status do pet a cada transição entre cozinha e miniGame, sem que os dados fossem perdidos ou sobrescritos incorretamente. A solução foi centralizar a leitura e validação desse estado nos métodos sincronizarProgresso() e configurarStatusIniciais(), que são chamados a cada entrada na cena da cozinha.
 Outra dificuldade foi a implementação da movimentação do pet na cena de desfecho, que exigiu o uso de cálculos matemáticos para posicionar e animar os personagens de forma fluida. A solução adotada foi a função moverElementoBidimensional, que interpola a posição do pet entre a origem e o destino ao longo do tempo, garantindo uma entrada suave na cena sem depender de física ou colisões.
+
+Para próxima sprint esperamos fazer as melhorias necessárias após os testes de jogabilidade e revisar o MVP.
 
 ## 4.5. Revisão do MVP
 
