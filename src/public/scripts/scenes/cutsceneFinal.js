@@ -78,13 +78,13 @@ class desfecho extends Phaser.Scene {
 
         // Início do diálogo principal da cena
         this.dialogo = [
-            { nome: this.nomePlayer, texto: `Que experiência que tivemos hoje ${localStorage.getItem('nomePet')}...` },
+            { nome: this.nomePlayer, texto: `Que experiência que tivemos hoje ${gameState.petName}...` },
             { nome: this.nomePlayer, texto: `Agora sei os benefícios de cada ração... ` },
             { nome: this.nomePlayer, texto: `E minha concepção sobre cada umas delas agora é certa...` },
             { nome: this.nomePlayer, texto: `E quais são os impactos dela a longo prazo na sua vida!` },
             { nome: this.nomePlayer, texto: `Você gostou do dia hoje?` },
             { nome: this.nomePet, texto: falaPet },
-            { nome: this.nomePlayer, texto: `É isso mesmo ${localStorage.getItem('nomePet')}! ` },
+            { nome: this.nomePlayer, texto: `É isso mesmo ${gameState.petName}! ` },
         ];
 
         this.linhaAtual = 0
