@@ -1,7 +1,7 @@
 # Inteli - Instituto de Tecnologia e Liderança 
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="documents/assets/logoInteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
+<a href= "https://www.inteli.edu.br/"><img src="documents/assets/logoInteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=30% height=30%></a>
 </p>
 <br>
 
@@ -25,11 +25,11 @@
 - [Fabiana Martins de Oliveira](https://www.linkedin.com/in/fabiana-martins-de-oliveira-8993b0b2/)
 
 ### Instrutores
-- [Fabio Cassio de Souza (Negócios)]()
-- [Geraldo Magela Severino Vasconcelos (Matemática/Física)]()
-- [Julia Stateri (Design)]()
-- [Vanessa Nunes (Liderança)]()
-- [Wesley Santos (Computação)]()
+- [Fabio Cassio de Souza (Negócios)](https://www.linkedin.com/in/fabiocassiosouza/)
+- [Geraldo Magela Severino Vasconcelos (Matemática/Física)](https://www.linkedin.com/in/geraldo-magela-severino-vasconcelos-22b1b220/)
+- [Julia Stateri (Design)](https://www.linkedin.com/in/juliastateri/)
+- [Vanessa Nunes (Liderança)](https://www.linkedin.com/in/vanunes/)
+- [Wesley Santos (Computação)](https://www.linkedin.com/in/silva-wesley/)
 
 ## 📜 Descrição
 
