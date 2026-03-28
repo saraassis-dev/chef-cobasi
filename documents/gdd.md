@@ -1,8 +1,6 @@
 <img src="documents/assets/logoInteli.png">
 
-
 # GDD - Game Design Document - Módulo 1 - Inteli
-
 
 
 ## Cobasi Chef
@@ -1100,5 +1098,8 @@ Para próxima sprint esperamos fazer as melhorias necessárias após os testes d
 - COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
 - CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
 - ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015.
+- PMI - Project Management Institute. Guia PMBOK®. 2021.
+- STANDISH GROUP. CHAOS Report: Software Project Failure. 2020.
+- DETERDING, S. et al. From Game Design Elements to Gamefulness. MindTrek, 2011.
 # <a name="c8"></a>Anexos
 
