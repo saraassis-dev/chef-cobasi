@@ -1,0 +1,97 @@
+class IngredienteInterativo extends ElementoInterativo {
+    constructor(scene, x, y, textura, dadosIngrediente) {
+        super(scene, x, y, {
+            texture: textura,
+            scale: 0.15,
+            // frame: dadosIngrediente.estaTrancado ? 2 : 0,
+            // COLISÃO MANUAL (Ajuste da linha roxa)
+            // colW: 255,     // Largura
+            // colH: 270,     // Altura
+            colOffX: 120,  // Eixo X (posição)
+            colOffY: 80,  // Eixo Y (posição)
+
+            // INTERAÇÃO (Área para o "E" aparecer)
+            zonaW: 50,
+            zonaH: 340,
+            elementoInterativoPosX: 40,
+            elementoInterativoPosY: -45,
+            podeInteragir: dadosIngrediente.interagivel,
+            onInteragir: () => this.toggleIngrediente()
+        });
+
+        this.dados = dadosIngrediente; // standard, premium, etc.
+        this.textura = textura;
+
+        this.isHeld = false;
+        // Adiciona um listener para o evento de update da cena
+        this.scene.events.on('update', this.update, this);
+
+        // Garante que o listener seja removido se o ingrediente for destruído
+        this.on('destroy', () => {
+            if (this.scene) {
+                this.scene.events.off('update', this.update, this);
+            }
+        });
+    }
+
+    tornarInteragivel() {
+        this.podeInteragir = true;
+    }
+
+    update() {
+        if (this.isHeld && this.scene && this.scene.player) {
+            const suavidade = 0.7; // Entre 0 e 1 (quanto menor, mais lento segue)
+
+            this.x = Phaser.Math.Linear(
+                this.x,
+                this.scene.player.x,
+                suavidade
+            );
+
+            this.y = Phaser.Math.Linear(
+                this.y,
+                this.scene.player.y + 30,
+                suavidade
+            );
+        }
+    }
+
+    toggleIngrediente() {
+        // Se o próprio ingrediente já estiver sendo segurado, não faz nada
+        if (this.isHeld) return;
+
+        // Se o player já estiver segurando ALGUM ingrediente, impede de pegar outro
+        if (this.scene && this.scene.player) {
+            if (this.scene.player.ingredienteSegurado) {
+                return;
+            }
+        }
+
+        // Alterna o estado para "segurando"
+        this.isHeld = true;
+
+        // Traz o ingrediente para a frente do player
+        this.setDepth(this.scene.player ? this.scene.player.depth + 1 : 10);
+
+        // Desativa a interação com este objeto, esconde o botão "E" e limpa da cena
+        this.podeInteragir = false;
+        if (this.iconeE) {
+            this.iconeE.setVisible(false);
+        }
+
+        const narrativaDoIngrediente = this.scene.narrativa.find(txt => txt.ingredienteNome === this.textura);
+        if (narrativaDoIngrediente && this.scene.atualizarDescricaoIngrediente) {
+            this.scene.atualizarDescricaoIngrediente(this.textura, narrativaDoIngrediente.texto);
+        }
+
+        // Remove o ingrediente como alvo atual de interação da cena (para não continuar detectando apertos da tecla E)
+        if (this.scene && this.scene.elementoAlvo === this) {
+            this.scene.elementoAlvo = null;
+        }
+
+        // Integração para o caldeirão: Registra no player qual ingrediente está sendo segurado
+        if (this.scene && this.scene.player) {
+            this.scene.player.ingredienteSegurado = this;
+        }
+    }
+}

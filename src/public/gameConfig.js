@@ -1,12 +1,24 @@
+// Função para validar se o player está na lista de assets válidos
+const getValidPlayer = (p) => ['mulherPreta', 'homemPreto', 'mulherBranca', 'homemBranco'].includes(p) ? p : 'mulherPreta';
+
+// Função para validar se o pet está na lista de assets válidos
+const getValidPet = (p) => ['cachorro', 'gato'].includes(p) ? p : 'cachorro';
+
 // Objeto Global
 const gameState = {
+    // Resolução padrão de jogos e tela de computador
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
-    // Carrega do localStorage ou inicia vazio se não existir
-    player: localStorage.getItem('playerEscolhido'),
-    playerName: localStorage.getItem('nomePlayer'),
-    pet: localStorage.getItem('petEscolhido'),
-    petName: localStorage.getItem('nomePet')
+
+    player: getValidPlayer('mulherPreta'),
+    playerName: 'Jogador',
+    pet: getValidPet('cachorro'),
+    petName: 'Pet',
+
+    tipoRacaoAtual: 'standard',
+    superPremiumConcluida: false,
+    jogoIniciado: true,
+    linhaAtual: 0
 };
 
 // Carrega as configurações do jogo
@@ -35,16 +47,21 @@ const loadGame = () => {
                 gravity: { y: 0 }
             }
         },
-        
-        // define as cenas do jogo
-        scene: [telaInicial,
+
+        // Lista de cenas que tem no jogo em ordem que aparecem
+        scene: [
+            loading,
+            telaInicial,
             selecaoPersonagem,
             selecaoPet,
-            loading,
             jardim,
             introducaoNarrativa,
             hallCobasi,
-            loja]
+            loja,
+            cozinha,
+            miniGame,
+            desfecho
+        ]
     };
 
     const game = new Phaser.Game(config);
