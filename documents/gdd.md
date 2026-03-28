@@ -627,7 +627,118 @@ no uso da cozinha para a criação de ração e no atendimento feito pela NPC da
 
 ## 3.8. Implementação Matemática de Animação/Movimento
 
+## 3.8. Implementação Matemática de Animação/Movimento
 
+A movimentação de elementos no jogo foi implementada com base em modelos clássicos da cinemática, especificamente o Movimento Uniforme (MU) e o Movimento Uniformemente Variado (MUV).
+
+Essa abordagem foi aplicada na função `moverElementoBidimensional`, sendo utilizada em situações como o movimento do pet até a cama na cena da cozinha, garantindo um deslocamento suave, controlado e visualmente natural.
+
+O tempo do movimento inicia em `t = 0` e evolui continuamente ao longo da execução.
+
+---
+
+### 3.8.1. Decomposição do movimento em dois eixos
+
+O movimento bidimensional foi decomposto em dois movimentos independentes:
+
+- Eixo X → Movimento Uniforme (MU)  
+- Eixo Y → Movimento Uniformemente Variado (MUV)  
+
+Essa separação permite maior controle sobre o comportamento do objeto. Como resultado da combinação desses dois movimentos, a trajetória final não é linear, mas sim uma leve parábola, proporcionando maior naturalidade visual.
+
+---
+
+### 3.8.2. Movimento no eixo X (Movimento Uniforme)
+
+No eixo horizontal (X), o movimento ocorre com velocidade constante:
+
+```
+vx = (sxFinal - sx0) / tTotal
+```
+
+A posição ao longo do tempo é dada por:
+
+```
+sx = sx0 + vx * t
+```
+
+Esse modelo garante um deslocamento linear e uniforme no eixo X.
+
+---
+
+### 3.8.3. Movimento no eixo Y (Movimento Uniformemente Variado)
+
+No eixo vertical (Y), foi aplicado um movimento com aceleração constante. Para isso, foi utilizada a equação da posição no MUV:
+
+```
+s = s0 + v0*t + (1/2)*a*t²
+```
+
+A partir dessa equação, foi derivada a fórmula da aceleração necessária para que o elemento atinja exatamente a posição final no tempo definido:
+
+```
+ay = (2 * (syFinal - sy0)) / (tTotal * tTotal)
+```
+
+Considerando:
+
+```
+vy0 = 0
+```
+
+A velocidade ao longo do tempo é calculada por:
+
+```
+vy = vy0 + ay * t
+```
+
+E a posição ao longo do tempo é dada por:
+
+```
+sy = sy0 + vy0 * t + 0.5 * ay * Math.pow(t, 2)
+```
+
+Esse comportamento gera a curvatura da trajetória, caracterizando o movimento como MUV.
+
+---
+
+### 3.8.4. Controle temporal e atualização a cada segundo
+
+O movimento é atualizado continuamente ao longo do tempo do jogo:
+
+```
+t += delta / 1000
+```
+
+O valor `delta` é fornecido em milissegundos pelo motor do jogo, sendo necessário convertê-lo para segundos para manter a consistência das equações físicas.
+
+Esse controle garante que o movimento seja independente da taxa de frames e evolua corretamente com o tempo.
+
+---
+
+### 3.8.5. Monitoramento e validação via console
+
+Durante a execução, os valores das variáveis são exibidos no `console.log`, permitindo acompanhar em tempo real:
+
+- Tempo (`t`)
+- Velocidade no eixo X (`vx`)
+- Velocidade no eixo Y (`vy`)
+- Aceleração (`ay`)
+- Posição nos eixos (`sx` e `sy`)
+
+Dessa forma, é possível observar claramente o comportamento tanto do Movimento Uniforme (MU) quanto do Movimento Uniformemente Variado (MUV), visualizando como tempo, velocidade, aceleração e posição variam conforme o tempo evolui.
+
+---
+
+### 3.8.6. Impacto na experiência
+
+A aplicação desse modelo matemático permite:
+
+- Movimentos mais naturais  
+- Transições suaves  
+- Melhor percepção física do deslocamento  
+
+Dessa forma, a matemática aplicada contribui diretamente para a qualidade da experiência do jogador.
 
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
