@@ -222,7 +222,7 @@ class miniGame extends Phaser.Scene {
         // lista base de tipos
         const tipos = ['pedra', 'tronco', 'arbusto'];
 
-        if (this.petEscolhido == 'cachorro') {
+        if (this.petEscolhido === 'cachorro') {
             tipos.push('osso', 'osso'); // adiciona osso para cachorro, escrito duas vezes para aumentar chance de aparecer
         } else {
             tipos.push('rato', 'rato'); // adiciona rato para gato, escrito duas vezes para aumentar chance de aparecer
@@ -277,7 +277,7 @@ class miniGame extends Phaser.Scene {
         let coletavel; // variavel auxiliar para coletavel
 
         // CRIAÇÃO DA PEDRA
-        if (tipo == 'pedra') {
+        if (tipo === 'pedra') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaPedra)
                 .refreshBody(); // cria pedra
@@ -289,7 +289,7 @@ class miniGame extends Phaser.Scene {
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
             // CRIACAO DO TRONCO
-        } else if (tipo == 'tronco') {
+        } else if (tipo === 'tronco') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaTronco)
                 .refreshBody(); // cria tronco
@@ -301,7 +301,7 @@ class miniGame extends Phaser.Scene {
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
             // CRIAÇÃO DO ARBUSTO
-        } else if (tipo == 'arbusto') {
+        } else if (tipo === 'arbusto') {
             obstaculo = this.hitboxObstaculos.create(x, y, tipo)
                 .setScale(escalaArbusto)
                 .refreshBody(); // cria arbusto
@@ -313,7 +313,7 @@ class miniGame extends Phaser.Scene {
             this.objetosCenario.push(obstaculo); // adiciona ao array
 
             // CRIACAO DO RATO
-        } else if (tipo == 'rato') {
+        } else if (tipo === 'rato') {
             coletavel = this.hitboxColetaveis.create(x, y, tipo)
                 .setScale(0.8)
                 .refreshBody(); // cria rato

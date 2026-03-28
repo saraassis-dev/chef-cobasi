@@ -16,7 +16,7 @@ const ingredientes = [
 
     // Super Premium
     { nome: 'carne', nomeExibicao: 'Carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
-    { nome: 'FarinhaVisserasDeFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVisserasFrango.png', armario: 'superPremium' },
+    { nome: 'farinhaVisserasDeFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVisserasFrango.png', armario: 'superPremium' },
     { nome: 'fibras', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
     { nome: 'mirtilo', nomeExibicao: 'Mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
     { nome: 'salmaoCobasi', nomeExibicao: 'Salmão', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
@@ -43,7 +43,7 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
     ];
 
     // Filtra os ingredientes que são do tipo da racao atual
-    const ingredientesAtuais = ingredientes.filter(i => i.armario == racaoAtual.tipo);
+    const ingredientesAtuais = ingredientes.filter(i => i.armario === racaoAtual.tipo);
 
     for (let index = 0; index < ingredientesAtuais.length; index++) {
         // Cria um novo sprite da classe IngredienteInterativo, com hitbox e sistema de interação

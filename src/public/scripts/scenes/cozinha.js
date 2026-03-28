@@ -136,7 +136,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 30, ingredienteNome: 'mirtilo', texto: `Frutas (mirtilo)\nRicas em antioxidantes, ajudam na imunidade e envelhecimento saudável.` },
             { etapa: 31, ingredienteNome: 'fibras', texto: `Fibras\nRegulam o intestino e melhoram a absorção de nutrientes.` },
             { etapa: 32, ingredienteNome: 'vitaminas', texto: `Vitaminas (A, D, E, K3, B1, B2, B12)\nEssenciais para visão, ossos, metabolismo e imunidade.` },
-            { etapa: 33, ingredienteNome: 'FarinhaVisserasDeFrango', texto: `Farinha de vísceras de frango\nComplementa a proteína com bom aproveitamento nutricional.` },
+            { etapa: 33, ingredienteNome: 'farinhaVisserasDeFrango', texto: `Farinha de vísceras de frango\nComplementa a proteína com bom aproveitamento nutricional.` },
 
             // Pré-minigame Super Premium
             { etapa: 34, ingredienteNome: null, texto: `Parabéns!! Você acabou de produzir uma ração super premium! Vamos ver os efeitos dela no ${gameState.petName} na prática` },

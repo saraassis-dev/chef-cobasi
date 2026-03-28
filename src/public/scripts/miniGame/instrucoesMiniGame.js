@@ -216,7 +216,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         }
     ).setOrigin(0.5).setDepth(6001).setScrollFactor(0).setVisible(false);
 
-    if (pet == 'OSSOS'){
+    if (pet === 'OSSOS'){
         // cria ícone do osso para cachorro
         scene.iconColetavel = scene.add.image(
             width * 0.75,
