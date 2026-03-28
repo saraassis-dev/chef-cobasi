@@ -280,10 +280,15 @@ partir do que já foi desenvolvido pela nossa equipe.
 | Op04 | Narrativa feita do zero | 50% | intermediário | Possibilitar mudanças e incrementos na história do jogo que é totalmente autentica |
 | Op05 | documentação  | 90% | muito alto | Possibilitar a empresa que adquirir o jogo toda a documentação realizada pelos desenvolvedores do jogo, permitindo-lhes entender o processo e realizar modificações a partir do que já foi desenvolvido | 
 
+Referências:
+
+PMI - Project Management Institute. Guia PMBOK®. 2021.
+
+STANDISH GROUP. CHAOS Report: Software Project Failure. 2020.
+
+DETERDING, S. et al. From Game Design Elements to Gamefulness. MindTrek, 2011.
 
 
-
-### 1.1.7. Objetivos, Metas e Indicadores
 ### 1.1.7. Objetivos, Metas e Indicadores
 **Objetivos do projeto**
 
