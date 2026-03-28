@@ -1,4 +1,4 @@
-<img src="documents/assets/logoInteli.png">
+<img height="50%" width="50%" src="documents/assets/logoInteli.png">
 
 # GDD - Game Design Document - Módulo 1 - Inteli
 
@@ -9,7 +9,7 @@
 
 - [Beatriz da Silva Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
 - [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
-- [Felipe Weisman Rabinovich]()
+- [Felipe Weisman Rabinovich](www.linkedin.com/in/felipe-rabinovich-916b013ba)
 - [Guilherme Bassetti D'Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
 - [Isabella Cristhini Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
 - [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
@@ -1074,6 +1074,8 @@ Para próxima sprint esperamos fazer as melhorias necessárias após os testes d
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
 </div>
+
+Casos de teste são cenários definidos para validar o funcionamento das mecânicas e sistemas do jogo, garantindo que os resultados estejam de acordo com o esperado, sendo estruturados em três partes: pré-condições, condições de execução e pós-condições. No jogo, existem 2 principais telas organizadas em três fases principais, correspondentes ao cozimento das rações standard, premium e super premium, todas seguindo a mesma lógica de execução. O ciclo consiste em produzir a ração e validá-la no minigame, repetindo esse processo para cada uma das três fases. O caso de teste apresentado detalha a primeira fase, servindo como base para as demais, que seguem o mesmo padrão.
 
 ## 5.2. Testes de jogabilidade (playtests) 
 
