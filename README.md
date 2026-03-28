@@ -29,11 +29,7 @@
 - [Geraldo Magela Severino Vasconcelos (Matemática/Física)](https://www.linkedin.com/in/geraldo-magela-severino-vasconcelos-22b1b220/)
 - [Julia Stateri (Design)](https://www.linkedin.com/in/juliastateri/)
 - [Vanessa Nunes (Liderança)](https://www.linkedin.com/in/vanunes/)
-<<<<<<< HEAD
 - [Wesley Santos (Computação)](https://www.linkedin.com/in/silva-wesley/)
-=======
-- [Wesley Santos (Computação)]()
->>>>>>> parent of 631b03e (Merge branch 'develop' of https://git.inteli.edu.br/graduacao/2026-1a/t25/g04 into develop)
 
 ## 📜 Descrição
 
