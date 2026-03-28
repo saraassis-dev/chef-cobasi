@@ -1,34 +1,34 @@
 # Inteli - Instituto de Tecnologia e Liderança 
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
+<a href= "https://www.inteli.edu.br/"><img src="documents/assets/logoInteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
 </p>
 <br>
 
 # Cobasi Chef: A Receita do Afeto
-[Confira o jogo Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
 
 ## Grupo 04 Patas
+[Confira o jogo Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
 
 ## 👨‍🎓 Integrantes: 
 - [Beatriz da Silva Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
 - [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
-- [Felipe Rabinovich](https://www.linkedin.com/in/felipe-rabinovich-6899b8214/)
-- [Guilherme D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
+- [Felipe Weisman Rabinovich](https://www.linkedin.com/in/felipe-rabinovich-6899b8214/)
+- [Guilherme Bassetti D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
 - [Isabella Assis](https://www.linkedin.com/in/isabella-assis-75170a2b9/)
 - [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
 - [Mateus Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
-- [Sara Nunes](https://www.linkedin.com/in/saranunesdeassis/)
+- [Sara Nunes de Assis](https://www.linkedin.com/in/saranunesdeassis/)
 
 ## 👩‍🏫 Professores:
 ### Orientador(a) 
 - [Fabiana Martins de Oliveira](https://www.linkedin.com/in/fabiana-martins-de-oliveira-8993b0b2/)
 
 ### Instrutores
-- [Fabio Cassio de Souza (Negócios)](https://www.linkedin.com/in/fabiocassiosouza/)
-- [Geraldo Magela Severino Vasconcelos (Matemática/Física)](https://www.linkedin.com/in/geraldo-magela-severino-vasconcelos-22b1b220/)
-- [Julia Stateri (Design)](https://www.linkedin.com/in/juliastateri/)
-- [Vanessa Nunes (Liderança)](https://www.linkedin.com/in/vanunes/)
+- [Fabio Cassio de Souza (Negócios)]()
+- [Geraldo Magela Severino Vasconcelos (Matemática/Física)]()
+- [Julia Stateri (Design)]()
+- [Vanessa Nunes (Liderança)]()
 - [Wesley Santos (Computação)]()
 
 ## 📜 Descrição
@@ -40,6 +40,8 @@ O jogo propõe uma experiência imersiva em que o jogador assume o papel de um t
 A proposta central é transformar a complexidade técnica da nutrição animal em um aprendizado acessível, visual e prático. Ao final da experiência, o jogador compreende como suas escolhas alimentares influenciam diretamente a saúde e o bem-estar do animal.
 
 Além de educar, o jogo fortalece a conexão emocional entre tutor e pet, associando o conhecimento ao cuidado e posicionando a marca como referência em bem-estar animal.
+
+[Confira o jogo Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
 
 ## 🎯 Objetivo do Projeto
 - Educar tutores sobre nutrição pet
@@ -92,9 +94,14 @@ Foi utilizado diversas ferramentas e stacks na produção do jogo como:
 ## 🗃 Histórico de lançamentos
 
 * 0.4.0 - 26/03/2026
-    * Implementação da lógica de cozinha, reconhecimento de armários e HUD de status.
+    * Implementação da lógica de cozinha, reconhecimento de armários e HUD de status e finalização do MVP do projeto.
+        * Cena do desfecho (código e design)
+        * Cena da cozinha (código e design)
+        * Cena do minigame (código e design)
+        * Ajustes finais pro MVP
 * 0.3.0 - 15/03/2026
-    * Desenvolvimento das telas de seleção de personagens e integração dos nomes globais.
+    * Desenvolvimento das telas de seleção de personagens, integração dos nomes globais.
+    * Desenvolvimento de cenas narrativas e diálogos
 * 0.2.0 - 01/03/2026
     * Protótipo inicial de movimentação e colisão no Hall Cobasi.
 * 0.1.0 - 20/02/2026
