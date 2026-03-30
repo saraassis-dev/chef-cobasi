@@ -615,11 +615,6 @@ A experiência é baseada na livre exploração dos ambientes e na interação d
 no uso da cozinha para a criação de ração e no atendimento feito pela NPC da loja.
 
 
-
-
-
-## 3.8. Implementação Matemática de Animação/Movimento
-
 ## 3.8. Implementação Matemática de Animação/Movimento
 
 A movimentação de elementos no jogo foi implementada com base em modelos clássicos da cinemática, especificamente o Movimento Uniforme (MU) e o Movimento Uniformemente Variado (MUV).
@@ -630,7 +625,21 @@ O tempo do movimento inicia em `t = 0` e evolui continuamente ao longo da execu�
 
 ---
 
-### 3.8.1. Decomposição do movimento em dois eixos
+### 3.8.1. Parâmetros de entrada da função
+
+A função `moverElementoBidimensional` recebe os seguintes parâmetros:
+
+| Parâmetro | Símbolo | Descrição |
+|---|---|---|
+| Posição inicial | (x₀, y₀) | Coordenadas iniciais do elemento gráfico na tela |
+| Posição final | (xf, yf) | Coordenadas finais desejadas para o elemento gráfico |
+| Duração total | T | Tempo total da animação, em segundos |
+| Elemento gráfico | `sprite` | O objeto gráfico do Phaser a ser movimentado |
+
+O tempo interno da animação é uma variável local `t`, iniciada em `t = 0` e incrementada 
+a cada frame até que `t ≥ T`, momento em que o movimento é encerrado.
+
+### 3.8.2. Decomposição do movimento em dois eixos
 
 O movimento bidimensional foi decomposto em dois movimentos independentes:
 
@@ -641,7 +650,7 @@ Essa separação permite maior controle sobre o comportamento do objeto. Como re
 
 ---
 
-### 3.8.2. Movimento no eixo X (Movimento Uniforme)
+### 3.8.3. Movimento no eixo X (Movimento Uniforme)
 
 No eixo horizontal (X), o movimento ocorre com velocidade constante:
 
@@ -659,7 +668,7 @@ Esse modelo garante um deslocamento linear e uniforme no eixo X.
 
 ---
 
-### 3.8.3. Movimento no eixo Y (Movimento Uniformemente Variado)
+### 3.8.4. Movimento no eixo Y (Movimento Uniformemente Variado)
 
 No eixo vertical (Y), foi aplicado um movimento com aceleração constante. Para isso, foi utilizada a equação da posição no MUV:
 
@@ -695,7 +704,7 @@ Esse comportamento gera a curvatura da trajetória, caracterizando o movimento c
 
 ---
 
-### 3.8.4. Controle temporal e atualização a cada segundo
+### 3.8.5. Controle temporal por frame
 
 O movimento é atualizado continuamente ao longo do tempo do jogo:
 
@@ -709,7 +718,7 @@ Esse controle garante que o movimento seja independente da taxa de frames e evol
 
 ---
 
-### 3.8.5. Monitoramento e validação via console
+### 3.8.6. Monitoramento e validação via console
 
 Durante a execução, os valores das variáveis são exibidos no `console.log`, permitindo acompanhar em tempo real:
 
@@ -723,7 +732,7 @@ Dessa forma, é possível observar claramente o comportamento tanto do Movimento
 
 ---
 
-### 3.8.6. Impacto na experiência
+### 3.8.7. Impacto na experiência
 
 A aplicação desse modelo matemático permite:
 
