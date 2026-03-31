@@ -169,9 +169,10 @@ class miniGame extends Phaser.Scene {
         this.physics.add.overlap(this.pet, this.hitboxColetaveis, (_, coletavel) => {
             if (!this.jogoIniciado || this.jogoEncerrado || this.fimDeJogoIniciando) return;
 
-            // Ganha 5 pontos acada coletavel coletado
+            // Ganha 5 pontos a cada coletavel coletado
             this.pontuacao += 5;
             this.placar.setText('Pontos: ' + this.pontuacao);
+            this.mostrarFeedbackColeta(coletavel.x, coletavel.y, 5);
 
             // Desativa o coletável para evitar múltiplas colisões
             coletavel.setVisible(false);
@@ -337,6 +338,40 @@ class miniGame extends Phaser.Scene {
 
             this.objetosCenario.push(coletavel); // adiciona ao array
         }
+    }
+
+    // Função responsável por mostrar o "+5" na tela
+    // x e y = posição onde o coletável foi pego
+    mostrarFeedbackColeta(x, y, valor = 5) {
+        // Cria o texto na posição exata do coletável
+        const texto = this.add.text(x, y, `+${valor}`, {
+            fontFamily: 'pixel-font',   // fonte do jogo
+            fontSize: '48px',           // tamanho do texto
+            color: '#000000',
+            //color: '#7CFC00',           // cor verde (feedback positivo)
+            stroke: '#000000',          // borda preta
+            strokeThickness: 4          // espessura da borda
+        })
+        .setOrigin(0.5)   // centraliza o texto no ponto (x, y)
+        .setDepth(999)    // garante que fique na frente de tudo
+        .setScale(0.5);   // começa pequeno para animar crescendo
+
+        // Tween = animação do texto
+        this.tweens.add({
+            targets: texto,
+
+            y: y - 40,     // faz o texto subir (efeito "flutuando")
+            alpha: 0,      // fade out (vai sumindo)
+            scale: 1.1,    // cresce levemente
+
+            duration: 800, // duração da animação (ms)
+            ease: 'Back.Out', // tipo de animação (mais suave)
+
+            // Quando terminar, remove o texto da memória
+            onComplete: () => {
+                texto.destroy();
+            }
+        });
     }
 
     update(_, delta) {
