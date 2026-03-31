@@ -1091,6 +1091,37 @@ Casos de teste são cenários definidos para validar o funcionamento das mecâni
 
 ### 5.2.1 Registros de testes
 
+### 5.2.1.1 Registro dos testes de guerrilha - Cobasi
+
+| Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |        |
+|  Faixa etária   |        |
+|Com que frequência joga videogames?  |        |
+|  Conseguiu iniciar o jogo?   |        |
+|   Entendeu as regras e mecânicas do jogo?  |        |
+|  Conseguiu progredir no jogo?   |        |
+|  As instruções são suficientes?   |        |
+| Achou o objetivo claro?   |        |
+| Houve momentos que não soube o que fazer?  |        |
+| Foi necessário ajudar o jogador?  |        |
+| O jogo foi divertido?  |        |
+| Teria interesse em jogar novamente?  |        |
+| Recomendaria para outras pessoas?  |        |
+| Comentários e sugestões | Resposta |
+
+
+
+
+
+### 5.2.1.1.2 Registro dos testes de guerrilha - Inteli
+
+
+
+
+### 5.2.1.2 Registro dos testes com público-alvo
+
+
 ### 5.2.2 Melhorias
 
 
