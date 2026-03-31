@@ -17,6 +17,20 @@ function preloadInstrusoesMiniGame(scene) {
 const escalaSetaNormal = 0.7; // escala padrão do botão
 const escalaSetHover = 0.78; // escala usada ao passar o mouse
 
+// Define o delay do botão baseado no tipo de ração
+
+
+function obterDelayInstrucaoMiniGame() {
+    const tipoRacaoAtual = gameState.tipoRacaoAtual;
+    
+    // Standard: 3 segundos de bloqueio
+    if (tipoRacaoAtual === 'standard') {
+        return 3000; // 3 segundos
+    }
+    // Premium e SuperPremium: 0 segundos
+    return 0; // sem delay
+}
+
 function criarBotaoVoltarMiniGame(scene) {
     const width = scene.scale.width; // largura da tela
     const height = scene.scale.height; // altura da tela
@@ -56,10 +70,10 @@ function criarBotaoVoltarMiniGame(scene) {
         }
     });
 
-    liberarBotaoVoltarMiniGame(scene, 5000); // libera o botão após alguns segundos
+    liberarBotaoVoltarMiniGame(scene, obterDelayInstrucaoMiniGame()); // libera o botão após alguns segundos
 }
 
-function liberarBotaoVoltarMiniGame(scene, delay = 5000) {
+function liberarBotaoVoltarMiniGame(scene, delay = 0()) {
     if (!scene.botaoVoltar) return;
 
     // estado inicial (vermelho e desativado)
@@ -330,7 +344,7 @@ function mostrarPaginaFuncionamentoMiniGame(scene) {
     scene.iconTronco.setVisible(true);
     scene.iconEnergia.setVisible(true);
 
-    liberarBotaoVoltarMiniGame(scene, 5000); // libera botão novamente após atraso
+    liberarBotaoVoltarMiniGame(scene, obterDelayInstrucaoMiniGame()); // libera botão novamente após atraso
 }
 
 // INICIAR JOGO
