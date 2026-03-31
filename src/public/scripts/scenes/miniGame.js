@@ -197,8 +197,9 @@ class miniGame extends Phaser.Scene {
 
         this.timerVelocidade = null; // referencia do timer de lentidão
 
-        this.intervaloSpawn = 450; // tempo entre spawns
+        this.intervaloSpawn = 200; // tempo entre spawns
         this.proximoSpawn = this.time.now + this.intervaloSpawn; // instante do proximo spawn
+        this.minObjetosNaTela = 10; // quantidade mínima de objetos que devem existir na tela ao mesmo tempo
 
         // CONTROLES DO TECLADO
         this.keys = this.input.keyboard.addKeys({
@@ -237,8 +238,8 @@ class miniGame extends Phaser.Scene {
         let x; // posicao x do objeto
         let y; // posicao y do objeto
         let posicaoValida = false; // controle para evitar sobreposicao
-        let tentativas = 0; // contador de tentativas
-        const distanciaMinima = 450; // distancia minima entre objetos
+        let tentativas = 0; // contador de tentativas   
+        const margemSpawnX = 700; // aumenta a área horizontal de spawn para permitir nascer fora da tela
 
         // BUSCA DE POSICAO VALIDA
         while (!posicaoValida && tentativas < 50) {
@@ -250,7 +251,7 @@ class miniGame extends Phaser.Scene {
                     Math.min(this.larguraCena - 120, xPet + 120)
                 );
             } else {
-                x = Phaser.Math.Between(120, this.larguraCena - 120);
+                x = Phaser.Math.Between(-margemSpawnX, this.larguraCena + margemSpawnX);
             }
 
             y = yPersonalizado !== null ? yPersonalizado : -Phaser.Math.Between(200, 400);
@@ -416,6 +417,27 @@ class miniGame extends Phaser.Scene {
             }
         }
 
+        // conta apenas objetos que estão visíveis ou perto de entrar na tela
+        const objetosVisiveisOuProximos = this.objetosCenario.filter(obj => {
+            if (!obj.active) return false;
+
+            return (
+                obj.y > -200 && obj.y < this.alturaCena + 220 && // faixa vertical útil
+                obj.x > -300 && obj.x < this.larguraCena + 300   // faixa horizontal útil
+            );
+        }).length;
+
+        // se houver poucos objetos visíveis ou próximos, cria mais
+        if (objetosVisiveisOuProximos < this.minObjetosVisiveis) {
+            const faltando = this.minObjetosVisiveis - objetosVisiveisOuProximos;
+
+            // cria exatamente a quantidade que falta
+            for (let i = 0; i < faltando; i++) {
+                this.criarObjetoCenario();
+            }
+        }
+
+        // mantém o spawn por tempo para dar variação natural
         if (this.time.now >= this.proximoSpawn) {
             this.criarObjetoCenario(); // cria novo objeto
             this.proximoSpawn = this.time.now + this.intervaloSpawn; // agenda proximo spawn
