@@ -11,7 +11,7 @@ const AudioManager = {
     this.atual = new Audio(fundoCenas);
     this.atual.loop = true;
     this.atual.volume = 0.1;
-    this.atual.play();
+    this.atual.play().catch(() => {});
   },
 
   // Para o som de fundo
@@ -26,17 +26,17 @@ const AudioManager = {
   // Toca efeito sonoro (clique, pulo, dano, etc)
   tocarEfeito(clickBotao) {
     const audio = new Audio(clickBotao);
-    audio.play();
+    audio.play().catch(() => {});
   },
 
   tocarAu(latido){
     const audio = new Audio(latido);
-    audio.play();
+    audio.play().catch(() => {});
   },
 
   tocarMiau(somGato){
     const audio = new Audio(somGato);
-    audio.play();
+    audio.play().catch(() => {});
   }
 
 };

@@ -3,11 +3,13 @@ class loading extends Phaser.Scene {
         super({ key: 'loading' });
     }
 
+    // precarrega as imagens para a tela de carregamento
     preload() {
         this.load.image('fundo', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
-        this.load.image('logo', 'assets/icons/logoCobasi.png');
+        this.load.image('logo', 'assets/icons/logoCobasiChef.png');
     }
 
+    // cria a cena de carregamento
     create() {
         // Padrao do tamanho da tela 1920x1080
         const { width, height } = this.scale;
@@ -25,7 +27,7 @@ class loading extends Phaser.Scene {
             fill: '#ffffff'
         }).setOrigin(0.5);
 
-        // Depois de 2 segundos a cena para e troca para a próxima
+        // Depois de 2 segundos a cena para e troca para a proxima
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
             this.scene.start('telaInicial');

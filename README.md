@@ -6,6 +6,7 @@
 <br>
 
 # Cobasi Chef: A Receita do Afeto
+[Confira o jogo Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
 
 ## Grupo 04 Patas
 
@@ -32,12 +33,32 @@
 
 ## 📜 Descrição
 
-O jogo **Cobasi Chef: A Receita do Afeto** é um *serious game* projetado para educar tutores de cães e gatos sobre os fundamentos da nutrição animal. Através de uma narrativa envolvente e mecânicas de simulação, o jogador assume o papel de um tutor que descobre as reais diferenças entre as categorias de ração: Standard, Premium e Super Premium.
+Cobasi Chef: A Receita do Afeto é um serious game desenvolvido com o objetivo de educar tutores de cães e gatos sobre as diferenças nutricionais entre os tipos de ração (Standard, Premium e Super Premium), utilizando uma abordagem gamificada e interativa.
 
-A experiência imerge o usuário em ambientes familiares da marca, como os corredores da loja e uma cozinha experimental, onde ele deve coletar ingredientes e preparar receitas. O impacto de cada escolha nutricional é visualizado em tempo real por meio de um HUD que monitora a vitalidade, energia e saúde do pet. O objetivo final é demonstrar que o investimento em alimentação de alta qualidade se traduz diretamente em longevidade e bem-estar para o animal, fortalecendo a confiança do tutor e sua conexão emocional com a marca Cobasi.
+O jogo propõe uma experiência imersiva em que o jogador assume o papel de um tutor que, ao visitar uma loja da Cobasi, é convidado a aprender na prática como são produzidas as rações. Ao longo da jornada, o jogador coleta ingredientes, prepara receitas e observa, em tempo real, os impactos nutricionais no seu pet por meio de indicadores como energia, vitalidade e absorção.
 
-[Confira o jogo Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
+A proposta central é transformar a complexidade técnica da nutrição animal em um aprendizado acessível, visual e prático. Ao final da experiência, o jogador compreende como suas escolhas alimentares influenciam diretamente a saúde e o bem-estar do animal.
 
+Além de educar, o jogo fortalece a conexão emocional entre tutor e pet, associando o conhecimento ao cuidado e posicionando a marca como referência em bem-estar animal.
+
+## 🎯 Objetivo do Projeto
+- Educar tutores sobre nutrição pet
+- Demonstrar, de forma prática, as diferenças entre categorias de ração
+- Aumentar a consciência na tomada de decisão de compra
+- Criar uma experiência interativa e emocional com a marca
+
+## Cenas
+1. Loading
+2. Menu(tela inicial)
+3. Configuração de personagem
+4. Configuração de pet
+5. Instruções de controle
+6. Introdução narrativa
+7. Hall Cobasi
+8. Loja
+9. Cozinha
+10. Mini-game
+11. Cutscene
 
 ## 📁 Estrutura de pastas
 
@@ -57,6 +78,16 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 3. Navegue até o diretório `src/public/`.
 4. Abra o arquivo `index.html` no seu navegador.
    - **Dica**: Para evitar problemas de carregamento de assets (CORS), recomenda-se utilizar a extensão **Live Server** (VS Code) ou outro servidor local simples como o `http-server` (Node.js).
+
+## 🛠️ Construído com
+Foi utilizado diversas ferramentas e stacks na produção do jogo como:
+
+- **phaser js -** framework de produção de game
+- **javascript -** linguagem de programação
+- **html -** linguagem de marcação
+- **css -** linguagem de estilização
+- **git -** versionamento
+
 
 ## 🗃 Histórico de lançamentos
 

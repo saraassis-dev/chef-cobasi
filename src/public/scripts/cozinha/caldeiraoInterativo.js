@@ -42,13 +42,13 @@ class CaldeiraoInterativo extends ElementoInterativo {
     }
 
     toggleCaldeirao() {
-        const player = this.scene.player;
+        const player = this.scene.player || null;
 
         if (player && player.ingredienteSegurado) {
             this.colocarIngrediente(player);
         } else {
             // Verifica se todos os ingredientes já foram inseridos (ração pronta)
-            if (this.ingredientesColocados == this.totalExigido) {
+            if (this.ingredientesColocados === this.totalExigido) {
                 // Feedback visual da produção e inserção da ração no pote
                 this.sprite.setTexture('caldeirao_0');
                 this.scene.tigela.setTexture('tigelaCheia');
@@ -63,9 +63,10 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 const destinoX = this.scene.tigela.x - 85;
                 const destinoY = this.scene.tigela.y - 20;
 
-                this.scene.pet.play('petIdle', true);
+                // Validação: garantir que o pet existe antes de usar
                 if (!this.scene.pet || !this.scene.pet.active) return;
 
+                this.scene.pet.play('petIdle', true);
                 this.scene.pet.setFlipX(this.scene.pet.x > destinoX);
                 this.scene.pet.setTexture('pet');
                 this.scene.pet.setScale(this.scene.pet.escalaAndando);
@@ -163,7 +164,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
                     break;
                 case 'premium':
                     linhaConclusao = 21;  // "Parabéns, X!! Você produziu uma ração premium!"
-                    linhasParaExibir = 2 // Linhas 21 e 22
+                    linhasParaExibir = 2; // Linhas 21 e 22
                     break;
                 case 'superPremium':
                     linhaConclusao = 34;  // "Parabéns!! Você acabou de produzir uma ração super premium!"

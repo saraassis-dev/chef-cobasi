@@ -1,6 +1,4 @@
-// =====================
 //      PRELOAD
-// =====================
 function preloadCharacterMiniGame(scene) {
     // Valores padrão corrigidos conforme os arquivos existentes
     // Pega os valores direto do gameState
@@ -13,15 +11,10 @@ function preloadCharacterMiniGame(scene) {
     });
 }
 
-
-// =====================
 //      ANIMAÇÕES
-// =====================
 function createCharacterAnimationsMiniGame(scene) {
 
-    // =====================
     // ANIMAÇÕES DO PET
-    // =====================
 
     // Frame 1 = parado
     if (!scene.anims.exists('petIdleMiniGame')) {
