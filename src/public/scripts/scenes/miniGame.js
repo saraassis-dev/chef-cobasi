@@ -75,6 +75,7 @@ class miniGame extends Phaser.Scene {
         this.hud = criarHud(this, {}, ['energia'], statusPetEnergia); // cria HUD com energia
         atualizarHudEnergia(this, this.hud); // atualiza HUD visualmente
 
+        gameState.tipoRacaoAtual = 'premium'
         // CONFIGURAÇÃO DO CONSUMO DE ENERGIA
         const tipoRacaoAtual = gameState.tipoRacaoAtual;
 
@@ -96,7 +97,7 @@ class miniGame extends Phaser.Scene {
         this.fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
 
         this.fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
-        this.fundoPontuacao.fillRoundedRect(30, 130, 220, 50, 15); // desenha retangulo arredondado
+        this.fundoPontuacao.fillRoundedRect(30, 190, 220, 50, 15); // desenha retangulo arredondado
         this.fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
 
         this.pontuacao = 0; // pontuacao atual
@@ -105,7 +106,7 @@ class miniGame extends Phaser.Scene {
         this.pontosPorDistancia = 1; // pontos ganhos por ciclo de distancia
 
         // texto do placar
-        this.placar = this.add.text(60, 140, 'Pontos: 0', {
+        this.placar = this.add.text(60, 200, 'Pontos: 0', {
             fontFamily: 'pixel-font',
             fontSize: '28px',
             fill: '#ffffff'
@@ -172,7 +173,13 @@ class miniGame extends Phaser.Scene {
             // Ganha 5 pontos a cada coletavel coletado
             this.pontuacao += 5;
             this.placar.setText('Pontos: ' + this.pontuacao);
-            this.mostrarFeedbackColeta(coletavel.x, coletavel.y, 5);
+
+            // mostra o "+5" no canto superior direito do pet
+            this.mostrarFeedbackColeta(
+                    this.pet.x + (this.pet.displayWidth * 0.35), // desloca para a direita
+                    this.pet.y - (this.pet.displayHeight * 0.35), // desloca para cima
+                    5
+            );
 
             // Desativa o coletável para evitar múltiplas colisões
             coletavel.setVisible(false);
@@ -346,9 +353,8 @@ class miniGame extends Phaser.Scene {
         // Cria o texto na posição exata do coletável
         const texto = this.add.text(x, y, `+${valor}`, {
             fontFamily: 'pixel-font',   // fonte do jogo
-            fontSize: '48px',           // tamanho do texto
-            color: '#000000',
-            //color: '#7CFC00',           // cor verde (feedback positivo)
+            fontSize: '128px',           // tamanho do texto
+            color: '#00ffc8',           // cor
             stroke: '#000000',          // borda preta
             strokeThickness: 4          // espessura da borda
         })
@@ -356,22 +362,24 @@ class miniGame extends Phaser.Scene {
         .setDepth(999)    // garante que fique na frente de tudo
         .setScale(0.5);   // começa pequeno para animar crescendo
 
-        // Tween = animação do texto
-        this.tweens.add({
-            targets: texto,
+        this.time.delayedCall(500, () => {
+            // Tween = animação do texto
+            this.tweens.add({
+                targets: texto,
 
-            y: y - 40,     // faz o texto subir (efeito "flutuando")
-            alpha: 0,      // fade out (vai sumindo)
-            scale: 1.1,    // cresce levemente
+                y: y - 40,     // faz o texto subir (efeito "flutuando")
+                alpha: 0,      // fade out (vai sumindo)
+                scale: 1.1,    // cresce levemente
 
-            duration: 800, // duração da animação (ms)
-            ease: 'Back.Out', // tipo de animação (mais suave)
+                duration: 500, // duração da animação
+                ease: 'Back.Out', // tipo de animação (mais suave)
 
-            // Quando terminar, remove o texto da memória
-            onComplete: () => {
-                texto.destroy();
-            }
-        });
+                // Quando terminar, remove o texto da memória
+                onComplete: () => {
+                    texto.destroy();
+                }
+            });
+        })
     }
 
     update(_, delta) {
