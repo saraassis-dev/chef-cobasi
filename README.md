@@ -13,12 +13,12 @@
 ## 👨‍🎓 Integrantes: 
 - [Beatriz da Silva Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
 - [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
-- [Felipe Weisman Rabinovich](https://www.linkedin.com/in/felipe-rabinovich-6899b8214/)
-- [Guilherme Bassetti D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
+- [Felipe Rabinovich](https://www.linkedin.com/in/felipe-rabinovich-6899b8214/)
+- [Guilherme D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
 - [Isabella Assis](https://www.linkedin.com/in/isabella-assis-75170a2b9/)
 - [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
 - [Mateus Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
-- [Sara Nunes de Assis](https://www.linkedin.com/in/saranunesdeassis/)
+- [Sara Nunes](https://www.linkedin.com/in/saranunesdeassis/)
 
 ## 👩‍🏫 Professores:
 ### Orientador(a) 
@@ -94,14 +94,9 @@ Foi utilizado diversas ferramentas e stacks na produção do jogo como:
 ## 🗃 Histórico de lançamentos
 
 * 0.4.0 - 26/03/2026
-    * Implementação da lógica de cozinha, reconhecimento de armários e HUD de status e finalização do MVP do projeto.
-        * Cena do desfecho (código e design)
-        * Cena da cozinha (código e design)
-        * Cena do minigame (código e design)
-        * Ajustes finais pro MVP
+    * Implementação da lógica de cozinha, reconhecimento de armários e HUD de status.
 * 0.3.0 - 15/03/2026
-    * Desenvolvimento das telas de seleção de personagens, integração dos nomes globais.
-    * Desenvolvimento de cenas narrativas e diálogos
+    * Desenvolvimento das telas de seleção de personagens e integração dos nomes globais.
 * 0.2.0 - 01/03/2026
     * Protótipo inicial de movimentação e colisão no Hall Cobasi.
 * 0.1.0 - 20/02/2026
