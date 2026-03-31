@@ -1094,6 +1094,8 @@ Casos de teste são cenários definidos para validar o funcionamento das mecâni
 
 ### 5.2.1.1 Registro dos testes de guerrilha - Cobasi
 
+No dia 24 de março, realizamos uma etapa crucial de playtest nas dependências da Cobasi. O objetivo foi validar as mecânicas e a experiência do usuário em um ambiente real, permitindo a coleta de feedbacks valiosos diretamente com o público-alvo. Essa validação em campo é fundamental para refinarmos o produto final com base em comportamentos e reações autênticas observadas durante a sessão.
+
 | Questão | Resposta |
 | ------ | ------ |
 |    Nome do testador    |        |
