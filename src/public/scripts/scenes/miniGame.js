@@ -75,6 +75,7 @@ class miniGame extends Phaser.Scene {
         this.hud = criarHud(this, {}, ['energia'], statusPetEnergia); // cria HUD com energia
         atualizarHudEnergia(this, this.hud); // atualiza HUD visualmente
 
+        gameState.tipoRacaoAtual = 'premium'
         // CONFIGURAÇÃO DO CONSUMO DE ENERGIA
         const tipoRacaoAtual = gameState.tipoRacaoAtual;
 
@@ -96,7 +97,7 @@ class miniGame extends Phaser.Scene {
         this.fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
 
         this.fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
-        this.fundoPontuacao.fillRoundedRect(30, 130, 220, 50, 15); // desenha retangulo arredondado
+        this.fundoPontuacao.fillRoundedRect(30, 190, 220, 50, 15); // desenha retangulo arredondado
         this.fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
 
         this.pontuacao = 0; // pontuacao atual
@@ -105,7 +106,7 @@ class miniGame extends Phaser.Scene {
         this.pontosPorDistancia = 1; // pontos ganhos por ciclo de distancia
 
         // texto do placar
-        this.placar = this.add.text(60, 140, 'Pontos: 0', {
+        this.placar = this.add.text(60, 200, 'Pontos: 0', {
             fontFamily: 'pixel-font',
             fontSize: '28px',
             fill: '#ffffff'
@@ -169,9 +170,16 @@ class miniGame extends Phaser.Scene {
         this.physics.add.overlap(this.pet, this.hitboxColetaveis, (_, coletavel) => {
             if (!this.jogoIniciado || this.jogoEncerrado || this.fimDeJogoIniciando) return;
 
-            // Ganha 5 pontos acada coletavel coletado
+            // Ganha 5 pontos a cada coletavel coletado
             this.pontuacao += 5;
             this.placar.setText('Pontos: ' + this.pontuacao);
+
+            // mostra o "+5" no canto superior direito do pet
+            this.mostrarFeedbackColeta(
+                    this.pet.x + (this.pet.displayWidth * 0.35), // desloca para a direita
+                    this.pet.y - (this.pet.displayHeight * 0.35), // desloca para cima
+                    5
+            );
 
             // Desativa o coletável para evitar múltiplas colisões
             coletavel.setVisible(false);
@@ -197,8 +205,9 @@ class miniGame extends Phaser.Scene {
 
         this.timerVelocidade = null; // referencia do timer de lentidão
 
-        this.intervaloSpawn = 450; // tempo entre spawns
+        this.intervaloSpawn = 200; // tempo entre spawns
         this.proximoSpawn = this.time.now + this.intervaloSpawn; // instante do proximo spawn
+        this.minObjetosNaTela = 10; // quantidade mínima de objetos que devem existir na tela ao mesmo tempo
 
         // CONTROLES DO TECLADO
         this.keys = this.input.keyboard.addKeys({
@@ -237,8 +246,8 @@ class miniGame extends Phaser.Scene {
         let x; // posicao x do objeto
         let y; // posicao y do objeto
         let posicaoValida = false; // controle para evitar sobreposicao
-        let tentativas = 0; // contador de tentativas
-        const distanciaMinima = 450; // distancia minima entre objetos
+        let tentativas = 0; // contador de tentativas   
+        const margemSpawnX = 700; // aumenta a área horizontal de spawn para permitir nascer fora da tela
 
         // BUSCA DE POSICAO VALIDA
         while (!posicaoValida && tentativas < 50) {
@@ -250,7 +259,7 @@ class miniGame extends Phaser.Scene {
                     Math.min(this.larguraCena - 120, xPet + 120)
                 );
             } else {
-                x = Phaser.Math.Between(120, this.larguraCena - 120);
+                x = Phaser.Math.Between(-margemSpawnX, this.larguraCena + margemSpawnX);
             }
 
             y = yPersonalizado !== null ? yPersonalizado : -Phaser.Math.Between(200, 400);
@@ -338,6 +347,41 @@ class miniGame extends Phaser.Scene {
         }
     }
 
+    // Função responsável por mostrar o "+5" na tela
+    // x e y = posição onde o coletável foi pego
+    mostrarFeedbackColeta(x, y, valor = 5) {
+        // Cria o texto na posição exata do coletável
+        const texto = this.add.text(x, y, `+${valor}`, {
+            fontFamily: 'pixel-font',   // fonte do jogo
+            fontSize: '128px',           // tamanho do texto
+            color: '#00ffc8',           // cor
+            stroke: '#000000',          // borda preta
+            strokeThickness: 4          // espessura da borda
+        })
+        .setOrigin(0.5)   // centraliza o texto no ponto (x, y)
+        .setDepth(999)    // garante que fique na frente de tudo
+        .setScale(0.5);   // começa pequeno para animar crescendo
+
+        this.time.delayedCall(500, () => {
+            // Tween = animação do texto
+            this.tweens.add({
+                targets: texto,
+
+                y: y - 40,     // faz o texto subir (efeito "flutuando")
+                alpha: 0,      // fade out (vai sumindo)
+                scale: 1.1,    // cresce levemente
+
+                duration: 500, // duração da animação
+                ease: 'Back.Out', // tipo de animação (mais suave)
+
+                // Quando terminar, remove o texto da memória
+                onComplete: () => {
+                    texto.destroy();
+                }
+            });
+        })
+    }
+
     update(_, delta) {
         // interrompe update se o jogo acabou
         if (this.jogoEncerrado || this.fimDeJogoIniciando) {
@@ -416,6 +460,27 @@ class miniGame extends Phaser.Scene {
             }
         }
 
+        // conta apenas objetos que estão visíveis ou perto de entrar na tela
+        const objetosVisiveisOuProximos = this.objetosCenario.filter(obj => {
+            if (!obj.active) return false;
+
+            return (
+                obj.y > -200 && obj.y < this.alturaCena + 220 && // faixa vertical útil
+                obj.x > -300 && obj.x < this.larguraCena + 300   // faixa horizontal útil
+            );
+        }).length;
+
+        // se houver poucos objetos visíveis ou próximos, cria mais
+        if (objetosVisiveisOuProximos < this.minObjetosVisiveis) {
+            const faltando = this.minObjetosVisiveis - objetosVisiveisOuProximos;
+
+            // cria exatamente a quantidade que falta
+            for (let i = 0; i < faltando; i++) {
+                this.criarObjetoCenario();
+            }
+        }
+
+        // mantém o spawn por tempo para dar variação natural
         if (this.time.now >= this.proximoSpawn) {
             this.criarObjetoCenario(); // cria novo objeto
             this.proximoSpawn = this.time.now + this.intervaloSpawn; // agenda proximo spawn

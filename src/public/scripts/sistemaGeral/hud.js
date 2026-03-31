@@ -34,12 +34,14 @@ const statusPetEnergia = {
 // PRELOAD DA HUD
 
 function preloadHudAll(scene) {
+    scene.load.image('tipoRacao', 'assets/icons/fome.png')
     scene.load.image('iconeVida', 'assets/icons/vida.png') // carrega ícone de vida
     scene.load.image('iconeFome', 'assets/icons/fome.png') // carrega ícone de fome
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega ícone de energia
 }
 
 function preloadHudEnergia(scene) {
+    scene.load.image('tipoRacao', 'assets/icons/fome.png')
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega apenas ícone de energia
 }
 
@@ -57,7 +59,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     const fundoHud = scene.add.graphics() // gráfico de fundo da HUD
 
     // calcula altura do fundo conforme quantidade de status
-    const alturaFundo = 80 + (statusVisiveis.length - 1) * configFinal.espacoEntreStatus 
+    const alturaFundo = 80 + statusVisiveis.length * configFinal.espacoEntreStatus
 
     fundoHud.fillStyle(0x000000, 0.4) // define cor e transparência do fundo
     fundoHud.fillRoundedRect(
@@ -135,6 +137,45 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
         hud.preenchimentos[chaveStatus] = preenchimentoBarra // salva preenchimento da barra
         hud.valoresAnimados[chaveStatus] = statusBase[chaveStatus] // salva valor inicial animado
     })
+    // DEFINE O TIPO DE RAÇÃO ATUAL SALVO NO GAME STATE
+    const tipoRacaoAtual = gameState.tipoRacaoAtual || 'standard'
+
+    // MAPA QUE CONVERTE O VALOR INTERNO EM TEXTO VISÍVEL
+    const mapaTextoRacao = {
+        standard: 'Ração Standard',
+        premium: 'Ração Premium',
+        superPremium: 'Ração Super \n Premium'
+    }
+
+    // TEXTO FINAL QUE SERÁ MOSTRADO
+    const textoTipoRacao = mapaTextoRacao[tipoRacaoAtual] || 'Ração Standard'
+
+    // POSIÇÃO Y DA NOVA LINHA, FICANDO EMBAIXO DA ÚLTIMA HUD
+    const posicaoYTipoRacao = configFinal.posicaoInicialY + statusVisiveis.length * configFinal.espacoEntreStatus
+
+    // CRIA O ÍCONE DO TIPO DE RAÇÃO
+    const iconeTipoRacao = scene.add.image(
+        configFinal.posicaoInicialX, // mesmo X dos outros ícones
+        posicaoYTipoRacao, // fica abaixo da última HUD
+        'tipoRacao' // textura do ícone
+    )
+    .setOrigin(0.5) // centraliza origem
+    .setScale(configFinal.escalaIcone) // usa a mesma escala dos outros ícones
+
+    // CRIA O TEXTO DO TIPO DE RAÇÃO
+    const labelTipoRacao = scene.add.text(
+        configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone, // alinha com o começo das barras
+        posicaoYTipoRacao - 12, // pequeno ajuste visual para centralizar com o ícone
+        textoTipoRacao, // texto exibido
+        {
+            fontFamily: 'pixel-font',
+            fontSize: '22px',
+            color: '#ffffff'
+        }
+    ).setOrigin(0, 0)
+
+    // ADICIONA O ÍCONE E O TEXTO AO CONTAINER
+    container.add([iconeTipoRacao, labelTipoRacao])
 
     // CONFIGURAÇÃO DE FIXAÇÃO NA CÂMERA
     if (configFinal.fixaNaCamera) {
