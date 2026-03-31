@@ -64,40 +64,53 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 const destinoY = this.scene.tigela.y - 20;
 
                 this.scene.pet.play('petIdle', true);
-                    if (!this.scene.pet || !this.scene.pet.active) return;
+                if (!this.scene.pet || !this.scene.pet.active) return;
 
-                    this.scene.pet.setFlipX(this.scene.pet.x > destinoX);
-                    this.scene.pet.setTexture('pet');
-                    this.scene.pet.setScale(this.scene.pet.escalaAndando);
-                    this.scene.pet.play('petWalk', true);
+                this.scene.pet.setFlipX(this.scene.pet.x > destinoX);
+                this.scene.pet.setTexture('pet');
+                this.scene.pet.setScale(this.scene.pet.escalaAndando);
+                this.scene.pet.play('petWalk', true);
 
-                    this.scene.tweens.add({
-                        targets: this.scene.pet,
-                        x: destinoX,
-                        y: destinoY,
-                        duration: 3000,
-                        ease: 'Linear',
-                        onComplete: () => {
-                            this.scene.pet.setScale(this.scene.pet.escalaAndando);
-                            this.scene.pet.play('petIdle', true);
+                this.scene.tweens.add({
+                    targets: this.scene.pet,
+                    x: destinoX,
+                    y: destinoY,
+                    duration: 3000,
+                    ease: 'Linear',
+                    onComplete: () => {
+                        this.scene.pet.setScale(this.scene.pet.escalaAndando);
+                        this.scene.pet.play('petIdle', true);
 
-                            if (typeof this.scene.atualizarStatusPorRacao === 'function') {
-                                this.scene.atualizarStatusPorRacao();
+                        if (typeof this.scene.atualizarStatusPorRacao === 'function') {
+                            this.scene.atualizarStatusPorRacao();
+                        }
+
+                        // Simula o tempo de comer (1 segundo)
+                        this.scene.time.delayedCall(1000, () => {
+                            // Esvazia a tigela
+                            if (this.scene.tigela && this.scene.tigela.active) {
+                                this.scene.tigela.setTexture('tigelaVazia');
                             }
 
-                            this.scene.time.delayedCall(1000, () => {
-                                if (this.scene.tigela && this.scene.tigela.active) {
-                                    this.scene.tigela.setTexture('tigelaVazia');
-                                }
-                            });
+                            // Após comer, inicia o efeito de fade-out e o movimento para baixo
+                            this.scene.cameras.main.fadeOut(1000, 0, 0, 0);
+                            this.scene.pet.play('petWalk', true);
 
-                            this.scene.time.delayedCall(2500, () => {
-                                if (this.scene.scene.isActive('cozinha')) {
-                                    this.scene.scene.start('miniGame');
+                            this.scene.tweens.add({
+                                targets: this.scene.pet,
+                                y: this.scene.scale.height + 150, // Move para fora da tela (para baixo)
+                                duration: 1500,
+                                ease: 'Linear',
+                                onComplete: () => {
+                                    // Quando o pet sair da tela e o fade terminar, troca de cena
+                                    if (this.scene.scene.isActive('cozinha')) {
+                                        this.scene.scene.start('miniGame');
+                                    }
                                 }
                             });
-                        }
-                    });
+                        });
+                    }
+                });
 
                 // Reseta a contagem do caldeirão para a próxima receita
                 this.ingredientesColocados = 0;
