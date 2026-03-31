@@ -272,9 +272,9 @@ class cozinha extends Phaser.Scene {
         const indiceAtual = this.progressaoRacao.indexOf(this.racaoAtual.tipo);
 
         const armariosConfigs = [
-            new Armario('standard', { x: width * 0.35, y: height / 4.5 }, false, false, ['farinha']),
-            new Armario('premium', { x: width * 0.525, y: height / 4.5 }, false, this.progressaoRacao.indexOf('premium') > indiceAtual, ['ovo']),
-            new Armario('superPremium', { x: width * 0.695, y: height / 4.5 }, false, this.progressaoRacao.indexOf('superPremium') > indiceAtual, ['leite'])
+            new Armario('standard', { x: width * 0.25, y: height / 4.5 }, false, false, ['farinha']),
+            new Armario('premium', { x: width * 0.45, y: height / 4.5 }, false, this.progressaoRacao.indexOf('premium') > indiceAtual, ['ovo']),
+            new Armario('superPremium', { x: width * 0.65, y: height / 4.5 }, false, this.progressaoRacao.indexOf('superPremium') > indiceAtual, ['leite'])
         ];
 
         armariosConfigs.forEach(conf => {
