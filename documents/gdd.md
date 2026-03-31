@@ -760,7 +760,8 @@ A fachada da loja representa o início da jornada do tutor, marcando a motivaç�
 
 Tecnicamente, a cena utiliza as funções preload() para o carregamento otimizado de assets e create() para a montagem dinâmica do cenário.
 Para garantir o Requisito Não Funcional 2, a implementação utiliza as variáveis gameState.tamanhoTelaX e tamanhoTelaY no método 
-setDisplaySize, assegurando que a interface seja responsiva e mantenha a integridade visual em diferentes resoluções. A organização do código em lógica modular preparou o terreno para os próximos passos, que incluem a implementação do sistema de seleção de tutores e pets (RF #3) e o desenvolvimento da mecânica de "Cozinha" (RF #7), onde o jogador passará a interagir com os ingredientes e as qualidades nutricionais das rações.
+setDisplaySize, assegurando que a interface seja responsiva e mantenha a integridade visual em diferentes resoluções. A organização do código em lógica modular preparou o terreno para os próximos passos, que incluem a implementação do sistema de seleção de tutores e pets (RF #3) e o desenvolvimento da cena de “instruções” (RF #2), onde o jogador passará a receber orientações sobre a mecânica do jogo e seus objetivos. 
+
 
 ## 4.2. Desenvolvimento básico do jogo 
 
