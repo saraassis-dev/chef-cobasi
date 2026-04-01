@@ -11,7 +11,7 @@
 - [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
 - [Felipe Weisman Rabinovich](www.linkedin.com/in/felipe-rabinovich-916b013ba)
 - [Guilherme Bassetti D'Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
-- [Isabella Cristhini Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
+- [Isabella Cristina Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
 - [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
 - [Mateus Ramirez Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
 - [Sara Nunes de Assis](https://www.linkedin.com/in/saranunesdeassis/)
