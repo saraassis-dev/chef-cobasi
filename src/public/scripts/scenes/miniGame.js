@@ -75,7 +75,7 @@ class miniGame extends Phaser.Scene {
         this.hud = criarHud(this, {}, ['energia'], statusPetEnergia); // cria HUD com energia
         atualizarHudEnergia(this, this.hud); // atualiza HUD visualmente
 
-        //gameState.tipoRacaoAtual = 'premium'
+        gameState.tipoRacaoAtual = 'premium'
         // CONFIGURAÇÃO DO CONSUMO DE ENERGIA
         const tipoRacaoAtual = gameState.tipoRacaoAtual;
 
@@ -126,7 +126,7 @@ class miniGame extends Phaser.Scene {
 
             // Verifica se a energia zerou após a colisão
             if (statusPetEnergia.energia <= 0) {
-                iniciarFimDeJogoMiniGame(this);
+                iniciarFimDeJogoMiniGame(this); // encerra se energia zerar
                 return;
             }
 
@@ -146,8 +146,7 @@ class miniGame extends Phaser.Scene {
                 });
             }
 
-            this.velocidadeLateral = this.velocidadeLateralBase * 0.5; // reduz velocidade lateral
-            this.velocidadeDescida = this.velocidadeDescidaBase * 0.5; // reduz velocidade de descida
+            this.velocidadeBase = this.velocidadeBaseNormal * 0.5; // reduz a velocidade total temporariamente
 
             if (this.timerVelocidade) {
                 this.timerVelocidade.remove(false); // remove timer anterior
@@ -157,13 +156,8 @@ class miniGame extends Phaser.Scene {
             this.timerVelocidade = this.time.delayedCall(1000, () => {
                 if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
 
-                this.velocidadeLateral = this.velocidadeLateralBase;
-                this.velocidadeDescida = this.velocidadeDescidaBase;
+                this.velocidadeBase = this.velocidadeBaseNormal; // volta para a velocidade normal
             });
-
-            if (statusPetEnergia.energia <= 0) {
-                iniciarFimDeJogoMiniGame(this); // encerra se energia zerar
-            }
         });
 
         // COLISÃO COM COLETAVEIS
@@ -197,17 +191,22 @@ class miniGame extends Phaser.Scene {
         this.fakeScrollX = 0; // scroll horizontal simulado
         this.fakeScrollY = 0; // scroll vertical simulado
 
-        this.velocidadeLateralBase = 8; // velocidade lateral base
-        this.velocidadeDescidaBase = 8; // velocidade de descida base
-
-        this.velocidadeLateral = this.velocidadeLateralBase; // velocidade lateral atual
-        this.velocidadeDescida = this.velocidadeDescidaBase; // velocidade vertical atual
+        this.velocidadeBaseNormal = 8; // velocidade padrão do jogo
+        this.velocidadeBase = this.velocidadeBaseNormal; // velocidade atual
 
         this.timerVelocidade = null; // referencia do timer de lentidão
 
         this.intervaloSpawn = 200; // tempo entre spawns
         this.proximoSpawn = this.time.now + this.intervaloSpawn; // instante do proximo spawn
-        this.minObjetosNaTela = 10; // quantidade mínima de objetos que devem existir na tela ao mesmo tempo
+        this.minObjetosVisiveis = 10; // quantidade mínima de objetos visíveis ou próximos da tela
+
+        // controla quando a reposição por quantidade mínima pode começar
+        this.liberarControleObjetosVisiveis = false;
+
+        // espera um tempo antes de ativar a reposição automática
+        this.time.delayedCall(4000, () => {
+            this.liberarControleObjetosVisiveis = true;
+        });
 
         // CONTROLES DO TECLADO
         this.keys = this.input.keyboard.addKeys({
@@ -411,20 +410,31 @@ class miniGame extends Phaser.Scene {
         }
 
         // MOVIMENTO NORMAL
-        let deslocamentoX = 0; // deslocamento lateral no frame
-        let deslocamentoY = this.velocidadeDescida; // deslocamento vertical no frame
+        let moveX = 0; // direção horizontal
+        let moveY = 1; // sempre descendo
 
         if (this.keys.A.isDown) {
-            deslocamentoX = -this.velocidadeLateral;
-            this.pet.setAngle(-45); // vira sprite para a esquerda
+            moveX = -1; // esquerda
+            this.pet.setAngle(-45); // inclina sprite para esquerda
         }
         else if (this.keys.D.isDown) {
-            deslocamentoX = this.velocidadeLateral; // move para direita
-            this.pet.setAngle(45); // vira sprite para direita
+            moveX = 1; // direita
+            this.pet.setAngle(45); // inclina sprite para direita
         }
         else {
-            this.pet.setAngle(0); // vira sprite para frente
+            this.pet.setAngle(0); // posição normal, sem inclinacao
         }
+
+        // cria vetor de direção e normaliza
+        // isso impede que o movimento diagonal fique mais rápido
+        const vetor = new Phaser.Math.Vector2(moveX, moveY).normalize();
+
+        // ajusta o movimento pelo tempo do frame
+        const fator = delta / 16.6667; // referência de 60 FPS
+
+        // usa uma velocidade única para manter a mesma velocidade total
+        const deslocamentoX = vetor.x * this.velocidadeBase * fator;
+        const deslocamentoY = vetor.y * this.velocidadeBase * fator;
 
         // ATUALIZAÇÃO DO FUNDO INFINITO
         this.fakeScrollX += deslocamentoX; // soma scroll horizontal
@@ -466,15 +476,14 @@ class miniGame extends Phaser.Scene {
 
             return (
                 obj.y > -200 && obj.y < this.alturaCena + 220 && // faixa vertical útil
-                obj.x > -300 && obj.x < this.larguraCena + 300   // faixa horizontal útil
+                obj.x > -700 && obj.x < this.larguraCena + 700   // faixa horizontal útil
             );
         }).length;
 
-        // se houver poucos objetos visíveis ou próximos, cria mais
-        if (objetosVisiveisOuProximos < this.minObjetosVisiveis) {
+        // só começa a completar objetos visíveis depois de um pequeno atraso inicial
+        if (this.liberarControleObjetosVisiveis && objetosVisiveisOuProximos < this.minObjetosVisiveis) {
             const faltando = this.minObjetosVisiveis - objetosVisiveisOuProximos;
 
-            // cria exatamente a quantidade que falta
             for (let i = 0; i < faltando; i++) {
                 this.criarObjetoCenario();
             }
