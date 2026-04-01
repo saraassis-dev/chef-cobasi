@@ -1096,23 +1096,42 @@ Casos de teste são cenários definidos para validar o funcionamento das mecâni
 
 No dia 24 de março, realizamos uma etapa crucial de playtest nas dependências da Cobasi. O objetivo foi validar as mecânicas e a experiência do usuário em um ambiente real, permitindo a coleta de feedbacks valiosos diretamente com o público-alvo. Essa validação em campo é fundamental para refinarmos o produto final com base em comportamentos e reações autênticas observadas durante a sessão.
 
-| Questão | Resposta |
+| Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |        |
-|  Faixa etária   |        |
-|Com que frequência joga videogames?  |        |
-|  Conseguiu iniciar o jogo?   |        |
-|   Entendeu as regras e mecânicas do jogo?  |        |
-|  Conseguiu progredir no jogo?   |        |
-|  As instruções são suficientes?   |        |
-| Achou o objetivo claro?   |        |
-| Houve momentos que não soube o que fazer?  |        |
-| Foi necessário ajudar o jogador?  |        |
-| O jogo foi divertido?  |        |
-| Teria interesse em jogar novamente?  |        |
-| Recomendaria para outras pessoas?  |        |
-| Comentários e sugestões | Resposta |
+|    Nome do testador    |     Davi   |
+|  Faixa etária   |        | 36+
+|Com que frequência joga videogames?  |  Joga três vezes ou mais por semana      |
+|  Conseguiu iniciar o jogo?   |  Sim      |
+|   Entendeu as regras e mecânicas do jogo?  |  Concorda totalmente      |
+|  Conseguiu progredir no jogo?   |  Sim     |
+|  As instruções são suficientes?   |   Concorda totalmente      |
+| Achou o objetivo claro?   |  Concorda totalmente       |
+| Houve momentos que não soube o que fazer?  |  Discorda totalmente      |
+| Foi necessário ajudar o jogador?  | Discorda totalmente       |
+| O jogo foi divertido?  | Concorda totalmente        |
+| Teria interesse em jogar novamente?  | Concorda totalmente        |
+| Recomendaria para outras pessoas?  | Concorda totalmente        |
+| Qual o nível de dificuldade do jogo? | Fácil |
+| Comentários e sugestões | Nenhuma |
 
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |     Danielly |
+|  Faixa etária   |        | 18-22
+|Com que frequência joga videogames?  |  Joga três vezes ou mais por semana      |
+|  Conseguiu iniciar o jogo?   |  Sim      |
+|   Entendeu as regras e mecânicas do jogo?  |  Concorda parcialmente |
+|  Conseguiu progredir no jogo?   |  Sim     |
+|  As instruções são suficientes?   |   Concorda parcialmente     |
+| Achou o objetivo claro?   |  Concorda totalmente       |
+| Houve momentos que não soube o que fazer?  |  Discorda parcialmente      |
+| Achou alguma fase confusa? | Instruções do Minigame |
+| Foi necessário ajudar o jogador?  | Discorda totalmente       |
+| O jogo foi divertido?  | Concorda totalmente        |
+| Teria interesse em jogar novamente?  | Concorda parcialmente        |
+| Recomendaria para outras pessoas?  | Concorda totalmente        |
+| Qual o nível de dificuldade do jogo? | Equilibrado |
+| Comentários e sugestões | Nenhuma |
 
 
 
