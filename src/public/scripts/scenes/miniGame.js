@@ -75,7 +75,7 @@ class miniGame extends Phaser.Scene {
         this.hud = criarHud(this, {}, ['energia'], statusPetEnergia); // cria HUD com energia
         atualizarHudEnergia(this, this.hud); // atualiza HUD visualmente
 
-        gameState.tipoRacaoAtual = 'premium'
+        //gameState.tipoRacaoAtual = 'premium'
         // CONFIGURAÇÃO DO CONSUMO DE ENERGIA
         const tipoRacaoAtual = gameState.tipoRacaoAtual;
 

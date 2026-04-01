@@ -5,6 +5,7 @@ const statusHudConfig = {
     posicaoInicialX: 70, // posição inicial no eixo X
     posicaoInicialY: 80, // posição inicial no eixo Y
     espacoEntreStatus: 60, // espaço vertical entre cada status
+    escalaIconeRacao: 0.16, // escala dos ícones de racao
     escalaIcone: 0.3, // escala dos ícones
     distanciaBarraDoIcone: 40, // distância horizontal entre ícone e barra
     larguraBarra: 100, // largura padrão da barra
@@ -34,14 +35,18 @@ const statusPetEnergia = {
 // PRELOAD DA HUD
 
 function preloadHudAll(scene) {
-    scene.load.image('tipoRacao', 'assets/icons/fome.png')
+    scene.load.image('iconStandard', 'assets/icons/iconStandard.png') // carrega racao standard
+    scene.load.image('iconPremium', 'assets/icons/iconPremium.png') // carrega racao premium
+    scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium.png') // carrega racao super premium
     scene.load.image('iconeVida', 'assets/icons/vida.png') // carrega ícone de vida
     scene.load.image('iconeFome', 'assets/icons/fome.png') // carrega ícone de fome
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega ícone de energia
 }
 
 function preloadHudEnergia(scene) {
-    scene.load.image('tipoRacao', 'assets/icons/fome.png')
+    scene.load.image('iconStandard', 'assets/icons/iconStandard') // carrega racao standard
+    scene.load.image('iconPremium', 'assets/icons/iconPremium') // carrega racao premium
+    scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium') // carrega racao super premium
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega apenas ícone de energia
 }
 
@@ -147,8 +152,18 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
         superPremium: 'Ração Super \n Premium'
     }
 
+    // MAPA QUE CONVERTE O TIPO DE RAÇÃO EM TEXTURA
+    const mapaIconeRacao = {
+        standard: 'iconStandard',
+        premium: 'iconPremium',
+        superPremium: 'iconSuperPremium'
+    }
+
     // TEXTO FINAL QUE SERÁ MOSTRADO
-    const textoTipoRacao = mapaTextoRacao[tipoRacaoAtual] || 'Ração Standard'
+    const textoTipoRacao = mapaTextoRacao[tipoRacaoAtual];
+
+    // ÍCONE FINAL QUE SERÁ MOSTRADO
+    const texturaIconeRacao = mapaIconeRacao[tipoRacaoAtual];
 
     // POSIÇÃO Y DA NOVA LINHA, FICANDO EMBAIXO DA ÚLTIMA HUD
     const posicaoYTipoRacao = configFinal.posicaoInicialY + statusVisiveis.length * configFinal.espacoEntreStatus
@@ -157,10 +172,10 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     const iconeTipoRacao = scene.add.image(
         configFinal.posicaoInicialX, // mesmo X dos outros ícones
         posicaoYTipoRacao, // fica abaixo da última HUD
-        'tipoRacao' // textura do ícone
+        texturaIconeRacao // textura do ícone
     )
     .setOrigin(0.5) // centraliza origem
-    .setScale(configFinal.escalaIcone) // usa a mesma escala dos outros ícones
+    .setScale(configFinal.escalaIconeRacao)
 
     // CRIA O TEXTO DO TIPO DE RAÇÃO
     const labelTipoRacao = scene.add.text(
