@@ -2,7 +2,15 @@
 
 class miniGame extends Phaser.Scene {
     constructor() {
-        super({ key: 'miniGame' });
+        super({
+            key: 'miniGame',
+            physics: {
+                matter: {
+                    gravity: { y: 0 },
+                    debug: true
+                }
+            }
+        });
     }
 
     // Precarrega os assets
@@ -35,20 +43,39 @@ class miniGame extends Phaser.Scene {
             .setOrigin(0, 0) // origem no canto superior esquerdo
             .setScrollFactor(0); // fixa na câmera
 
+        // Cria o pet usando Matter (não Arcade)
+        this.pet = this.matter.add.sprite(width * 0.5, height * 0.8, 'petCostas', null, {
+            isStatic: true,       // não é empurrado por nada (equivalente ao immovable)
+            ignoreGravity: true   // ignora gravidade (equivalente ao setAllowGravity(false))
+        });
+
+        // Mantém os ajustes visuais
+        this.pet.setScale(1.5).setDepth(1000);
+            
+        // Impede rotação (Matter gira por padrão)
+        this.pet.setFixedRotation();
+            
+        // Define a hitbox
+        this.pet.setRectangle(57, 110);
+            
+        // Coloca uma label no corpo para identificar colisões
+        this.pet.body.label = 'pet';
+            
+        createCharacterAnimationsMiniGame(this); // cria animações do pet
+            
+        // começa parado
+        this.pet.play('petIdleMiniGame'); // toca animação idle
+            
+        this.petEstaVermelho = false; // controla efeito visual de dano
+            
         const quantidade = 6; // quantidade inicial de objetos no cenário
-
-        this.hitboxObstaculos = this.physics.add.group({
-            immovable: true, // objetos não são empurrados
-            allowGravity: false // sem gravidade
-        });
-
-        this.hitboxColetaveis = this.physics.add.group({
-            immovable: true, // objetos não são empurrados
-            allowGravity: false // sem gravidade
-        });
-
+    
+        // arrays simples para guardar referências dos objetos
+        this.hitboxObstaculos = [];
+        this.hitboxColetaveis = [];
+    
         this.objetosCenario = []; // array que guarda todos os objetos ativos do cenário
-
+    
         // CRIAÇÃO INICIAL DOS OBJETOS DO CENÁRIO
         for (let i = 0; i < quantidade; i++) {
             const espacamentoInicial = 450; // distância inicial entre objetos
@@ -56,20 +83,8 @@ class miniGame extends Phaser.Scene {
             this.criarObjetoCenario(yInicial); // cria objeto inicial
         }
 
-        this.pet = this.physics.add.sprite(width * 0.5, height * 0.8, 'petCostas').setScale(1.5).setDepth(1000); // cria o pet
-        this.pet.body.setAllowGravity(false); // pet sem gravidade
-        this.pet.setImmovable(true); // pet não é empurrado
 
-        this.pet.body.setSize(57, 110); // ajusta largura e altura da hitbox
-        this.pet.body.setOffset(70, 40); // ajusta posição da hitbox
-
-        createCharacterAnimationsMiniGame(this); // cria animações do pet
-
-        // começa parado
-        this.pet.play('petIdleMiniGame'); // toca animação idle
-
-        this.petEstaVermelho = false; // controla efeito visual de dano
-
+        // HUD
         statusCheioEnergia(); // reseta energia da HUD no início
 
         this.hud = criarHud(this, {}, ['energia'], statusPetEnergia); // cria HUD com energia
@@ -112,80 +127,129 @@ class miniGame extends Phaser.Scene {
             fill: '#ffffff'
         }).setScrollFactor(0).setDepth(1000);
 
-        // COLISAO COM OBSTACULOS
-        this.physics.add.overlap(this.pet, this.hitboxObstaculos, (_, obstaculo) => {
-            if (!obstaculo.body.enable || this.jogoEncerrado || this.fimDeJogoIniciando || !this.jogoIniciado) return; // ignora colisões inválidas
+        // COLISAO COM OBSTACULO E COLETAVEIS
+        // No Matter, em vez de overlap(),
+        // você escuta o evento global de colisão do mundo
+        this.matter.world.on('collisionstart', (event) => {
 
-            // Perde 5 de energia quando colidir
-            statusPetEnergia.energia -= 5;
-            // Garante que a energia não fique negativa
-            if (statusPetEnergia.energia < 0) statusPetEnergia.energia = 0;
+            // Não processa colisão se o jogo não estiver em andamento
+            if (this.jogoEncerrado || this.fimDeJogoIniciando || !this.jogoIniciado) return;
 
-            // Desativa o obstáculo para evitar múltiplas colisões
-            obstaculo.body.enable = false;
+            // O Matter pode retornar vários pares de colisão no mesmo frame
+            for (const pair of event.pairs) {
+                // COLISAO COM OBSTACULOS
+                const bodyA = pair.bodyA;
+                const bodyB = pair.bodyB;
 
-            // Verifica se a energia zerou após a colisão
-            if (statusPetEnergia.energia <= 0) {
-                iniciarFimDeJogoMiniGame(this); // encerra se energia zerar
-                return;
-            }
+                const labelA = bodyA.label;
+                const labelB = bodyB.label;
 
-            atualizarHudEnergia(this, this.hud);
+                const objA = bodyA.gameObject;
+                const objB = bodyB.gameObject;
 
-            // EFEITO VISUAL DE DANO
-            if (!this.petEstaVermelho) {
-                this.petEstaVermelho = true; // ativa flag de dano
-                this.pet.setTint(0xff0000); // deixa pet vermelho
+                // Verifica se a colisão foi entre pet e obstáculo
+                const petComObstaculo =
+                    (labelA === 'pet' && labelB === 'obstaculo') ||
+                    (labelA === 'obstaculo' && labelB === 'pet');
 
-                // tempo em que o pet esta vermelho
-                this.time.delayedCall(200, () => {
-                    if (this.pet) {
-                        this.pet.clearTint(); // remove cor vermelha
+                // Verifica colisão com obstáculo
+                if (petComObstaculo) {
+                    // Descobre qual dos dois objetos é o obstáculo
+                    const obstaculo = labelA === 'obstaculo' ? objA : objB;
+    
+                    // Evita processar o mesmo obstáculo mais de uma vez
+                    if (!obstaculo || obstaculo.colidido) continue;
+    
+                    // Marca que esse obstáculo já colidiu
+                    obstaculo.colidido = true;
+
+                    // Tira energia
+                    statusPetEnergia.energia -= 5;
+                    if (statusPetEnergia.energia < 0) statusPetEnergia.energia = 0;
+    
+                    // Remove só a hitbox física, mas mantém o sprite visível na tela
+                    if (obstaculo.body) {
+                        this.matter.world.remove(obstaculo.body);
+                        obstaculo.body = null; // evita tentar remover de novo depois
                     }
-                    this.petEstaVermelho = false; // desativa flag
-                });
+    
+                    // Se zerou energia, encerra o jogo
+                    if (statusPetEnergia.energia <= 0) {
+                        iniciarFimDeJogoMiniGame(this);
+                        return;
+                    }
+    
+                    atualizarHudEnergia(this, this.hud);
+    
+                    // Feedback visual de dano
+                    if (!this.petEstaVermelho) {
+                        this.petEstaVermelho = true;
+                        this.pet.setTint(0xff0000);
+    
+                        this.time.delayedCall(200, () => {
+                            if (this.pet) {
+                                this.pet.clearTint();
+                            }
+                            this.petEstaVermelho = false;
+                        });
+                    }
+    
+                    // Diminui a velocidade temporariamente
+                    this.velocidadeBase = this.velocidadeBaseNormal * 0.5;
+    
+                    if (this.timerVelocidade) {
+                        this.timerVelocidade.remove(false);
+                    }
+    
+                    this.timerVelocidade = this.time.delayedCall(1000, () => {
+                        if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
+                        this.velocidadeBase = this.velocidadeBaseNormal;
+                    });
+                }
+
+                // COLISÃO COM COLETAVEIS
+                const petComColetavel =
+                    (labelA === 'pet' && labelB === 'coletavel') ||
+                    (labelA === 'coletavel' && labelB === 'pet');
+
+                // Verifica colisão com coletável
+                if (petComColetavel) {
+                    // Descobre qual dos dois objetos é o coletável
+                    const coletavel = labelA === 'coletavel' ? objA : objB;
+        
+                    // Evita coletar o mesmo item duas vezes
+                    if (!coletavel || coletavel.coletado) continue;
+                    coletavel.coletado = true;
+        
+                    // Soma pontos
+                    this.pontuacao += 5;
+                    this.placar.setText('Pontos: ' + this.pontuacao);
+        
+                    // Mostra o feedback visual de coleta
+                    this.mostrarFeedbackColeta(
+                        this.pet.x + (this.pet.displayWidth * 0.35),
+                        this.pet.y - (this.pet.displayHeight * 0.35),
+                        5
+                    );
+        
+                    // Esconde o coletável
+                    coletavel.setVisible(false);
+                    coletavel.setActive(false);
+        
+                    // Remove o corpo físico do mundo Matter
+                    if (coletavel.body) {
+                        this.matter.world.remove(coletavel.body);
+                    }
+        
+                    // Remove do array do cenário
+                    const index = this.objetosCenario.indexOf(coletavel);
+                    if (index !== -1) {
+                        this.objetosCenario.splice(index, 1);
+                    }
+                }
             }
-
-            this.velocidadeBase = this.velocidadeBaseNormal * 0.5; // reduz a velocidade total temporariamente
-
-            if (this.timerVelocidade) {
-                this.timerVelocidade.remove(false); // remove timer anterior
-            }
-
-            // tempo em que o pet esta lento
-            this.timerVelocidade = this.time.delayedCall(1000, () => {
-                if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
-
-                this.velocidadeBase = this.velocidadeBaseNormal; // volta para a velocidade normal
-            });
         });
-
-        // COLISÃO COM COLETAVEIS
-        this.physics.add.overlap(this.pet, this.hitboxColetaveis, (_, coletavel) => {
-            if (!this.jogoIniciado || this.jogoEncerrado || this.fimDeJogoIniciando) return;
-
-            // Ganha 5 pontos a cada coletavel coletado
-            this.pontuacao += 5;
-            this.placar.setText('Pontos: ' + this.pontuacao);
-
-            // mostra o "+5" no canto superior direito do pet
-            this.mostrarFeedbackColeta(
-                    this.pet.x + (this.pet.displayWidth * 0.35), // desloca para a direita
-                    this.pet.y - (this.pet.displayHeight * 0.35), // desloca para cima
-                    5
-            );
-
-            // Desativa o coletável para evitar múltiplas colisões
-            coletavel.setVisible(false);
-            coletavel.setActive(false);
-            coletavel.body.enable = false;
-
-            // Remove o coletável do array de objetos do cenário
-            const index = this.objetosCenario.indexOf(coletavel);
-            if (index !== -1) {
-                this.objetosCenario.splice(index, 1);
-            }
-        });
+        
 
         // CONTROLE DO FUNDO
         this.fakeScrollX = 0; // scroll horizontal simulado
@@ -286,63 +350,93 @@ class miniGame extends Phaser.Scene {
 
         // CRIAÇÃO DA PEDRA
         if (tipo === 'pedra') {
-            obstaculo = this.hitboxObstaculos.create(x, y, tipo)
-                .setScale(escalaPedra)
-                .refreshBody(); // cria pedra
+            // Cria o obstáculo usando Matter
+            obstaculo = this.matter.add.sprite(x, y, tipo, null, {
+                isStatic: true, // não é empurrado pela física
+                ignoreGravity: true // sem gravidade
+            });
+            
+            obstaculo.setScale(escalaPedra); // Ajusta a escala visual
+            obstaculo.setRectangle(70, 70); // Define um corpo retangular
 
-            obstaculo.tipoObjeto = 'pedra'; // marca tipo
-            obstaculo.body.setSize(obstaculo.width * 0.62, obstaculo.height * 0.65); // ajusta hitbox
-            obstaculo.body.setOffset(obstaculo.width * 0.23, obstaculo.height * 0.20); // ajusta offset
+            obstaculo.tipoObjeto = 'pedra'; // Guarda o tipo do objeto
+            obstaculo.body.label = 'obstaculo';  // Label para identificar como obstáculo na colisão
 
-            this.objetosCenario.push(obstaculo); // adiciona ao array
+            // Guarda nos arrays de controle
+            this.hitboxObstaculos.push(obstaculo);
+            this.objetosCenario.push(obstaculo);
 
             // CRIACAO DO TRONCO
         } else if (tipo === 'tronco') {
-            obstaculo = this.hitboxObstaculos.create(x, y, tipo)
-                .setScale(escalaTronco)
-                .refreshBody(); // cria tronco
+            // Cria o obstáculo usando Matter
+            obstaculo = this.matter.add.sprite(x, y, tipo, null, {
+                isStatic: true, // não é empurrado pela física
+                ignoreGravity: true // sem gravidade
+            });
 
-            obstaculo.tipoObjeto = 'tronco'; // marca tipo
-            obstaculo.body.setSize(obstaculo.width * 0.27, obstaculo.height * 0.13); // ajusta hitbox
-            obstaculo.body.setOffset(obstaculo.width * 0.36, obstaculo.height * 0.42); // ajusta offset
+            obstaculo.setScale(escalaTronco); // Ajusta a escala visual
+            obstaculo.setRectangle(120, 40); // Define um corpo retangular
 
-            this.objetosCenario.push(obstaculo); // adiciona ao array
+            obstaculo.tipoObjeto = 'tronco'; // Guarda o tipo do objeto
+            obstaculo.body.label = 'obstaculo'; // Label para identificar como obstáculo na colisão
+
+            // Guarda nos arrays de controle
+            this.hitboxObstaculos.push(obstaculo);
+            this.objetosCenario.push(obstaculo);
 
             // CRIAÇÃO DO ARBUSTO
         } else if (tipo === 'arbusto') {
-            obstaculo = this.hitboxObstaculos.create(x, y, tipo)
-                .setScale(escalaArbusto)
-                .refreshBody(); // cria arbusto
+            // Cria o obstáculo usando Matter
+            obstaculo = this.matter.add.sprite(x, y, tipo, null, {
+                isStatic: true, // não é empurrado pela física
+                ignoreGravity: true // sem gravidade
+            });
 
-            obstaculo.tipoObjeto = 'arbusto'; // marca tipo
-            obstaculo.body.setSize(obstaculo.width * 0.75, obstaculo.height * 0.6); // ajusta hitbox
-            obstaculo.body.setOffset(obstaculo.width * 0.15, obstaculo.height * 0.18); // ajusta offset
+            obstaculo.setScale(escalaArbusto); // Ajusta a escala visual
+            obstaculo.setRectangle(90, 70); // Define um corpo retangular
 
-            this.objetosCenario.push(obstaculo); // adiciona ao array
+            obstaculo.tipoObjeto = 'arbusto'; // Guarda o tipo do objeto
+            obstaculo.body.label = 'obstaculo'; // Label para identificar como obstáculo na colisão
+
+            // Guarda nos arrays de controle
+            this.hitboxObstaculos.push(obstaculo);
+            this.objetosCenario.push(obstaculo);
 
             // CRIACAO DO RATO
         } else if (tipo === 'rato') {
-            coletavel = this.hitboxColetaveis.create(x, y, tipo)
-                .setScale(0.8)
-                .refreshBody(); // cria rato
+            // Cria o coletável usando Matter
+            coletavel = this.matter.add.sprite(x, y, tipo, null, {
+                isStatic: true, // fica parado em relação à física
+                ignoreGravity: true // sem gravidade
+            });
 
-            coletavel.tipoObjeto = 'rato'; // marca tipo
-            coletavel.body.setSize(coletavel.width * 0.85, coletavel.height * 0.85); // ajusta hitbox
-            coletavel.body.setOffset(0, 0); // ajusta offset
+            coletavel.setScale(0.8); // Ajusta a escala visual
+            coletavel.setRectangle(55, 55); // Define um corpo retangular para colisão
 
-            this.objetosCenario.push(coletavel); // adiciona ao array
+            coletavel.tipoObjeto = 'rato'; // Marca o tipo do objeto
+            coletavel.body.label = 'coletavel'; // Label para identificar como coletável na colisão
+
+            // Guarda nos arrays
+            this.hitboxColetaveis.push(coletavel);
+            this.objetosCenario.push(coletavel);
 
             // CRIACAO DO OSSO
         } else {
-            coletavel = this.hitboxColetaveis.create(x, y, tipo)
-                .setScale(2)
-                .refreshBody(); // cria osso
+            // Cria o coletável usando Matter
+            coletavel = this.matter.add.sprite(x, y, tipo, null, {
+                isStatic: true, // fica parado em relação à física
+                ignoreGravity: true // sem gravidade
+            });
 
-            coletavel.tipoObjeto = 'osso'; // marca tipo
-            coletavel.body.setSize(coletavel.width * 0.55, coletavel.height * 0.35); // ajusta hitbox
-            coletavel.body.setOffset(coletavel.width * 0.1, coletavel.height * 0.1); // ajusta offset
+            coletavel.setScale(2); // Ajusta a escala visual
+            coletavel.setRectangle(70, 40); // Define um corpo retangular para colisão
 
-            this.objetosCenario.push(coletavel); // adiciona ao array
+            coletavel.tipoObjeto = 'osso'; // Marca o tipo do objeto
+            coletavel.body.label = 'coletavel'; // Label para identificar como coletável na colisão
+
+            // Guarda nos arrays
+            this.hitboxColetaveis.push(coletavel);
+            this.objetosCenario.push(coletavel);
         }
     }
 
@@ -456,16 +550,21 @@ class miniGame extends Phaser.Scene {
         for (let i = this.objetosCenario.length - 1; i >= 0; i--) {
             let obj = this.objetosCenario[i]; // pega objeto atual
 
-            obj.x -= deslocamentoX; // move no sentido oposto ao player
-            obj.y += deslocamentoY; // move para baixo conforme avanço
+            // Move o objeto atualizando corretamente a posição
+            obj.setPosition(obj.x - deslocamentoX, obj.y + deslocamentoY);
 
             if (obj.y >= this.alturaCena + 220) {
-                if (obj.body) {
-                    obj.body.enable = false;
-                }
-
+                // Esconde e desativa o objeto
                 obj.setVisible(false);
                 obj.setActive(false);
+
+                // Remove o corpo físico do mundo Matter, se ainda existir
+                if (obj.body) {
+                    this.matter.world.remove(obj.body);
+                    obj.body = null;
+                }
+
+                // Remove do array do cenário
                 this.objetosCenario.splice(i, 1);
             }
         }
