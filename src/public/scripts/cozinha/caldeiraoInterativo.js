@@ -95,6 +95,12 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
                             // Após comer, inicia o efeito de fade-out e o movimento para baixo
                             this.scene.cameras.main.fadeOut(1000, 0, 0, 0);
+
+                            // Desabilita a física para o pet atravessar as paredes/limites
+                            if (this.scene.pet.body) {
+                                this.scene.pet.body.setEnable(false);
+                            }
+
                             this.scene.pet.play('petWalk', true);
 
                             this.scene.tweens.add({
