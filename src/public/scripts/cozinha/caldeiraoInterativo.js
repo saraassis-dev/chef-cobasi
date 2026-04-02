@@ -187,6 +187,15 @@ class CaldeiraoInterativo extends ElementoInterativo {
             // Chama a função para ler as próximas linhas da conclusão
             if (typeof this.scene.exibirProximoDialogo === 'function') {
                 this.scene.exibirProximoDialogo(linhasParaExibir);
+
+                if (this.scene.racaoAtual.tipo === 'standard') {
+                    // Mostra tutorial do HUD dos Status do PET
+                    this.tutorialHudStatus = [
+                        { texto: `A barra de coração representa a vitalidade do seu pet.` },
+                        { texto: `A barra de fome representa o nível de saciedade do seu pet.` },
+                        { texto: `A terceira barra representa a energia/disposição do seu pet.` },
+                    ];
+                }
             }
 
             this.scene.time.addEvent({
