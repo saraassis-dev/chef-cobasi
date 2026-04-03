@@ -60,11 +60,33 @@ function criarBotaoVoltarMiniGame(scene) {
                 iniciarJogoMiniGame(scene); // inicia o mini game
             }
         } else if (scene.jogoEncerrado) {
-            // limpa obstáculos e coletáveis da cena
-            scene.hitboxObstaculos.clear(true, true);
-            scene.hitboxColetaveis.clear(true, true);
-            scene.objetosCenario = []; // esvazia array de objetos ativos
 
+            // Percorre todos os objetos visuais do cenário (obstáculos + coletáveis)
+            scene.objetosCenario.forEach(obj => {
+                if (!obj) return; // segurança para evitar erro
+
+                // Se o objeto tiver uma hitbox separada (caso do osso, pedra, arbusto)
+                if (obj.hitboxMatter) {
+                    scene.matter.world.remove(obj.hitboxMatter); // remove a hitbox do mundo físico
+                }
+
+                // Se for um objeto Matter direto (caso do rato ou tronco)
+                else if (obj.body) {
+                    scene.matter.world.remove(obj.body); // remove o body do mundo físico
+                }
+
+                // Remove o sprite/visual da tela
+                if (obj.destroy) {
+                    obj.destroy();
+                }
+            });
+
+            // Limpa os arrays de controle
+            scene.hitboxObstaculos = []; // limpa referências de hitboxes de obstáculos
+            scene.hitboxColetaveis = []; // limpa referências de hitboxes de coletáveis
+            scene.objetosCenario = [];   // limpa todos os objetos ativos da cena
+
+            // Reinicia a cena indo para a cozinha
             scene.scene.stop('miniGame');
             scene.scene.start('cozinha');
         }
@@ -73,7 +95,7 @@ function criarBotaoVoltarMiniGame(scene) {
     liberarBotaoVoltarMiniGame(scene, obterDelayInstrucaoMiniGame()); // libera o botão após alguns segundos
 }
 
-function liberarBotaoVoltarMiniGame(scene, delay = 0()) {
+function liberarBotaoVoltarMiniGame(scene, delay = 0) { // define delay padrão como 0
     if (!scene.botaoVoltar) return;
 
     // estado inicial (vermelho e desativado)

@@ -1,13 +1,15 @@
-// Código em desenvolvimento - Sprint 3
+// Código em desenvolvimento - Sprint 4 e 5
 
 class miniGame extends Phaser.Scene {
     constructor() {
         super({
             key: 'miniGame',
+
+            // faz com que a fisica do jogo respeite o matter physics e não o arcade physics que é o padrao do gameConfig
             physics: {
-                matter: {
-                    gravity: { y: 0 },
-                    debug: true
+                matter: { // fisica mais complexa
+                    gravity: { y: 0 }, // deixa a gravidade 0 para não afetar nada
+                    debug: false // para visualizar as hitbox
                 }
             }
         });
@@ -320,6 +322,7 @@ class miniGame extends Phaser.Scene {
         while (!posicaoValida && tentativas < 50) {
             const xPet = this.pet ? this.pet.x : this.larguraCena * 0.5;
 
+            // ter 60% de chance de apareceer mais perto do pet
             if (Math.random() < 0.6) {
                 x = Phaser.Math.Between(
                     Math.max(120, xPet - 120),
@@ -515,25 +518,23 @@ class miniGame extends Phaser.Scene {
     mostrarFeedbackColeta(x, y, valor = 5) {
         // Cria o texto na posição exata do coletável
         const texto = this.add.text(x, y, `+${valor}`, {
-            fontFamily: 'pixel-font',   // fonte do jogo
-            fontSize: '128px',           // tamanho do texto
-            color: '#00ffc8',           // cor
-            stroke: '#000000',          // borda preta
-            strokeThickness: 4          // espessura da borda
+            fontFamily: 'pixel-font', // fonte do jogo
+            fontSize: '128px', // tamanho do texto
+            color: '#00ffc8', // cor
+            stroke: '#000000', // borda preta
+            strokeThickness: 4 // espessura da borda
         })
-        .setOrigin(0.5)   // centraliza o texto no ponto (x, y)
-        .setDepth(999)    // garante que fique na frente de tudo
-        .setScale(0.5);   // começa pequeno para animar crescendo
+        .setOrigin(0.5) // centraliza o texto no ponto (x, y)
+        .setDepth(999) // garante que fique na frente de tudo
+        .setScale(0.5); // começa pequeno para animar crescendo
 
         this.time.delayedCall(500, () => {
             // Tween = animação do texto
             this.tweens.add({
                 targets: texto,
-
-                y: y - 40,     // faz o texto subir (efeito "flutuando")
-                alpha: 0,      // fade out (vai sumindo)
-                scale: 1.1,    // cresce levemente
-
+                y: y - 40, // faz o texto subir (efeito "flutuando")
+                alpha: 0, // fade out (vai sumindo)
+                scale: 1.1, // cresce levemente
                 duration: 500, // duração da animação
                 ease: 'Back.Out', // tipo de animação (mais suave)
 
