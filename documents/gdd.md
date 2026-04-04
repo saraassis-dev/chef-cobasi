@@ -1094,14 +1094,15 @@ Casos de teste são cenários definidos para validar o funcionamento das mecâni
 
 ### 5.2.1.1 Registro dos testes de guerrilha - Cobasi
 
-No dia 24 de março, realizamos uma etapa crucial de playtest nas dependências da Cobasi. O objetivo foi validar as mecânicas e a experiência do usuário em um ambiente real, permitindo a coleta de feedbacks valiosos diretamente com o público-alvo. Essa validação em campo é fundamental para refinarmos o produto final com base em comportamentos e reações autênticas observadas durante a sessão.
+Como parte do nosso processo de pesquisa, realizamos um teste de guerrilha nas dependências da empresa Cobasi, aplicando uma metodologia de observação passiva: sem revelar o objetivo do jogo e sem interferir na dinâmica natural dos participantes. Abordamos os participantes de forma espontânea, convidando-os a experimentar o jogo sem apresentações elaboradas ou contextualizações sobre a proposta. Não informamos regras, objetivos ou qualquer indicação de como o jogo deveria ser jogado. A ideia foi captar reações reais, observar como pessoas de diferentes perfis interpretavam as mecânicas e identificar barreiras de compreensão que talvez não fossem visíveis para quem já conhece o projeto.
+Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, ampliando nossa compreensão sobre a experiência do jogador em diferentes contextos e perfis de público.
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
 |    Nome do testador    |     Davi   |
 |    Nome do aplicador   |   Mateus Tognola |
 |  Faixa etária  |        | 36+
-| Com que frequência você joga videogames?   |Joga três vezes ou mais vezes por semana | 
+| Com que frequência você joga videogames?   |Joga três vezes ou mais vezes por semana| 
 | Conseguiu iniciar o jogo? | Sim | 
 |Conseguiu progredir no jogo?  | Sim | 
 |As regras e mecânicas são fáceis de entender?|Concordo totalmente| 
@@ -1114,16 +1115,16 @@ No dia 24 de março, realizamos uma etapa crucial de playtest nas dependências 
 |O jogo foi divertido?| Concordo totalmente| 
 |Teria interesse em jogar novamente?|Sim| 
 |Você recomendaria este jogo para outras pessoas?|Sim | 
-|Comentários Finais e Sugestões| Nenhum| 
+|Comentários Finais e Sugestões|Nenhum| 
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |    Danielly  |
-|    Nome do aplicador   |    Guilherme D´Elia  |
+|    Nome do testador    |    Danielly|
+|    Nome do aplicador   |    Guilherme D´Elia|
 |  Faixa etária  |18-22 | 
 | Com que frequência você joga videogames?   |Joga ao menos uma vez por mês| 
-| Conseguiu iniciar o jogo? | Sim | 
-|Conseguiu progredir no jogo?  | Sim | 
+| Conseguiu iniciar o jogo? | Sim| 
+|Conseguiu progredir no jogo?  | Sim| 
 |As regras e mecânicas são fáceis de entender?|Concordo parcialmente| 
 |As instruções do jogo são suficientes?|Concordo parcialmente| 
 |Qual nível de dificuldade do jogo?|Equilibrado| 
@@ -1138,8 +1139,8 @@ No dia 24 de março, realizamos uma etapa crucial de playtest nas dependências 
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |  Moara |
-|    Nome do aplicador   |  Guilherme D´Elia |
+|    Nome do testador    |  Moara|
+|    Nome do aplicador   |  Guilherme D´Elia|
 |  Faixa etária  |  29-35 | 
 | Com que frequência você joga videogames? | Nunca joga| 
 | Conseguiu iniciar o jogo? | Sim | 
@@ -1200,6 +1201,109 @@ No dia 24 de março, realizamos uma etapa crucial de playtest nas dependências 
 
 ### 5.2.1.1.2 Registro dos testes de guerrilha - Inteli
 
+Durante a aula de UX na faculdade no dia 30 de março, realizamos uma sessão de teste de usabilidade e jogabilidade do nosso jogo com um grupo de playtesters recrutados entre os próprios colegas presentes. O objetivo da atividade foi coletar dados e feedbacks genuínos sobre a experiência de jogo, sem qualquer interferência externa que pudesse comprometer a autenticidade das reações.
+Para garantir a integridade dos resultados, adotamos uma abordagem de observação passiva: não informamos aos participantes qual era o objetivo do jogo, nem fornecemos instruções ou dicas durante a sessão. Essa decisão foi intencional, já que queríamos observar como cada jogador interpretava a proposta, navegava pelas mecânicas e reagia aos desafios de forma orgânica, sem que o nosso olhar ou interferência alterassem o comportamento natural deles.
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    | João Silva |
+|  Faixa etária  | 15-18        | 
+| Com frequência você joga?  |Nunca joga | 
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Concorda parcialmente|
+|O jogo foi muito entediante?  |Concorda parcialmente|
+|O jogo foi divertido?| Concorda totalmente|
+|O jogo foi confuso?| Discorda parcialmente|
+|Achou o objetivo do jogo claro?|Discordo totalmente|
+|Achou as regras do jogo confusas?|Concordo totalmente      |
+|Os controles do jogo são fáceis de aprender?|Discordo totalmente|
+|Os controles do jogo são desconfortáveis?|Discordo totalmente|
+|Os controles do jogo atrapalham ao jogar?|Discordo totalmente |
+|Qual foi o melhor momento do jogo? |Os ingredientes na cozinha |
+|Qual foi o pior momento do jogo? |Hall, pois tem muitos textos|
+|Foi necessário ajudar o jogador? |Sim |
+|Comentário e sugestões| Não|
+
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |  Davi Souza  |
+|  Faixa etária  | 19-21       | 
+| Com frequência você joga?  |        | 
+| O jogo foi frustrante?   |Joga ao menos uma vez por semana | 
+|O jogo foi muito irritante?  |Discordo totalmente  |
+|O jogo foi muito entediante?  |Discordo totalmente  |
+|O jogo foi divertido?|Discordo parcialmente|
+|O jogo foi confuso?|Discordo totalmente      |
+|Achou o objetivo do jogo claro?|Concordo totalmente|
+|Achou as regras do jogo confusas?|Discordo totalmente|
+|Os controles do jogo são fáceis de aprender?|Concordo totalmente|
+|Os controles do jogo são desconfortáveis?|Discordo totalmente|
+|Os controles do jogo atrapalham ao jogar?|Discordo totalmente |
+|Qual foi o melhor momento do jogo? |Minigame |
+|Qual foi o pior momento do jogo? |Não teve |
+|Foi necessário ajudar o jogador? |Não |
+|Comentário e sugestões| A colisão dos armários da loja e minigame mostrar instruções só na primeira vez|
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |  Júlia Barbosa   |
+|  Faixa etária  | 19-21| 
+| Com frequência você joga?  |Discordo parcialmente| 
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Discordo totalmente  |
+|O jogo foi muito entediante?  |Discordo totalmente  |
+|O jogo foi divertido?|Concordo totalmente|
+|O jogo foi confuso?|Discordo totalmente      |
+|Achou o objetivo do jogo claro?| Concordo totalmente |
+|Achou as regras do jogo confusas?|Discordo totalmente |
+|Os controles do jogo são fáceis de aprender?|Discordo totalmente|
+|Os controles do jogo são desconfortáveis?|Discordo totalmente      |
+|Os controles do jogo atrapalham ao jogar?|Discordo totalmente |
+|Qual foi o melhor momento do jogo? | Minigame |
+|Qual foi o pior momento do jogo? |Não teve |
+|Foi necessário ajudar o jogador? |Não |
+|Comentário e sugestões|Fixar tamanho do balão de diálogo, só as letras se mexem. Salvar diálogo (de onde parou) no hall da Cobasi |
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |  Maria Simão  |
+|  Faixa etária  | 19-21       | 
+| Com frequência você joga?  |Joga ao menos uma vez por semana| 
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Discordo parcialmente |
+|O jogo foi muito entediante?  |Discordo parcialmente  |
+|O jogo foi divertido?|Concordo totalmente|
+|O jogo foi confuso?|Discordo totalmente|
+|Achou o objetivo do jogo claro?|Concordo totalmente      |
+|Achou as regras do jogo confusas?|Discordo totalmente|
+|Os controles do jogo são fáceis de aprender?|Concordo totalmente|
+|Os controles do jogo são desconfortáveis?|Discordo totalmente|
+|Os controles do jogo atrapalham ao jogar?|Discordo totalmente |
+|Qual foi o melhor momento do jogo? |Não soube escolher |
+|Qual foi o pior momento do jogo? |Colocar os ingredientes na panela|
+|Foi necessário ajudar o jogador? |Não |
+|Comentário e sugestões| Muito legal, proposta boa |
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |  Henrique Araújo   |
+|  Faixa etária  | 19-21       | 
+| Com frequência você joga?  |oga três vezes por semana ou mais| 
+| O jogo foi frustrante?   |Discordo parcialmente | 
+|O jogo foi muito irritante?  |Discordo parcialmente  |
+|O jogo foi muito entediante?  |Discordo parcialmente  |
+|O jogo foi divertido?|Concordo parcialmente|
+|O jogo foi confuso?|Não concordo nem discordo|
+|Achou o objetivo do jogo claro?|Concordo totalmente|
+|Achou as regras do jogo confusas?|Discordo totalmente|
+|Os controles do jogo são fáceis de aprender?|Concordo totalmente|
+|Os controles do jogo são desconfortáveis?|Discordo totalmente      |
+|Os controles do jogo atrapalham ao jogar?|Discordo parcialmente |
+|Qual foi o melhor momento do jogo? |As explicações sobre o que cada ingrediente faz |
+|Qual foi o pior momento do jogo? |O diálogo do hall |
+|Foi necessário ajudar o jogador? | |
+|Comentário e sugestões|Mensagem do jardim para a direita está rápida|
 
 
 
