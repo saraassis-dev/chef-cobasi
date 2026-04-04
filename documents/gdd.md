@@ -1099,40 +1099,102 @@ No dia 24 de março, realizamos uma etapa crucial de playtest nas dependências 
 | Nome/Questão | Resposta |
 | ------ | ------ |
 |    Nome do testador    |     Davi   |
-|  Faixa etária   |        | 36+
-|Com que frequência joga videogames?  |  Joga três vezes ou mais por semana      |
-|  Conseguiu iniciar o jogo?   |  Sim      |
-|   Entendeu as regras e mecânicas do jogo?  |  Concorda totalmente      |
-|  Conseguiu progredir no jogo?   |  Sim     |
-|  As instruções são suficientes?   |   Concorda totalmente      |
-| Achou o objetivo claro?   |  Concorda totalmente       |
-| Houve momentos que não soube o que fazer?  |  Discorda totalmente      |
-| Foi necessário ajudar o jogador?  | Discorda totalmente       |
-| O jogo foi divertido?  | Concorda totalmente        |
-| Teria interesse em jogar novamente?  | Concorda totalmente        |
-| Recomendaria para outras pessoas?  | Concorda totalmente        |
-| Qual o nível de dificuldade do jogo? | Fácil |
-| Comentários e sugestões | Nenhuma |
+|    Nome do aplicador   |   Mateus Tognola |
+|  Faixa etária  |        | 36+
+| Com que frequência você joga videogames?   |Joga três vezes ou mais vezes por semana | 
+| Conseguiu iniciar o jogo? | Sim | 
+|Conseguiu progredir no jogo?  | Sim | 
+|As regras e mecânicas são fáceis de entender?|Concordo totalmente| 
+|As instruções do jogo são suficientes?|Concordo totalmente| 
+|Qual nível de dificuldade do jogo?|Equilibrado| 
+|Houve momentos em que você não soube o que fazer?|Não| 
+|Teve alguma fase confusa ou que precise de melhorias?|Não| 
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos) |Concordo totalmente| 
+|Foi necessário ajudar o jogador?|Não| 
+|O jogo foi divertido?| Concordo totalmente| 
+|Teria interesse em jogar novamente?|Sim| 
+|Você recomendaria este jogo para outras pessoas?|Sim | 
+|Comentários Finais e Sugestões| Nenhum| 
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |     Danielly |
-|  Faixa etária   |        | 18-22
-|Com que frequência joga videogames?  |  Joga três vezes ou mais por semana      |
-|  Conseguiu iniciar o jogo?   |  Sim      |
-|   Entendeu as regras e mecânicas do jogo?  |  Concorda parcialmente |
-|  Conseguiu progredir no jogo?   |  Sim     |
-|  As instruções são suficientes?   |   Concorda parcialmente     |
-| Achou o objetivo claro?   |  Concorda totalmente       |
-| Houve momentos que não soube o que fazer?  |  Discorda parcialmente      |
-| Achou alguma fase confusa? | Instruções do Minigame |
-| Foi necessário ajudar o jogador?  | Discorda totalmente       |
-| O jogo foi divertido?  | Concorda totalmente        |
-| Teria interesse em jogar novamente?  | Concorda parcialmente        |
-| Recomendaria para outras pessoas?  | Concorda totalmente        |
-| Qual o nível de dificuldade do jogo? | Equilibrado |
-| Comentários e sugestões | Nenhuma |
+|    Nome do testador    |    Danielly  |
+|    Nome do aplicador   |    Guilherme D´Elia  |
+|  Faixa etária  |18-22 | 
+| Com que frequência você joga videogames?   |Joga ao menos uma vez por mês| 
+| Conseguiu iniciar o jogo? | Sim | 
+|Conseguiu progredir no jogo?  | Sim | 
+|As regras e mecânicas são fáceis de entender?|Concordo parcialmente| 
+|As instruções do jogo são suficientes?|Concordo parcialmente| 
+|Qual nível de dificuldade do jogo?|Equilibrado| 
+|Houve momentos em que você não soube o que fazer?|Não| 
+|Teve alguma fase confusa ou que precise de melhorias?|Na cena da loja, orientar melhor no que fazer| 
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos) |Concordo totalmente| 
+|Foi necessário ajudar o jogador?|Não| 
+|O jogo foi divertido?| Concordo totalmente | 
+|Teria interesse em jogar novamente?|Sim| 
+|Você recomendaria este jogo para outras pessoas?|Sim | 
+|Comentários Finais e Sugestões| Colocar mais ossinhos no minigame e colocar algo informações na loja| 
 
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |  Moara |
+|    Nome do aplicador   |  Guilherme D´Elia |
+|  Faixa etária  |  29-35 | 
+| Com que frequência você joga videogames? | Nunca joga| 
+| Conseguiu iniciar o jogo? | Sim | 
+|Conseguiu progredir no jogo?  | Sim | 
+|As regras e mecânicas são fáceis de entender?|Concordo parcialmente| 
+|As instruções do jogo são suficientes?|Concordo totalmente| 
+|Qual nível de dificuldade do jogo?|Equilibrado| 
+|Houve momentos em que você não soube o que fazer?|Não| 
+|Teve alguma fase confusa ou que precise de melhorias?|Na cena da loja, orientar melhor no que fazer| 
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos) |Concordo totalmente| 
+|Foi necessário ajudar o jogador?|Não| 
+|O jogo foi divertido?| Concordo parcialmente | 
+|Teria interesse em jogar novamente?|Concordo parcialmente| 
+|Você recomendaria este jogo para outras pessoas?|Sim | 
+|Comentários Finais e Sugestões| Sugeriu uma pessoa falando nas falas, dúvida sobre a sequência dos armários e tem muitos textos | 
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |  Regis |
+|    Nome do aplicador   |  Guilherme D´Elia |
+|  Faixa etária  |  36+ | 
+| Com que frequência você joga videogames? | Nunca joga| 
+| Conseguiu iniciar o jogo? | Sim | 
+|Conseguiu progredir no jogo?  | Sim | 
+|As regras e mecânicas são fáceis de entender?|Concordo totalmente| 
+|As instruções do jogo são suficientes?|Concordo parcialmente| 
+|Qual nível de dificuldade do jogo?|Fácil| 
+|Houve momentos em que você não soube o que fazer?|Não| 
+|Teve alguma fase confusa ou que precise de melhorias?|Na cena da loja, orientar melhor no que fazer| 
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos) |Concordo totalmente| 
+|Foi necessário ajudar o jogador?|Não| 
+|O jogo foi divertido?| Concordo totalmente | 
+|Teria interesse em jogar novamente?|Concordo parcialmente| 
+|Você recomendaria este jogo para outras pessoas?|Sim | 
+|Comentários Finais e Sugestões| Alertas sobre o que fazer | 
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    | Ronaldo |
+|    Nome do aplicador   | Lucas Bianchezzi|
+|  Faixa etária  |  36+ | 
+| Com que frequência você joga videogames? |Nunca joga| 
+| Conseguiu iniciar o jogo? | Sim | 
+|Conseguiu progredir no jogo?  | Sim | 
+|As regras e mecânicas são fáceis de entender?|Concordo totalmente| 
+|As instruções do jogo são suficientes?|Concordo parcialmente| 
+|Qual nível de dificuldade do jogo?|Fácil| 
+|Houve momentos em que você não soube o que fazer?|Sim| 
+|Teve alguma fase confusa ou que precise de melhorias?|Não| 
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos) |Concordo totalmente| 
+|Foi necessário ajudar o jogador?|Não| 
+|O jogo foi divertido?| Concordo totalmente | 
+|Teria interesse em jogar novamente?|Concordo parcialmente| 
+|Você recomendaria este jogo para outras pessoas?|Sim | 
+|Comentários Finais e Sugestões| Melhorias em relação a sinalização e destaque das falas/narrativas. | 
 
 
 
