@@ -9,7 +9,7 @@ class miniGame extends Phaser.Scene {
             physics: {
                 matter: { // fisica mais complexa
                     gravity: { y: 0 }, // deixa a gravidade 0 para não afetar nada
-                    debug: false // para visualizar as hitbox
+                    debug: true // para visualizar as hitbox
                 }
             }
         });
@@ -33,24 +33,33 @@ class miniGame extends Phaser.Scene {
     create() {
         const width = this.scale.width; // largura da tela
         const height = this.scale.height; // altura da tela
-
-        Som.tocarGame(); // toca musica ao iniciar a cena
-
+        
         this.larguraCena = width; // salva largura da cena
         this.alturaCena = height; // salva altura da cena
 
-        this.petEscolhido = gameState.pet; // pega pet salvo no estado do jogo
+        Som.tocarGame(); // toca musica ao iniciar a cena
 
         this.fundo = this.add.tileSprite(0, 0, width, height, 'fundoGame') // cria fundo infinito
             .setOrigin(0, 0) // origem no canto superior esquerdo
             .setScrollFactor(0); // fixa na câmera
 
-        // Cria o pet usando Matter (não Arcade)
-        this.pet = this.matter.add.sprite(width * 0.5, height * 0.8, 'petCostas', null, {
-            ignoreGravity: true   // ignora gravidade (equivalente ao setAllowGravity(false))
-        });
+        this.petEscolhido = gameState.pet; // pega pet salvo no estado do jogo
 
-        this.pet.setScale(1.5).setDepth(1000); // Mantém os ajustes visuais
+        // define o tamnho do pet
+        let escalaPet;
+        // se o pet for cachorro a escala vai ter 1.5
+        if (this.petEscolhido == 'cachorro') {
+            escalaPet = 1.5;
+
+        // se o pet for gato a escala vai ter 1.3
+        } else {
+            escalaPet = 1.3;
+        }
+
+        // Cria o pet usando Matter (não Arcade)
+        this.pet = this.matter.add.sprite(width * 0.5, height * 0.8, 'petCostas', null);
+
+        this.pet.setScale(escalaPet).setDepth(1000); // Mantém os ajustes visuais
         this.pet.setFixedRotation(); // Impede rotação (Matter gira por padrão)
         this.pet.setRectangle(57, 110); // Define a hitbox
 
@@ -68,23 +77,6 @@ class miniGame extends Phaser.Scene {
         this.pet.play('petIdleMiniGame'); // toca animação idle, parado
             
         this.petEstaVermelho = false; // controla efeito visual de dano
-
-
-        // CRIAÇÃO INICIAL DOS OBJETOS DO CENÁRIO    
-        const quantidade = 6; // quantidade inicial de objetos no cenário
-    
-        // arrays simples para guardar referências dos objetos
-        this.hitboxObstaculos = [];
-        this.hitboxColetaveis = [];
-    
-        this.objetosCenario = []; // array que guarda todos os objetos ativos do cenário
-    
-        for (let i = 0; i < quantidade; i++) {
-            const espacamentoInicial = 450; // distância inicial entre objetos
-            const yInicial = -(i * espacamentoInicial) - Phaser.Math.Between(200, 400); // posição inicial acima da tela
-            this.criarObjetoCenario(yInicial); // cria objeto inicial
-        }
-
 
         // HUD
         statusCheioEnergia(); // reseta energia da HUD no início
@@ -110,11 +102,10 @@ class miniGame extends Phaser.Scene {
         }
 
         // PONTUACAO
-        this.fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
-
-        this.fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
-        this.fundoPontuacao.fillRoundedRect(30, 190, 220, 50, 15); // desenha retangulo arredondado
-        this.fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
+        const fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
+        fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
+        fundoPontuacao.fillRoundedRect(30, 190, 220, 50, 15); // desenha retangulo arredondado
+        fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
 
         this.pontuacao = 0; // pontuacao atual
         this.distanciaAndada = 0; // distancia acumulada
@@ -127,6 +118,9 @@ class miniGame extends Phaser.Scene {
             fontSize: '28px',
             fill: '#ffffff'
         }).setScrollFactor(0).setDepth(1000);
+
+    
+        this.objetosCenario = []; // array que guarda todos os objetos ativos do cenário
 
         // COLISAO COM OBSTACULO E COLETAVEIS
         // No Matter, em vez de overlap(),
@@ -144,9 +138,6 @@ class miniGame extends Phaser.Scene {
 
                 const labelA = bodyA.label;
                 const labelB = bodyB.label;
-
-                const objA = bodyA.gameObject;
-                const objB = bodyB.gameObject;
 
                 // Verifica se a colisão foi entre pet e obstáculo
                 const petComObstaculo =
@@ -265,17 +256,9 @@ class miniGame extends Phaser.Scene {
 
         this.timerVelocidade = null; // referencia do timer de lentidão
 
-        this.intervaloSpawn = 200; // tempo entre spawns
+        this.intervaloSpawn = 140; // tempo entre spawns
         this.proximoSpawn = this.time.now + this.intervaloSpawn; // instante do proximo spawn
         this.minObjetosVisiveis = 10; // quantidade mínima de objetos visíveis ou próximos da tela
-
-        // controla quando a reposição por quantidade mínima pode começar
-        this.liberarControleObjetosVisiveis = false;
-
-        // espera um tempo antes de ativar a reposição automática
-        this.time.delayedCall(7000, () => {
-            this.liberarControleObjetosVisiveis = true;
-        });
 
         // CONTROLES DO TECLADO
         this.keys = this.input.keyboard.addKeys({
@@ -305,11 +288,11 @@ class miniGame extends Phaser.Scene {
             tipos.push('rato', 'rato'); // adiciona rato para gato, escrito duas vezes para aumentar chance de aparecer
         }
 
-        let tipo = Phaser.Utils.Array.GetRandom(tipos); // sorteia tipo do objeto
+        const tipo = Phaser.Utils.Array.GetRandom(tipos); // sorteia tipo do objeto
 
-        let escalaPedra = Phaser.Math.FloatBetween(0.6, 1); // escala aleatoria da pedra
-        let escalaTronco = Phaser.Math.FloatBetween(1.2, 3); // escala aleatoria do tronco
-        let escalaArbusto = Phaser.Math.FloatBetween(0.6, 1); // escala aleatoria do arbusto
+        const escalaPedra = Phaser.Math.FloatBetween(0.6, 1); // escala aleatoria da pedra
+        const escalaTronco = Phaser.Math.FloatBetween(1.2, 3); // escala aleatoria do tronco
+        const escalaArbusto = Phaser.Math.FloatBetween(0.6, 1); // escala aleatoria do arbusto
 
         let x; // posicao x do objeto
         let y; // posicao y do objeto
@@ -351,9 +334,6 @@ class miniGame extends Phaser.Scene {
             tentativas++;
         }
 
-        let obstaculo; // variavel auxiliar para obstaculo
-        let coletavel; // variavel auxiliar para coletavel
-
         // CRIAÇÃO DA PEDRA
         if (tipo === 'pedra') {
             // Hitbox 
@@ -380,21 +360,18 @@ class miniGame extends Phaser.Scene {
             
             spritePedra.setScale(escalaPedra); // Ajusta a escala visual
             spritePedra.hitboxMatter = hitboxPedra; // Guarda referência da hitbox dentro do sprite
-            spritePedra.tipoObjeto = 'pedra'; // Guarda o tipo do objeto
-            spritePedra.labelColisao = 'obstaculo'; // identificação visual
             spritePedra.colidido = false; // controle para não colidir várias vezes
 
             // Liga a hitbox ao sprite visual
             hitboxPedra.visualRef = spritePedra;
 
             // Guarda nos arrays
-            this.hitboxObstaculos.push(hitboxPedra);
             this.objetosCenario.push(spritePedra);
        
             // CRIACAO DO TRONCO
         } else if (tipo === 'tronco') {
             // Cria o obstáculo usando Matter
-            obstaculo = this.matter.add.sprite(x, y, tipo, null)
+            const obstaculo = this.matter.add.sprite(x, y, tipo, null)
 
             obstaculo.setScale(escalaTronco); // Ajusta a escala visual
             // Faz a hitbox acompanhar a escala da pedra
@@ -408,11 +385,9 @@ class miniGame extends Phaser.Scene {
             obstaculo.setSensor(true); // detecta colisão sem empurrar ninguém
             obstaculo.setIgnoreGravity(true) // sem gravidade
 
-            obstaculo.tipoObjeto = 'tronco'; // Guarda o tipo do objeto
             obstaculo.body.label = 'obstaculo'; // Label para identificar como obstáculo na colisão
 
             // Guarda nos arrays de controle
-            this.hitboxObstaculos.push(obstaculo);
             this.objetosCenario.push(obstaculo);
 
             // CRIAÇÃO DO ARBUSTO
@@ -441,21 +416,18 @@ class miniGame extends Phaser.Scene {
             
             spriteArbusto.setScale(escalaArbusto); // Ajusta a escala visual
             spriteArbusto.hitboxMatter = hitboxArbusto; // Guarda referência da hitbox dentro do sprite
-            spriteArbusto.tipoObjeto = 'arbusto'; // Guarda o tipo do objeto
-            spriteArbusto.labelColisao = 'obstaculo'; // identificação visual
             spriteArbusto.colidido = false; // controle para não colidir várias vezes
 
             // Liga a hitbox ao sprite visual
             hitboxArbusto.visualRef = spriteArbusto;
 
             // Guarda nos arrays
-            this.hitboxObstaculos.push(hitboxArbusto);
             this.objetosCenario.push(spriteArbusto);
 
             // CRIACAO DO RATO
         } else if (tipo === 'rato') {
             // Cria o coletável usando Matter
-            coletavel = this.matter.add.sprite(x, y, tipo, null)
+            const coletavel = this.matter.add.sprite(x, y, tipo, null)
 
             coletavel.setScale(0.8); // Ajusta a escala visual
             coletavel.setRectangle(60, 60); // Define um corpo retangular para colisão
@@ -465,12 +437,10 @@ class miniGame extends Phaser.Scene {
             coletavel.setSensor(true); // detecta colisão sem empurrar ninguém
             coletavel.setIgnoreGravity(true) // sem gravidade
 
-            coletavel.tipoObjeto = 'rato'; // Marca o tipo do objeto
             coletavel.body.label = 'coletavel'; // Label para identificar como coletável na colisão
             coletavel.coletado = false; // controle para não coletar várias vezes
 
             // Guarda nos arrays
-            this.hitboxColetaveis.push(coletavel);
             this.objetosCenario.push(coletavel);
 
             // CRIACAO DO OSSO
@@ -499,15 +469,12 @@ class miniGame extends Phaser.Scene {
 
             spriteOsso.setScale(2); // Ajusta a escala visual
             spriteOsso.hitboxMatter = hitboxOsso; // Guarda referência da hitbox dentro do sprite
-            spriteOsso.tipoObjeto = 'osso'; // Guarda o tipo do objeto
-            spriteOsso.labelColisao = 'coletavel'; // identificação visual
             spriteOsso.coletado = false; // controle para não coletar várias vezes
 
             // Liga a hitbox ao sprite visual
             hitboxOsso.visualRef = spriteOsso;
 
             // Guarda nos arrays
-            this.hitboxColetaveis.push(hitboxOsso);
             this.objetosCenario.push(spriteOsso);
         }
     }
@@ -618,7 +585,7 @@ class miniGame extends Phaser.Scene {
 
         // MOVIMENTAÇÃO DOS OBJETOS DO CENÁRIO
         for (let i = this.objetosCenario.length - 1; i >= 0; i--) {
-            let obj = this.objetosCenario[i]; // pega objeto atual
+            const obj = this.objetosCenario[i]; // pega objeto atual
 
             // Move a imagem visual
             obj.x -= deslocamentoX;
@@ -652,13 +619,13 @@ class miniGame extends Phaser.Scene {
             if (!obj.active) return false;
 
             return (
-                obj.y > -200 && obj.y < this.alturaCena + 220 && // faixa vertical útil
+                obj.y > -500 && obj.y < this.alturaCena + 220 && // faixa vertical útil
                 obj.x > -700 && obj.x < this.larguraCena + 700   // faixa horizontal útil
             );
         }).length;
 
         // só começa a completar objetos visíveis depois de um pequeno atraso inicial
-        if (this.liberarControleObjetosVisiveis && objetosVisiveisOuProximos < this.minObjetosVisiveis) {
+        if (objetosVisiveisOuProximos < this.minObjetosVisiveis) {
             const faltando = this.minObjetosVisiveis - objetosVisiveisOuProximos;
 
             for (let i = 0; i < faltando; i++) {
