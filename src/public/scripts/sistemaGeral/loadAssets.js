@@ -3,7 +3,7 @@ const ingredientes = [
     { nome: 'milhoMoido', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoStandard/milhoMoido.png', armario: 'standard' },
     { nome: 'fareloSoja', nomeExibicao: 'Farelo de Soja', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloSoja.png', armario: 'standard' },
     { nome: 'fareloOsso', nomeExibicao: 'Farelo de Osso', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloOsso.png', armario: 'standard' },
-    { nome: 'farinhaVisserasFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/FarinhaVisserasDeFrango.png', armario: 'standard' },
+    { nome: 'farinhaVicerasFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/farinhaVicerasFrango.png', armario: 'standard' },
     { nome: 'acucar', nomeExibicao: 'Açúcar', path: 'assets/ambient/moveis/cozinha/racaoStandard/acucar.png', armario: 'standard' },
     { nome: 'gorduraFrango', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/gorduraFrango.png', armario: 'standard' },
 
@@ -11,12 +11,12 @@ const ingredientes = [
     { nome: 'milhoMoidoPremium', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium' },
     { nome: 'gorduraFrangoPremium', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium' },
     { nome: 'fibrasPremium', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoPremium/fibras.png', armario: 'premium' },
-    { nome: 'farinhaVisserasFrangoPremium', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVisserasFrango.png', armario: 'premium' },
+    { nome: 'farinhaVicerasFrangoPremium', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVicerasFrango.png', armario: 'premium' },
     { nome: 'fareloCarnePremium', nomeExibicao: 'Farelo de Carne', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium' },
 
     // Super Premium
     { nome: 'carne', nomeExibicao: 'Carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
-    { nome: 'farinhaVisserasDeFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVisserasFrango.png', armario: 'superPremium' },
+    { nome: 'farinhaVicerasFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVicerasFrango.png', armario: 'superPremium' },
     { nome: 'fibras', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
     { nome: 'mirtilo', nomeExibicao: 'Mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
     { nome: 'salmaoCobasi', nomeExibicao: 'Salmão', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
@@ -67,7 +67,7 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
     }
 
     scene.tweens.add({
-        targets: [scene.spriteMilho, scene.spriteFareloOsso, scene.spriteFareloSoja, scene.spriteAcucar, scene.spriteFarinhaVisserasFrango],
+        targets: [scene.spriteMilho, scene.spriteFareloOsso, scene.spriteFareloSoja, scene.spriteAcucar, scene.spriteFarinhaVicerasFrango],
         alpha: 1,
         duration: 200
     });
@@ -79,7 +79,7 @@ const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
         scene.spriteFareloOsso.destroy();
         scene.spriteFareloSoja.destroy();
         scene.spriteAcucar.destroy();
-        scene.spriteFarinhaVisserasFrango.destroy();
+        scene.spriteFarinhaVicerasFrango.destroy();
     }
 }
 

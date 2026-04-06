@@ -95,7 +95,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 2, ingredienteNome: null, texto: `A seguir, pegue cada ingrediente e o coloque no caldeirão.` },
 
             // Standard
-            { etapa: 3, ingredienteNome: 'farinhaVisserasFrango', texto: `Farinha de vísceras de frango\nFonte de proteína aproveitada do frango, ajuda na nutrição básica do animal.` },
+            { etapa: 3, ingredienteNome: 'farinhaVicerasFrango', texto: `Farinha de vísceras de frango\nFonte de proteína aproveitada do frango, ajuda na nutrição básica do animal.` },
             { etapa: 4, ingredienteNome: 'fareloOsso', texto: `Farelo de osso\nRico em minerais como cálcio e fósforo, auxilia na formação dos ossos.` },
             { etapa: 5, ingredienteNome: 'fareloSoja', texto: `Farelo de soja\nProteína vegetal que complementa a alimentação, com menor valor biológico que a carne.` },
             { etapa: 6, ingredienteNome: 'milhoMoido', texto: `Milho moído\nFonte de carboidrato utilizada para fornecer energia, porém não é um componente essencial na dieta de cães e gatos.` },
@@ -116,7 +116,7 @@ class cozinha extends Phaser.Scene {
             { etapa: 15, ingredienteNome: null, texto: `Muito bem! agora pegue cada ingrediente e o coloque no caldeirão.` },
 
             { etapa: 16, ingredienteNome: 'fareloCarnePremium', texto: `Farelo de carne\nProteína de origem animal processada, mais nutritiva que fontes vegetais.` },
-            { etapa: 17, ingredienteNome: 'farinhaVisserasFrangoPremium', texto: `Farinha de vísceras de frango\nComplementa a proteína da ração com bom aproveitamento nutricional.` },
+            { etapa: 17, ingredienteNome: 'farinhaVicerasFrangoPremium', texto: `Farinha de vísceras de frango\nComplementa a proteína da ração com bom aproveitamento nutricional.` },
             { etapa: 18, ingredienteNome: 'milhoMoidoPremium', texto: `Milho moído\nFornece energia ao animal, mas seu uso é dispensável, já que pets não necessitam de carboidratos na dieta.` },
             { etapa: 19, ingredienteNome: 'fibrasPremium', texto: `Fibras\nAuxiliam no funcionamento intestinal e digestão.` },
             { etapa: 20, ingredienteNome: 'gorduraFrangoPremium', texto: `Gordura de frango\nMelhora o sabor e fornece energia de qualidade.` },
