@@ -205,19 +205,16 @@ class hallCobasi extends Phaser.Scene {
         this.physics.add.collider(this.pet, this.hitboxObstaculos);
 
         // Início do dialogo principal da cena
-        this.dialogo = [
-            { nome: "Atendente", texto: `Bem-vindos à primeira loja da Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre as rações?` },
-            { nome: this.nomePlayer, texto: `Estamos curiosos para entender melhor sobre as rações. Afinal, existem tantas opções nas lojas.` },
+        this.dialogo = [ 
+            { nome: "Atendente", texto: `Bem-vindos à Cobasi! Fico feliz que vieram! Como vocês podem ver, temos diversas opções de rações nas prateleiras, sendo assim, escolhe-la pode gerar dúvidas, não é?` },
+            { nome: this.nomePlayer, texto: `Com certeza! Viemos justamente para entender melhor como escolher.` },
             { nome: this.nomePet, texto: somPet1 },
-            { nome: "Atendente", texto: `Pois é! Quando entramos em uma loja pet, encontramos várias marcas e tipos de ração. Mas você já reparou que elas geralmente se dividem em três categorias principais?` },
-            { nome: this.nomePlayer, texto: `Três categorias? Eu não sabia disso.` },
-            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.` },
-            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.` },
+            { nome: "Atendente", texto: `Perfeito! Basicamente, as rações se dividem em três categorias para atender diferentes necessidades dos pets: standard, premium e super premium.` },
             { nome: this.nomePet, texto: somPet2 },
-            { nome: "Atendente", texto: `Lá do fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.` },
-            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.` },
+            { nome: "Atendente", texto: `Para vocês entenderem as diferenças na prática, sigam por aquela porta no fundo da loja. A experiência vai começar!` },
             { nome: this.nomePet, texto: somPet2, acao: "irParaCozinha" }
         ];
+
 
         // Controla qual linha do dialogo esta sendo exibida
         this.linhaAtual = 0;
