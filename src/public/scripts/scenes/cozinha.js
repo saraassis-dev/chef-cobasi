@@ -179,10 +179,16 @@ class cozinha extends Phaser.Scene {
         const dialogBox = new DialogBox(this);
         this.textoInstrucao = dialogBox;
 
+        // Inicializa o tutorial do HUD
+        this.tutorialHud = new TutorialHud(this);
+
         // Lógica de diálogos iniciais/retorno:
         if (this.racaoAtual.tipo === 'standard' && gameState.linhaAtual === 0) {
             // Início do jogo: Mostra Intro Standard (Etapas 0, 1, 2)
-            this.exibirProximoDialogo(3);
+            // Após os diálogos, inicia o tutorial do HUD
+            this.exibirProximoDialogo(3, () => {
+                this.tutorialHud.start();
+            });
         } else if (this.racaoAtual.tipo === 'premium' && (gameState.linhaAtual >= 9 && gameState.linhaAtual <= 12)) {
             // Retorno do Minigame Standard: Mostra Feedback (Etapa 12)
             gameState.linhaAtual = 12;
@@ -510,6 +516,12 @@ class cozinha extends Phaser.Scene {
                 this.player.body.setVelocity(0);
                 this.player.play('frontIdle', true);
             }
+        } else if (this.tutorialHud && this.tutorialHud.overlay.visible) {
+            // Se o tutorial estiver ativo, também para o player
+            if (this.player.body.velocity.x !== 0 || this.player.body.velocity.y !== 0) {
+                this.player.body.setVelocity(0);
+                this.player.play('frontIdle', true);
+            }
         } else {
             listeningControls(this.player, null, this.keys);
         }
@@ -530,6 +542,7 @@ class cozinha extends Phaser.Scene {
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
 
         this.textoInstrucao.update();
+        this.tutorialHud.update();
     }
 
     exibirProximoDialogo(linesNumber, onComplete = null) {

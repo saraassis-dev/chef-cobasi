@@ -147,8 +147,8 @@ class DialogBox {
     }
 
     update() {
-        // Verifica se a tecla E foi pressionada
-        if (Phaser.Input.Keyboard.JustDown(this.keyE) && this.container.visible) {
+        // Só processa a tecla E se o diálogo estiver ativo (overlay visível)
+        if (this.overlay.visible && Phaser.Input.Keyboard.JustDown(this.keyE)) {
             // Só avança se o texto já terminou de digitar
             if (!this.textoDigitando) {
                 this.showNextMessage();
