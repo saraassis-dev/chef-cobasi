@@ -1314,7 +1314,60 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros 
+O desenvolvimento e a aplicação inicial do jogo educativo para a Cobasi demonstraram um bom alinhamento 
+com os objetivos definidos no planejamento deste documento. A proposta de engajar os tutores, 
+conscientizá-los sobre a importância da nutrição pet (diferenciando as categorias Standard, Premium 
+e Super Premium) e alavancar as vendas foi atendida de maneira sólida por meio de uma experiência 
+gamificada, interativa e coerente com a visão de mercado da Cobasi.
 
+A primeira fase do jogo — focada na interação na loja e na mecânica de cozinha — foi concluída e 
+testada, permitindo analisar o comportamento dos jogadores diante dos diálogos e escolhas. Nos testes
+ realizados, a avaliação média obtida foi de [INSERIR NOTA], frente a uma meta de [INSERIR META]. 
+ Os dados indicam que a experiência, impulsionada pelas recompensas reais (cupons de desconto), foi 
+ bem recebida pelo público-alvo, validando o potencial da proposta para os próximos passos de 
+ desenvolvimento.
+
+Pontos fortes:
+
+Autenticidade e Imersão: O design feito inteiramente à mão agregou um enorme valor estético ao projeto,
+ garantindo originalidade, carisma e mantendo os jogadores envolvidos.
+
+Aprendizado prático e valor agregado: A forma como a conscientização nutricional foi embutida no gameplay
+ educou os tutores de forma leve, gerando impacto direto no interesse por rações Super Premium.
+
+Código estruturado e manutenível: A escolha de tecnologias (JavaScript e Phaser) e o foco em boas práticas
+resultaram em uma estrutura estável e de fácil modificação para a empresa parceira.
+
+  Pontos a melhorar:
+
+Compatibilidade com dispositivos móveis: Conforme mapeado nos riscos do projeto, o foco inicial em 
+computadores gerou algumas incompatibilidades em celulares, limitando parte da experiência mobile.
+
+Acessibilidade: O jogo em sua versão atual ainda precisa de adaptações para atender completamente aos 
+requisitos de acessibilidade para diferentes públicos.
+
+[INSERIR PONTO A MELHORAR 3, ex: Ritmo dos diálogos, balanceamento, etc.]
+
+  Plano de ações para melhorias futuras:
+
+Otimização responsiva: Ampliar os testes de responsividade e adaptar as interfaces e controles para 
+garantir uma experiência fluida em tablets e smartphones.
+
+  Inclusão e Acessibilidade: Desenvolver e integrar ferramentas inclusivas para atender a quaisquer tipos
+de deficiências (visuais, motoras, etc.).
+
+  Foco no Engajamento Prolongado: Ajustar o ritmo das informações e criar minigames complementares para 
+evitar qualquer desistência do tutor por falta de interesse.
+
+  Ideias para o futuro:
+Ainda que a primeira entrega se concentre na introdução do tutor ao universo nutricional e na mecânica
+da cozinha, o projeto possui um código altamente manutenível pensado para expansões.
+
+  Como trabalhos futuros, prevê-se a criação de [INSERIR IDEIAS FUTURAS, ex: novas fases focadas em outros
+animais como gatos ou aves, novos minigames de cuidados pet, etc.]. Outras ideias incluem a integração
+direta do jogo com o próprio aplicativo mobile da Cobasi, permitindo que os cupons sejam resgatados 
+automaticamente no carrinho de compras, transformando o jogo em uma ferramenta estratégica definitiva
+de fidelização e vendas.
 
 
 # <a name="c7"></a>7. REFERÊNCIAS
