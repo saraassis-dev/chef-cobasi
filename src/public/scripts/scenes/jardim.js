@@ -8,6 +8,7 @@ class jardim extends Phaser.Scene {
         this.load.image("jardim", "assets/ambient/parados/jardim/fundoJardim.png");
         this.load.image("arvore", "assets/ambient/parados/arvore.png");
         this.load.image("arbusto", "assets/ambient/parados/arbusto.png");
+        this.load.image("exclamacao", "assets/icons/exclamacao.png");
 
         // Carrega player e pet dinamicamente com base no que foi escolhido
         preloadCharacters(this);
@@ -84,6 +85,21 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.59, this.height * 0.15, 'arbusto').setDisplaySize(140, 140);
         this.add.image(this.width * 0.59, this.height * 0.2, 'arbusto').setDisplaySize(140, 140);
         this.add.image(this.width * 0.59, this.height * 0.25, 'arbusto').setDisplaySize(140, 140);
+
+        // Indicador visual da saida para a proxima cena
+        this.exclamacaoSaida = this.add.image(this.width * 0.95, this.height * 0.5, 'exclamacao')
+            .setScale(0.35)
+            .setDepth(900)
+            .setVisible(false);
+
+        this.tweens.add({
+            targets: this.exclamacaoSaida,
+            y: this.height * 0.47,
+            duration: 1500,
+            repeat: -1,
+            yoyo: true,
+            ease: 'Sine.inOut'
+        });
 
 
         // Configuracao do Tutorial
@@ -191,6 +207,8 @@ class jardim extends Phaser.Scene {
                     this.textoInstrucao.setText("Siga pela direita para continuar.");
                     this.textoInstrucao.setVisible(true); // Faz o texto reaparecer
                 });
+
+                this.exclamacaoSaida.setVisible(true);
             }
 
             // Animacoes do modo livre APENAS para o Player (O Pet age sozinho lá embaixo)

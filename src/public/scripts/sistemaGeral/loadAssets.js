@@ -104,7 +104,15 @@ const mudarPosicaoIngredientes = (scene) => {
                 .setPosition(ingredientesPosicoesBancada[index].x, ingredientesPosicoesBancada[index].y)
                 .setDepth(4)
                 .setScale(1.3);
-            ingrediente.tornarInteragivel();
+            ingrediente.podeInteragir = false;
+
+            if (ingrediente.iconeE) {
+                ingrediente.iconeE.setVisible(false);
+            }
+        }
+
+        if (typeof scene.iniciarSequenciaIngredientes === 'function') {
+            scene.iniciarSequenciaIngredientes();
         }
     }
 }

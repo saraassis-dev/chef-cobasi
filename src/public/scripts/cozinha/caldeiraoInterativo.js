@@ -193,6 +193,9 @@ class CaldeiraoInterativo extends ElementoInterativo {
         // Destrói o ingrediente (remove do jogo)
         player.ingredienteSegurado.destroy();
         player.ingredienteSegurado = null;
+        if (typeof this.scene.aoColocarIngredienteNoCaldeirao === 'function') {
+            this.scene.aoColocarIngredienteNoCaldeirao();
+        }
 
         // Como o player agora está sem ingrediente, esconde o ícone "E" 
         // e reseta o estado de proximidade para que o filtro do aoEntrar() possa rodar novamente

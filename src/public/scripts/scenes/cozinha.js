@@ -13,6 +13,10 @@ class cozinha extends Phaser.Scene {
 
         this.racaoAtual = { tipo: tipoInicial, armario: null };
         this.superPremiumConcluida = false;
+        this.ingredienteTutorial = null;
+        this.exclamacaoBaseY = 0;
+        this.mostrouTutorialIngrediente = false;
+        this.mostrouTutorialPanela = false;
     }
 
     // Precarrega os assets para a cena
@@ -210,23 +214,14 @@ class cozinha extends Phaser.Scene {
             repeat: 0
         });
 
+        this.criarExclamacao();
+
         this.anims.create({
             key: 'closeCupboard',
             frames: this.anims.generateFrameNumbers('armario', { start: 1, end: 0 }),
             frameRate: 5,
             repeat: 0
         });
-
-        // Animacao no exclamacao NPC
-        this.tweens.add({       // Animação de flutuação do botão
-            targets: this.exclamacao,
-            y: height * 0.07,  // move o botão para cima
-            duration: 1500,
-            repeat: -1,
-            yoyo: true,
-            ease: 'Sine.inOut'
-        });
-
 
         // MOVIMENTAÇÃO 
         this.input.keyboard.createCursorKeys();
@@ -357,12 +352,7 @@ class cozinha extends Phaser.Scene {
         this.physics.add.collider(this.player, this.tigela);
 
         // Adiciona a exclamação de orientação sobre o armário atual
-        if (this.racaoAtual.armario) {
-            this.exclamacaoOrientacao = this.add.image(this.racaoAtual.armario.xPos - 10, this.racaoAtual.armario.yPos - 170, 'exclamacao')
-                .setScale(0.35)
-                .setDepth(10)
-                .setVisible(true);
-        }
+        this.mostrarExclamacaoArmario();
 
         // Renderiza o painel com as instruções
         this.atualizarPainelReceita();
@@ -502,6 +492,80 @@ class cozinha extends Phaser.Scene {
         atualizarHudCompleta(this, this.hud);
     }
 
+    criarExclamacao() {
+        this.exclamacaoOrientacao = this.add.image(0, 0, 'exclamacao')
+            .setScale(0.22)
+            .setDepth(20)
+            .setVisible(false);
+    }
+
+    mostrarExclamacao(x, y) {
+        if (!this.exclamacaoOrientacao) return;
+
+        this.exclamacaoBaseY = y;
+        this.exclamacaoOrientacao.setPosition(x, y).setVisible(true);
+
+    }
+
+    esconderExclamacao() {
+        if (this.exclamacaoOrientacao) {
+            this.exclamacaoOrientacao.setVisible(false);
+        }
+    }
+
+    mostrarExclamacaoArmario() {
+        if (!this.racaoAtual.armario) return;
+
+        this.mostrarExclamacao(
+            this.racaoAtual.armario.xPos - 10,
+            this.racaoAtual.armario.yPos - 170
+        );
+    }
+
+    iniciarSequenciaIngredientes() {
+        if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
+            return;
+        }
+
+        this.ingredienteTutorial = null;
+        this.mostrouTutorialIngrediente = false;
+        this.mostrouTutorialPanela = false;
+
+        this.grupoIngredientesInseridos.forEach(ingrediente => {
+            ingrediente.tornarInteragivel();
+        });
+
+        this.ativarTutorialIngrediente();
+    }
+
+    ativarTutorialIngrediente() {
+        if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
+            this.ingredienteTutorial = null;
+            this.esconderExclamacao();
+            return;
+        }
+
+        this.ingredienteTutorial = this.grupoIngredientesInseridos[0];
+        this.mostrarExclamacao(this.ingredienteTutorial.x, this.ingredienteTutorial.y - 55);
+    }
+
+    aoPegarIngrediente(ingrediente) {
+        if (!ingrediente || this.mostrouTutorialIngrediente || ingrediente !== this.ingredienteTutorial) {
+            return;
+        }
+
+        this.mostrouTutorialIngrediente = true;
+        this.mostrarExclamacao(this.caldeirao.x, this.caldeirao.y - 120);
+    }
+
+    aoColocarIngredienteNoCaldeirao() {
+        if (!this.mostrouTutorialPanela) {
+            this.mostrouTutorialPanela = true;
+            this.ingredienteTutorial = null;
+            this.esconderExclamacao();
+        }
+    }
+
     update() {
         // Pausa o movimento se o diálogo estiver visível
         if (this.textoInstrucao && this.textoInstrucao.container && this.textoInstrucao.container.visible) {
@@ -528,6 +592,10 @@ class cozinha extends Phaser.Scene {
 
         // Cada objeto checa sua própria zona de saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
+
+        if (this.exclamacaoOrientacao && this.exclamacaoOrientacao.visible) {
+            this.exclamacaoOrientacao.y = this.exclamacaoBaseY + Math.sin(this.time.now / 180) * 10;
+        }
 
         this.textoInstrucao.update();
     }

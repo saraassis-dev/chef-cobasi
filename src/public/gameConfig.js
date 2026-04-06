@@ -50,17 +50,17 @@ const loadGame = () => {
 
         // Lista de cenas que tem no jogo em ordem que aparecem
         scene: [
-            loading,
-            telaInicial,
-            selecaoPersonagem,
-            selecaoPet,
-            jardim,
-            introducaoNarrativa,
-            hallCobasi,
-            loja,
-            cozinha,
+            //loading,
+            //telaInicial,
+            //selecaoPersonagem,
+            //selecaoPet,
+            //jardim,
+            //introducaoNarrativa,
+            //hallCobasi,
+            //loja,
+             cozinha,
             miniGame,
-            desfecho
+            //desfecho
         ]
     };
 

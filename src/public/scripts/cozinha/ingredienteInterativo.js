@@ -93,5 +93,9 @@ class IngredienteInterativo extends ElementoInterativo {
         if (this.scene && this.scene.player) {
             this.scene.player.ingredienteSegurado = this;
         }
+
+        if (this.scene && typeof this.scene.aoPegarIngrediente === 'function') {
+            this.scene.aoPegarIngrediente(this);
+        }
     }
 }
