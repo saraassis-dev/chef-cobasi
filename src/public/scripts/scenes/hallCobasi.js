@@ -426,18 +426,18 @@ class hallCobasi extends Phaser.Scene {
         this.textoBalao.setPosition(x, y);
     }
 
-
+    //cor dos balões dependendo de quem fala
     obterCorBalao(nomeFalante) {
         if (nomeFalante === "Atendente") {
-            return 0x1f4d3a;
+            return 0x1f4d3a;   //verde escuro para o atendente
         }
 
         if (nomeFalante === this.nomePlayer) {
-            return 0x1f3f6b;
+            return 0x1f3f6b; //azul escuro para o jogador
         }
 
         if (nomeFalante === this.nomePet) {
-            return 0x00a7a7;
+            return 0xa14f00; //laranja escuro para o pet
         }
 
         return 0x1f1f1f;
