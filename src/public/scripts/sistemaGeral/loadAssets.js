@@ -25,13 +25,14 @@ const ingredientes = [
 
 const carregarAssetsCozinha = (scene) => {
     ingredientes.forEach(item => {
-        scene.load.image(item.nome, item.path); // Usando
+        scene.load.image(item.nome, item.path); // carrega cada ingrediente pelo nome
     });
 }
 
 // Adiciona os ingredientes na cena
 const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
     scene.grupoIngredientesInseridos = [];
+
     // Pega as posições padrões no armário para inserção dos ingredientes
     const ingredientesPosicoesIniciais = [
         { x: racaoAtual.armario.xPos - 85, y: racaoAtual.armario.yPos - 25 },
@@ -62,24 +63,25 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
             }
         );
 
+        novoIngredienteInterativo.setAlpha(0);
         scene.grupoIngredientesInseridos.push(novoIngredienteInterativo);
         scene.grupoInterativos.push(novoIngredienteInterativo);
     }
 
-    scene.tweens.add({
-        targets: [scene.spriteMilho, scene.spriteFareloOsso, scene.spriteFareloSoja, scene.spriteAcucar, scene.spriteFarinhaVicerasFrango],
-        alpha: 1,
-        duration: 200
-    });
+    // Faz os ingredientes aparecerem suavemente
+    if (scene.grupoIngredientesInseridos.length > 0) {
+        scene.tweens.add({
+            targets: scene.grupoIngredientesInseridos,
+            alpha: 1,
+            duration: 200
+        });
+    }
 }
 
 const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
-    if (scene.spriteMilho) {
-        scene.spriteMilho.destroy();
-        scene.spriteFareloOsso.destroy();
-        scene.spriteFareloSoja.destroy();
-        scene.spriteAcucar.destroy();
-        scene.spriteFarinhaVicerasFrango.destroy();
+    if (scene.grupoIngredientesInseridos) {
+        scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy()); // remove ingredientes atuais
+        scene.grupoIngredientesInseridos = [];
     }
 }
 
@@ -100,11 +102,21 @@ const mudarPosicaoIngredientes = (scene) => {
         for (let index = 0; index < scene.grupoIngredientesInseridos.length; index++) {
             const ingrediente = scene.grupoIngredientesInseridos[index];
 
+            // Move o ingrediente para a posição correspondente na bancada
             ingrediente
                 .setPosition(ingredientesPosicoesBancada[index].x, ingredientesPosicoesBancada[index].y)
                 .setDepth(4)
                 .setScale(1.3);
-            ingrediente.tornarInteragivel();
+            ingrediente.podeInteragir = false;
+
+            if (ingrediente.iconeE) {
+                ingrediente.iconeE.setVisible(false);
+            }
+        }
+
+        // Ativa a próxima etapa do tutorial da cozinha
+        if (typeof scene.iniciarSequenciaIngredientes === 'function') {
+            scene.iniciarSequenciaIngredientes();
         }
     }
 }

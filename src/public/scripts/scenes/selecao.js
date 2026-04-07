@@ -55,6 +55,7 @@ class selecaoPersonagem extends Phaser.Scene {
 
         this.indiceAtual = 0;
 
+        // Campo DOM para digitar o nome do player
         // Input de texto para nome
         this.inputNomePlayer = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input
@@ -190,6 +191,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.botaoProximo.on('pointerdown', () => {
             const nomeDigitado = this.inputNomePlayer.getChildByName('nameField').value;
 
+            // Salva a escolha atual
             gameState.player = personagens[this.indiceAtual].id;
             gameState.playerName = nomeDigitado;
 
@@ -236,6 +238,7 @@ class selecaoPersonagem extends Phaser.Scene {
         const idxEsq = (this.indiceAtual - 1 + total) % total;
         const idxDir = (this.indiceAtual + 1) % total;
 
+        // Atualiza as três posições do carrossel
         this.spriteOpcaoEsquerda.setTexture(lista[idxEsq].key);
         this.spriteOpcaoCentro.setTexture(lista[this.indiceAtual].key);
         this.spriteOpcaoDireita.setTexture(lista[idxDir].key);
@@ -269,6 +272,7 @@ class selecaoPet extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
+        // Reaproveita a tela de seleção para o pet
         // Fundo cobrindo toda a tela
         this.add.image(0, 0, 'fundoPet')
             .setDisplaySize(width, height)
@@ -334,6 +338,7 @@ class selecaoPet extends Phaser.Scene {
 
             AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
 
+            // Salva o pet escolhido
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
             gameState.petName = nomeDigitado;
@@ -379,6 +384,7 @@ class selecaoPet extends Phaser.Scene {
     atualizarDestaque() {
         this.petsSprites.forEach((sprite, index) => {
             if (index === this.indiceAtual) {
+                // O pet selecionado fica em destaque
                 sprite.setScale(1.7);
                 sprite.clearTint();
 
@@ -386,6 +392,7 @@ class selecaoPet extends Phaser.Scene {
                     targets: sprite, scale: 1.4, duration: 100, yoyo: true
                 });
             } else {
+                // Os outros pets ficam apagados
                 sprite.setScale(1);
                 sprite.setTint(0x444444);
             }

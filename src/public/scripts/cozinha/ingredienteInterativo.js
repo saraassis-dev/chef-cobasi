@@ -23,6 +23,7 @@ class IngredienteInterativo extends ElementoInterativo {
         this.textura = textura;
 
         this.isHeld = false;
+        // Faz o ingrediente acompanhar o player quando estiver sendo segurado
         // Adiciona um listener para o evento de update da cena
         this.scene.events.on('update', this.update, this);
 
@@ -42,6 +43,7 @@ class IngredienteInterativo extends ElementoInterativo {
         if (this.isHeld && this.scene && this.scene.player) {
             const suavidade = 0.7; // Entre 0 e 1 (quanto menor, mais lento segue)
 
+            // Faz o ingrediente seguir o player com movimento suave
             this.x = Phaser.Math.Linear(
                 this.x,
                 this.scene.player.x,
@@ -79,6 +81,7 @@ class IngredienteInterativo extends ElementoInterativo {
             this.iconeE.setVisible(false);
         }
 
+        // Procura a descrição do ingrediente na narrativa
         const narrativaDoIngrediente = this.scene.narrativa.find(txt => txt.ingredienteNome === this.textura);
         if (narrativaDoIngrediente && this.scene.atualizarDescricaoIngrediente) {
             this.scene.atualizarDescricaoIngrediente(this.textura, narrativaDoIngrediente.texto);
@@ -92,6 +95,11 @@ class IngredienteInterativo extends ElementoInterativo {
         // Integração para o caldeirão: Registra no player qual ingrediente está sendo segurado
         if (this.scene && this.scene.player) {
             this.scene.player.ingredienteSegurado = this;
+        }
+
+        // Avisa a cena para atualizar o tutorial visual
+        if (this.scene && typeof this.scene.aoPegarIngrediente === 'function') {
+            this.scene.aoPegarIngrediente(this);
         }
     }
 }

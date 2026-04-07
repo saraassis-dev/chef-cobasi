@@ -81,6 +81,7 @@ function resetGameState(scene) {
 
 // Carrega as configurações do jogo
 const loadGame = () => {
+    // Configuração central do Phaser usada por todas as cenas
     const config = {
         type: Phaser.AUTO,
         pixelArt: true,
@@ -101,28 +102,28 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: false,
+                debug: false, // deixa as hitboxes ocultas em execução normal
                 gravity: { y: 0 }
             }
         },
 
         // Lista de cenas que tem no jogo em ordem que aparecem
         scene: [
-            loading,
-            telaInicial,
-            selecaoPersonagem,
-            selecaoPet,
-            jardim,
-            introducaoNarrativa,
-            hallCobasi,
-            loja,
-            cozinha,
-            miniGame,
-            desfecho
+           loading,
+           telaInicial,
+           selecaoPersonagem,
+           selecaoPet,
+           jardim,
+           introducaoNarrativa,
+           hallCobasi,
+           loja,
+           cozinha,
+           miniGame,
+           desfecho
         ]
     };
 
-    const game = new Phaser.Game(config);
+    const game = new Phaser.Game(config); // instancia o jogo com a ordem definida acima
 
     return game;
 };

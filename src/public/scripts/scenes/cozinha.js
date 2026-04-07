@@ -13,6 +13,10 @@ class cozinha extends Phaser.Scene {
 
         this.racaoAtual = { tipo: tipoInicial, armario: null };
         this.superPremiumConcluida = false;
+        this.ingredienteTutorial = null;
+        this.exclamacaoBaseY = 0;
+        this.mostrouTutorialIngrediente = false;
+        this.mostrouTutorialPanela = false;
     }
 
     // Precarrega os assets para a cena
@@ -49,6 +53,7 @@ class cozinha extends Phaser.Scene {
         const { width, height } = this.scale;
         Som.tocarFundo(); // toca ao entrar na cena
 
+        // Lista dos objetos interativos da cena
         this.grupoInterativos = [];
 
         this.sincronizarProgresso();
@@ -155,6 +160,7 @@ class cozinha extends Phaser.Scene {
         this.dialogoFinalizado = false;
         this.narrativaCompleta = false;
 
+        // Painel de descrição do ingrediente
         // Container para descrição do ingrediente (Fundo, icone e texto)
         this.containerDescricao = this.add.container(width * 0.13, height * 0.335)
             .setDepth(2000)
@@ -210,23 +216,14 @@ class cozinha extends Phaser.Scene {
             repeat: 0
         });
 
+        this.criarExclamacao();
+
         this.anims.create({
             key: 'closeCupboard',
             frames: this.anims.generateFrameNumbers('armario', { start: 1, end: 0 }),
             frameRate: 5,
             repeat: 0
         });
-
-        // Animacao no exclamacao NPC
-        this.tweens.add({       // Animação de flutuação do botão
-            targets: this.exclamacao,
-            y: height * 0.07,  // move o botão para cima
-            duration: 1500,
-            repeat: -1,
-            yoyo: true,
-            ease: 'Sine.inOut'
-        });
-
 
         // MOVIMENTAÇÃO 
         this.input.keyboard.createCursorKeys();
@@ -357,18 +354,14 @@ class cozinha extends Phaser.Scene {
         this.physics.add.collider(this.player, this.tigela);
 
         // Adiciona a exclamação de orientação sobre o armário atual
-        if (this.racaoAtual.armario) {
-            this.exclamacaoOrientacao = this.add.image(this.racaoAtual.armario.xPos - 10, this.racaoAtual.armario.yPos - 170, 'exclamacao')
-                .setScale(0.35)
-                .setDepth(10)
-                .setVisible(true);
-        }
+        this.mostrarExclamacaoArmario();
 
         // Renderiza o painel com as instruções
         this.atualizarPainelReceita();
     }
 
     sincronizarProgresso() {
+        // Sincroniza a progressão da cozinha com o gameState
         const tiposValidos = ['standard', 'premium', 'superPremium'];
 
         let tipoSalvo = gameState.tipoRacaoAtual;
@@ -386,6 +379,7 @@ class cozinha extends Phaser.Scene {
     }
 
     configurarStatusIniciais() {
+        // Define os status iniciais do pet na fase atual
         if (this.racaoAtual.tipo === 'standard') {
             statusPetCompleto.vida = 25;
             statusPetCompleto.fome = 25;
@@ -414,6 +408,7 @@ class cozinha extends Phaser.Scene {
             this.painelReceita.destroy();
         }
 
+        // Guarda os textos para marcar ingredientes usados
         this.textosIngredientes = {}; // Dicionário para guardar referências aos textos
 
         const width = this.scale.width;
@@ -474,6 +469,7 @@ class cozinha extends Phaser.Scene {
         if (this.textosIngredientes && this.textosIngredientes[nomeIngrediente]) {
             let txtObj = this.textosIngredientes[nomeIngrediente];
 
+            // Evita repetir o check no mesmo ingrediente
             // Verifica se já tem o checkmark Se não, coloca o símbolo de validado, pinta de verde, e desenha um "risco" (strikethrough) sobreposto.
             if (!txtObj.text.startsWith('✅')) {
                 txtObj.setText('✅ ' + txtObj.text);
@@ -483,6 +479,7 @@ class cozinha extends Phaser.Scene {
     }
 
     atualizarStatusPorRacao() {
+        // Atualiza os status conforme a ração produzida
         if (this.racaoAtual.tipo === 'standard') {
             statusPetCompleto.vida = 40;
             statusPetCompleto.fome = 40;
@@ -500,6 +497,84 @@ class cozinha extends Phaser.Scene {
         }
 
         atualizarHudCompleta(this, this.hud);
+    }
+
+    criarExclamacao() {
+        this.exclamacaoOrientacao = this.add.image(0, 0, 'exclamacao')
+            .setScale(0.22)
+            .setDepth(20)
+            .setVisible(false);
+    }
+
+    mostrarExclamacao(x, y) {
+        if (!this.exclamacaoOrientacao) return;
+
+        this.exclamacaoBaseY = y;
+        this.exclamacaoOrientacao.setPosition(x, y).setVisible(true);
+
+    }
+
+    esconderExclamacao() {
+        if (this.exclamacaoOrientacao) {
+            this.exclamacaoOrientacao.setVisible(false);
+        }
+    }
+
+    mostrarExclamacaoArmario() {
+        if (!this.racaoAtual.armario) return;
+
+        // Mostra a exclamação no armário atual
+        this.mostrarExclamacao(
+            this.racaoAtual.armario.xPos - 10,
+            this.racaoAtual.armario.yPos - 170
+        );
+    }
+
+    iniciarSequenciaIngredientes() {
+        // Libera os ingredientes da bancada para interação
+        if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
+            return;
+        }
+
+        this.ingredienteTutorial = null;
+        this.mostrouTutorialIngrediente = false;
+        this.mostrouTutorialPanela = false;
+
+        this.grupoIngredientesInseridos.forEach(ingrediente => {
+            ingrediente.tornarInteragivel();
+        });
+
+        this.ativarTutorialIngrediente();
+    }
+
+    ativarTutorialIngrediente() {
+        if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
+            this.ingredienteTutorial = null;
+            this.esconderExclamacao();
+            return;
+        }
+
+        // Usa o primeiro ingrediente como alvo do tutorial
+        this.ingredienteTutorial = this.grupoIngredientesInseridos[0];
+        this.mostrarExclamacao(this.ingredienteTutorial.x, this.ingredienteTutorial.y - 55);
+    }
+
+    aoPegarIngrediente(ingrediente) {
+        if (!ingrediente || this.mostrouTutorialIngrediente || ingrediente !== this.ingredienteTutorial) {
+            return;
+        }
+
+        this.mostrouTutorialIngrediente = true;
+        this.mostrarExclamacao(this.caldeirao.x, this.caldeirao.y - 120);
+    }
+
+    aoColocarIngredienteNoCaldeirao() {
+        if (!this.mostrouTutorialPanela) {
+            // Depois da primeira inserção, encerra o tutorial visual
+            this.mostrouTutorialPanela = true;
+            this.ingredienteTutorial = null;
+            this.esconderExclamacao();
+        }
     }
 
     update() {
@@ -529,10 +604,16 @@ class cozinha extends Phaser.Scene {
         // Cada objeto checa sua própria zona de saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
 
+        if (this.exclamacaoOrientacao && this.exclamacaoOrientacao.visible) {
+            // Faz a exclamação flutuar
+            this.exclamacaoOrientacao.y = this.exclamacaoBaseY + Math.sin(this.time.now / 180) * 10;
+        }
+
         this.textoInstrucao.update();
     }
 
     exibirProximoDialogo(linesNumber, onComplete = null) {
+        // Monta o bloco atual da narrativa
         // Coleta as mensagens da narrativa para passar ao DialogBox
         const mensagens = [];
         for (let i = 0; i < linesNumber; i++) {
@@ -556,6 +637,7 @@ class cozinha extends Phaser.Scene {
     atualizarDescricaoIngrediente(nomeTextura, texto) {
         if (!this.containerDescricao) return;
 
+        // Atualiza ícone e texto da descrição
         this.iconDescricao.setTexture(nomeTextura);
         this.textoDescricao.setText(texto);
         this.containerDescricao.setVisible(true);

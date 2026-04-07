@@ -19,7 +19,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
         this.ingredientesColocados = 0;
         this.totalExigido = 5; // Valor padrão, pode ser ajustado com setTotalIngredientes
 
-        // Sequência de evolução visual do caldeirão (índices 0 a 5 = 6 imagens)
+        // Sequência visual do caldeirão
         this.texturasCaldeirao = [
             'caldeirao_0', // vazia
             'caldeirao_1', // um
@@ -44,6 +44,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
     toggleCaldeirao() {
         const player = this.scene.player || null;
 
+        // Se o player estiver com ingrediente, coloca no caldeirão
         if (player && player.ingredienteSegurado) {
             this.colocarIngrediente(player);
         } else {
@@ -63,7 +64,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 const destinoX = this.scene.tigela.x - 85;
                 const destinoY = this.scene.tigela.y - 20;
 
-                // Validação: garantir que o pet existe antes de usar
+                // Garante que o pet exista antes de animar
                 if (!this.scene.pet || !this.scene.pet.active) return;
 
                 this.scene.pet.play('petIdle', true);
@@ -82,6 +83,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
                             this.scene.pet.setScale(this.scene.pet.escalaAndando);
                             this.scene.pet.play('petIdle', true);
 
+                            // Atualiza a HUD depois que o pet come a ração
                             if (typeof this.scene.atualizarStatusPorRacao === 'function') {
                                 this.scene.atualizarStatusPorRacao();
                             }
@@ -116,6 +118,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
         this.ingredientesColocados++;
 
+        // Calcula qual imagem do caldeirão deve aparecer
         // Regra de três para imagens:
         // Math.floor garante que a imagem mude progressivamente nos degraus de 0 a 5.
         // Se totalExigido == 5, os índices vão ser: 1, 2, 3, 4, 5.
@@ -170,6 +173,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 this.scene.exibirProximoDialogo(linhasParaExibir);
             }
 
+            // Reativa o caldeirão após a fala de conclusão
             this.scene.time.addEvent({
                 delay: 1500,
                 callback: () => {
@@ -193,9 +197,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
         // Destrói o ingrediente (remove do jogo)
         player.ingredienteSegurado.destroy();
         player.ingredienteSegurado = null;
+        if (typeof this.scene.aoColocarIngredienteNoCaldeirao === 'function') {
+            this.scene.aoColocarIngredienteNoCaldeirao();
+        }
 
-        // Como o player agora está sem ingrediente, esconde o ícone "E" 
-        // e reseta o estado de proximidade para que o filtro do aoEntrar() possa rodar novamente
+        // Reseta a interação para o próximo uso do caldeirão
         this.iconeE.setVisible(false);
         this.playerPerto = false;
         if (this.scene.elementoAlvo === this) {

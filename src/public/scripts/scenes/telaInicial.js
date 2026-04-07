@@ -19,6 +19,7 @@ class telaInicial extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
+        // Monta a tela inicial
         // fundo cobrindo toda a tela
         this.fundo = this.add.image(0, 0, 'telaInicio')
             .setDisplaySize(width, height)
@@ -44,7 +45,7 @@ class telaInicial extends Phaser.Scene {
 
         // Eventos do Botão
         this.botaoInicio.on('pointerover', () => {
-        this.botaoInicio.setTint(0x999999);
+        this.botaoInicio.setTint(0x999999); // escurece no hover
         });
 
         this.botaoInicio.on('pointerout', () => {
@@ -52,7 +53,7 @@ class telaInicial extends Phaser.Scene {
         });
 
         this.botaoInicio.on('pointerdown', () => {
-
+        // Clique para ir para a seleção
         Som.tocarLoja(); // toca após clique do usuário
 
         AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
@@ -79,6 +80,7 @@ class telaInicial extends Phaser.Scene {
             { x: width + 350, y: height * 0.01, scale: 0.40, flipX: true, destinoX: -50, duration: 30000, delay: 31000, ease: 'Linear', nuvemName: 'nuvem1' },
         ];
 
+        // Cria as nuvens animadas
         // Cria cada nuvem e anima ela de uma ponta à outra da tela
         configsNuvens.forEach(config => {
             const nuvem = this.add.sprite(config.x, config.y, config.nuvemName)
