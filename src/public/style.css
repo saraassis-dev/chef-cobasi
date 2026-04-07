@@ -15,16 +15,15 @@ body {
     width: 600px;
     height: 50px;
     padding: 5px;
-    
+
     text-align: center;
     font: bold 38px 'pixel-font';
     outline: none;
-        
+
     background-color: white;
     color: rgb(26, 25, 25);
     box-shadow: 4px 6px rgb(26, 25, 25);
     border: 2px solid black;
-    
 }
 
 .input-container::placeholder {

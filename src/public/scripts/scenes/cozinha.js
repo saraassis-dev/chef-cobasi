@@ -17,6 +17,8 @@ class cozinha extends Phaser.Scene {
 
     // Precarrega os assets para a cena
     preload() {
+        mostrarTelaLoadingEnquantoImagensNaoCarregadas(this);
+
         this.load.image('cozinha', 'assets/ambient/parados/cozinha/cozinha.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png');
         this.load.spritesheet('armario', 'assets/ambient/parados/cozinha/armarioSpritesheet.png', {
