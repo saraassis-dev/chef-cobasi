@@ -527,7 +527,7 @@ As músicas e trilhas sonoras são uma parte essencial de um jogo. Elas são res
 
 | # | Título	 | Ocorrência | Autoria | Descrição | Justificativa | Tipo |
 | -- | ---- | ---- | ---- | ------ | ---------- | ----  | 
-|   1 |    Tema das Cenas de Contexto da Narrativa  |  Tela de ínicio    |        OpenGameArt      | Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
+|   1 |    Tema das Cenas de Contexto da Narrativa  |  Tela de seleção, Tela de jardim (instruções), Tela de introdução a narrativa, Tela de Hall e interior da loja     |        OpenGameArt      | A trilha sonora ambiente principal é reutilizada em diferentes cenas do jogo (como cozinha, jardim e minigame) com o objetivo de manter uma identidade sonora consistente e reforçar a imersão do jogador. A repetição representa uma escolha de design para integrar os ambientes e evitar rupturas na experiência auditiva. Esse áudio transmite uma atmosfera leve e acolhedora, ideal para primeiros momentos do jogo.  Ele tem um ritmo suave e contínuo,  que não pressiona o jogador, mas ao mesmo tempo  mantém uma sensação de movimento  como um convite para explorar.     | Em vez de gerar tensão, a trilha sonora atua como um elemento de incentivo à exploração, conduzindo o jogador de forma natural e agradável pela experiência. Ao mesmo tempo, estabelece consistência com um tom lúdico e divertido      |   Trilha sonora     |
 |   2 |    Música da Cozinha  |  Tela das Cozinhas  |        OpenGameArt      |  A trilha sonora da cena da cozinha apresenta um ritmo mais acelerado e energético, com uma atmosfera divertida e alegre que reforça o dinamismo da atividade proposta. Sua composição utiliza uma progressão melódica bem definida, que cria uma sensação contínua de avanço e movimento, estimulando o jogador a se manter ativo e focado.      | A trilha sonora escolhida para a cena de criação das rações foi definida com o objetivo de reforçar o caráter dinâmico e interativo desse momento do jogo. Por apresentar um ritmo mais acelerado e energético, ela estimula a ação e o foco do jogador, acompanhando o processo de seleção e combinação de ingredientes.    | Trilha Sonora     |
 |   3 |    Música do Minigame |  Tela dos Minigames   |        OpenGameArt      | Apresenta um ritmo rápido e altamente energético, criando uma atmosfera animada que intensifica o envolvimento do jogador. Sua velocidade e variações constantes contribuem para um senso de urgência, elevando o nível de tensão de forma positiva e estimulante.       |  Essa combinação faz com que o jogador se mantenha focado em pontuar e melhorar seu desempenho, reforçando a sensação de dinamismo e competitividade típica de minigames.      |   Trilha Sonora     |
 |   4 |    Música do Desfecho   |  Tela do Desfecho   |        OpenGameArt      | O som do desfecho apresenta um ritmo mais lento e uma composição suave, com uma atmosfera calma e introspectiva. A melodia conduz de forma sutil, priorizando a emoção e a sensação de encerramento, reforçando o caráter reflexivo da cena.     | A escolha dessa trilha se justifica por seu alinhamento com o propósito narrativo do momento: representar a reflexão do tutor sobre sua jornada e os aprendizados adquiridos. Ao adotar um tom mais tranquilo e introspectivo, a música favorece a assimilação da experiência vivida.       |   Trilha Sonora     |
@@ -1362,20 +1362,45 @@ Arrumar colisões, pet está travando em alguns móveis.|
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |Gabrielle  |
+|    Nome do testador    |Mell  |
+|  Faixa etária  |18-22| 
+| Ocupação | Aluno (a) de Sistemas de Informação|
+| Conseguiu iniciar o jogo?| Sim |
+| Com frequência você joga?  | Nunca joga | 
+|O jogo foi divertido? | Concordo parcialmente |
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Discordo parcialmente |
+|O jogo foi muito entediante?  |Discordo parcialmente |
+|Teria interesse em jogar novamente?| Discordo parcialmente |
+|O objetivo do jogo é claro?  |Concordo totalmente |
+|As regras são fáceis de entender?  |Concordo totalmente  | 
+|As instruções do jogo são suficientes?   |Concordo parcialmente |
+|Qual o nível de dificuldade do jogo?    |Fácil |
+|Houve momentos em que você não soube o que fazer?    |Não  |
+|Teve alguma fase confusa ou que precise de melhorias?    | Não  |
+|Os controles do jogo são fáceis de aprender?|Concordo totalmente  |
+|Os controles do jogo são desconfortáveis?| Concordo totalmente   |
+|Você recomendaria este jogo para outras pessoas?|Sim |  
+|Foi necessário ajudar o jogador?| Não |
+|Tem animal de estimação?   | Sim  |
+|Comentários Finais e Sugestões|	Sugestão de usar teclado para avançar|
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |Gabrielle |
 |  Faixa etária  |18-22| 
 | Ocupação | Aluno (a) de Administração |
 | Conseguiu iniciar o jogo?| Sim |
 | Com frequência você joga?  | Nunca joga | 
-|O jogo foi divertido? | Concordo totalmente  |
+|O jogo foi divertido? | Concordo totalmente |
 | O jogo foi frustrante?   |Discordo totalmente | 
 |O jogo foi muito irritante?  |Discordo totalmente |
 |O jogo foi muito entediante?  |Discordo totalmente  |
-|Teria interesse em jogar novamente?| Concordo totalmente |
-|O objetivo do jogo é claro?  |Concordo parcialmente |
+|Teria interesse em jogar novamente?|Concordo totalmente |
+|O objetivo do jogo é claro?  |Concordo totalmente |
 |As regras são fáceis de entender?  |Concordo totalmente  | 
 |As instruções do jogo são suficientes?   |Concordo totalmente  |
-|Qual o nível de dificuldade do jogo?    |Fácil  |
+|Qual o nível de dificuldade do jogo?    |Equilibrado |
 |Houve momentos em que você não soube o que fazer?    |Não  |
 |Teve alguma fase confusa ou que precise de melhorias?    | As instruções do mini game não prenderam as pessoas   |
 |Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos)? |Concordo totalmente  |
@@ -1384,9 +1409,32 @@ Arrumar colisões, pet está travando em alguns móveis.|
 |Você recomendaria este jogo para outras pessoas?|Sim |  
 |Foi necessário ajudar o jogador?| Não |
 |Tem animal de estimação?   | Sim  |
-|Comentários Finais e Sugestões|Legendas estão muito rápidas, há pouco tempo para ler (tecla e), aumentar o tamanho da letra nas caixas de texto.
-Troca de cenário corte seco (fazer um Fade entre cozinha e minigame)
-Arrumar colisões, pet está travando em alguns móveis.|
+|Comentários Finais e Sugestões|Jogo bonito, sugestão de ajuste em textos nos balões|
+
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |Henrique|
+|  Faixa etária  |18-22| 
+| Ocupação | Aluno (a) de Administração |
+| Conseguiu iniciar o jogo?| Sim |
+| Com frequência você joga?  | Joga três vezes ou mais vezes por semana| 
+|O jogo foi divertido? | Concordo totalmente |
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Discordo totalmente |
+|O jogo foi muito entediante?  |Discordo totalmente  |
+|Teria interesse em jogar novamente?|Concordo totalmente |
+|O objetivo do jogo é claro?  |Concordo totalmente |
+|As regras são fáceis de entender?  |Concordo totalmente  | 
+|As instruções do jogo são suficientes?   |Concordo totalmente  |
+|Qual o nível de dificuldade do jogo?    |Fácil|
+|Houve momentos em que você não soube o que fazer?    |Não  |
+|Teve alguma fase confusa ou que precise de melhorias?    | Não |
+|Os controles do jogo são desconfortáveis?| Concordo totalmente   |
+|Você recomendaria este jogo para outras pessoas?|Sim |  
+|Foi necessário ajudar o jogador?| Não |
+|Tem animal de estimação?   | Sim  |
+|Comentários Finais e Sugestões|Melhorar contraste dos balões, minigame longo|
 
 
 
