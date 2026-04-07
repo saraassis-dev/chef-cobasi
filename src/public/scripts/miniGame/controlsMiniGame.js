@@ -1,5 +1,7 @@
 //      PRELOAD
 function preloadCharacterMiniGame(scene) {
+    limparCacheDosPersonagens(scene);
+
     // Valores padrão corrigidos conforme os arquivos existentes
     // Pega os valores direto do gameState
     const petEscolhido = gameState.pet;

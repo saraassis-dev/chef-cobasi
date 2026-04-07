@@ -3,6 +3,8 @@ const defaultVelocity = 300;
 
 //      PRELOAD
 function preloadCharacters(scene) {
+    limparCacheDosPersonagens(scene);
+
     // Valores padrão corrigidos conforme os arquivos existentes
     // Pega os valores direto do gameState
     const playerEscolhido = gameState.player;
@@ -119,7 +121,7 @@ function configControls(scene) {
         down: Phaser.Input.Keyboard.KeyCodes.S,
         left: Phaser.Input.Keyboard.KeyCodes.A,
         right: Phaser.Input.Keyboard.KeyCodes.D
-    });
+    }, false);
 }
 
 

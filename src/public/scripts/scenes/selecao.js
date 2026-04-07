@@ -26,6 +26,13 @@ class selecaoPersonagem extends Phaser.Scene {
 
         Som.tocarLoja();
 
+        // Garante que a letra E continue disponível para os inputs HTML mesmo após reiniciar o jogo
+        this.input.keyboard.removeCapture('E');
+        this.input.keyboard.removeCapture('W');
+        this.input.keyboard.removeCapture('A');
+        this.input.keyboard.removeCapture('S');
+        this.input.keyboard.removeCapture('D');
+
         // Fundo cobrindo toda a tela
         this.imagemFundo = this.add.image(0, 0, 'fundoSelecao')
             .setOrigin(0, 0)

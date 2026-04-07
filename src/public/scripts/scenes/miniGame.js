@@ -9,7 +9,7 @@ class miniGame extends Phaser.Scene {
             physics: {
                 matter: { // fisica mais complexa
                     gravity: { y: 0 }, // deixa a gravidade 0 para não afetar nada
-                    debug: true // para visualizar as hitbox
+                    debug: false // para visualizar as hitbox
                 }
             }
         });
@@ -17,7 +17,7 @@ class miniGame extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundoGame', 'assets/ambient/parados/miniGame/fundoMinigame.png'); // fundo do mini game
+        this.load.image('fundo', 'assets/ambient/parados/miniGame/fundoMinigame.png'); // fundo do mini game
         this.load.image('tronco', 'assets/ambient/parados/miniGame/tronco.png'); // obstaculo tronco
         this.load.image('pedra', 'assets/ambient/parados/miniGame/pedra.png'); // obstaculo pedra
         this.load.image('arbusto', 'assets/ambient/parados/arbusto.png'); // obstaculo arbusto
@@ -39,13 +39,13 @@ class miniGame extends Phaser.Scene {
 
         Som.tocarGame(); // toca musica ao iniciar a cena
 
-        this.fundo = this.add.tileSprite(0, 0, width, height, 'fundoGame') // cria fundo infinito
+        this.fundo = this.add.tileSprite(0, 0, width, height, 'fundo') // cria fundo infinito
             .setOrigin(0, 0) // origem no canto superior esquerdo
             .setScrollFactor(0); // fixa na câmera
 
         this.petEscolhido = gameState.pet; // pega pet salvo no estado do jogo
 
-        // define o tamnho do pet
+        // define o tamanho do pet
         let escalaPet;
         // se o pet for cachorro a escala vai ter 1.5
         if (this.petEscolhido == 'cachorro') {
@@ -131,10 +131,10 @@ class miniGame extends Phaser.Scene {
             if (this.jogoEncerrado || this.fimDeJogoIniciando || !this.jogoIniciado) return;
 
             // O Matter pode retornar vários pares de colisão no mesmo frame
-            for (const pair of event.pairs) {
+            for (const parColisao of event.pairs) {
                 // COLISAO COM OBSTACULOS
-                const bodyA = pair.bodyA;
-                const bodyB = pair.bodyB;
+                const bodyA = parColisao.bodyA;
+                const bodyB = parColisao.bodyB;
 
                 const labelA = bodyA.label;
                 const labelB = bodyB.label;
@@ -149,7 +149,7 @@ class miniGame extends Phaser.Scene {
                     // Pega o body do obstáculo que participou da colisão
                     const bodyObstaculo = labelA === 'obstaculo' ? bodyA : bodyB;
 
-                    // Pegar o sprite visual correspondente
+                    // Pega o sprite visual correspondente
                     const obstaculoVisual = bodyObstaculo.visualRef || bodyObstaculo.gameObject;
     
                     // Se não encontrou o visual, ou se já colidiu antes, ignora para não aplicar dano duas vezes
@@ -186,11 +186,11 @@ class miniGame extends Phaser.Scene {
                     // Diminui a velocidade temporariamente
                     this.velocidadeBase = this.velocidadeBaseNormal * 0.5;
     
-                    if (this.timerVelocidade) {
-                        this.timerVelocidade.remove(false);
+                    if (this.timerLento) {
+                        this.timerLento.remove(false);
                     }
     
-                    this.timerVelocidade = this.time.delayedCall(1000, () => {
+                    this.timerLento = this.time.delayedCall(1000, () => {
                         if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
                         this.velocidadeBase = this.velocidadeBaseNormal;
                     });
@@ -230,7 +230,7 @@ class miniGame extends Phaser.Scene {
                     if (coletavelVisual.hitboxMatter) {
                         this.matter.world.remove(coletavelVisual.hitboxMatter);
                     }
-                    // Caso seja um coletável Matter normal, remove o body normal
+                    // Se o coletável for um sprite do Matter, remove ele diretamente
                     else if (bodyColetavel) {
                         this.matter.world.remove(bodyColetavel);
                     }
@@ -248,13 +248,21 @@ class miniGame extends Phaser.Scene {
         });
         
         // CONTROLE DO FUNDO
-        this.fakeScrollX = 0; // scroll horizontal simulado
-        this.fakeScrollY = 0; // scroll vertical simulado
+        this.deslocamentoFundoX = 0; // scroll horizontal simulado
+        this.deslocamentoFundoY = 0; // scroll vertical simulado
 
-        this.velocidadeBaseNormal = 8; // velocidade padrão do jogo
+        // Define a velocidade base do jogo de acordo com o tipo de ração
+        if (tipoRacaoAtual === 'premium') { 
+            this.velocidadeBaseNormal = 7.8; 
+        } else if (tipoRacaoAtual === 'superPremium') {
+            this.velocidadeBaseNormal = 8.6;
+        } else {
+            this.velocidadeBaseNormal = 6.8;
+        }
+
         this.velocidadeBase = this.velocidadeBaseNormal; // velocidade atual
 
-        this.timerVelocidade = null; // referencia do timer de lentidão
+        this.timerLento = null; // referencia do timer de lentidão
 
         this.intervaloSpawn = 140; // tempo entre spawns
         this.proximoSpawn = this.time.now + this.intervaloSpawn; // instante do proximo spawn
@@ -264,7 +272,7 @@ class miniGame extends Phaser.Scene {
         this.keys = this.input.keyboard.addKeys({
             A: Phaser.Input.Keyboard.KeyCodes.A, // mover para a esquerda
             D: Phaser.Input.Keyboard.KeyCodes.D, // mover para a direita
-        });
+        }, false);
 
         this.jogoEncerrado = false; // estado de encerramento do jogo
         this.fimDeJogoIniciando = false;
@@ -279,16 +287,16 @@ class miniGame extends Phaser.Scene {
     // CRIAÇÃO DE OBJETOS DO CENÁRIO
     criarObjetoCenario(yPersonalizado = null) {
 
-        // lista base de tipos
-        const tipos = ['pedra', 'tronco', 'arbusto'];
+        // lista base de tipos de objetos
+        const tiposObjetos = ['pedra', 'tronco', 'arbusto'];
 
         if (this.petEscolhido === 'cachorro') {
-            tipos.push('osso', 'osso'); // adiciona osso para cachorro, escrito duas vezes para aumentar chance de aparecer
+            tiposObjetos.push('osso', 'osso'); // adiciona osso para cachorro, escrito duas vezes para aumentar chance de aparecer
         } else {
-            tipos.push('rato', 'rato'); // adiciona rato para gato, escrito duas vezes para aumentar chance de aparecer
+            tiposObjetos.push('rato', 'rato'); // adiciona rato para gato, escrito duas vezes para aumentar chance de aparecer
         }
 
-        const tipo = Phaser.Utils.Array.GetRandom(tipos); // sorteia tipo do objeto
+        const objetoAleatorio = Phaser.Utils.Array.GetRandom(tiposObjetos); // sorteia tipo do objeto
 
         const escalaPedra = Phaser.Math.FloatBetween(0.6, 1); // escala aleatoria da pedra
         const escalaTronco = Phaser.Math.FloatBetween(1.2, 3); // escala aleatoria do tronco
@@ -304,7 +312,7 @@ class miniGame extends Phaser.Scene {
         while (!posicaoValida && tentativas < 50) {
             const xPet = this.pet ? this.pet.x : this.larguraCena * 0.5;
 
-            // ter 60% de chance de apareceer mais perto do pet
+            // tem 60% de chance de apareceer mais perto do pet
             if (Math.random() < 0.6) {
                 x = Phaser.Math.Between(
                     Math.max(120, xPet - 120),
@@ -335,7 +343,7 @@ class miniGame extends Phaser.Scene {
         }
 
         // CRIAÇÃO DA PEDRA
-        if (tipo === 'pedra') {
+        if (objetoAleatorio === 'pedra') {
             // Hitbox 
             const hitboxPedra = this.matter.add.rectangle(
                 x, // posição X da hitbox
@@ -355,7 +363,7 @@ class miniGame extends Phaser.Scene {
             const spritePedra = this.add.image(
                 x - (10 * escalaPedra), // desloca só a imagem
                 y, // posição Y da imagem
-                tipo
+                objetoAleatorio
             );
             
             spritePedra.setScale(escalaPedra); // Ajusta a escala visual
@@ -369,12 +377,12 @@ class miniGame extends Phaser.Scene {
             this.objetosCenario.push(spritePedra);
        
             // CRIACAO DO TRONCO
-        } else if (tipo === 'tronco') {
+        } else if (objetoAleatorio === 'tronco') {
             // Cria o obstáculo usando Matter
-            const obstaculo = this.matter.add.sprite(x, y, tipo, null)
+            const obstaculo = this.matter.add.sprite(x, y, objetoAleatorio, null)
 
             obstaculo.setScale(escalaTronco); // Ajusta a escala visual
-            // Faz a hitbox acompanhar a escala da pedra
+            // Faz a hitbox acompanhar a escala do tronco
             obstaculo.setRectangle(
                 80 * escalaTronco, // largura da hitbox ajustada pela escala
                 35 * escalaTronco // altura da hitbox ajustada pela escala
@@ -391,7 +399,7 @@ class miniGame extends Phaser.Scene {
             this.objetosCenario.push(obstaculo);
 
             // CRIAÇÃO DO ARBUSTO
-        } else if (tipo === 'arbusto') {
+        } else if (objetoAleatorio === 'arbusto') {
             // Hitbox 
             const hitboxArbusto = this.matter.add.rectangle(
                 x, // posição X da hitbox
@@ -411,7 +419,7 @@ class miniGame extends Phaser.Scene {
             const spriteArbusto = this.add.image(
                 x - (8 * escalaArbusto), // desloca só a imagem
                 y + (8 * escalaArbusto), // posição Y da imagem
-                tipo
+                objetoAleatorio
             );
             
             spriteArbusto.setScale(escalaArbusto); // Ajusta a escala visual
@@ -425,9 +433,9 @@ class miniGame extends Phaser.Scene {
             this.objetosCenario.push(spriteArbusto);
 
             // CRIACAO DO RATO
-        } else if (tipo === 'rato') {
+        } else if (objetoAleatorio === 'rato') {
             // Cria o coletável usando Matter
-            const coletavel = this.matter.add.sprite(x, y, tipo, null)
+            const coletavel = this.matter.add.sprite(x, y, objetoAleatorio, null)
 
             coletavel.setScale(0.8); // Ajusta a escala visual
             coletavel.setRectangle(60, 60); // Define um corpo retangular para colisão
@@ -464,7 +472,7 @@ class miniGame extends Phaser.Scene {
             const spriteOsso = this.add.image(
                 x + 15, // desloca só a imagem
                 y + 30, // desloca só a imagem
-                tipo
+                objetoAleatorio
             );
 
             spriteOsso.setScale(2); // Ajusta a escala visual
@@ -482,31 +490,31 @@ class miniGame extends Phaser.Scene {
     // Função responsável por mostrar o "+5" na tela
     // x e y = posição onde o coletável foi pego
     mostrarFeedbackColeta(x, y, valor = 5) {
-        // Cria o texto na posição exata do coletável
-        const texto = this.add.text(x, y, `+${valor}`, {
+        // Cria o texto de feedBack na posição exata do coletável
+        const feedBack = this.add.text(x, y, `+${valor}`, {
             fontFamily: 'pixel-font', // fonte do jogo
-            fontSize: '128px', // tamanho do texto
+            fontSize: '128px', // tamanho do feedBack
             color: '#00ffc8', // cor
             stroke: '#000000', // borda preta
             strokeThickness: 4 // espessura da borda
         })
-        .setOrigin(0.5) // centraliza o texto no ponto (x, y)
+        .setOrigin(0.5) // centraliza o feedBack no ponto (x, y)
         .setDepth(999) // garante que fique na frente de tudo
         .setScale(0.5); // começa pequeno para animar crescendo
 
         this.time.delayedCall(500, () => {
-            // Tween = animação do texto
+            // Tween = animação
             this.tweens.add({
-                targets: texto,
-                y: y - 40, // faz o texto subir (efeito "flutuando")
+                targets: feedBack,
+                y: y - 40, // faz o feedBack subir (efeito "flutuando")
                 alpha: 0, // fade out (vai sumindo)
                 scale: 1.1, // cresce levemente
                 duration: 500, // duração da animação
-                ease: 'Back.Out', // tipo de animação (mais suave)
+                ease: 'Back.Out', // tipo de animação
 
-                // Quando terminar, remove o texto da memória
+                // Quando terminar, remove o feedBack da memória
                 onComplete: () => {
-                    texto.destroy();
+                    feedBack.destroy();
                 }
             });
         })
@@ -556,23 +564,27 @@ class miniGame extends Phaser.Scene {
             this.pet.setAngle(0); // posição normal, sem inclinacao
         }
 
-        // cria vetor de direção e normaliza
-        // isso impede que o movimento diagonal fique mais rápido
-        const vetor = new Phaser.Math.Vector2(moveX, moveY).normalize();
-
         // ajusta o movimento pelo tempo do frame
         const fator = delta / 16.6667; // referência de 60 FPS
 
-        // usa uma velocidade única para manter a mesma velocidade total
-        const deslocamentoX = vetor.x * this.velocidadeBase * fator;
-        const deslocamentoY = vetor.y * this.velocidadeBase * fator;
+        // Normaliza a diagonal para manter a velocidade total igual à velocidade base.
+        let direcaoX = moveX;
+        let direcaoY = moveY;
+
+        if (direcaoX !== 0 && direcaoY !== 0) {
+            direcaoX *= Math.SQRT1_2;
+            direcaoY *= Math.SQRT1_2;
+        }
+
+        const deslocamentoX = direcaoX * this.velocidadeBase * fator;
+        const deslocamentoY = direcaoY * this.velocidadeBase * fator;
 
         // ATUALIZAÇÃO DO FUNDO INFINITO
-        this.fakeScrollX += deslocamentoX; // soma scroll horizontal
-        this.fakeScrollY -= deslocamentoY; // soma scroll vertical
+        this.deslocamentoFundoX += deslocamentoX; // soma deslocamento horizontal
+        this.deslocamentoFundoY -= deslocamentoY; // soma desclocamento vertical (inverso para dar sensação de descida)
 
-        this.fundo.tilePositionX = this.fakeScrollX; // move textura no eixo X
-        this.fundo.tilePositionY = this.fakeScrollY; // move textura no eixo Y
+        this.fundo.tilePositionX = this.deslocamentoFundoX; // move textura no eixo X
+        this.fundo.tilePositionY = this.deslocamentoFundoY; // move textura no eixo Y
 
         // PONTUAÇÃO POR DISTANCIA
         this.distanciaAndada += deslocamentoY; // acumula distancia andada

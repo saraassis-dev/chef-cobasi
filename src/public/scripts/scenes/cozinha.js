@@ -305,7 +305,7 @@ class cozinha extends Phaser.Scene {
         });
 
         // Evento de clique do botão de interação "E"
-        let teclaInteracao = this.input.keyboard.addKey('E');
+        let teclaInteracao = this.input.keyboard.addKey('E', false);
         teclaInteracao.on('down', () => {
             // Se o diálogo estiver visível, não permite interagir (avança o diálogo com E no DialogBox)
             if (this.textoInstrucao && this.textoInstrucao.container && this.textoInstrucao.container.visible) {

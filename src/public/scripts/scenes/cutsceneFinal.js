@@ -177,8 +177,7 @@ class desfecho extends Phaser.Scene {
 
         // Evento de clique no botão para voltar ao início
         this.fundoBotaoVoltar.on('pointerdown', () => {
-            this.scene.stop('desfecho');
-            this.scene.start('telaInicial');
+            resetGameState(this);
         });
 
         // Tornando o botao interagível
