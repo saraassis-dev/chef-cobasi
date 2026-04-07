@@ -62,24 +62,24 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
             }
         );
 
+        novoIngredienteInterativo.setAlpha(0);
         scene.grupoIngredientesInseridos.push(novoIngredienteInterativo);
         scene.grupoInterativos.push(novoIngredienteInterativo);
     }
 
-    scene.tweens.add({
-        targets: [scene.spriteMilho, scene.spriteFareloOsso, scene.spriteFareloSoja, scene.spriteAcucar, scene.spriteFarinhaVisserasFrango],
-        alpha: 1,
-        duration: 200
-    });
+    if (scene.grupoIngredientesInseridos.length > 0) {
+        scene.tweens.add({
+            targets: scene.grupoIngredientesInseridos,
+            alpha: 1,
+            duration: 200
+        });
+    }
 }
 
 const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
-    if (scene.spriteMilho) {
-        scene.spriteMilho.destroy();
-        scene.spriteFareloOsso.destroy();
-        scene.spriteFareloSoja.destroy();
-        scene.spriteAcucar.destroy();
-        scene.spriteFarinhaVisserasFrango.destroy();
+    if (scene.grupoIngredientesInseridos) {
+        scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy());
+        scene.grupoIngredientesInseridos = [];
     }
 }
 

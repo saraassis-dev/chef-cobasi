@@ -51,6 +51,11 @@ class DialogBox {
     }
 
     startDialog(messages, onComplete = null) {
+        if (this.timerDigitacao) {
+            this.timerDigitacao.remove(false);
+            this.timerDigitacao = null;
+        }
+
         this.messages = messages;
         this.onComplete = onComplete;
         this.currentMessageIndex = 0;
@@ -89,8 +94,12 @@ class DialogBox {
 
             this.currentMessageIndex++;
         } else {
-            this.container.setVisible(false);
-            this.overlay.setVisible(false);
+            this.setVisible(false);
+            this.text.setText('');
+            this.hint.setVisible(false);
+            this.background.clear();
+            this.textoDigitando = false;
+
             if (this.onComplete) {
                 this.onComplete();
                 this.onComplete = null;
@@ -134,6 +143,11 @@ class DialogBox {
     }
 
     setVisible(visible) {
+        if (!visible && this.timerDigitacao) {
+            this.timerDigitacao.remove(false);
+            this.timerDigitacao = null;
+        }
+
         this.container.setVisible(visible);
         this.overlay.setVisible(visible);
     }

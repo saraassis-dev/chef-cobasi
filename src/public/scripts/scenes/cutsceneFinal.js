@@ -289,7 +289,7 @@ class desfecho extends Phaser.Scene {
         const y = personagemFalando.y - 150;
 
         // Desenha o balao
-        this.desenharBalao(x, y, largura, altura);
+        this.desenharBalao(x, y, largura, altura, nomeFalante);
 
         // Posiciona o texto
         this.textoBalao.setPosition(x, y);
@@ -305,7 +305,23 @@ class desfecho extends Phaser.Scene {
     }
 
     // Desenha o balão graficamente
-    desenharBalao(x, y, largura, altura) {
+    obterCorBalao(nomeFalante) {
+        if (nomeFalante === "Atendente") {
+            return 0x1f4d3a;
+        }
+
+        if (nomeFalante === this.nomePlayer) {
+            return 0x1f3f6b;
+        }
+
+        if (nomeFalante === this.nomePet) {
+            return 0x00a7a7;
+        }
+
+        return 0xf6f1e8;
+    }
+
+    desenharBalao(x, y, largura, altura, nomeFalante) {
         this.balaoGrafico.clear();
 
         const left = x - largura / 2;
@@ -313,6 +329,7 @@ class desfecho extends Phaser.Scene {
         const right = x + largura / 2;
         const middleY = y;
         const bottom = y + altura / 2;
+        const corBalao = this.obterCorBalao(nomeFalante);
 
         this.balaoLeft = left;
         this.balaoTop = top;
@@ -320,7 +337,7 @@ class desfecho extends Phaser.Scene {
         this.balaoBottom = bottom;
 
         // Estilo do balão
-        this.balaoGrafico.fillStyle(0xf6f1e8, 1);
+        this.balaoGrafico.fillStyle(corBalao, 1);
         this.balaoGrafico.lineStyle(5, 0x5c4033, 1);
 
         // Corpo principal do balão

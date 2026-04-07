@@ -206,7 +206,7 @@ class hallCobasi extends Phaser.Scene {
 
         // Início do dialogo principal da cena
         this.dialogo = [ 
-            { nome: "Atendente", texto: `Bem-vindos à Cobasi! Fico feliz que vieram! Como vocês podem ver, temos diversas opções de rações nas prateleiras, sendo assim, escolhe-la pode gerar dúvidas, não é?` },
+            { nome: "Atendente", texto: `Bem-vindos à Cobasi! Fico feliz que vieram! Como vocês podem ver, temos diversas opções de rações nas prateleiras, sendo assim, escolhe uma pode gerar dúvidas, não é?` },
             { nome: this.nomePlayer, texto: `Com certeza! Viemos justamente para entender melhor como escolher.` },
             { nome: this.nomePet, texto: somPet1 },
             { nome: "Atendente", texto: `Perfeito! Basicamente, as rações se dividem em três categorias para atender diferentes necessidades dos pets: standard, premium e super premium.` },
@@ -242,6 +242,8 @@ class hallCobasi extends Phaser.Scene {
         this.textoDigitando = false;  // informa se o texto está sendo digitado
         this.timerDigitacao = null;   // timer da digitação
         this.velocidadeTexto = 35;  // quanto menor, mais rapido o texto aparece
+        this.larguraBalaoAtual = 420;
+        this.alturaBalaoAtual = 140;
 
         // Controle para fazer o icone E piscar
         this.podePiscarE = false;
@@ -302,6 +304,7 @@ class hallCobasi extends Phaser.Scene {
         // Monta o texto completo com nome + fala
         const textoFinal = fala.nome + ":\n" + fala.texto;
         this.textoCompletoAtual = textoFinal;
+        this.definirTamanhoBalao(textoFinal);
 
         // Limpa o texto antes de começar a digitar
         this.textoBalao.setText('');
@@ -367,6 +370,19 @@ class hallCobasi extends Phaser.Scene {
     }
     //    Balao de fala
 
+    definirTamanhoBalao(textoCompleto) {
+        const textoAnterior = this.textoBalao.text;
+
+        this.textoBalao.setText(textoCompleto);
+        this.textoBalao.setWordWrapWidth(380, true);
+
+        this.larguraBalaoAtual = Math.max(420, this.textoBalao.width + 80);
+        this.alturaBalaoAtual = Math.max(140, this.textoBalao.height + 60);
+
+        this.textoBalao.setText(textoAnterior);
+        this.textoBalao.setWordWrapWidth(380, true);
+    }
+
     // Define a posicao do balao de acordo com o personagem que esta falando
     // Define a posicao do balao de acordo com o personagem que está falando
     posicionarBalao(nomeFalante) {
@@ -387,9 +403,9 @@ class hallCobasi extends Phaser.Scene {
             personagem = this.player;
         }
 
-        // Define tamanho minimo do balao com base no tamanho do texto
-        const largura = Math.max(420, this.textoBalao.width + 80);
-        const altura = Math.max(140, this.textoBalao.height + 60);
+        // Mantém o tamanho do balão estável durante toda a fala
+        const largura = this.larguraBalaoAtual;
+        const altura = this.alturaBalaoAtual;
 
         // Posiciona o balao a esquerda do personagem
         const distanciaX = 300;
@@ -399,24 +415,41 @@ class hallCobasi extends Phaser.Scene {
         const y = personagem.y + ajusteY;
 
         // Desenha o balao na posição calculada
-        this.desenharBalao(x, y, largura, altura);
+        this.desenharBalao(x, y, largura, altura, nomeFalante);
 
         // Posiciona o texto no centro do balao
         this.textoBalao.setPosition(x, y);
     }
 
 
+    obterCorBalao(nomeFalante) {
+        if (nomeFalante === "Atendente") {
+            return 0x1f4d3a;
+        }
+
+        if (nomeFalante === this.nomePlayer) {
+            return 0x1f3f6b;
+        }
+
+        if (nomeFalante === this.nomePet) {
+            return 0x00a7a7;
+        }
+
+        return 0x1f1f1f;
+    }
+
     // Desenha o balao graficamente
-    desenharBalao(x, y, largura, altura) {
+    desenharBalao(x, y, largura, altura, nomeFalante) {
         this.balaoGrafico.clear();
 
         const left = x - largura / 2;
         const top = y - altura / 2;
         const right = x + largura / 2;
         const middleY = y;
+        const corBalao = this.obterCorBalao(nomeFalante);
 
         // Estilo do balao
-        this.balaoGrafico.fillStyle(0x1f1f1f, 0.95);
+        this.balaoGrafico.fillStyle(corBalao, 0.95);
         this.balaoGrafico.lineStyle(3, 0xffffff, 1);
 
         // Corpo principal do balao
