@@ -23,6 +23,7 @@ class hallCobasi extends Phaser.Scene {
 
         Som.tocarLoja(); // Toca ao entrar na cena
 
+        // Recupera os nomes escolhidos para o diálogo
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
         this.nomePet = gameState.petName;
@@ -124,6 +125,7 @@ class hallCobasi extends Phaser.Scene {
         
         this.playerPertoNPC = false;
 
+        // Detecta quando o player chega perto do NPC
         this.physics.add.overlap(this.player, this.npcHitbox, () => {
             this.playerPertoNPC = true;
 
@@ -245,6 +247,7 @@ class hallCobasi extends Phaser.Scene {
         this.larguraBalaoAtual = 420;
         this.alturaBalaoAtual = 140;
 
+        // Controle do piscar da tecla E
         // Controle para fazer o icone E piscar
         this.podePiscarE = false;
         this.tempoPiscaE = 0;
@@ -289,6 +292,7 @@ class hallCobasi extends Phaser.Scene {
     // Atualiza fala e acoes
     atualizarTextoEChecarAcoes() {
 
+        // Busca a fala atual do roteiro
         // Pega a fala atual do roteiro
         let fala = this.dialogo[this.linhaAtual];
 
@@ -373,6 +377,7 @@ class hallCobasi extends Phaser.Scene {
     definirTamanhoBalao(textoCompleto) {
         const textoAnterior = this.textoBalao.text;
 
+        // Mede o texto para ajustar o tamanho do balão
         this.textoBalao.setText(textoCompleto);
         this.textoBalao.setWordWrapWidth(380, true);
 
@@ -468,6 +473,7 @@ class hallCobasi extends Phaser.Scene {
 
     // Esconde o balao e reseta controles do dialogo
     esconderBalao() {
+        // Remove o timer atual da digitação
         if (this.timerDigitacao) {
             this.timerDigitacao.remove(false);
             this.timerDigitacao = null;
@@ -506,6 +512,7 @@ class hallCobasi extends Phaser.Scene {
             this.posicionarBalao(this.dialogo[this.linhaAtual].nome);
         }
 
+        // Atualiza a movimentação normal da cena
         // Atualiza movimentacao do player e do pet usando controls.js
         listeningControls(this.player, this.pet, this.keys);
     }

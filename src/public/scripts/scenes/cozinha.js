@@ -53,6 +53,7 @@ class cozinha extends Phaser.Scene {
         const { width, height } = this.scale;
         Som.tocarFundo(); // toca ao entrar na cena
 
+        // Lista dos objetos interativos da cena
         this.grupoInterativos = [];
 
         this.sincronizarProgresso();
@@ -159,6 +160,7 @@ class cozinha extends Phaser.Scene {
         this.dialogoFinalizado = false;
         this.narrativaCompleta = false;
 
+        // Painel de descrição do ingrediente
         // Container para descrição do ingrediente (Fundo, icone e texto)
         this.containerDescricao = this.add.container(width * 0.13, height * 0.335)
             .setDepth(2000)
@@ -359,6 +361,7 @@ class cozinha extends Phaser.Scene {
     }
 
     sincronizarProgresso() {
+        // Sincroniza a progressão da cozinha com o gameState
         const tiposValidos = ['standard', 'premium', 'superPremium'];
 
         let tipoSalvo = gameState.tipoRacaoAtual;
@@ -376,6 +379,7 @@ class cozinha extends Phaser.Scene {
     }
 
     configurarStatusIniciais() {
+        // Define os status iniciais do pet na fase atual
         if (this.racaoAtual.tipo === 'standard') {
             statusPetCompleto.vida = 25;
             statusPetCompleto.fome = 25;
@@ -404,6 +408,7 @@ class cozinha extends Phaser.Scene {
             this.painelReceita.destroy();
         }
 
+        // Guarda os textos para marcar ingredientes usados
         this.textosIngredientes = {}; // Dicionário para guardar referências aos textos
 
         const width = this.scale.width;
@@ -464,6 +469,7 @@ class cozinha extends Phaser.Scene {
         if (this.textosIngredientes && this.textosIngredientes[nomeIngrediente]) {
             let txtObj = this.textosIngredientes[nomeIngrediente];
 
+            // Evita repetir o check no mesmo ingrediente
             // Verifica se já tem o checkmark Se não, coloca o símbolo de validado, pinta de verde, e desenha um "risco" (strikethrough) sobreposto.
             if (!txtObj.text.startsWith('✅')) {
                 txtObj.setText('✅ ' + txtObj.text);
@@ -473,6 +479,7 @@ class cozinha extends Phaser.Scene {
     }
 
     atualizarStatusPorRacao() {
+        // Atualiza os status conforme a ração produzida
         if (this.racaoAtual.tipo === 'standard') {
             statusPetCompleto.vida = 40;
             statusPetCompleto.fome = 40;
@@ -516,6 +523,7 @@ class cozinha extends Phaser.Scene {
     mostrarExclamacaoArmario() {
         if (!this.racaoAtual.armario) return;
 
+        // Mostra a exclamação no armário atual
         this.mostrarExclamacao(
             this.racaoAtual.armario.xPos - 10,
             this.racaoAtual.armario.yPos - 170
@@ -523,6 +531,7 @@ class cozinha extends Phaser.Scene {
     }
 
     iniciarSequenciaIngredientes() {
+        // Libera os ingredientes da bancada para interação
         if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
             return;
         }
@@ -545,6 +554,7 @@ class cozinha extends Phaser.Scene {
             return;
         }
 
+        // Usa o primeiro ingrediente como alvo do tutorial
         this.ingredienteTutorial = this.grupoIngredientesInseridos[0];
         this.mostrarExclamacao(this.ingredienteTutorial.x, this.ingredienteTutorial.y - 55);
     }
@@ -560,6 +570,7 @@ class cozinha extends Phaser.Scene {
 
     aoColocarIngredienteNoCaldeirao() {
         if (!this.mostrouTutorialPanela) {
+            // Depois da primeira inserção, encerra o tutorial visual
             this.mostrouTutorialPanela = true;
             this.ingredienteTutorial = null;
             this.esconderExclamacao();
@@ -594,6 +605,7 @@ class cozinha extends Phaser.Scene {
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
 
         if (this.exclamacaoOrientacao && this.exclamacaoOrientacao.visible) {
+            // Faz a exclamação flutuar
             this.exclamacaoOrientacao.y = this.exclamacaoBaseY + Math.sin(this.time.now / 180) * 10;
         }
 
@@ -601,6 +613,7 @@ class cozinha extends Phaser.Scene {
     }
 
     exibirProximoDialogo(linesNumber, onComplete = null) {
+        // Monta o bloco atual da narrativa
         // Coleta as mensagens da narrativa para passar ao DialogBox
         const mensagens = [];
         for (let i = 0; i < linesNumber; i++) {
@@ -624,6 +637,7 @@ class cozinha extends Phaser.Scene {
     atualizarDescricaoIngrediente(nomeTextura, texto) {
         if (!this.containerDescricao) return;
 
+        // Atualiza ícone e texto da descrição
         this.iconDescricao.setTexture(nomeTextura);
         this.textoDescricao.setText(texto);
         this.containerDescricao.setVisible(true);

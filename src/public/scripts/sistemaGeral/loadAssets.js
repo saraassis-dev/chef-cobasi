@@ -25,13 +25,14 @@ const ingredientes = [
 
 const carregarAssetsCozinha = (scene) => {
     ingredientes.forEach(item => {
-        scene.load.image(item.nome, item.path); // Usando
+        scene.load.image(item.nome, item.path); // carrega cada ingrediente pelo nome
     });
 }
 
 // Adiciona os ingredientes na cena
 const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
     scene.grupoIngredientesInseridos = [];
+
     // Pega as posições padrões no armário para inserção dos ingredientes
     const ingredientesPosicoesIniciais = [
         { x: racaoAtual.armario.xPos - 85, y: racaoAtual.armario.yPos - 25 },
@@ -67,6 +68,7 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
         scene.grupoInterativos.push(novoIngredienteInterativo);
     }
 
+    // Faz os ingredientes aparecerem suavemente
     if (scene.grupoIngredientesInseridos.length > 0) {
         scene.tweens.add({
             targets: scene.grupoIngredientesInseridos,
@@ -78,7 +80,7 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
 
 const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
     if (scene.grupoIngredientesInseridos) {
-        scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy());
+        scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy()); // remove ingredientes atuais
         scene.grupoIngredientesInseridos = [];
     }
 }
@@ -100,6 +102,7 @@ const mudarPosicaoIngredientes = (scene) => {
         for (let index = 0; index < scene.grupoIngredientesInseridos.length; index++) {
             const ingrediente = scene.grupoIngredientesInseridos[index];
 
+            // Move o ingrediente para a posição correspondente na bancada
             ingrediente
                 .setPosition(ingredientesPosicoesBancada[index].x, ingredientesPosicoesBancada[index].y)
                 .setDepth(4)
@@ -111,6 +114,7 @@ const mudarPosicaoIngredientes = (scene) => {
             }
         }
 
+        // Ativa a próxima etapa do tutorial da cozinha
         if (typeof scene.iniciarSequenciaIngredientes === 'function') {
             scene.iniciarSequenciaIngredientes();
         }

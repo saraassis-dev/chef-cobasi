@@ -66,6 +66,7 @@ class introducaoNarrativa extends Phaser.Scene {
         // Altura do chão
         const alturaChao = height * 0.75;
 
+        // Tutor e pet entram caminhando na cena
         // Personagens começam fora da tela
         //pet
         this.pet = this.add.sprite(-100, alturaChao, 'pet').setScale(0.7);
@@ -102,6 +103,7 @@ class introducaoNarrativa extends Phaser.Scene {
                 this.tutor.anims.stop();
                 this.tutor.setFrame(0);
 
+                // Depois da caminhada, segue para o hall
                 // Depois de 1 segundo a cena para e troca para o proximo
                 this.time.delayedCall(1000, () => {
                     this.scene.stop('introducaoNarrativa');

@@ -4,6 +4,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
         scene.add.existing(this); // Insere o Container na cena
         const margemDireitaAsset = (config.colW / 2) || 150; // Pega a posição da margem direita do asset
 
+        // Configuração padrão para qualquer elemento interativo
         config = {
             scale: 1,
             texture: null,
@@ -25,6 +26,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
         this.podeInteragir = config.podeInteragir !== undefined ? config.podeInteragir : true;
         this.onInteragir = config.onInteragir;
 
+        // Sprite principal do objeto
         // Insere o asset na cena como sprite
         this.sprite = scene.add.sprite(0, 0, config.texture, config.frame || 0);
         this.sprite.setDepth(0);
@@ -34,6 +36,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
         scene.physics.add.existing(this.sprite);
         this.sprite.body.setImmovable(true).setAllowGravity(false);
 
+        // Ícone da tecla E para feedback de interação
         this.iconeE = scene.add.image(config.elementoInterativoPosX, config.elementoInterativoPosY, 'teclaE')
             .setScale(0.4)
             .setVisible(false)
@@ -48,6 +51,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
 
         this.sprite.body.setSize(width, height).setOffset(offsetX, offsetY); // setta a posição da hitbox em relação a imagem do asset
 
+        // Cria a zona invisível que detecta proximidade do player
         // Configura a área de interação do elemento
         this.hitbox = scene.add.zone(0, 0, config.zonaW, config.zonaH);
         scene.physics.add.existing(this.hitbox);
@@ -69,7 +73,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
     aoEntrar() {
         if (!this.playerPerto && this.podeInteragir) {
             this.playerPerto = true;
-            this.iconeE.setVisible(true);
+            this.iconeE.setVisible(true); // mostra o botão de interação
             this.scene.elementoAlvo = this; // Avisa a cena que este é o objeto atual
         }
     }

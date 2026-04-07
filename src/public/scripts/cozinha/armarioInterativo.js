@@ -24,6 +24,7 @@ class ArmarioInterativo extends ElementoInterativo {
     }
 
     toggleArmario() {
+        // Se já estiver aberto, fecha ou manda os ingredientes para a bancada
         if (this.dados.estaAberto) {
             if (this.dados.ingredientesJaColetados) {
                 this.sprite.play('closeCupboard', true);
@@ -37,9 +38,10 @@ class ArmarioInterativo extends ElementoInterativo {
             this.dados.estaAberto = true;
 
             if (this.scene.exclamacaoOrientacao) {
-                this.scene.exclamacaoOrientacao.setVisible(false);
+                this.scene.exclamacaoOrientacao.setVisible(false); // esconde a seta do tutorial
             }
 
+            // Espera a animação quase terminar para liberar os ingredientes
             this.sprite.on('animationupdate', (anim, frame) => {
                 const tipoRacaoAtual = this.scene.racaoAtual.tipo;
                 const esteArmarioEhOAtual = tipoRacaoAtual === this.dados.tipo && !gameState.superPremiumConcluida;
@@ -61,6 +63,7 @@ class ArmarioInterativo extends ElementoInterativo {
         let linhaInicial;
         let quantidadeLinhas;
 
+        // Cada armário inicia um bloco diferente da narrativa
         switch (tipo) {
             case 'standard':
                 return;
@@ -85,6 +88,7 @@ class ArmarioInterativo extends ElementoInterativo {
     }
 
     destrancarArmario() {
+        // Volta o armário para o estado padrão destrancado
         this.dados.estaAberto = false;
         this.dados.estaTrancado = false;
         this.podeInteragir = true;

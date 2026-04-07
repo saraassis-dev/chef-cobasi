@@ -22,6 +22,7 @@ class jardim extends Phaser.Scene {
         // Configura as teclas puxando a função do controls.js
         this.keys = configControls(this);
 
+        // Salva width e height para reutilizar no tutorial
         // Coloca o fundo
         this.width = this.scale.width;
         this.height = this.scale.height;
@@ -50,6 +51,7 @@ class jardim extends Phaser.Scene {
         this.player.body.setSize(45, 20);
         this.player.body.setOffset(80, 160);
 
+        // Deixa os dois parados antes do tutorial
         // Define animacoes iniciais paradas
         this.player.play('frontIdle');
         this.pet.play('petIdle');
@@ -198,6 +200,7 @@ class jardim extends Phaser.Scene {
 
         // MODO LIVRE (Apos o Tutorial)
         else if (this.passoTutorial >= 4) {
+            // Libera o modo livre depois do tutorial
             this.player.setVelocity(0);
 
             if (!this.mensagemModoLivreExibida) {
@@ -278,6 +281,7 @@ class jardim extends Phaser.Scene {
     mudarTextoEPasso(novoTexto, finalizou = false) {
         if (this.temporizadorIniciado) return;
 
+        // Impede avançar mais de uma etapa por vez
         this.temporizadorIniciado = true;
 
         // Define um tempo de leitura ate passar para a proxima tarefa  

@@ -5,11 +5,11 @@ class DialogBox {
         this.currentMessageIndex = 0;
         this.onComplete = null;
 
-        // Configurações visuais
+        // Configurações visuais da caixa
         this.maxWidth = scene.cameras.main.width * 0.8;
         this.padding = 30;
 
-        // Propriedades do efeito de digitação (baseado no hallCobasi)
+        // Controle do efeito de digitação
         this.timerDigitacao = null;
         this.textoDigitando = false;
         this.velocidadeTexto = 30;
@@ -51,6 +51,7 @@ class DialogBox {
     }
 
     startDialog(messages, onComplete = null) {
+        // Remove digitação anterior, se existir
         if (this.timerDigitacao) {
             this.timerDigitacao.remove(false);
             this.timerDigitacao = null;
@@ -69,7 +70,7 @@ class DialogBox {
             const message = this.messages[this.currentMessageIndex];
             this.textoCompleto = message;
 
-            // Calcula dimensões finais IMEDIATAMENTE para evitar saltos na UI
+            // Calcula o tamanho final da caixa antes de mostrar
             this.text.setText(message);
             const boxWidth = Math.min(this.maxWidth, this.text.width + (this.padding * 2));
             const boxHeight = this.text.height + ((this.padding + 20) * 2) + 20;
@@ -137,12 +138,14 @@ class DialogBox {
     }
 
     finalizarDigitacao() {
+        // Libera o avanço para a próxima fala
         this.textoDigitando = false;
         this.timerDigitacao = null;
         this.hint.setVisible(true);
     }
 
     setVisible(visible) {
+        // Se fechar a caixa, limpa o timer atual
         if (!visible && this.timerDigitacao) {
             this.timerDigitacao.remove(false);
             this.timerDigitacao = null;

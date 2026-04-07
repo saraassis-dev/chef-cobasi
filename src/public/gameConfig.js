@@ -23,6 +23,7 @@ const gameState = {
 
 // Carrega as configurações do jogo
 const loadGame = () => {
+    // Configuração central do Phaser usada por todas as cenas
     const config = {
         type: Phaser.AUTO,
         pixelArt: true,
@@ -43,7 +44,7 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: false,
+                debug: false, // deixa as hitboxes ocultas em execução normal
                 gravity: { y: 0 }
             }
         },
@@ -64,7 +65,7 @@ const loadGame = () => {
         ]
     };
 
-    const game = new Phaser.Game(config);
+    const game = new Phaser.Game(config); // instancia o jogo com a ordem definida acima
 
     return game;
 };
