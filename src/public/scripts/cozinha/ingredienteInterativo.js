@@ -2,7 +2,7 @@ class IngredienteInterativo extends ElementoInterativo {
     constructor(scene, x, y, textura, dadosIngrediente) {
         super(scene, x, y, {
             texture: textura,
-            scale: 0.15,
+            scale: 0.15 * (dadosIngrediente.escala || 1),
             // frame: dadosIngrediente.estaTrancado ? 2 : 0,
             // COLISÃO MANUAL (Ajuste da linha roxa)
             // colW: 255,     // Largura

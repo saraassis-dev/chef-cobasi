@@ -49,18 +49,17 @@ class telaInicial extends Phaser.Scene {
         });
 
         this.botaoInicio.on('pointerout', () => {
-        this.botaoInicio.clearTint();
+            this.botaoInicio.clearTint();
         });
 
         this.botaoInicio.on('pointerdown', () => {
-        // Clique para ir para a seleção
-        Som.tocarLoja(); // toca após clique do usuário
+            Som.tocarLoja(); // toca após clique do usuário
 
-        AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
-        this.scene.stop('telaInicial');
-        this.scene.start('selecaoPersonagem');
+            AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
+            this.scene.stop('telaInicial');
+            this.scene.start('selecaoPersonagem');
         });
-        
+
         // lista com as configurações das animações das nuvens (posições relativas)
         const configsNuvens = [
             { x: width * 0.2, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, ease: 'Linear', nuvemName: 'nuvem1' },

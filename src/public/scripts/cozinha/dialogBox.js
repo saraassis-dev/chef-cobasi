@@ -30,7 +30,7 @@ class DialogBox {
 
         // 2. Texto do Diálogo
         this.text = scene.add.text(this.padding, this.padding + 20, '', {
-            fontSize: '28px',
+            fontSize: '20px',
             fontFamily: 'pixel-font',
             wordWrap: { width: this.maxWidth - (this.padding * 2) },
             color: '#ffffff',
@@ -164,8 +164,8 @@ class DialogBox {
     }
 
     update() {
-        // Verifica se a tecla E foi pressionada
-        if (Phaser.Input.Keyboard.JustDown(this.keyE) && this.container.visible) {
+        // Só processa a tecla E se o diálogo estiver ativo (overlay visível)
+        if (this.overlay.visible && Phaser.Input.Keyboard.JustDown(this.keyE)) {
             // Só avança se o texto já terminou de digitar
             if (!this.textoDigitando) {
                 this.showNextMessage();

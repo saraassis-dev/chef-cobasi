@@ -113,7 +113,7 @@ function liberarBotaoVoltarMiniGame(scene, delay = 0) { // define delay padrão 
         // volta ao normal
         scene.botaoVoltar.setScale(escalaSetaNormal);
         scene.botaoVoltar.clearTint(); // remove coloração vermelha
-        
+
         scene.botaoVoltar.setInteractive({
             useHandCursor: true,  // mostra cursor de clique
             pixelPerfect: true, // ativa clique pixel perfect
@@ -146,7 +146,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.1,
         'INSTRUÇÕES',
         {
-            fontSize: '128px',
+            fontSize: '90px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -158,10 +158,10 @@ function criarTelaInstrucaoMiniGame(scene) {
     // cria subtítulo da página de controles
     scene.textoMovimento = scene.add.text(
         width * 0.5,
-        height * 0.2,
+        height * 0.25,
         'CONTROLES',
         {
-            fontSize: '90px',
+            fontSize: '75px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -188,7 +188,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.66,
         'MOVER PARA A ESQUERDA',
         {
-            fontSize: '64px',
+            fontSize: '45px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -201,7 +201,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.66,
         'MOVER PARA A DIREITA',
         {
-            fontSize: '64px',
+            fontSize: '45px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -227,10 +227,10 @@ function criarTelaInstrucaoMiniGame(scene) {
     // cria título da segunda página
     scene.textoFuncionamentoTitulo = scene.add.text(
         width * 0.5,
-        height * 0.2,
+        height * 0.21,
         'FUNCIONAMENTO',
         {
-            fontSize: '90px',
+            fontSize: '75px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -241,10 +241,10 @@ function criarTelaInstrucaoMiniGame(scene) {
     // cria texto do objetivo de coleta
     scene.textoFuncionamentoColetavel = scene.add.text(
         width * 0.73,
-        height * 0.3,
+        height * 0.34,
         `COLETE O MÁXIMO DE ${pet}`,
         {
-            fontSize: '64px',
+            fontSize: '50px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font',
@@ -252,18 +252,18 @@ function criarTelaInstrucaoMiniGame(scene) {
         }
     ).setOrigin(0.5).setDepth(6001).setScrollFactor(0).setVisible(false);
 
-    if (pet === 'OSSOS'){
+    if (pet === 'OSSOS') {
         // cria ícone do osso para cachorro
         scene.iconColetavel = scene.add.image(
             width * 0.75,
-            height * 0.48,
+            height * 0.5,
             'iconOsso'
         ).setScale(4).setDepth(6001).setScrollFactor(0).setVisible(false);
     } else {
         // cria ícone do rato para gato
         scene.iconColetavel = scene.add.image(
             width * 0.73,
-            height * 0.42,
+            height * 0.44,
             'iconRato'
         ).setScale(1.2).setDepth(6001).setScrollFactor(0).setVisible(false);
     }
@@ -275,7 +275,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.55,
         `ANTES QUE A BARRA \nDE ENERGIA ACABE`,
         {
-            fontSize: '64px',
+            fontSize: '50px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font',
@@ -285,19 +285,19 @@ function criarTelaInstrucaoMiniGame(scene) {
 
     // cria ícone da energia
     scene.iconEnergia = scene.add.image(
-            width * 0.73,
-            height * 0.68,
-            'iconEnergia'
+        width * 0.73,
+        height * 0.7,
+        'iconEnergia'
     ).setScale(0.7).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // OBSTACULOS
     // cria texto sobre os obstáculos
     scene.textoFuncionamentoObstaculos = scene.add.text(
         width * 0.27,
-        height * 0.3,
+        height * 0.34,
         `DESVIE DOS OBSTACULOS`,
         {
-            fontSize: '64px',
+            fontSize: '50px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font',
@@ -307,23 +307,23 @@ function criarTelaInstrucaoMiniGame(scene) {
 
     // cria ícone do arbusto
     scene.iconArbusto = scene.add.image(
-            width * 0.17,
-            height * 0.5,
-            'iconArbusto'
+        width * 0.17,
+        height * 0.5,
+        'iconArbusto'
     ).setScale(1).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // cria ícone da pedra
     scene.iconPedra = scene.add.image(
-            width * 0.37,
-            height * 0.5,
-            'iconPedra'
+        width * 0.37,
+        height * 0.5,
+        'iconPedra'
     ).setScale(1).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // cria ícone do tronco
     scene.iconTronco = scene.add.image(
-            width * 0.27,
-            height * 0.7,
-            'iconTronco'
+        width * 0.27,
+        height * 0.7,
+        'iconTronco'
     ).setScale(2.5).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // cria texto para iniciar o jogo
@@ -383,7 +383,7 @@ function iniciarJogoMiniGame(scene) {
     if (scene.iconeTeclaD) scene.iconeTeclaD.setVisible(false);
     if (scene.textoTeclaA) scene.textoTeclaA.setVisible(false);
     if (scene.textoTeclaD) scene.textoTeclaD.setVisible(false);
-    
+
     if (scene.textoInstrucao) scene.textoInstrucao.setVisible(false);
     if (scene.textoFuncionamentoTitulo) scene.textoFuncionamentoTitulo.setVisible(false);
     if (scene.textoFuncionamentoColetavel) scene.textoFuncionamentoColetavel.setVisible(false);
@@ -428,7 +428,7 @@ function criarGameOverMiniGame(scene) {
         height / 2,
         '',
         {
-            fontSize: '128px',
+            fontSize: '90px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'

@@ -10,7 +10,7 @@ class loading extends Phaser.Scene {
     }
 
     // cria a cena de carregamento
-    create() {
+    create(data) {
         // Padrao do tamanho da tela 1920x1080
         const { width, height } = this.scale;
 
@@ -24,12 +24,16 @@ class loading extends Phaser.Scene {
         // Coloca texto escrito "carregando..."
         this.add.text(width / 2, height * 0.9, 'Carregando...', {
             fontFamily: 'pixel-font',
-            fontSize: '50px',
+            fontSize: '40px',
             fill: '#ffffff'
         }).setOrigin(0.5);
 
-        // Espera um pouco antes de abrir a tela inicial
-        // Depois de 2 segundos a cena para e troca para a proxima
+        // Se estiver sendo usado apenas como overlay de carregamento, não redireciona
+        if (data && data.isOverlay) {
+            return;
+        }
+
+        // Depois de 2 segundos a cena para e troca para a proxima (apenas se for a tela de splash inicial)
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
             this.scene.start('telaInicial');

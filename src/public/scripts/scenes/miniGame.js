@@ -33,7 +33,7 @@ class miniGame extends Phaser.Scene {
     create() {
         const width = this.scale.width; // largura da tela
         const height = this.scale.height; // altura da tela
-        
+
         this.larguraCena = width; // salva largura da cena
         this.alturaCena = height; // salva altura da cena
 
@@ -51,7 +51,7 @@ class miniGame extends Phaser.Scene {
         if (this.petEscolhido == 'cachorro') {
             escalaPet = 1.5;
 
-        // se o pet for gato a escala vai ter 1.3
+            // se o pet for gato a escala vai ter 1.3
         } else {
             escalaPet = 1.3;
         }
@@ -69,13 +69,13 @@ class miniGame extends Phaser.Scene {
         // Reduz o efeito físico do corpo
         this.pet.setFrictionAir(0); // sem arrasto
         this.pet.setBounce(0); // sem quicar
-            
+
         // Coloca uma label no corpo para identificar colisões
         this.pet.body.label = 'pet';
-            
+
         createCharacterAnimationsMiniGame(this); // cria animações do pet
         this.pet.play('petIdleMiniGame'); // toca animação idle, parado
-            
+
         this.petEstaVermelho = false; // controla efeito visual de dano
 
         // HUD
@@ -100,12 +100,18 @@ class miniGame extends Phaser.Scene {
             default:
                 break;
         }
-
         // PONTUACAO
-        const fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
-        fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
-        fundoPontuacao.fillRoundedRect(30, 190, 220, 50, 15); // desenha retangulo arredondado
-        fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
+        // Define as coordenadas centrais onde o placar vai ficar na tela
+        const xPlacar = 140;
+        const yPlacar = 155;
+
+        this.containerPontuacao = this.add.container(xPlacar, yPlacar);
+
+        this.fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
+
+        this.fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
+        this.fundoPontuacao.fillRoundedRect(-220 / 2, -50 / 2, 220, 50, 15);
+        this.fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
 
         this.pontuacao = 0; // pontuacao atual
         this.distanciaAndada = 0; // distancia acumulada
@@ -113,13 +119,16 @@ class miniGame extends Phaser.Scene {
         this.pontosPorDistancia = 1; // pontos ganhos por ciclo de distancia
 
         // texto do placar
-        this.placar = this.add.text(60, 200, 'Pontos: 0', {
+        this.placar = this.add.text(0, 0, `Pontos: ${this.pontuacao}`, {
             fontFamily: 'pixel-font',
-            fontSize: '28px',
+            fontSize: '22px',
             fill: '#ffffff'
-        }).setScrollFactor(0).setDepth(1000);
+        }).setScrollFactor(0).setDepth(1000).setOrigin(0.5);
 
-    
+        // Adiciona os elementos ao Container
+        this.containerPontuacao.add([this.fundoPontuacao, this.placar]);
+
+
         this.objetosCenario = []; // array que guarda todos os objetos ativos do cenário
 
         // COLISAO COM OBSTACULO E COLETAVEIS
@@ -151,7 +160,7 @@ class miniGame extends Phaser.Scene {
 
                     // Pega o sprite visual correspondente
                     const obstaculoVisual = bodyObstaculo.visualRef || bodyObstaculo.gameObject;
-    
+
                     // Se não encontrou o visual, ou se já colidiu antes, ignora para não aplicar dano duas vezes
                     if (!obstaculoVisual || obstaculoVisual.colidido) continue;
 
@@ -161,20 +170,20 @@ class miniGame extends Phaser.Scene {
                     // Tira energia
                     statusPetEnergia.energia -= 5;
                     if (statusPetEnergia.energia < 0) statusPetEnergia.energia = 0;
-    
+
                     // Se zerou energia, encerra o jogo
                     if (statusPetEnergia.energia <= 0) {
                         iniciarFimDeJogoMiniGame(this);
                         return;
                     }
-    
+
                     atualizarHudEnergia(this, this.hud);
-    
+
                     // Feedback visual de dano
                     if (!this.petEstaVermelho) {
                         this.petEstaVermelho = true;
                         this.pet.setTint(0xff0000);
-    
+
                         this.time.delayedCall(200, () => {
                             if (this.pet) {
                                 this.pet.clearTint();
@@ -182,14 +191,14 @@ class miniGame extends Phaser.Scene {
                             this.petEstaVermelho = false;
                         });
                     }
-    
+
                     // Diminui a velocidade temporariamente
                     this.velocidadeBase = this.velocidadeBaseNormal * 0.5;
-    
+
                     if (this.timerLento) {
                         this.timerLento.remove(false);
                     }
-    
+
                     this.timerLento = this.time.delayedCall(1000, () => {
                         if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
                         this.velocidadeBase = this.velocidadeBaseNormal;
@@ -214,18 +223,18 @@ class miniGame extends Phaser.Scene {
 
                     // Marca como já coletado
                     coletavelVisual.coletado = true;
-        
+
                     // Soma pontos
                     this.pontuacao += 5;
                     this.placar.setText('Pontos: ' + this.pontuacao);
-        
+
                     // Mostra o feedback visual de coleta
                     this.mostrarFeedbackColeta(
                         this.pet.x + (this.pet.displayWidth * 0.35),
                         this.pet.y - (this.pet.displayHeight * 0.35),
                         5
                     );
-        
+
                     // Remove a hitbox física
                     if (coletavelVisual.hitboxMatter) {
                         this.matter.world.remove(coletavelVisual.hitboxMatter);
@@ -246,14 +255,13 @@ class miniGame extends Phaser.Scene {
                 }
             }
         });
-        
         // CONTROLE DO FUNDO
         this.deslocamentoFundoX = 0; // scroll horizontal simulado
         this.deslocamentoFundoY = 0; // scroll vertical simulado
 
         // Define a velocidade base do jogo de acordo com o tipo de ração
-        if (tipoRacaoAtual === 'premium') { 
-            this.velocidadeBaseNormal = 7.8; 
+        if (tipoRacaoAtual === 'premium') {
+            this.velocidadeBaseNormal = 7.8;
         } else if (tipoRacaoAtual === 'superPremium') {
             this.velocidadeBaseNormal = 8.6;
         } else {
@@ -358,14 +366,14 @@ class miniGame extends Phaser.Scene {
             );
 
             hitboxPedra.label = 'obstaculo'; // Label para identificar como obstáculo na colisão
-            
+
             // Asset visual 
             const spritePedra = this.add.image(
                 x - (10 * escalaPedra), // desloca só a imagem
                 y, // posição Y da imagem
                 objetoAleatorio
             );
-            
+
             spritePedra.setScale(escalaPedra); // Ajusta a escala visual
             spritePedra.hitboxMatter = hitboxPedra; // Guarda referência da hitbox dentro do sprite
             spritePedra.colidido = false; // controle para não colidir várias vezes
@@ -375,7 +383,7 @@ class miniGame extends Phaser.Scene {
 
             // Guarda nos arrays
             this.objetosCenario.push(spritePedra);
-       
+
             // CRIACAO DO TRONCO
         } else if (objetoAleatorio === 'tronco') {
             // Cria o obstáculo usando Matter
@@ -414,14 +422,14 @@ class miniGame extends Phaser.Scene {
             );
 
             hitboxArbusto.label = 'obstaculo'; // Label para identificar como obstáculo na colisão
-            
+
             // Asset visual 
             const spriteArbusto = this.add.image(
                 x - (8 * escalaArbusto), // desloca só a imagem
                 y + (8 * escalaArbusto), // posição Y da imagem
                 objetoAleatorio
             );
-            
+
             spriteArbusto.setScale(escalaArbusto); // Ajusta a escala visual
             spriteArbusto.hitboxMatter = hitboxArbusto; // Guarda referência da hitbox dentro do sprite
             spriteArbusto.colidido = false; // controle para não colidir várias vezes
@@ -498,9 +506,9 @@ class miniGame extends Phaser.Scene {
             stroke: '#000000', // borda preta
             strokeThickness: 4 // espessura da borda
         })
-        .setOrigin(0.5) // centraliza o feedBack no ponto (x, y)
-        .setDepth(999) // garante que fique na frente de tudo
-        .setScale(0.5); // começa pequeno para animar crescendo
+            .setOrigin(0.5) // centraliza o feedBack no ponto (x, y)
+            .setDepth(999) // garante que fique na frente de tudo
+            .setScale(0.5); // começa pequeno para animar crescendo
 
         this.time.delayedCall(500, () => {
             // Tween = animação
