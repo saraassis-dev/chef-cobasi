@@ -1306,6 +1306,89 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 
 ### 5.2.1.2 Registro dos testes com público-alvo
 
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    | Julia  |
+|  Faixa etária  | 18-22 | 
+| Ocupação | Aluno (a) de Ciência da Computação|
+| Conseguiu iniciar o jogo?|Sim |
+| Com frequência você joga?  | Joga três vezes por semana ou mais| 
+|O jogo foi divertido? |Concordo totalmente  |
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Discordo parcialmente |
+|O jogo foi muito entediante?  |Discordo parcialmente  |
+|Teria interesse em jogar novamente?| Concordo totalmente |
+|O objetivo do jogo é claro?  |Concordo parcialmente |
+|As regras são fáceis de entender?  |Concordo parcialmente  | 
+|As instruções do jogo são suficientes?   |Concordo totalmente  |
+|Qual o nível de dificuldade do jogo?    |Fácil  |
+|Houve momentos em que você não soube o que fazer?    |Não  |
+|Teve alguma fase confusa ou que precise de melhorias?    | Não  |
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos)? |Concordo totalmente  |
+|Os controles do jogo são fáceis de aprender?|Concordo totalmente  |
+|Os controles do jogo são desconfortáveis?| Concordo totalmente   |
+|Você recomendaria este jogo para outras pessoas?|Sim |  
+|Foi necessário ajudar o jogador?|Não |
+|Tem animal de estimação?   | Sim  |
+|Comentários Finais e Sugestões|Legendas estão muito rápidas, há pouco tempo para ler (tecla e), aumentar o tamanho da letra nas caixas de texto.
+Troca de cenário corte seco (fazer um Fade entre cozinha e minigame)
+Arrumar colisões, pet está travando em alguns móveis.|
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    | Maria   |
+|  Faixa etária  | 29-35 | 
+| Ocupação | Funcionário (a) da Cobasi |
+| Conseguiu iniciar o jogo?| Sim |
+| Com frequência você joga?  | Nunca joga | 
+|O jogo foi divertido? | Concordo totalmente  |
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Discordo totalmente |
+|O jogo foi muito entediante?  |Discordo totalmente  |
+|Teria interesse em jogar novamente?| Concordo totalmente |
+|O objetivo do jogo é claro?  |Concordo parcialmente |
+|As regras são fáceis de entender?  |Concordo totalmente  | 
+|As instruções do jogo são suficientes?   |Concordo totalmente  |
+|Qual o nível de dificuldade do jogo?    |Fácil  |
+|Houve momentos em que você não soube o que fazer? Se sim qual?   |Sim  |
+|Teve alguma fase confusa ou que precise de melhorias?    | As instruções do mini game não prenderam as pessoas   |
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos)? |Concordo parcialmente  |
+|Os controles do jogo são fáceis de aprender?|Concordo totalmente  |
+|Os controles do jogo são desconfortáveis?| Concordo totalmente   |
+|Você recomendaria este jogo para outras pessoas?|Sim |  
+|Foi necessário ajudar o jogador?| Não |
+|Tem animal de estimação?   | Sim  |
+|Comentários Finais e Sugestões| Volume do áudio da música dificulta a leitura, além disso é interessante diferenciar o diálogo de instrução e da pessoa |
+
+| Nome/Questão | Resposta |
+| ------ | ------ |
+|    Nome do testador    |Gabrielle  |
+|  Faixa etária  |18-22| 
+| Ocupação | Aluno (a) de Administração |
+| Conseguiu iniciar o jogo?| Sim |
+| Com frequência você joga?  | Nunca joga | 
+|O jogo foi divertido? | Concordo totalmente  |
+| O jogo foi frustrante?   |Discordo totalmente | 
+|O jogo foi muito irritante?  |Discordo totalmente |
+|O jogo foi muito entediante?  |Discordo totalmente  |
+|Teria interesse em jogar novamente?| Concordo totalmente |
+|O objetivo do jogo é claro?  |Concordo parcialmente |
+|As regras são fáceis de entender?  |Concordo totalmente  | 
+|As instruções do jogo são suficientes?   |Concordo totalmente  |
+|Qual o nível de dificuldade do jogo?    |Fácil  |
+|Houve momentos em que você não soube o que fazer?    |Não  |
+|Teve alguma fase confusa ou que precise de melhorias?    | As instruções do mini game não prenderam as pessoas   |
+|Os elementos visuais ajudam a entender o jogo (HUD, ícones, objetos)? |Concordo totalmente  |
+|Os controles do jogo são fáceis de aprender?|Concordo totalmente  |
+|Os controles do jogo são desconfortáveis?| Concordo totalmente   |
+|Você recomendaria este jogo para outras pessoas?|Sim |  
+|Foi necessário ajudar o jogador?| Não |
+|Tem animal de estimação?   | Sim  |
+|Comentários Finais e Sugestões|Legendas estão muito rápidas, há pouco tempo para ler (tecla e), aumentar o tamanho da letra nas caixas de texto.
+Troca de cenário corte seco (fazer um Fade entre cozinha e minigame)
+Arrumar colisões, pet está travando em alguns móveis.|
+
+
 
 ### 5.2.2 Melhorias
 
