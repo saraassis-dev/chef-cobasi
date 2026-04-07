@@ -537,6 +537,7 @@ As músicas e trilhas sonoras são uma parte essencial de um jogo. Elas são res
 |   8 | Latido              | Momentos em que há latido do cachorro           | Pentâmera     | Som de latido expressivo e natural, com tom amigável.                     | Contribui para a ambientação e reforça a presença dos animais, criando maior imersão e conexão emocional.         | Efeito sonoro |
 |   9 | Miado              | Momentos em que há miado do gato                | OpenGameArt   | Som de miado suave e característico, com variações sutis.                 | Enriquece a ambientação sonora e reforça a identidade do universo pet, aumentando a imersão do jogador.           | Efeito sonoro |
 
+
 ## 3.4. Inventário e Bestiário 
 
 ### 3.4.1. Inventário
@@ -1435,6 +1436,8 @@ Arrumar colisões, pet está travando em alguns móveis.|
 |Foi necessário ajudar o jogador?| Não |
 |Tem animal de estimação?   | Sim  |
 |Comentários Finais e Sugestões|Melhorar contraste dos balões, minigame longo|
+
+### 5.2.1.3 Análise das respostas e principais conclusões
 
 
 
