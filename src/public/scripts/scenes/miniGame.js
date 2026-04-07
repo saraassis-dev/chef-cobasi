@@ -91,12 +91,19 @@ class miniGame extends Phaser.Scene {
             default:
                 break;
         }
+        // Define as coordenadas centrais onde o placar vai ficar na tela
+        const xPlacar = 140;
+        const yPlacar = 155;
+        const larguraFundo = 220;
+        const alturaFundo = 50;
+
+        this.containerPontuacao = this.add.container(xPlacar, yPlacar);
 
         // PONTUACAO
         this.fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
 
-        this.fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
-        this.fundoPontuacao.fillRoundedRect(30, 130, 220, 50, 15); // desenha retangulo arredondado
+        this.fundoPontuacao.fillStyle('red', 0.4); // cor e transparência do fundo
+        this.fundoPontuacao.fillRoundedRect(-larguraFundo / 2, -alturaFundo / 2, larguraFundo, alturaFundo, 15);
         this.fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
 
         this.pontuacao = 0; // pontuacao atual
@@ -105,11 +112,14 @@ class miniGame extends Phaser.Scene {
         this.pontosPorDistancia = 1; // pontos ganhos por ciclo de distancia
 
         // texto do placar
-        this.placar = this.add.text(60, 140, 'Pontos: 0', {
+        this.placar = this.add.text(0, 0, `Pontos: ${this.pontuacao}`, {
             fontFamily: 'pixel-font',
-            fontSize: '28px',
+            fontSize: '22px',
             fill: '#ffffff'
-        }).setScrollFactor(0).setDepth(1000);
+        }).setScrollFactor(0).setDepth(1000).setOrigin(0.5);
+
+        // Adiciona os elementos ao Container
+        this.containerPontuacao.add([this.fundoPontuacao, this.placar]);
 
         // COLISAO COM OBSTACULOS
         this.physics.add.overlap(this.pet, this.hitboxObstaculos, (_, obstaculo) => {
@@ -171,7 +181,7 @@ class miniGame extends Phaser.Scene {
 
             // Ganha 5 pontos acada coletavel coletado
             this.pontuacao += 5;
-            this.placar.setText('Pontos: ' + this.pontuacao);
+            this.placar.setText(`Pontos: ${this.pontuacao}`); // atualiza texto do placar
 
             // Desativa o coletável para evitar múltiplas colisões
             coletavel.setVisible(false);

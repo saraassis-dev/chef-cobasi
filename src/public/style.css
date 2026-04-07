@@ -17,7 +17,7 @@ body {
     padding: 5px;
 
     text-align: center;
-    font: bold 38px 'pixel-font';
+    font: bold 28px 'pixel-font';
     outline: none;
 
     background-color: white;
@@ -32,5 +32,5 @@ body {
 
 @font-face {
     font-family: 'pixel-font';
-    src: url(assets/fonts/PixelOperator.ttf) format('truetype');
+    src: url(assets/fonts/macsMinicraft.ttf) format('truetype');
 }

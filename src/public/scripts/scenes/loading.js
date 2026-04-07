@@ -23,7 +23,7 @@ class loading extends Phaser.Scene {
         // Coloca texto escrito "carregando..."
         this.add.text(width / 2, height * 0.9, 'Carregando...', {
             fontFamily: 'pixel-font',
-            fontSize: '50px',
+            fontSize: '40px',
             fill: '#ffffff'
         }).setOrigin(0.5);
 

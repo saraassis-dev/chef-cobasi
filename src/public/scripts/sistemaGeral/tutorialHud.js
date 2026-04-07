@@ -22,7 +22,7 @@ class TutorialHud {
         // .setStrokeStyle(2, 0xffffff, 0.5);
 
         this.textoMsg = scene.add.text(0, -10, '', {
-            fontSize: '24px',
+            fontSize: '18px',
             fontFamily: 'pixel-font',
             color: '#ffffff',
             align: 'center',
@@ -115,16 +115,7 @@ class TutorialHud {
         // Limpa e redesenha a geometria da máscara (o "buraco")
         // O spotlight será um retângulo arredondado sobre a barra de status
         this.maskGraphics.clear();
-
-        // Desenha a máscara (áreas ONDE o overlay SERÁ visível)
-        // Para fazer um "buraco", usa-se o modo DRAW_ONLY_OUTSIDE ou inverte-se a máscara.
-        // Em Phaser, a máscara geométrica define onde o objeto É VISÍVEL.
-        // Queremos que o overlay seja visível EM TODO LUGAR, EXCETO no spotlight.
-
-        // Estratégia: desenha-se um retângulo gigante e subtrai-se o spotlight? 
-        // Phaser 3 GeometryMask não suporta subtração direta facilmente.
-        // Alternativa: Usar BitmapMask ou desenhar múltiplos retângulos ao redor do ponto de foco.
-
+        
         // Vamos usar a técnica de 4 retângulos ao redor do foco para simular o buraco.
         const focusX = 30; // Início do background da HUD
         const focusY = targetY - 40; // Centralizado na barra

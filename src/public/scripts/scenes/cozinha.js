@@ -169,7 +169,7 @@ class cozinha extends Phaser.Scene {
             .setScale(0.15);
 
         this.textoDescricao = this.add.text(-120, 0, '', {
-            fontSize: '24px',
+            fontSize: '14px',
             fontFamily: 'pixel-font',
             fill: '#ffffff',
             wordWrap: { width: 380, useAdvancedWrap: true },

@@ -333,7 +333,7 @@ class selecaoPet extends Phaser.Scene {
 
             this.scene.stop('selecaoPet');
             // this.scene.start('jardim');
-            this.scene.start('cozinha');
+            this.scene.start('miniGame');
         });
 
         // Efeito de piscar no botão avançar
