@@ -1097,7 +1097,7 @@ Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, amplia
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |     Davi   |
+|    Nome do testador    |     Davi Silva  |
 |    Nome do aplicador   |   Mateus Tognola |
 |  Faixa etária  |        | 36+
 | Com que frequência você joga videogames?   |Joga três vezes ou mais vezes por semana| 
@@ -1117,7 +1117,7 @@ Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, amplia
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |    Danielly|
+|    Nome do testador    |    Danielly Queiroz|
 |    Nome do aplicador   |    Guilherme D´Elia|
 |  Faixa etária  |18-22 | 
 | Com que frequência você joga videogames?   |Joga ao menos uma vez por mês| 
@@ -1137,7 +1137,7 @@ Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, amplia
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |  Moara|
+|    Nome do testador    |  Moara Souza|
 |    Nome do aplicador   |  Guilherme D´Elia|
 |  Faixa etária  |  29-35 | 
 | Com que frequência você joga videogames? | Nunca joga| 
@@ -1157,7 +1157,7 @@ Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, amplia
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |  Regis |
+|    Nome do testador    |  Regis Ferreira |
 |    Nome do aplicador   |  Guilherme D´Elia |
 |  Faixa etária  |  36+ | 
 | Com que frequência você joga videogames? | Nunca joga| 
@@ -1177,7 +1177,7 @@ Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, amplia
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    | Ronaldo |
+|    Nome do testador    | Ronaldo Assis|
 |    Nome do aplicador   | Lucas Bianchezzi|
 |  Faixa etária  |  36+ | 
 | Com que frequência você joga videogames? |Nunca joga| 
@@ -1225,7 +1225,7 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |  Davi Souza  |
+|    Nome do testador    |  Davi Araújo |
 |  Faixa etária  | 19-21       | 
 | Com frequência você joga?  |        | 
 | O jogo foi frustrante?   |Joga ao menos uma vez por semana | 
@@ -1247,7 +1247,7 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 | ------ | ------ |
 |    Nome do testador    |  Júlia Barbosa   |
 |  Faixa etária  | 19-21| 
-| Com frequência você joga?  |Discordo parcialmente| 
+| Com frequência você joga?  |Nunca joga| 
 | O jogo foi frustrante?   |Discordo totalmente | 
 |O jogo foi muito irritante?  |Discordo totalmente  |
 |O jogo foi muito entediante?  |Discordo totalmente  |
@@ -1309,7 +1309,7 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    | Julia  |
+|    Nome do testador    | Julia  Barbosa|
 |  Faixa etária  | 18-22 | 
 | Ocupação | Aluno (a) de Ciência da Computação|
 | Conseguiu iniciar o jogo?|Sim |
@@ -1337,7 +1337,7 @@ Arrumar colisões, pet está travando em alguns móveis.|
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    | Maria   |
+|    Nome do testador    | Maria Lima   |
 |  Faixa etária  | 29-35 | 
 | Ocupação | Funcionário (a) da Cobasi |
 | Conseguiu iniciar o jogo?| Sim |
@@ -1363,7 +1363,7 @@ Arrumar colisões, pet está travando em alguns móveis.|
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |Mell  |
+|    Nome do testador    |Mell  Rodrigues|
 |  Faixa etária  |18-22| 
 | Ocupação | Aluno (a) de Sistemas de Informação|
 | Conseguiu iniciar o jogo?| Sim |
@@ -1388,7 +1388,7 @@ Arrumar colisões, pet está travando em alguns móveis.|
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |Gabrielle |
+|    Nome do testador    |Gabrielle Costa|
 |  Faixa etária  |18-22| 
 | Ocupação | Aluno (a) de Administração |
 | Conseguiu iniciar o jogo?| Sim |
@@ -1415,7 +1415,7 @@ Arrumar colisões, pet está travando em alguns móveis.|
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
-|    Nome do testador    |Henrique|
+|    Nome do testador    |Henrique Pereira|
 |  Faixa etária  |18-22| 
 | Ocupação | Aluno (a) de Administração |
 | Conseguiu iniciar o jogo?| Sim |
@@ -1438,6 +1438,82 @@ Arrumar colisões, pet está travando em alguns móveis.|
 |Comentários Finais e Sugestões|Melhorar contraste dos balões, minigame longo|
 
 ### 5.2.1.3 Análise das respostas e principais conclusões
+
+Agora com todos os 5 registros, aqui está a seção corrigida e completa:
+
+## 5.2.1.3 Análise das respostas e principais conclusões
+
+### Contexto e perfil dos testes
+
+Os testes de jogabilidade foram realizados em dois momentos e contextos distintos. O primeiro, de caráter guerrilha, ocorreu presencialmente nas dependências da Cobasi e durante a aula de UX no Inteli em 30 de março, com abordagem de observação passiva — sem revelação do objetivo do jogo, sem instruções prévias e sem interferência dos aplicadores durante a sessão. O segundo momento consistiu em testes com o público-alvo, realizados de forma remota via formulário estruturado.
+
+No total, **15 testadores** participaram das sessões, distribuídos da seguinte forma:
+
+- **5 testadores** no teste de guerrilha da Cobasi: Davi Silva (36+, joga frequentemente), Danielly Queiroz (18–22, joga ao menos uma vez por mês), Moara Souza (29–35, nunca joga), Regis Ferreira (36+, nunca joga) e Ronaldo Assis (36+, nunca joga). Todos foram abordados espontaneamente nas dependências da empresa.
+- **5 testadores** no teste de guerrilha do Inteli: João Silva (15–18, nunca joga), Davi Araújo (19–21, joga semanalmente), Júlia Barbosa (19–21, nunca joga), Maria Simão (19–21, joga semanalmente) e Henrique Araújo (19–21, joga três vezes por semana ou mais). Todos são estudantes universitários recrutados durante a aula de UX.
+- **5 testadores** nos testes com público-alvo: Julia Barbosa (18–22, estudante de Ciência da Computação, joga frequentemente), Maria Lima (29–35, funcionária da Cobasi, nunca joga), Mell Rodrigues (18–22, estudante de Sistemas de Informação, nunca joga), Gabrielle Costa (18–22, estudante de Administração, nunca joga) e Henrique Pereira (18–22, estudante de Administração, joga frequentemente). Todos possuem animal de estimação, alinhando-se ao público-alvo do jogo.
+
+Os testes foram realizados em dispositivo desktop/notebook. O público testado abrange tanto jogadores frequentes quanto pessoas sem qualquer experiência prévia com videogames, além de representar o contexto real da Cobasi com a inclusão de uma funcionária da empresa entre os testadores do público-alvo.
+
+
+### Análise quantitativa
+
+**Diversão e engajamento**
+
+A recepção ao jogo foi amplamente positiva em todos os grupos. Nos testes da Cobasi, todos os 5 testadores responderam "Concordo totalmente" ou "Concordo parcialmente" para diversão. Nos testes do Inteli, 4 de 5 concordaram que o jogo foi divertido. Nos testes com público-alvo, 4 de 5 responderam "Concordo totalmente" e 1 respondeu "Concordo parcialmente" (Mell Rodrigues). Nenhum testador em nenhum dos três grupos avaliou o jogo como frustrante ou muito irritante de forma significativa.
+
+**Intenção de recomendação e retorno**
+
+Todos os 15 testadores afirmaram que recomendariam o jogo a outras pessoas. A intenção de jogar novamente foi alta entre os testadores com experiência prévia em jogos; entre os não-gamers, houve mais respostas "Concordo parcialmente" (Moara Souza, Regis Ferreira, Ronaldo Assis e Mell Rodrigues), o que é esperado dado o perfil de público.
+
+**Compreensão de regras, mecânicas e objetivo**
+
+Nos testes da Cobasi, a maioria avaliou positivamente a clareza das regras e mecânicas, com exceção de Danielly Queiroz e Moara Souza, que concordaram apenas parcialmente. Nos testes do Inteli, João Silva foi o único a relatar dificuldade significativa — achou as regras confusas, não entendeu o objetivo e precisou de ajuda do aplicador. Nos testes com público-alvo, a compreensão das regras foi bem avaliada (4 de 5 concordaram totalmente), porém o objetivo do jogo foi considerado apenas parcialmente claro por Julia Barbosa e Maria Lima.
+
+**Nível de dificuldade**
+
+A percepção de dificuldade foi predominantemente "Fácil" (7 testadores) ou "Equilibrado" (5 testadores) em todos os grupos. Nenhum testador classificou o jogo como difícil, indicando boa acessibilidade, mas também sinalizando oportunidade de ajuste para manter o desafio para perfis de jogadores mais experientes.
+
+**Acesso e progressão**
+
+Todos os 15 testadores conseguiram iniciar e progredir no jogo sem necessidade de ajuda do aplicador, com exceção de João Silva no Inteli. Isso demonstra que o fluxo principal do jogo está funcional e acessível para o público geral.
+
+
+
+### Análise qualitativa — pontos de falha identificados
+
+A partir dos comentários abertos e observações dos aplicadores, emergiram os seguintes padrões recorrentes entre os três grupos:
+
+**1. Cena da loja — maior ponto de confusão**
+Este foi o problema mais frequente e consistente de todos os testes. Danielly Queiroz, Moara Souza e Regis Ferreira (Cobasi) apontaram diretamente a cena da loja como confusa e carente de orientação. Davi Araújo (Inteli) reportou problemas de colisão nos armários da loja. Ronaldo Assis (Cobasi) disse não ter sabido o que fazer em determinado momento, e seus comentários finais focaram em sinalização. A loja é o ponto do jogo com maior barreira de compreensão para o jogador.
+
+**2. Textos e diálogos — velocidade, volume e legibilidade**
+Esse padrão apareceu de forma independente em todos os três grupos de teste. João Silva (Inteli) apontou o hall como pior momento por ter muitos textos; Moara Souza (Cobasi) também mencionou excesso de texto; Henrique Araújo (Inteli) reportou que a mensagem do jardim passa rápido demais; Ronaldo Assis (Cobasi) pediu melhorias no destaque das falas e narrativas; Julia Barbosa (público-alvo) indicou que as legendas têm pouco tempo para leitura e sugeriu aumentar o tamanho da fonte; Maria Lima (público-alvo) apontou que o volume da música de fundo compete com a leitura dos textos. A consistência desse problema entre perfis tão distintos: gamers experientes, jogadores casuais e não-gamers, indica que se trata de uma barreira de acessibilidade relevante.
+
+**3. Balão de diálogo — bug de interface**
+Júlia Barbosa (Inteli) observou que o tamanho do balão de diálogo não está fixo, com apenas as letras se movendo. Gabrielle Costa (público-alvo) sugeriu ajuste nos textos dos balões e Henrique Pereira (público-alvo) pediu melhoria no contraste dos balões. Três testadores independentes sinalizaram o mesmo componente de UI, indicando um bug que compromete tanto a funcionalidade quanto a estética.
+
+**4. Colisões e navegação**
+Davi Araújo (Inteli) e Julia Barbosa (público-alvo) reportaram problemas de colisão: armários da loja mal calibrados e o pet travando em alguns móveis. Trata-se de um problema técnico que interrompe a fluidez da jogabilidade e pode gerar frustração mesmo em quem não o reporta explicitamente.
+
+**5. Minigame — instruções e duração**
+Davi Araújo (Inteli) sugeriu que as instruções do minigame sejam exibidas apenas na primeira vez que o jogador acessa. Maria Lima e Gabrielle Costa (público-alvo) observaram que as instruções do minigame não conseguiram prender a atenção dos jogadores. Danielly Queiroz (Cobasi) sugeriu mais ossinhos no minigame. Henrique Pereira (público-alvo) classificou o minigame como longo. Há oportunidade de melhoria tanto no design e apresentação das instruções quanto no balanceamento e duração do minigame.
+
+**6. Transições de cena**
+Julia Barbosa (público-alvo) apontou que a troca entre a cena da cozinha e o minigame ocorre com corte seco, sugerindo a implementação de um efeito de fade. Embora tenha sido mencionado por apenas uma testadora, trata-se de um ajuste de polimento que impacta diretamente a percepção de qualidade da produção.
+
+**7. Áudio**
+Maria Lima (público-alvo) identificou que o volume da música de fundo compete com a leitura dos textos do jogo. O balanceamento de áudio precisa ser revisado para que a trilha sonora não prejudique a compreensão da narrativa.
+
+**8. Diferenciação de tipos de diálogo**
+Maria Lima (público-alvo) sugeriu diferenciar visualmente o diálogo de instrução do diálogo da personagem. Moara Souza (Cobasi) também mencionou dúvida sobre a sequência dos armários, o que pode estar relacionado à mesma questão de falta de hierarquia visual entre informações de jogo e falas narrativas.
+
+
+### Conclusões gerais
+
+O jogo apresenta uma proposta bem recebida pelo público testado, com alta taxa de aprovação em diversão, intenção de recomendação e acessibilidade geral todos os 15 testadores conseguiram iniciar e progredir no jogo. O fato de o jogo ter funcionado para perfis tão distintos, de não-gamers adultos da Cobasi a estudantes universitários com experiência em jogos, é um indicativo positivo da proposta.
+
+O problema mais crítico e transversal é a **cena da loja**, que concentra o maior número de reclamações sobre falta de orientação e problemas técnicos de colisão. Em segundo lugar, os **problemas com textos e diálogos** velocidade das legendas, volume de conteúdo escrito e competição com o áudio formam um conjunto de issues que afetam a experiência em todos os perfis testados e comprometem especialmente a acessibilidade para não-gamers, que compõem parte central do público-alvo da Cobasi. O **bug do balão de diálogo** foi sinalizado por três testadores independentes e deve ser corrigido com prioridade. Os problemas de **colisão**, o **balanceamento do minigame** e as **transições de cena** representam ajustes técnicos e de polimento que, uma vez resolvidos, elevariam significativamente a percepção de qualidade do produto final.
 
 
 
@@ -1504,20 +1580,21 @@ automaticamente no carrinho de compras, transformando o jogo em uma ferramenta e
 de fidelização e vendas.
 
 
-# <a name="c7"></a>7. REFERÊNCIAS
+# <a name="c7"></a>7. Referências
 
-- AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
-- COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
-- CÃES E GATOS. Setor Pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: https://caesegatos.com.br/setor-pet-encerra-2024-com-faturamento-de-r-754-bilhoes-e-crescimento-de-96/. Acesso em: 24 fev. 2026.
-- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
-- INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
-- SINDAN. SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
-- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA – IBGE. Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html. Acesso em: 25 fev. 2026.
-- COMAC - Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
-- CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
-- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015.
-- PMI - Project Management Institute. Guia PMBOK®. 2021.
-- STANDISH GROUP. CHAOS Report: Software Project Failure. 2020.
-- DETERDING, S. et al. From Game Design Elements to Gamefulness. MindTrek, 2011.
+- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. São Paulo, 27 jan. 2026. Disponível em: . Acesso em: 24 fev. 2026.
+- AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, DF, 10 dez. 2025. Disponível em: . Acesso em: 24 fev. 2026.
+- ALVES, Fábio. Gamification: como criar experiências engajadoras e motivadoras. São Paulo: Saraiva, 2015.
+- CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. São Paulo, [2024 ou 2025]. Disponível em: . Acesso em: 17 mar. 2026.
+- CÃES E GATOS. Setor pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: . Acesso em: 24 fev. 2026.
+- COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: . Acesso em: 24 fev. 2026.
+- COMAC – COMISSÃO DE ANIMAIS DE COMPANHIA. Pesquisa Radar Pet: perfil dos tutores e pets no Brasil. São Paulo: SINDAN, 2024. Disponível em: . Acesso em: 25 fev. 2026.
+- DETERDING, Sebastian et al. From game design elements to gamefulness. In: Proceedings of the 15th International Academic MindTrek Conference. Tampere: ACM, 2011. p. 9–15.
+- INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. São Paulo, 10 dez. 2025. Disponível em: . Acesso em: 24 fev. 2026.
+- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: . Acesso em: 25 fev. 2026.
+- PROJECT MANAGEMENT INSTITUTE. Guia PMBOK®: um guia para o conjunto de conhecimentos em gerenciamento de projetos. 7. ed. Newtown Square: Project Management Institute, 2021.
+- SINDAN. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: . Acesso em: 25 fev. 2026.
+- STANDISH GROUP. CHAOS Report: software project failure. Boston: Standish Group, 2020.
+
 # <a name="c8"></a>Anexos
 
