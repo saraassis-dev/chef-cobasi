@@ -47,7 +47,7 @@ class DialogBox {
         this.container.add([this.background, this.text, this.hint]);
 
         // 4. Input da tecla E
-        this.keyE = scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
+        this.keyE = scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E, false);
     }
 
     startDialog(messages, onComplete = null) {

@@ -17,9 +17,67 @@ const gameState = {
 
     tipoRacaoAtual: 'standard',
     superPremiumConcluida: false,
-    jogoIniciado: true,
     linhaAtual: 0
 };
+
+function limparCacheDosPersonagens(scene) {
+    if (!scene) return;
+
+    const animacoes = [
+        'frontIdle',
+        'walkDown',
+        'backIdle',
+        'walkUp',
+        'rightIdle',
+        'walkRight',
+        'petIdle',
+        'petWalk',
+        'petIdleMiniGame',
+        'petWalkMiniGame'
+    ];
+
+    const texturas = ['player', 'pet', 'petCostas'];
+
+    animacoes.forEach((key) => {
+        if (scene.anims && scene.anims.exists(key)) {
+            scene.anims.remove(key);
+        }
+    });
+
+    texturas.forEach((key) => {
+        if (!scene.textures || !scene.textures.exists(key)) return;
+
+        if (typeof scene.textures.remove === 'function') {
+            scene.textures.remove(key);
+            return;
+        }
+
+        if (typeof scene.textures.removeKey === 'function') {
+            scene.textures.removeKey(key);
+        }
+    });
+}
+
+// Função para resetar os gameStates para os valores iniciais e recarregar os assets
+function resetGameState(scene) {
+    gameState.player = getValidPlayer('mulherPreta');
+    gameState.playerName = 'Jogador';
+
+    gameState.pet = getValidPet('cachorro');
+    gameState.petName = 'Pet';
+
+    gameState.tipoRacaoAtual = 'standard';
+    gameState.superPremiumConcluida = false;
+    gameState.linhaAtual = 0;
+
+    limparCacheDosPersonagens(scene);
+
+    // Para a cena de desfecho
+    scene.scene.stop('desfecho');
+    
+    // Navega para a tela inicial
+    scene.scene.start('telaInicial');
+}
 
 // Carrega as configurações do jogo
 const loadGame = () => {

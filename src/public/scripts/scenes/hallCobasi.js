@@ -251,7 +251,7 @@ class hallCobasi extends Phaser.Scene {
         this.tempoPiscaE = 0;
 
         // Cria a tecla de interação
-        let teclaInteracao = this.input.keyboard.addKey('E');
+        let teclaInteracao = this.input.keyboard.addKey('E', false);
 
         // Evento ao apertar a tecla E
         teclaInteracao.on('down', () => {

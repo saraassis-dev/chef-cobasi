@@ -8,7 +8,7 @@ class loja extends Phaser.Scene {
     // precarrega os assets para a cena
     preload() {
         this.load.image('piso', 'assets/ambient/parados/backgroundLoja.png');
-        this.load.image('armarioDeEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
+        this.load.image('armarioEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
         this.load.image('armarioPremium', 'assets/ambient/parados/loja/armarioPremium.png');
         this.load.image('armarioSuperPremium', 'assets/ambient/parados/loja/armarioSuperPremium.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
@@ -17,6 +17,9 @@ class loja extends Phaser.Scene {
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
         this.load.image('aquario', 'assets/ambient/parados/loja/aquario.png');
         this.load.image('brinquedos', 'assets/ambient/parados/loja/estanteLoja.png');
+        this.load.image('prateleiraEntrada', 'assets/ambient/parados/loja/prateleiraEntrada.png');
+        this.load.image('prateleiraPremium', 'assets/ambient/parados/loja/prateleiraPremium.png');
+        this.load.image('prateleiraSuperPremium', 'assets/ambient/parados/loja/prateleiraSuperPremium.png');
 
         preloadCharacters(this);
     }
@@ -31,12 +34,17 @@ class loja extends Phaser.Scene {
         this.add.image(width / 2, height / 2, 'piso').setDisplaySize(width, height);
 
         // adiciona os assets da estante
-        this.add.image(width * 0.48, height * 0.5, 'armarioDeEntrada').setDisplaySize(500, 800);
-        this.add.image(width * 0.67, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
-        this.add.image(width * 0.86, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.47, height * 0.55, 'armarioEntrada').setDisplaySize(500, 800);
+        this.add.image(width * 0.66, height * 0.55, 'armarioPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.85, height * 0.55, 'armarioSuperPremium').setDisplaySize(500, 800);
+
+        // adiciona os assets da prateleira
+        this.add.image(width * 0.538, height * 0.1, 'prateleiraEntrada').setDisplaySize(300, 200);
+        this.add.image(width * 0.67, height * 0.1, 'prateleiraPremium').setDisplaySize(300, 207);
+        this.add.image(width * 0.8, height * 0.1, 'prateleiraSuperPremium').setDisplaySize(300, 200);
 
         // adiciona o asset dos brinquedos (estante central)
-        this.add.image(width * 0.30, height * 0.52, 'brinquedos').setScale(0.22);
+        this.add.image(width * 0.285, height * 0.52, 'brinquedos').setScale(0.22);
 
         // adiciona o asset do aquario
         this.add.image(width * 0.05, height * 0.55, 'aquario').setScale(0.9);
@@ -94,9 +102,12 @@ class loja extends Phaser.Scene {
         this.obstaculos = this.physics.add.staticGroup();
 
         // ARMÁRIOS
-        this.obstaculos.add(this.add.zone(width * 0.48, height * 0.5, 165, 600).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.67, height * 0.5, 165, 600).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.86, height * 0.5, 165, 600).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.55, 165, 600).setOrigin(0.5)); // armário standard
+        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.55, 165, 600).setOrigin(0.5)); // armário premium
+        this.obstaculos.add(this.add.zone(width * 0.85, height * 0.55, 165, 600).setOrigin(0.5)); // armário super premium
+
+        // Prateleiras
+        this.obstaculos.add(this.add.zone(width * 0.67, height * 0.15, 750, 50).setOrigin(0.5));
 
         // PLANTAS
         this.obstaculos.add(this.add.zone(width * 0.95, height * 0.1, 120, 150).setOrigin(0.5)); // planta superior direito
@@ -108,7 +119,7 @@ class loja extends Phaser.Scene {
         this.obstaculos.add(this.add.zone(width * 0.34, height * 0.1, 390, 100).setOrigin(0.5));
 
         // BRINQUEDOS
-        this.obstaculos.add(this.add.zone(width * 0.30, height * 0.55, 250, 270).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.285, height * 0.55, 250, 270).setOrigin(0.5));
 
         // AQUÁRIO
         this.obstaculos.add(this.add.zone(width * 0.05, height * 0.55, 140, 185).setOrigin(0.5));
