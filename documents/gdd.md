@@ -11,7 +11,7 @@
 - [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
 - [Felipe Weisman Rabinovich](www.linkedin.com/in/felipe-rabinovich-916b013ba)
 - [Guilherme Bassetti D'Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
-- [Isabella Cristina Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
+- [Isabella Cristhini Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
 - [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
 - [Mateus Ramirez Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
 - [Sara Nunes de Assis](https://www.linkedin.com/in/saranunesdeassis/)
@@ -43,16 +43,13 @@
 ## 1.1. Plano Estratégico do Projeto
 
 ### 1.1.1. Contexto da indústria
-A indústria pet no Brasil é a terceira maior do mundo e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de muitos pet shops independentes e indústrias de ração e medicamentos. As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
-
-
+A indústria pet no Brasil é a terceira maior do mundo, com uma média de faturamento, nos últimos quatros  anos, superior a R$ 60 bilhões anuais, segundo a ABEMPET, e apresenta crescimento constante impulsionado pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, além de marketplaces como Amazon e Mercado Livre, e e-commerces especializados como Petlove. As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter
 
 **Rivalidade entre Concorrentes Existentes**
 
-Mesmo com a fusão entre Petz e Cobasi que resultou em um player com participação de mercado relevante a rivalidade entre concorrentes é moderada a alta. A concorrência se deslocou do varejo físico tradicional para o ecossistema digital, por meio de marketplaces generalistas como Mercado Livre e Amazon que utilizam sua malha logística para competir em preço e prazo de entrega. Além disso, há a fragmentação do mercado em pequenos pet shops de bairro e mercados que retém uma parcela significativa do consumo de conveniência e proximidade.
-
+Mesmo com a fusão entre Petz e Cobasi, que resultou em um player com participação de mercado relevante, a rivalidade entre concorrentes permanece de moderada a alta. A consolidação tende a aumentar a eficiência operacional e o poder de negociação com fornecedores, podendo gerar maior estabilidade de preços no longo prazo. No entanto, também eleva a pressão para concorrentes inovarem e reduzirem custos. A concorrência se deslocou do varejo físico para o ambiente digital, com marketplaces como Mercado Livre e Amazon competindo em preço e logística, além da presença de pequenos pet shops e mercados que atendem à demanda local.
 
 **Poder de barganha dos fornecedores**
 
@@ -60,7 +57,7 @@ No caso da Cobasi, observa-se um poder de negociação moderado a alto por parte
 
 **Poder de barganha dos clientes**
 
-Na Cobasi, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso. Entretanto, no setor de varejo pet o poder de barganha do cliente é relativamente alto, pois há uma diversidade de varejos, petshop e marketplace que oferecem produtos.
+Na Cobasi, o poder de negociação individual do cliente é considerado baixo. Por ser uma base de consumidores pulverizada, as decisões de compra de um único indivíduo não impactam os resultados globais da empresa. Além disso, o varejo pet trabalha com preços fixos, não permitindo margem para negociação direta de valores no ato da compra.No entanto, com o forte avanço do e-commerce, o poder do consumidor aumentou significativamente. No ambiente digital, o "custo de mudança" é praticamente nulo, permitindo ao cliente comparar preços e trocar de loja com apenas alguns cliques. A Cobasi aproveita essa posição para padronizar suas operações, utilizando programas de benefícios e conveniência para reter o público sem a necessidade de negociar preços caso a caso. Assim, embora o poder individual seja baixo, o ambiente competitivo amplia o poder coletivo dos consumidores.
 
 **Ameaça de produtos substitutos**
 
@@ -75,7 +72,7 @@ A entrada de novos competidores no varejo pet em escala nacional enfrenta barrei
 
 **Forças (Strenghts)**
 
-A Cobasi possui como principal diferencial a forte integração entre seus canais físicos e digitais, o que favorece uma logística mais ágil, melhor controle de estoques e prazos de entrega reduzidos. Esse modelo contribui para elevar a satisfação dos clientes e reforçar sua competitividade no varejo pet. Além disso, a empresa apresenta uma marca consolidada, ampla diversidade de produtos e marcas próprias, que ampliam sua rentabilidade. O reconhecimento como Great Place to Work evidencia práticas eficientes de gestão de pessoas, fortalecendo sua imagem institucional e capacidade de atrair profissionais qualificados (COBASI, 2024).
+A Cobasi tem como principal diferencial a integração entre canais físicos e digitais, favorecendo uma logística ágil, melhor controle de estoques e prazos de entregas reduzidos. Isso eleva a satisfação dos clientes e sua competitividade no varejo pet. Ademais, a empresa apresenta uma marca consolidada, ampla variedade de produtos e marcas próprias, que oferecem margens superiores às de produtos de terceiros, por eliminarem intermediários e aumentarem o controle sobre precificação e posicionamento. O reconhecimento como Great Place to Work evidencia práticas eficientes de gestão de pessoas, fortalecendo sua imagem institucional e capacidade de atrair profissionais qualificados (COBASI, 2024).
 
 **Oportunidades (Oportunities)**
 
