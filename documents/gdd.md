@@ -1454,11 +1454,11 @@ gamificada, interativa e coerente com a visão de mercado da Cobasi.
   A primeira fase do jogo focada na interação na loja e na mecânica de cozinha foi concluída e 
 testada, permitindo analisar o comportamento dos jogadores diante dos diálogos e escolhas. Nos testes
 realizados, a avaliação média obtida foi de [INSERIR NOTA], frente a uma meta de [INSERIR META]. 
-Os dados indicam que a experiência, impulsionada pelas recompensas reais (cupons de desconto), foi 
+Os dados indicam que a experiência, impulsionada pelo conhecimento adquirido, foi 
 bem recebida pelo público-alvo, validando o potencial da proposta para os próximos passos de 
 desenvolvimento.
 
-  **Pontos fortes**:
+**Pontos fortes**:
 
 - Autenticidade e Imersão: O design feito inteiramente à mão agregou um enorme valor estético ao projeto,
  garantindo originalidade, carisma e mantendo os jogadores envolvidos.
@@ -1469,7 +1469,7 @@ desenvolvimento.
 - Código estruturado e manutenível: A escolha de tecnologias (JavaScript e Phaser) e o foco em boas práticas
 resultaram em uma estrutura estável e de fácil modificação para a empresa parceira.
 
-  **Pontos a melhorar**:
+**Pontos a melhorar**:
 
 - Compatibilidade com dispositivos móveis: Conforme mapeado nos riscos do projeto, o foco inicial em 
 computadores gerou algumas incompatibilidades em celulares, limitando parte da experiência mobile.
@@ -1479,7 +1479,7 @@ requisitos de acessibilidade para diferentes públicos.
 
 [INSERIR PONTO A MELHORAR 3, ex: Ritmo dos diálogos, balanceamento, etc.]
 
-  **Plano de ações para melhorias futuras**:
+**Plano de ações para melhorias futuras**:
 
 - Otimização responsiva: Ampliar os testes de responsividade e adaptar as interfaces e controles para 
 garantir uma experiência fluida em tablets e smartphones.
@@ -1490,7 +1490,9 @@ de deficiências (visuais, motoras, etc.).
 - Foco no Engajamento Prolongado: Ajustar o ritmo das informações e criar minigames complementares para 
 evitar qualquer desistência do tutor por falta de interesse.
 
-  **Ideias para o futuro**:
+- Máquinas de estados finitos (organizar melhor o código)
+
+**Ideias para o futuro**:
 
 Ainda que a primeira entrega se concentre na introdução do tutor ao universo nutricional e na mecânica
 da cozinha, o projeto possui um código altamente manutenível pensado para expansões.
