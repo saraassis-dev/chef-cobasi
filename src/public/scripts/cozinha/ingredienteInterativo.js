@@ -12,7 +12,7 @@ class IngredienteInterativo extends ElementoInterativo {
 
             // INTERAÇÃO (Área para o "E" aparecer)
             zonaW: 50,
-            zonaH: 340,
+            zonaH: 100,
             elementoInterativoPosX: 40,
             elementoInterativoPosY: -45,
             podeInteragir: dadosIngrediente.interagivel,

@@ -7,7 +7,7 @@ class desfecho extends Phaser.Scene {
 
     preload() {
         // Carrega o asset da imagem de fundo
-        this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoaDesfecho.png');
+        this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoDesfecho.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png')
 
         // Load player e pet
