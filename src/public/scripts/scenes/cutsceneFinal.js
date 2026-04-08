@@ -7,7 +7,7 @@ class desfecho extends Phaser.Scene {
 
     preload() {
         // Carrega o asset da imagem de fundo
-        this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoaDesfecho.png');
+        this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoDesfecho.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png')
 
         // Load player e pet
@@ -96,7 +96,7 @@ class desfecho extends Phaser.Scene {
         this.textoBalao = this.add.text(0, 0, '', {
             fontSize: '22px', // Controla o tamanho da letra
             fontFamily: 'Arial',
-            color: '#2b2b2b',
+            color: '#ffffff',
             align: 'left',
             wordWrap: { width: 380, useAdvancedWrap: true }, // Controla a largura do texto
             lineSpacing: 8

@@ -42,7 +42,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
     }
 
     toggleCaldeirao() {
-        const player = this.scene.player || null;
+        const player = this.scene.player ? this.scene.player : null;
 
         // Se o player estiver com ingrediente, coloca no caldeirão
         if (player && player.ingredienteSegurado) {

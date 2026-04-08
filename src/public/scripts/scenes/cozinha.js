@@ -72,9 +72,10 @@ class cozinha extends Phaser.Scene {
             .setScale(0.4)
             .setDepth(200);
 
-        this.bancada = this.add.image(width / 2 * 1.505, height * 0.7, 'bancada')
+        this.bancada = this.add.image(width / 2 * 1.505, height * 0.65, 'bancada')
             .setDepth(3)
-            .setScale(0.37);
+            .setDisplaySize(1000, 800)
+            //.setScale(0.30);
 
         this.add.image(width * 0.83, height / 5.3, 'geladeira')
             .setDepth(3)
@@ -325,26 +326,26 @@ class cozinha extends Phaser.Scene {
         // Essa parte bloqueia o player totalmente na vertical
         this.hitboxes = this.physics.add.staticGroup();
         // Inserção da hitbox da bancada (bancada lateral e horizontal)
-        const piaHitBoxVertical = this.add.rectangle(
+        const bancadaHitBoxVertical = this.add.rectangle(
             width - 65,
             this.bancada.y,
-            130,
-            this.bancada.displayHeight - 50,
+            160,
+            this.bancada.displayHeight - 80,
             0x00ff00,
             0
         );
-        const piaHitBoxHorizontal = this.add.rectangle(
+        const bancadaHitBoxHorizontal = this.add.rectangle(
             width / 2 * 1.505,
-            this.bancada.y + 250,
+            this.bancada.y + 300,
             width / 2,
-            this.bancada.displayHeight - 500,
+            110,
             0x00ff00,
             0
         );
-        this.physics.add.existing(piaHitBoxVertical, true);
-        this.hitboxes.add(piaHitBoxVertical);
-        this.physics.add.existing(piaHitBoxHorizontal, true);
-        this.hitboxes.add(piaHitBoxHorizontal);
+        this.physics.add.existing(bancadaHitBoxVertical, true);
+        this.hitboxes.add(bancadaHitBoxVertical);
+        this.physics.add.existing(bancadaHitBoxHorizontal, true);
+        this.hitboxes.add(bancadaHitBoxHorizontal);
         this.physics.add.collider(this.player, this.hitboxes);
 
         // Inserção da tigela na cena
@@ -353,8 +354,8 @@ class cozinha extends Phaser.Scene {
             .setScale(0.6);
 
         // Reduz o tamanho da hitbox para 20% e centraliza (ignora áreas transparentes maiores)
-        this.tigela.body.setSize(this.tigela.width * 0.2, this.tigela.height * 0.2);
-        this.tigela.body.setOffset(this.tigela.width * 0.4, this.tigela.height * 0.4);
+        this.tigela.body.setSize(this.tigela.width * 0.8, this.tigela.height * 0.8);
+        this.tigela.body.setOffset(this.tigela.width * 0.1, this.tigela.height * 0.1);
 
         // Faz com que a tigela não se mova quando outros objetos colidirem com ela
         this.tigela.body.setImmovable(true);
