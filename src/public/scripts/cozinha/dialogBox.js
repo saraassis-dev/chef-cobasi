@@ -22,13 +22,13 @@ class DialogBox {
         this.overlay.setDepth(999);
         this.overlay.setVisible(false);
 
-        // 1. Criar o fundo da caixa
+        // Criar o fundo da caixa
         // Usamos uma posição inicial que será atualizada no showNextMessage
         this.container = scene.add.container(scene.scale.width, scene.scale.height / 2).setDepth(1000).setVisible(false);
 
         this.background = scene.add.graphics();
 
-        // 2. Texto do Diálogo
+        // Texto do Diálogo
         this.text = scene.add.text(this.padding, this.padding + 20, '', {
             fontSize: '20px',
             fontFamily: 'pixel-font',
@@ -37,7 +37,7 @@ class DialogBox {
             lineSpacing: 10
         });
 
-        // 3. Indicador de "Aperte E" (hint)
+        // Indicador de "Aperte E" (hint)
         this.hint = scene.add.text(0, 0, '[E] Próximo', {
             fontSize: '20px',
             fontFamily: 'pixel-font',
@@ -46,7 +46,7 @@ class DialogBox {
 
         this.container.add([this.background, this.text, this.hint]);
 
-        // 4. Input da tecla E
+        // Input da tecla E
         this.keyE = scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E, false);
     }
 

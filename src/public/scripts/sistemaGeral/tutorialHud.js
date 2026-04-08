@@ -13,7 +13,7 @@ class TutorialHud {
             .setVisible(false);
 
         // Container para as mensagens do tutorial
-        this.containerMsg = scene.add.container(width / 2 - 350, height * 0.7)
+        this.containerMsg = scene.add.container(width / 2 - 340, height * 0.7)
             .setDepth(10002)
             .setVisible(false);
 
@@ -115,9 +115,9 @@ class TutorialHud {
         // Limpa e redesenha a geometria da máscara (o "buraco")
         // O spotlight será um retângulo arredondado sobre a barra de status
         this.maskGraphics.clear();
-        
+
         // Vamos usar a técnica de 4 retângulos ao redor do foco para simular o buraco.
-        const focusX = 30; // Início do background da HUD
+        const focusX = 45; // Início do background da HUD
         const focusY = targetY - 40; // Centralizado na barra
         const focusW = 240; // Largura do foco
         const focusH = 80;  // Altura do foco

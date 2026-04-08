@@ -74,7 +74,7 @@ function resetGameState(scene) {
 
     // Para a cena de desfecho
     scene.scene.stop('desfecho');
-    
+
     // Navega para a tela inicial
     scene.scene.start('telaInicial');
 }
@@ -109,17 +109,17 @@ const loadGame = () => {
 
         // Lista de cenas que tem no jogo em ordem que aparecem
         scene: [
-           loading,
-           telaInicial,
-           selecaoPersonagem,
-           selecaoPet,
-           jardim,
-           introducaoNarrativa,
-           hallCobasi,
-           loja,
-           cozinha,
-           miniGame,
-           desfecho
+            loading,
+            telaInicial,
+            selecaoPersonagem,
+            selecaoPet,
+            jardim,
+            introducaoNarrativa,
+            hallCobasi,
+            loja,
+            cozinha,
+            miniGame,
+            desfecho
         ]
     };
 

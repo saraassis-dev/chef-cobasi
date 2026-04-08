@@ -1,15 +1,15 @@
 // CONFIG PADRÃO DA HUD
 const statusHudConfig = {
-    posicaoInicialX: 70, // posição inicial no eixo X
+    posicaoInicialX: 80, // posição inicial no eixo X
     posicaoInicialY: 80, // posição inicial no eixo Y
     espacoEntreStatus: 60, // espaço vertical entre cada status
     escalaIconeRacao: 0.16, // escala dos ícones de racao
     escalaIcone: 0.3, // escala dos ícones
     distanciaBarraDoIcone: 40, // distância horizontal entre ícone e barra
-    larguraBarra: 100, // largura padrão da barra
+    larguraBarra: 150, // largura padrão da barra
     alturaBarra: 20, // altura padrão da barra
     raioBarra: 10, // arredondamento das barras
-    corFundoBarra: 0xffffff, // cor de fundo da barra
+    corFundoBarra: 0x9C6A3A, // cor de fundo da barra
     corBordaBarra: 0x222222, // cor da borda da barra
     fixaNaCamera: true // define se a HUD fica fixa na câmera
 }
@@ -31,6 +31,7 @@ const statusPetEnergia = {
 
 // PRELOAD DA HUD
 function preloadHudAll(scene) {
+    scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
     scene.load.image('iconStandard', 'assets/icons/iconStandard.png') // carrega racao standard
     scene.load.image('iconPremium', 'assets/icons/iconPremium.png') // carrega racao premium
     scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium.png') // carrega racao super premium
@@ -40,6 +41,7 @@ function preloadHudAll(scene) {
 }
 
 function preloadHudEnergia(scene) {
+    scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
     scene.load.image('iconStandard', 'assets/icons/iconStandard') // carrega racao standard
     scene.load.image('iconPremium', 'assets/icons/iconPremium') // carrega racao premium
     scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium') // carrega racao super premium
@@ -56,18 +58,13 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     // CONTAINER PRINCIPAL DA HUD
     const container = scene.add.container(0, 0) // container que agrupa toda a HUD
 
-    const fundoHud = scene.add.graphics() // gráfico de fundo da HUD
-
-    // Calcula altura do fundo conforme quantidade de status
-    const alturaFundo = 100 + statusVisiveis.length * configFinal.espacoEntreStatus
-
-    fundoHud.fillStyle(0x000000, 0.4) // define cor e transparência do fundo
-    fundoHud.fillRoundedRect(
-        configFinal.posicaoInicialX - 40, // posição X do fundo
-        configFinal.posicaoInicialY - 40, // posição Y do fundo
-        220, // largura do fundo
-        alturaFundo // altura do fundo
+    // Adiciona o novo fundo de madeira (imagem hudBackground)
+    const fundoHud = scene.add.image(
+        configFinal.posicaoInicialX - 55,
+        configFinal.posicaoInicialY - 60,
+        'hudBackground'
     )
+        .setOrigin(0, 0);
 
     container.add(fundoHud) // adiciona fundo ao container
 
@@ -142,7 +139,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     const mapaTextoRacao = {
         standard: 'Standard',
         premium: 'Premium',
-        superPremium: 'Super \n Premium'
+        superPremium: 'Super\nPremium'
     }
 
     // MAPA QUE CONVERTE O TIPO DE RAÇÃO EM TEXTURA
@@ -173,14 +170,15 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     // CRIA O TEXTO DO TIPO DE RAÇÃO
     const labelTipoRacao = scene.add.text(
         configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone, // alinha com o começo das barras
-        posicaoYTipoRacao - 2, // pequeno ajuste visual para centralizar com o ícone
+        posicaoYTipoRacao + 10, // alinhado a caixa de texto com o centro vertical do ícone
         textoTipoRacao, // texto exibido
         {
             fontFamily: 'pixel-font',
-            fontSize: '22px',
-            color: '#ffffff'
+            fontSize: tipoRacaoAtual == 'superPremium' ? '22px' : '26px',
+            color: '#000000',
+            align: 'left' // altera o alinhamento do texto para esquerda
         }
-    ).setOrigin(0, 0)
+    ).setOrigin(0, 0.5)
 
     // ADICIONA O ÍCONE E O TEXTO AO CONTAINER
     container.add([iconeTipoRacao, labelTipoRacao])
@@ -244,14 +242,18 @@ function desenharPreenchimentoBarra(
     graphics.clear()
 
     const valorSeguro = Phaser.Math.Clamp(valor, 0, 100)
-    const larguraPreenchimento = valorSeguro / 100 * largura
+    if (valorSeguro <= 0) return;
 
-    if (larguraPreenchimento <= 0) return
+    // AJUSTE: Recuamos 2 pixels para não sobrepor a borda
+    const offset = 2;
+    const larguraDisponivel = largura - (offset * 2);
+    const alturaDisponivel = altura - (offset * 2);
+    const larguraPreenchimento = (valorSeguro / 100) * larguraDisponivel;
 
     graphics.fillStyle(cor, 1)
 
     // impede o raio de ficar maior que a barra suporta
-    const raioSeguro = Math.min(raio, larguraPreenchimento / 2, altura / 2)
+    const raioSeguro = Math.min(raio, larguraPreenchimento / 2, alturaDisponivel / 2)
 
     // se a barra estiver muito pequena, desenha retângulo normal
     if (larguraPreenchimento < altura) {
@@ -265,12 +267,12 @@ function desenharPreenchimentoBarra(
     }
 
     graphics.fillRoundedRect(
-        posicaoX,
-        posicaoY - altura / 2,
+        posicaoX + offset,               // Move um pouco para a direita
+        (posicaoY - altura / 2) + offset, // Move um pouco para baixo
         larguraPreenchimento,
-        altura,
+        alturaDisponivel,
         raioSeguro
-    )
+    );
 }
 
 

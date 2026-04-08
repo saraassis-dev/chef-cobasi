@@ -163,8 +163,8 @@ class cozinha extends Phaser.Scene {
 
         // Painel de descrição do ingrediente
         // Container para descrição do ingrediente (Fundo, icone e texto)
-        // this.containerDescricao = this.add.container(width * 0.13, height * 0.665)
-        this.containerDescricao = this.add.container(width * 0.13, height * 0.335)
+        this.containerDescricao = this.add.container(width * 0.13, height * 0.665)
+            // this.containerDescricao = this.add.container(width * 0.13, height * 0.335)
             .setDepth(2000)
             .setVisible(false);
 
