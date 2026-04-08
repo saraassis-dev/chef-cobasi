@@ -241,6 +241,7 @@ class hallCobasi extends Phaser.Scene {
         // Controle da digitação do texto
 
         this.textoCompletoAtual = ""; // guarda a fala completa atual
+        this.nomeFalanteAtual = null; // guarda quem esta falando na fala atual
         this.textoDigitando = false;  // informa se o texto está sendo digitado
         this.timerDigitacao = null;   // timer da digitação
         this.velocidadeTexto = 35;  // quanto menor, mais rapido o texto aparece
@@ -297,7 +298,7 @@ class hallCobasi extends Phaser.Scene {
         let fala = this.dialogo[this.linhaAtual];
 
         // Verifica se o nome de quem fala é o nome do seu pet
-        if (fala.nome === this.nomePet) {
+        if (this.ehFalantePet(fala.nome)) {
             if (this.tipoPet === 'gato') {
                 AudioManager.tocarMiau('assets/sons/somGato.mp3');
             } else {
@@ -307,6 +308,7 @@ class hallCobasi extends Phaser.Scene {
 
         // Monta o texto completo com nome + fala
         const textoFinal = fala.nome + ":\n" + fala.texto;
+        this.nomeFalanteAtual = fala.nome;
         this.textoCompletoAtual = textoFinal;
         this.definirTamanhoBalao(textoFinal);
 
@@ -401,7 +403,7 @@ class hallCobasi extends Phaser.Scene {
             ajusteY = -10; // Ajuste especifico: deixa o balao um pouco mais para baixo so para o atendente
         } else if (nomeFalante === this.nomePlayer) {
             personagem = this.player;
-        } else if (nomeFalante === this.nomePet) {
+        } else if (this.ehFalantePet(nomeFalante)) {
             personagem = this.pet;
         } else {
             // Caso seja "Sistema" ou outro nome, usa o player como referencia
@@ -436,11 +438,19 @@ class hallCobasi extends Phaser.Scene {
             return 0x1f3f6b; //azul escuro para o jogador
         }
 
-        if (nomeFalante === this.nomePet) {
-            return 0xa14f00; //laranja escuro para o pet
+        if (this.ehFalantePet(nomeFalante)) {
+            return 0xc25e00; //laranja mais escuro para o pet no Hall Cobasi
         }
 
         return 0x1f1f1f;
+    }
+
+    // Identifica as falas do pet sem depender apenas do nome exibido
+    ehFalantePet(nomeFalante) {
+        return nomeFalante === this.nomePet
+            || nomeFalante === 'pet'
+            || nomeFalante === 'gato'
+            || nomeFalante === 'cachorro';
     }
 
     // Desenha o balao graficamente
@@ -483,6 +493,7 @@ class hallCobasi extends Phaser.Scene {
         this.balaoGrafico.setVisible(false);
         this.textoBalao.setVisible(false);
 
+        this.nomeFalanteAtual = null;
         this.textoDigitando = false;
         this.podePiscarE = false;
         this.letraE.setVisible(false);
@@ -508,8 +519,8 @@ class hallCobasi extends Phaser.Scene {
         }
 
         // Se o balao estiver aberto, ele acompanha o personagem que fala
-        if (this.balaoGrafico.visible && this.dialogo[this.linhaAtual]) {
-            this.posicionarBalao(this.dialogo[this.linhaAtual].nome);
+        if (this.balaoGrafico.visible && this.nomeFalanteAtual) {
+            this.posicionarBalao(this.nomeFalanteAtual);
         }
 
         // Atualiza a movimentação normal da cena
