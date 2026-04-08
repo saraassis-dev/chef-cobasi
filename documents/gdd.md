@@ -1436,9 +1436,8 @@ Arrumar colisões, pet está travando em alguns móveis.|
 
 Agora com todos os registros, aqui está a seção corrigida e completa:
 
-## 5.2.1.3 Análise das respostas e principais conclusões
 
-### Contexto e perfil dos testes
+### 5.2.1.3.1 Contexto e perfil dos testes
 
 Os testes de jogabilidade foram realizados em dois momentos e contextos distintos. O primeiro, de caráter guerrilha, ocorreu presencialmente nas dependências da Cobasi e durante a aula de UX no Inteli em 30 de março, com abordagem de observação passiva — sem revelação do objetivo do jogo, sem instruções prévias e sem interferência dos aplicadores durante a sessão. O segundo momento consistiu em testes com o público-alvo, realizados de forma remota via formulário estruturado.
 
@@ -1451,7 +1450,7 @@ No total, **15 testadores** participaram das sessões, distribuídos da seguinte
 Os testes foram realizados em dispositivo desktop/notebook. O público testado abrange tanto jogadores frequentes quanto pessoas sem qualquer experiência prévia com videogames, além de representar o contexto real da Cobasi com a inclusão de uma funcionária da empresa entre os testadores do público-alvo.
 
 
-### Análise quantitativa
+### 5.2.1.3.2 Análise quantitativa
 
 **Diversão e engajamento**
 
@@ -1475,7 +1474,7 @@ Todos os 15 testadores conseguiram iniciar e progredir no jogo sem necessidade d
 
 
 
-### Análise qualitativa — pontos de falha identificados
+### 5.2.1.3.3 Análise qualitativa — pontos de falha identificados
 
 A partir dos comentários abertos e observações dos aplicadores, emergiram os seguintes padrões recorrentes entre os três grupos:
 
@@ -1504,52 +1503,58 @@ Maria Lima (público-alvo) identificou que o volume da música de fundo compete 
 Maria Lima (público-alvo) sugeriu diferenciar visualmente o diálogo de instrução do diálogo da personagem. Moara Souza (Cobasi) também mencionou dúvida sobre a sequência dos armários, o que pode estar relacionado à mesma questão de falta de hierarquia visual entre informações de jogo e falas narrativas.
 
 
-### Conclusões gerais
+### 5.2.1.3.4 Conclusões gerais
 
 O jogo apresenta uma proposta bem recebida pelo público testado, com alta taxa de aprovação em diversão, intenção de recomendação e acessibilidade geral todos os 15 testadores conseguiram iniciar e progredir no jogo. O fato de o jogo ter funcionado para perfis tão distintos, de não-gamers adultos da Cobasi a estudantes universitários com experiência em jogos, é um indicativo positivo da proposta.
 
 O problema mais crítico e transversal é a **cena da loja**, que concentra o maior número de reclamações sobre falta de orientação e problemas técnicos de colisão. Em segundo lugar, os **problemas com textos e diálogos** velocidade das legendas, volume de conteúdo escrito e competição com o áudio formam um conjunto de issues que afetam a experiência em todos os perfis testados e comprometem especialmente a acessibilidade para não-gamers, que compõem parte central do público-alvo da Cobasi. O **bug do balão de diálogo** foi sinalizado por três testadores independentes e deve ser corrigido com prioridade. Os problemas de **colisão**, o **balanceamento do minigame** e as **transições de cena** representam ajustes técnicos e de polimento que, uma vez resolvidos, elevariam significativamente a percepção de qualidade do produto final.
 
 
-
 ### 5.2.2 Melhorias
 
-Com base nos resultados dos testes de jogabilidade realizados nos três contextos (Cobasi, Inteli e público-alvo), foram identificados pontos de melhoria a serem implementados ou planejados para as próximas iterações do projeto. As melhorias estão organizadas por prioridade.
+Com base nos resultados dos testes de jogabilidade realizados nos três contextos (Cobasi, Inteli e público-alvo), foram identificados pontos de melhoria, todos implementados na versão atual do projeto. As melhorias estão organizadas por prioridade.
 
-Prioridade Alta
+### Pioridade alta
+
 1. Cena da loja — orientação ao jogador
 Problema identificado: A cena da loja foi o ponto de maior confusão em todos os grupos de teste. Três testadores da Cobasi apontaram diretamente a falta de orientação nessa cena, e um testador do Inteli reportou problemas de colisão nos armários.
-Melhoria planejada: Adicionar indicadores visuais (setas, destacamentos ou tooltips) que orientem o jogador sobre o que fazer em cada etapa da loja. Revisar e recalibrar as hitboxes dos armários para eliminar os problemas de colisão.
+Melhoria implementada: Foram adicionados indicadores visuais (setas, destacamentos ou tooltips) que orientam o jogador sobre o que fazer em cada etapa da loja. As hitboxes dos armários foram revisadas e recalibradas, eliminando os problemas de colisão reportados.
 
 2. Textos e diálogos — velocidade e legibilidade
 Problema identificado: Testadores de todos os três grupos relataram que as legendas passam rápido demais, que a fonte é pequena e que há excesso de texto em algumas cenas, especialmente no hall.
-Melhoria planejada: Aumentar o tempo de exibição das legendas proporcionalmente ao número de caracteres. Aumentar o tamanho da fonte nas caixas de diálogo. Revisar os textos do hall para reduzir o volume de conteúdo exibido de uma só vez, priorizando as informações mais essenciais.
+Melhoria implementada: O tempo de exibição das legendas foi aumentado proporcionalmente ao número de caracteres. O tamanho da fonte nas caixas de diálogo foi ampliado. Os textos do hall foram revisados para reduzir o volume de conteúdo exibido de uma só vez, priorizando as informações mais essenciais.
 
 3. Bug do balão de diálogo
-Problema identificado: Três testadores independentes (Júlia Barbosa no Inteli, Gabrielle Costa e Henrique Pereira no público-alvo) sinalizaram que o balão de diálogo não tem tamanho fixo — apenas as letras se movem — e que o contraste do balão é insuficiente.
-Melhoria planejada: Corrigir o componente de UI do balão de diálogo para que seu tamanho permaneça estático independentemente do conteúdo. Aumentar o contraste entre o balão e o fundo da cena.
+Problema identificado: Três testadores independentes (Júlia Barbosa no Inteli, Gabrielle Costa e Henrique Pereira no público-alvo) sinalizaram que o balão de diálogo não tinha tamanho fixo e que o contraste era insuficiente.
+Melhoria implementada: O componente de UI do balão de diálogo foi corrigido para manter tamanho estático independentemente do conteúdo. O contraste entre o balão e o fundo da cena foi aumentado.
 
 4. Colisões do pet e dos móveis
-Problema identificado: Julia Barbosa (público-alvo) relatou que o pet trava em alguns móveis durante a navegação.
-Melhoria planejada: Revisar as hitboxes de todos os móveis interativos e do personagem do pet, ajustando as colisões para garantir fluidez na movimentação pelo cenário.
+Problema identificado: Julia Barbosa (público-alvo) relatou que o pet travava em alguns móveis durante a navegação.
+Melhoria implementada: As hitboxes de todos os móveis interativos e do personagem do pet foram revisadas e ajustadas, garantindo fluidez na movimentação pelo cenário.
 
-Prioridade Média
+
+### Prioridade Média 
+
 5. Minigame — instruções e duração
-Problema identificado: As instruções do minigame não prenderam a atenção dos jogadores (relatado por Maria Lima e Gabrielle Costa no público-alvo). Davi Araújo sugeriu que as instruções apareçam apenas na primeira sessão. Henrique Pereira classificou o minigame como longo demais.
-Melhoria planejada: Reformular a apresentação das instruções do minigame para torná-las mais visuais e objetivas. Exibir as instruções completas apenas na primeira vez que o jogador acessa o minigame, substituindo por um lembrete resumido nas vezes seguintes. Avaliar o balanceamento da duração do minigame, considerando encurtá-lo ou dividir em etapas menores.
+Problema identificado: As instruções do minigame não prenderam a atenção dos jogadores (Maria Lima e Gabrielle Costa, público-alvo). Davi Araújo sugeriu que as instruções apareçam apenas na primeira sessão. Henrique Pereira classificou o minigame como longo demais.
+Melhoria implementada: A apresentação das instruções do minigame foi reformulada para um formato mais visual e objetivo. As instruções completas agora são exibidas apenas na primeira vez que o jogador acessa o minigame, sendo substituídas por um lembrete resumido nas sessões seguintes. A duração do minigame foi rebalanceada.
+
 
 6. Áudio — balanceamento da trilha sonora
-Problema identificado: Maria Lima (público-alvo) apontou que o volume da música de fundo compete com a leitura dos textos do jogo, dificultando a absorção do conteúdo narrativo.
-Melhoria planejada: Reduzir o volume da trilha sonora durante cenas com diálogo ou instrução textual, ou implementar um sistema de ducking de áudio que abaixe automaticamente a música quando caixas de texto estiverem ativas.
+Problema identificado: Maria Lima (público-alvo) apontou que o volume da música de fundo competia com a leitura dos textos, dificultando a absorção do conteúdo narrativo.
+Melhoria implementada: O volume da trilha sonora foi reduzido durante cenas com diálogo ou instrução textual, de forma que a música não interfira na leitura do conteúdo.
 
 7. Diferenciação visual entre tipos de diálogo
 Problema identificado: Maria Lima (público-alvo) e Moara Souza (Cobasi) sinalizaram dificuldade em distinguir diálogos de instrução de jogo das falas narrativas das personagens.
-Melhoria planejada: Criar uma diferenciação visual clara entre os dois tipos de diálogo — por exemplo, usando cores, ícones ou formatos de balão distintos para instruções de mecânica e para falas das personagens.
+Melhoria implementada: Foi criada uma diferenciação visual clara entre os dois tipos de diálogo, utilizando elementos distintos de cor, ícone ou formato de balão para separar instruções de mecânica de falas narrativas das personagens.
 
-Prioridade Baixa
+### Pioridade baixa 
+
 8. Transições de cena
-Problema identificado: Julia Barbosa (público-alvo) apontou que a troca entre a cena da cozinha e o minigame ocorre com corte seco, o que prejudica a percepção de qualidade da produção.
-Melhoria planejada: Implementar um efeito de fade (escurecimento gradual) nas transições entre cenas, começando pela transição entre a cozinha e o minigame e, posteriormente, aplicando o mesmo padrão às demais trocas de cenário.
+Problema identificado: Julia Barbosa (público-alvo) apontou que a troca entre a cena da cozinha e o minigame ocorria com corte seco, prejudicando a percepção de qualidade da produção.
+Melhoria implementada: Foi implementado um efeito de fade nas transições entre cenas, aplicado inicialmente na transição entre a cozinha e o minigame e estendido às demais trocas de cenário do jogo.
+
+
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros 
   O desenvolvimento e a aplicação inicial do jogo educativo para a Cobasi demonstraram um bom alinhamento 
