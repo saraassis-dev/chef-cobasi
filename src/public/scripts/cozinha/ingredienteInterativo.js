@@ -1,3 +1,5 @@
+// IngredienteInterativo.js
+// Define a classe IngredienteInterativo, que representa um ingrediente que o player pode interagir e pegar
 class IngredienteInterativo extends ElementoInterativo {
     constructor(scene, x, y, textura, dadosIngrediente) {
         super(scene, x, y, {
@@ -19,6 +21,7 @@ class IngredienteInterativo extends ElementoInterativo {
             onInteragir: () => this.toggleIngrediente()
         });
 
+        // Salva os dados do ingrediente para uso futuro (como descrição, tipo, etc.)
         this.dados = dadosIngrediente; // standard, premium, etc.
         this.textura = textura;
 
@@ -35,10 +38,12 @@ class IngredienteInterativo extends ElementoInterativo {
         });
     }
 
+    // Método para tornar o ingrediente interagível (chamado pela cena quando for o momento de permitir interação)
     tornarInteragivel() {
         this.podeInteragir = true;
     }
 
+    // Método de update chamado a cada frame, para fazer o ingrediente seguir o player suavemente quando estiver sendo segurado
     update() {
         if (this.isHeld && this.scene && this.scene.player) {
             const suavidade = 0.7; // Entre 0 e 1 (quanto menor, mais lento segue)

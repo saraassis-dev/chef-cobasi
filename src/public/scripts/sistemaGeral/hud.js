@@ -271,6 +271,7 @@ function desenharPreenchimentoBarra(
         return
     }
 
+    // desenha barra arredondada normalmente
     graphics.fillRoundedRect(
         posicaoX,
         posicaoY - altura / 2,
@@ -355,6 +356,7 @@ function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
     })
 }
 
+// FUNÇÃO PARA PARAR TODOS OS TWEENS DE STATUS ATIVOS (ÚTIL PARA CENAS QUE REINICIAM O STATUS DO PET, POR EXEMPLO)
 function pararTweensHud(hud) {
     if (!hud || !hud.tweensStatus) return
 
@@ -387,6 +389,7 @@ function statusVazioCompleto() {
     statusPetCompleto.energia = 25 // define energia baixa
 }
 
+// função para definir todos os status como cheio, útil para cenas que reiniciam o status do pet
 function statusCheioCompleto() {
     statusPetCompleto.vida = 100 // define vida cheia
     statusPetCompleto.fome = 100 // define fome cheia
@@ -398,6 +401,7 @@ function statusVazioEnergia() {
     statusPetEnergia.energia = 25 // define energia baixa
 }
 
+// função para definir energia como cheia, útil para cenas que reiniciam o status do pet
 function statusCheioEnergia() {
     statusPetEnergia.energia = 100 // define energia cheia
 }

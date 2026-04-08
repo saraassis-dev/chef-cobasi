@@ -124,6 +124,7 @@ class desfecho extends Phaser.Scene {
 
             if (!this.balaoGrafico.visible) return;
 
+            // Se o texto ainda estiver sendo digitado, completa ele imediatamente ao invés de avançar a fala
             if (this.textoDigitando) {
                 if (this.timerDigitacao) {
                     this.timerDigitacao.remove(false);
@@ -137,6 +138,7 @@ class desfecho extends Phaser.Scene {
                 return;
             }
 
+            // Avança para a próxima fala
             this.linhaAtual++;
 
             if (this.linhaAtual < this.dialogo.length) {
@@ -187,6 +189,7 @@ class desfecho extends Phaser.Scene {
             this.fundoBotaoVoltar.setFillStyle(0xe0e0e0);
         });
 
+        // Remove o efeito de hover quando o mouse sair do botão
         this.fundoBotaoVoltar.on('pointerout', () => {
             this.fundoBotaoVoltar.setFillStyle(0xffa500);
         });
@@ -238,6 +241,7 @@ class desfecho extends Phaser.Scene {
             this.timerDigitacao = null;
         }
 
+        // Guarda o estado de digitação para controle de avanço do diálogo
         this.textoDigitando = true;
         this.iconeTeclaE.setVisible(false);
 
@@ -320,6 +324,7 @@ class desfecho extends Phaser.Scene {
         return 0xf6f1e8;
     }
 
+    // Desenha o balão graficamente
     desenharBalao(x, y, largura, altura, nomeFalante) {
         this.balaoGrafico.clear();
 
@@ -330,6 +335,7 @@ class desfecho extends Phaser.Scene {
         const bottom = y + altura / 2;
         const corBalao = this.obterCorBalao(nomeFalante);
 
+        // Guarda as bordas do balão para controle de posicionamento dos elementos internos
         this.balaoLeft = left;
         this.balaoTop = top;
         this.balaoRight = right;
@@ -360,6 +366,7 @@ class desfecho extends Phaser.Scene {
             this.timerDigitacao = null;
         }
 
+        // Reseta o estado de digitação e esconde os elementos do balão
         this.balaoGrafico.clear();
         this.balaoGrafico.setVisible(false);
         this.textoBalao.setVisible(false);
@@ -380,6 +387,7 @@ class desfecho extends Phaser.Scene {
             ease: 'Sine.Out'
         });
 
+        // Faz o painel escurecer suavemente e depois mostra o texto de Fim de Jogo e o botão para voltar ao início
         this.tweens.add({
             targets: this.painelFinal,
             alpha: 0.65,

@@ -1,3 +1,4 @@
+// Cena de carregamento, exibida enquanto os recursos do jogo estão sendo carregados
 class loading extends Phaser.Scene {
     constructor() {
         super({ key: 'loading' });

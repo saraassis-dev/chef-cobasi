@@ -5,9 +5,9 @@ function getSelecaoInfos(scene) {
     let tipoPet = gameState.pet || "cachorro";
 
     return {
-        nomePlayer: scene.nomePlayer,
-        nomePet: scene.nomePet,
-        tipoPet: tipoPet
+        nomePlayer: scene.nomePlayer, // nome do jogador
+        nomePet: scene.nomePet, // nome do pet
+        tipoPet: tipoPet // tipo do pet (cachorro ou gato)
     };
 }
 

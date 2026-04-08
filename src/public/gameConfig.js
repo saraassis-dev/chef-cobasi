@@ -10,16 +10,18 @@ const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
 
-    player: getValidPlayer('mulherPreta'),
-    playerName: 'Jogador',
-    pet: getValidPet('cachorro'),
-    petName: 'Pet',
+    player: getValidPlayer('mulherPreta'), // personagem padrão caso algo dê errado na seleção
+    playerName: 'Jogador', // nome padrão caso algo dê errado na seleção
+    pet: getValidPet('cachorro'), // pet padrão caso algo dê errado na seleção
+    petName: 'Pet', 
 
+    // Tipo de ração atual, usado para determinar qual ração o jogador tem disponível na cozinha e no mini-game
     tipoRacaoAtual: 'standard',
     superPremiumConcluida: false,
     linhaAtual: 0
 };
 
+// Função para limpar as animações e texturas dos personagens, usada ao resetar o jogo para evitar bugs visuais
 function limparCacheDosPersonagens(scene) {
     if (!scene) return;
 
@@ -36,6 +38,7 @@ function limparCacheDosPersonagens(scene) {
         'petWalkMiniGame'
     ];
 
+    // As texturas são removidas para garantir que as novas seleções de personagem e pet sejam carregadas corretamente sem sobreposição de sprites antigos
     const texturas = ['player', 'pet', 'petCostas'];
 
     animacoes.forEach((key) => {
@@ -70,7 +73,7 @@ function resetGameState(scene) {
     gameState.superPremiumConcluida = false;
     gameState.linhaAtual = 0;
 
-    limparCacheDosPersonagens(scene);
+    limparCacheDosPersonagens(scene); // Limpa as animações e texturas para evitar bugs visuais ao resetar o jogo
 
     // Para a cena de desfecho
     scene.scene.stop('desfecho');

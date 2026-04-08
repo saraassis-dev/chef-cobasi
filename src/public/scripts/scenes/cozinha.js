@@ -67,19 +67,23 @@ class cozinha extends Phaser.Scene {
             .setDisplaySize(width, height)
             .setOrigin(0, 0);
 
+            // Adiciona o armário correspondente ao tipo de ração atual
         this.letraE = this.add.image(160, 100, 'teclaE')
             .setVisible(false)
             .setScale(0.4)
             .setDepth(200);
 
+            // Configura o armário com base no tipo da ração atual
         this.bancada = this.add.image(width / 2 * 1.505, height * 0.7, 'bancada')
             .setDepth(3)
             .setScale(0.37);
 
+            // Configura o caldeirão
         this.add.image(width * 0.83, height / 5.3, 'geladeira')
             .setDepth(3)
             .setScale(0.6);
 
+            // Configura o caldeirão
         this.camaCao = this.add.image(width * 0.1, height * 0.5, 'camaCao').setDepth(0);
 
         this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
@@ -167,12 +171,14 @@ class cozinha extends Phaser.Scene {
             .setDepth(2000)
             .setVisible(false);
 
+            // Fundo do painel de descrição
         const bgDesc = this.add.rectangle(20, 0, 500, 200, 0x000000, 0.7)
             .setStrokeStyle(3, 0xffffff);
 
         this.iconDescricao = this.add.image(-170, 0, '...') // Placeholder inicial
             .setScale(0.15);
 
+            // Texto do painel de descrição
         this.textoDescricao = this.add.text(-120, 0, '', {
             fontSize: '14px',
             fontFamily: 'pixel-font',
@@ -181,6 +187,7 @@ class cozinha extends Phaser.Scene {
             lineSpacing: 10
         }).setOrigin(0, 0.5);
 
+        // Adiciona os elementos ao container de descrição
         this.containerDescricao.add([bgDesc, this.iconDescricao, this.textoDescricao]);
 
         const dialogBox = new DialogBox(this);
@@ -225,6 +232,7 @@ class cozinha extends Phaser.Scene {
 
         this.criarExclamacao();
 
+        // Animação de fechar o armário (se necessário para futuras interações)
         this.anims.create({
             key: 'closeCupboard',
             frames: this.anims.generateFrameNumbers('armario', { start: 1, end: 0 }),
@@ -378,9 +386,11 @@ class cozinha extends Phaser.Scene {
             tipoSalvo = 'standard';
         }
 
+        // Se o tipo salvo for posterior ao tipo atual na progressão, reseta para o tipo atual (evita inconsistências caso o player tenha avançado e depois recarregado a página)
         this.racaoAtual.tipo = tipoSalvo;
         this.superPremiumConcluida = !!superPremiumConcluidaSalva;
 
+        // Atualiza o gameState com os valores corrigidos (caso tenha havido correção)
         gameState.tipoRacaoAtual = this.racaoAtual.tipo;
         gameState.superPremiumConcluida = this.superPremiumConcluida;
     }
@@ -392,11 +402,13 @@ class cozinha extends Phaser.Scene {
             statusPetCompleto.fome = 25;
             statusPetCompleto.energia = 25;
         }
+        // Note que a ração premium só tem status melhores que a standard se tiver sido concluída a produção da super premium, para incentivar o jogador a avançar na história e não ficar preso na premium.
         else if (this.racaoAtual.tipo === 'premium') {
             statusPetCompleto.vida = 40;
             statusPetCompleto.fome = 40;
             statusPetCompleto.energia = 0;
         }
+        // Já a super premium tem status muito melhores mesmo sem ter sido concluída, para dar um gostinho do que vem pela frente e incentivar o jogador a avançar.
         else if (this.racaoAtual.tipo === 'superPremium') {
             if (this.superPremiumConcluida) {
                 statusPetCompleto.vida = 90;
@@ -410,6 +422,7 @@ class cozinha extends Phaser.Scene {
         }
     }
 
+    // Atualiza o painel de receita com os ingredientes da ração atual
     atualizarPainelReceita() {
         if (this.painelReceita) {
             this.painelReceita.destroy();
@@ -443,9 +456,11 @@ class cozinha extends Phaser.Scene {
         if (typeof ingredientes !== 'undefined') {
             const itensRacao = ingredientes.filter(i => i.armario === this.racaoAtual.tipo);
 
+            // Define a posição inicial para os ingredientes, e o espaçamento entre eles
             let offsetY = 80;
             const espacamentoEntreItens = 65;
 
+            // Para cada ingrediente da ração atual, adiciona o ícone e o nome ao painel de receita
             itensRacao.forEach(item => {
                 const escalaBase = 0.08;
                 const escalaFinal = escalaBase * (item.escala || 1);
@@ -454,6 +469,7 @@ class cozinha extends Phaser.Scene {
                 // Como agora tem 'nomeExibicao', não precisa-se mais do replace complexo
                 let nomeParaMostrar = item.nomeExibicao || item.nome;
 
+                // Controla a quebra de linha manualmente usando '\n' no nomeExibicao, para evitar quebras em lugares estranhos. Se não tiver '\n', o wordWrap do Phaser cuida disso automaticamente.
                 let txt = this.add.text(80, offsetY, nomeParaMostrar, {
                     fontFamily: 'Arial',
                     fontSize: '22px',
@@ -494,11 +510,13 @@ class cozinha extends Phaser.Scene {
             statusPetCompleto.fome = 40;
             statusPetCompleto.energia = 100;
         }
+        // Note que a ração premium só tem status melhores que a standard se tiver sido concluída a produção da super premium, para incentivar o jogador a avançar na história e não ficar preso na premium.
         else if (this.racaoAtual.tipo === 'premium') {
             statusPetCompleto.vida = 65;
             statusPetCompleto.fome = 65;
             statusPetCompleto.energia = 100;
         }
+        // Já a super premium tem status muito melhores mesmo sem ter sido concluída, para dar um gostinho do que vem pela frente e incentivar o jogador a avançar.
         else if (this.racaoAtual.tipo === 'superPremium') {
             statusPetCompleto.vida = 90;
             statusPetCompleto.fome = 90;
@@ -508,6 +526,7 @@ class cozinha extends Phaser.Scene {
         atualizarHudCompleta(this, this.hud);
     }
 
+    // Cria o ícone de exclamação para orientações
     criarExclamacao() {
         this.exclamacaoOrientacao = this.add.image(0, 0, 'exclamacao')
             .setScale(0.22)
@@ -515,6 +534,7 @@ class cozinha extends Phaser.Scene {
             .setVisible(false);
     }
 
+    // Mostra a exclamação de orientação em uma posição específica (usada para indicar o armário ou o ingrediente do tutorial)
     mostrarExclamacao(x, y) {
         if (!this.exclamacaoOrientacao) return;
 
@@ -523,12 +543,14 @@ class cozinha extends Phaser.Scene {
 
     }
 
+    // Esconde a exclamação de orientação
     esconderExclamacao() {
         if (this.exclamacaoOrientacao) {
             this.exclamacaoOrientacao.setVisible(false);
         }
     }
 
+    // Mostra a exclamação sobre o armário correspondente à ração atual, indicando onde o jogador deve ir para pegar os ingredientes
     mostrarExclamacaoArmario() {
         if (!this.racaoAtual.armario) return;
 
@@ -539,6 +561,7 @@ class cozinha extends Phaser.Scene {
         );
     }
 
+    // Inicia a sequência de interação com os ingredientes, liberando-os para o jogador e mostrando o tutorial visual
     iniciarSequenciaIngredientes() {
         // Libera os ingredientes da bancada para interação
         if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
@@ -556,6 +579,7 @@ class cozinha extends Phaser.Scene {
         this.ativarTutorialIngrediente();
     }
 
+    // Mostra a exclamação sobre o primeiro ingrediente a ser inserido, indicando para o jogador onde ele deve ir para pegar o ingrediente
     ativarTutorialIngrediente() {
         if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
             this.ingredienteTutorial = null;
@@ -568,6 +592,7 @@ class cozinha extends Phaser.Scene {
         this.mostrarExclamacao(this.ingredienteTutorial.x, this.ingredienteTutorial.y - 55);
     }
 
+    // Quando o jogador pega um ingrediente, se for o ingrediente do tutorial, mostra a exclamação sobre o caldeirão para indicar onde ele deve colocar o ingrediente
     aoPegarIngrediente(ingrediente) {
         if (!ingrediente || this.mostrouTutorialIngrediente || ingrediente !== this.ingredienteTutorial) {
             return;
@@ -577,6 +602,7 @@ class cozinha extends Phaser.Scene {
         this.mostrarExclamacao(this.caldeirao.x, this.caldeirao.y - 120);
     }
 
+    // Quando o jogador coloca um ingrediente no caldeirão, se for o ingrediente do tutorial, encerra o tutorial visual
     aoColocarIngredienteNoCaldeirao() {
         if (!this.mostrouTutorialPanela) {
             // Depois da primeira inserção, encerra o tutorial visual
@@ -639,6 +665,7 @@ class cozinha extends Phaser.Scene {
             }
         }
 
+        // Exibe as mensagens no DialogBox, e ao finalizar, atualiza a linha atual no gameState para avançar a narrativa
         if (mensagens.length > 0) {
             this.textoInstrucao.startDialog(mensagens, () => {
                 gameState.linhaAtual += mensagens.length;
@@ -650,6 +677,7 @@ class cozinha extends Phaser.Scene {
         }
     }
 
+    // Atualiza o painel de descrição do ingrediente, mostrando o ícone e o texto explicativo. Usado no tutorial para explicar os ingredientes para o jogador.
     atualizarDescricaoIngrediente(nomeTextura, texto) {
         if (!this.containerDescricao) return;
 
@@ -659,6 +687,7 @@ class cozinha extends Phaser.Scene {
         this.containerDescricao.setVisible(true);
     }
 
+    // Esconde o painel de descrição do ingrediente
     esconderDescricaoIngrediente() {
         if (this.containerDescricao) {
             this.containerDescricao.setVisible(false);

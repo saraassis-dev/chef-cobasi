@@ -1,3 +1,5 @@
+// ArmarioInterativo.js
+// Define a classe ArmarioInterativo, que representa um armário que o player pode interagir para pegar ingredientes
 class ArmarioInterativo extends ElementoInterativo {
     constructor(scene, x, y, dadosArmario) {
         super(scene, x, y, {
@@ -16,6 +18,7 @@ class ArmarioInterativo extends ElementoInterativo {
             onInteragir: () => this.toggleArmario()
         });
 
+        // Salva os dados do armário para uso futuro (como tipo, estado aberto/fechado, etc.)
         this.dados = dadosArmario;
         this.xPos = dadosArmario.xPos;
         this.yPos = dadosArmario.yPos;
@@ -26,15 +29,15 @@ class ArmarioInterativo extends ElementoInterativo {
     toggleArmario() {
         // Se já estiver aberto, fecha ou manda os ingredientes para a bancada
         if (this.dados.estaAberto) {
-            if (this.dados.ingredientesJaColetados) {
-                this.sprite.play('closeCupboard', true);
+            if (this.dados.ingredientesJaColetados) { 
+                this.sprite.play('closeCupboard', true); // animação de fechar o armário
                 this.dados.estaAberto = false;
             } else {
-                mudarPosicaoIngredientes(this.scene);
+                mudarPosicaoIngredientes(this.scene); // move os ingredientes para a bancada, mas mantém o armário aberto
                 this.dados.ingredientesJaColetados = true;
             }
         } else {
-            this.sprite.play('openCupboard', true);
+            this.sprite.play('openCupboard', true); // animação de abrir o armário
             this.dados.estaAberto = true;
 
             if (this.scene.exclamacaoOrientacao) {
@@ -46,11 +49,13 @@ class ArmarioInterativo extends ElementoInterativo {
                 const tipoRacaoAtual = this.scene.racaoAtual.tipo;
                 const esteArmarioEhOAtual = tipoRacaoAtual === this.dados.tipo && !gameState.superPremiumConcluida;
 
+                // Verifica se é o momento certo da animação para liberar os ingredientes, e se o armário aberto é o correspondente à ração atual
                 if (anim.key === 'openCupboard' && frame.progress >= 0.8 && !this.dados.ingredientesJaColetados && esteArmarioEhOAtual) {
                     this.sprite.off('animationupdate');
                     this.scene.racaoAtual.armario = this;
                     cozinhaAddIngredientesNaCena(this.scene, this.scene.racaoAtual);
 
+                    // Marca que os ingredientes já foram coletados para não permitir coletar novamente
                     this.dados.jaCozinhado = false;
                     this.exibirNarrativaIntroducao();
                 }
@@ -58,6 +63,7 @@ class ArmarioInterativo extends ElementoInterativo {
         }
     }
 
+    // Método específico para exibir a narrativa de introdução quando o armário é aberto pela primeira vez
     exibirNarrativaIntroducao() {
         const tipo = this.dados.tipo;
         let linhaInicial;
@@ -79,9 +85,11 @@ class ArmarioInterativo extends ElementoInterativo {
                 return;
         }
 
+        // Salva o tipo da ração atual no estado global para ser usado em outras cenas, como a de seleção de ingredientes
         this.scene.racaoAtual.tipo = tipo;
         gameState.linhaAtual = linhaInicial;
 
+        // Chama a função da cena para exibir o próximo diálogo, passando a quantidade de linhas que devem ser exibidas para cada tipo de armário
         if (typeof this.scene.exibirProximoDialogo === 'function') {
             this.scene.exibirProximoDialogo(quantidadeLinhas);
         }

@@ -23,6 +23,7 @@ const ingredientes = [
     { nome: 'vitaminasSuperPremium', nomeExibicao: 'Vitaminas', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/vitamina.png', armario: 'superPremium' }
 ];
 
+// Função para carregar os ingredientes na fase da cozinha
 const carregarAssetsCozinha = (scene) => {
     ingredientes.forEach(item => {
         scene.load.image(item.nome, item.path); // carrega cada ingrediente pelo nome
@@ -64,6 +65,7 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
             }
         );
 
+        // Inicialmente, os ingredientes começam invisíveis e depois aparecem suavemente
         novoIngredienteInterativo.setAlpha(0);
         scene.grupoIngredientesInseridos.push(novoIngredienteInterativo);
         scene.grupoInterativos.push(novoIngredienteInterativo);
@@ -79,6 +81,7 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
     }
 }
 
+// Remove os ingredientes atuais da cena
 const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
     if (scene.grupoIngredientesInseridos) {
         scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy()); // remove ingredientes atuais

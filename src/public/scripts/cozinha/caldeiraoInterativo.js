@@ -1,3 +1,4 @@
+// Caldeirão Interativo - Gerencia a lógica de colocar ingredientes, atualizar a visual do caldeirão e interagir com o pet
 class CaldeiraoInterativo extends ElementoInterativo {
     constructor(scene, x, y, textura) {
         super(scene, x, y, {
@@ -41,6 +42,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
         }
     }
 
+    // Lógica para quando o player interage com o caldeirão
     toggleCaldeirao() {
         const player = this.scene.player || null;
 
@@ -236,6 +238,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
         }
     }
 
+    // Permite ajustar o total de ingredientes exigidos para a receita atual, baseado na contagem real dos ingredientes necessários
     setTotalIngredientes(total) {
         this.totalExigido = total > 0 ? total : 1;
     }

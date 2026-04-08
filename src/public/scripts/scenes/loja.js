@@ -144,6 +144,7 @@ class loja extends Phaser.Scene {
         this.keys = configControls(this);
     }
 
+    // função de update, que é chamada a cada frame, para atualizar a lógica da cena, como movimentação dos personagens e interações
     update() {
         listeningControls(this.player, this.pet, this.keys);
     }

@@ -495,10 +495,12 @@ function iniciarFimDeJogoMiniGame(scene) {
         scene.pet.anims.stop();
     }
 
+    // desativa física do pet e objetos para evitar interações após o fim do jogo
     if (scene.pet && scene.pet.body) {
         scene.pet.body.enable = false;
     }
 
+    // Percorre todos os objetos do cenário para desativar suas físicas e evitar interações após o fim do jogo
     scene.objetosCenario.forEach(obj => {
         if (obj.body) obj.body.enable = false;
     });
