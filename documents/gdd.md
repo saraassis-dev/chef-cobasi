@@ -590,7 +590,8 @@ Com essas três fases, o jogador percorre uma jornada completa sobre nutrição 
 
 ## 3.7. Mecânicas do jogo 
 
-Nesta seção, são apresentadas as mecânicas do jogo, responsáveis por definir não apenas as ações do jogador, mas também como o sistema responde a essas interações. As mecânicas envolvem movimentação, interação com objetos e NPCs, preparo de ração e funcionamento do minigame, elementos centrais da jogabilidade. Nesse sentido, o jogador utiliza as teclas "W", "A", "S" e "D" para se movimentar pelos cenários (jardim, hall, corredores, cozinha e minigame). A tecla "E" permite interagir com objetos, coletar ingredientes e iniciar diálogos com a atendente (NPC). O mouse é utilizado para selecionar os botões e avançar telas.
+Nesta seção, são apresentadas as mecânicas do jogo, responsáveis por definir não apenas as ações do jogador, mas também como o sistema responde a essas interações. As mecânicas envolvem movimentação, interação com objetos e NPCs, preparo de ração e funcionamento do minigame, elementos centrais da jogabilidade. Nesse sentido, o jogador utiliza as teclas "W", "A", "S" e "D" para se movimentar pelos cenários (jardim, hall, corredores, cozinha e minigame). A tecla "E" permite interagir com objetos, coletar ingredientes e iniciar diálogos com a atendente (NPC). O mouse é utilizado para selecionar os botões e avançar telas. Durante a interação, o sistema responde de forma dinâmica, por exemplo, na cozinha, os ingredientes coletados são combinados conforme a receita, gerando diferentes tipos de ração. Cada tipo influencia diretamente o desempenho do pet no minigame. No minigame, o pet se move automaticamente, enquanto o jogador desvia de obstáculos; colisões reduzem a energia, e o tempo de sobrevivência define a pontuação. A qualidade da ração impacta a resistência do pet, alterando a taxa de perda de energia.
+
 
 | Mecânicas | Comandos | Ação | 
 |----------|----------|----------|
