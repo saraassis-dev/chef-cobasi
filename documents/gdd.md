@@ -1513,6 +1513,42 @@ O problema mais crítico e transversal é a **cena da loja**, que concentra o ma
 
 ### 5.2.2 Melhorias
 
+Com base nos resultados dos testes de jogabilidade realizados nos três contextos (Cobasi, Inteli e público-alvo), foram identificados pontos de melhoria a serem implementados ou planejados para as próximas iterações do projeto. As melhorias estão organizadas por prioridade.
+
+Prioridade Alta
+1. Cena da loja — orientação ao jogador
+Problema identificado: A cena da loja foi o ponto de maior confusão em todos os grupos de teste. Três testadores da Cobasi apontaram diretamente a falta de orientação nessa cena, e um testador do Inteli reportou problemas de colisão nos armários.
+Melhoria planejada: Adicionar indicadores visuais (setas, destacamentos ou tooltips) que orientem o jogador sobre o que fazer em cada etapa da loja. Revisar e recalibrar as hitboxes dos armários para eliminar os problemas de colisão.
+
+2. Textos e diálogos — velocidade e legibilidade
+Problema identificado: Testadores de todos os três grupos relataram que as legendas passam rápido demais, que a fonte é pequena e que há excesso de texto em algumas cenas, especialmente no hall.
+Melhoria planejada: Aumentar o tempo de exibição das legendas proporcionalmente ao número de caracteres. Aumentar o tamanho da fonte nas caixas de diálogo. Revisar os textos do hall para reduzir o volume de conteúdo exibido de uma só vez, priorizando as informações mais essenciais.
+
+3. Bug do balão de diálogo
+Problema identificado: Três testadores independentes (Júlia Barbosa no Inteli, Gabrielle Costa e Henrique Pereira no público-alvo) sinalizaram que o balão de diálogo não tem tamanho fixo — apenas as letras se movem — e que o contraste do balão é insuficiente.
+Melhoria planejada: Corrigir o componente de UI do balão de diálogo para que seu tamanho permaneça estático independentemente do conteúdo. Aumentar o contraste entre o balão e o fundo da cena.
+
+4. Colisões do pet e dos móveis
+Problema identificado: Julia Barbosa (público-alvo) relatou que o pet trava em alguns móveis durante a navegação.
+Melhoria planejada: Revisar as hitboxes de todos os móveis interativos e do personagem do pet, ajustando as colisões para garantir fluidez na movimentação pelo cenário.
+
+Prioridade Média
+5. Minigame — instruções e duração
+Problema identificado: As instruções do minigame não prenderam a atenção dos jogadores (relatado por Maria Lima e Gabrielle Costa no público-alvo). Davi Araújo sugeriu que as instruções apareçam apenas na primeira sessão. Henrique Pereira classificou o minigame como longo demais.
+Melhoria planejada: Reformular a apresentação das instruções do minigame para torná-las mais visuais e objetivas. Exibir as instruções completas apenas na primeira vez que o jogador acessa o minigame, substituindo por um lembrete resumido nas vezes seguintes. Avaliar o balanceamento da duração do minigame, considerando encurtá-lo ou dividir em etapas menores.
+
+6. Áudio — balanceamento da trilha sonora
+Problema identificado: Maria Lima (público-alvo) apontou que o volume da música de fundo compete com a leitura dos textos do jogo, dificultando a absorção do conteúdo narrativo.
+Melhoria planejada: Reduzir o volume da trilha sonora durante cenas com diálogo ou instrução textual, ou implementar um sistema de ducking de áudio que abaixe automaticamente a música quando caixas de texto estiverem ativas.
+
+7. Diferenciação visual entre tipos de diálogo
+Problema identificado: Maria Lima (público-alvo) e Moara Souza (Cobasi) sinalizaram dificuldade em distinguir diálogos de instrução de jogo das falas narrativas das personagens.
+Melhoria planejada: Criar uma diferenciação visual clara entre os dois tipos de diálogo — por exemplo, usando cores, ícones ou formatos de balão distintos para instruções de mecânica e para falas das personagens.
+
+Prioridade Baixa
+8. Transições de cena
+Problema identificado: Julia Barbosa (público-alvo) apontou que a troca entre a cena da cozinha e o minigame ocorre com corte seco, o que prejudica a percepção de qualidade da produção.
+Melhoria planejada: Implementar um efeito de fade (escurecimento gradual) nas transições entre cenas, começando pela transição entre a cozinha e o minigame e, posteriormente, aplicando o mesmo padrão às demais trocas de cenário.
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros 
   O desenvolvimento e a aplicação inicial do jogo educativo para a Cobasi demonstraram um bom alinhamento 
