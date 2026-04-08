@@ -15,7 +15,7 @@ class hallCobasi extends Phaser.Scene {
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
 
         // Carrega as spritesheets dos personagens definidas no controls.js
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     // Cria os elementos da cena
@@ -110,7 +110,7 @@ class hallCobasi extends Phaser.Scene {
         this.player.body.setOffset(80, 160);
 
         // Cria as animações dos personagens apenas uma vez
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
 
         // Inicia o player parado para frente e o pet na animacao idle correta
         this.player.play('frontIdle');
@@ -514,6 +514,6 @@ class hallCobasi extends Phaser.Scene {
 
         // Atualiza a movimentação normal da cena
         // Atualiza movimentacao do player e do pet usando controls.js
-        listeningControls(this.player, this.pet, this.keys);
+        controleMovimentacaoGeral(this.player, this.pet, this.keys);
     }
 }

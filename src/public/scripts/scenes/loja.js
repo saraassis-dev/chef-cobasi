@@ -21,7 +21,7 @@ class loja extends Phaser.Scene {
         this.load.image('prateleiraPremium', 'assets/ambient/parados/loja/prateleiraPremium.png');
         this.load.image('prateleiraSuperPremium', 'assets/ambient/parados/loja/prateleiraSuperPremium.png');
 
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     // cria a cena, adicionando os elementos visuais, personagens e colisoes
@@ -92,7 +92,7 @@ class loja extends Phaser.Scene {
         this.player.body.setSize(45, 20);
         this.player.body.setOffset(80, 160);
 
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
 
         this.player.play('frontIdle');
         this.pet.play('petIdle');
@@ -145,6 +145,6 @@ class loja extends Phaser.Scene {
     }
 
     update() {
-        listeningControls(this.player, this.pet, this.keys);
+        controleMovimentacaoGeral(this.player, this.pet, this.keys);
     }
 }

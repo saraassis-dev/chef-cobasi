@@ -16,13 +16,13 @@ class IngredienteInterativo extends ElementoInterativo {
             elementoInterativoPosX: 40,
             elementoInterativoPosY: -45,
             podeInteragir: dadosIngrediente.interagivel,
-            onInteragir: () => this.toggleIngrediente()
+            onInteragir: () => this.interagirIngredientes()
         });
 
         this.dados = dadosIngrediente; // standard, premium, etc.
         this.textura = textura;
 
-        this.isHeld = false;
+        this.segurandoIngrediente = false;
         // Faz o ingrediente acompanhar o player quando estiver sendo segurado
         // Adiciona um listener para o evento de update da cena
         this.scene.events.on('update', this.update, this);
@@ -40,7 +40,7 @@ class IngredienteInterativo extends ElementoInterativo {
     }
 
     update() {
-        if (this.isHeld && this.scene && this.scene.player) {
+        if (this.segurandoIngrediente && this.scene && this.scene.player) {
             const suavidade = 0.7; // Entre 0 e 1 (quanto menor, mais lento segue)
 
             // Faz o ingrediente seguir o player com movimento suave
@@ -58,9 +58,9 @@ class IngredienteInterativo extends ElementoInterativo {
         }
     }
 
-    toggleIngrediente() {
+    interagirIngredientes() {
         // Se o próprio ingrediente já estiver sendo segurado, não faz nada
-        if (this.isHeld) return;
+        if (this.segurandoIngrediente) return;
 
         // Se o player já estiver segurando ALGUM ingrediente, impede de pegar outro
         if (this.scene && this.scene.player) {
@@ -70,7 +70,7 @@ class IngredienteInterativo extends ElementoInterativo {
         }
 
         // Alterna o estado para "segurando"
-        this.isHeld = true;
+        this.segurandoIngrediente = true;
 
         // Traz o ingrediente para a frente do player
         this.setDepth(this.scene.player ? this.scene.player.depth + 1 : 10);

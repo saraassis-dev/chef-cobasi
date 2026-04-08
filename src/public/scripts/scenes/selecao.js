@@ -209,7 +209,7 @@ class selecaoPersonagem extends Phaser.Scene {
     }
 
     update() {
-        const isInputValido = () => {
+        const validarNome = () => { //
             const inputLimpo = this.inputNomePlayer.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
         };
@@ -224,7 +224,7 @@ class selecaoPersonagem extends Phaser.Scene {
             this.botaoProximo.disableInteractive();
         };
 
-        if (isInputValido()) {
+        if (validarNome()) {
             if (this.botaoProximo.isTinted === true)
                 ativarBotaoProximo();
         } else {
@@ -235,13 +235,13 @@ class selecaoPersonagem extends Phaser.Scene {
     // Função que faz todos os personagens rodarem
     atualizarCarrossel(lista) {
         const total = lista.length;
-        const idxEsq = (this.indiceAtual - 1 + total) % total;
-        const idxDir = (this.indiceAtual + 1) % total;
+        const indexEsquerdo = (this.indiceAtual - 1 + total) % total;
+        const indexDireito = (this.indiceAtual + 1) % total;
 
         // Atualiza as três posições do carrossel
-        this.spriteOpcaoEsquerda.setTexture(lista[idxEsq].key);
+        this.spriteOpcaoEsquerda.setTexture(lista[indexEsquerdo].key);
         this.spriteOpcaoCentro.setTexture(lista[this.indiceAtual].key);
-        this.spriteOpcaoDireita.setTexture(lista[idxDir].key);
+        this.spriteOpcaoDireita.setTexture(lista[indexDireito].key);
 
         // Animação de "pulo" no personagem central
         this.tweens.add({
@@ -304,20 +304,20 @@ class selecaoPet extends Phaser.Scene {
 
         // Cria os sprites dos pets
         dadosPets.forEach((pet, index) => {
-            let sprite = this.physics.add.sprite(pet.x, height * 0.44, pet.key);
-            sprite.setInteractive({ useHandCursor: true });
-            sprite.body.allowGravity = false;
+            let spritePet = this.physics.add.sprite(pet.x, height * 0.44, pet.key);
+            spritePet.setInteractive({ useHandCursor: true });
+            spritePet.body.allowGravity = false;
 
-            sprite.petIndex = index;
+            spritePet.petIndex = index;
 
             // EVENTO de clique no pet (seleção)
-            sprite.on('pointerdown', () => {
-                this.indiceAtual = sprite.petIndex;
+            spritePet.on('pointerdown', () => {
+                this.indiceAtual = spritePet.petIndex;
                 this.atualizarDestaque();
                 AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
             });
 
-            this.petsSprites.push(sprite);
+            this.petsSprites.push(spritePet);
         });
 
         // Botão para avançar para a próxima cena
@@ -357,7 +357,7 @@ class selecaoPet extends Phaser.Scene {
     }
 
     update() {
-        const isInputValido = () => {
+        const validarNome = () => {
             const inputLimpo = this.inputNomePet.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
         };
@@ -372,7 +372,7 @@ class selecaoPet extends Phaser.Scene {
             this.botaoProximo.disableInteractive();
         };
 
-        if (isInputValido()) {
+        if (validarNome()) {
             if (this.botaoProximo.isTinted === true)
                 ativarBotaoProximo();
         } else {
@@ -382,19 +382,19 @@ class selecaoPet extends Phaser.Scene {
 
     // Função para atualizar o destaque visual do pet selecionado
     atualizarDestaque() {
-        this.petsSprites.forEach((sprite, index) => {
+        this.petsSprites.forEach((spritePet, index) => {
             if (index === this.indiceAtual) {
                 // O pet selecionado fica em destaque
-                sprite.setScale(1.7);
-                sprite.clearTint();
+                spritePet.setScale(1.7);
+                spritePet.clearTint();
 
                 this.tweens.add({
-                    targets: sprite, scale: 1.4, duration: 100, yoyo: true
+                    targets: spritePet, scale: 1.4, duration: 100, yoyo: true
                 });
             } else {
                 // Os outros pets ficam apagados
-                sprite.setScale(1);
-                sprite.setTint(0x444444);
+                spritePet.setScale(1);
+                spritePet.setTint(0x444444);
             }
         });
     }

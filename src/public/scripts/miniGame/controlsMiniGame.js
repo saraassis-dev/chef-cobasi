@@ -1,5 +1,5 @@
 //      PRELOAD
-function preloadCharacterMiniGame(scene) {
+function carregarPersonagemMiniGame(scene) {
     limparCacheDosPersonagens(scene);
 
     // Valores padrão corrigidos conforme os arquivos existentes
@@ -14,7 +14,7 @@ function preloadCharacterMiniGame(scene) {
 }
 
 //      ANIMAÇÕES
-function createCharacterAnimationsMiniGame(scene) {
+function criarAnimacaoMiniGame(scene) {
 
     // ANIMAÇÕES DO PET
 

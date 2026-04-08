@@ -11,7 +11,7 @@ class desfecho extends Phaser.Scene {
         this.load.image('teclaE', 'assets/icons/teclaE.png')
 
         // Load player e pet
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     create() {
@@ -284,23 +284,23 @@ class desfecho extends Phaser.Scene {
         }
 
         // Posiciona o balao acima de quem esta falando
-        const x = personagemFalando.x - 420;
-        const y = personagemFalando.y - 150;
+        const balaoX = personagemFalando.x - 420;
+        const balaoY = personagemFalando.y - 150;
 
         // Desenha o balao
-        this.desenharBalao(x, y, largura, altura, nomeFalante);
+        this.desenharBalao(balaoX, balaoY, largura, altura, nomeFalante);
 
         // Posiciona o texto
-        this.textoBalao.setPosition(x, y);
+        this.textoBalao.setPosition(balaoX, balaoY);
 
         this.posicionarTeclaE();
     }
 
     posicionarTeclaE() {
-        const x = this.balaoRight - 30;
-        const y = this.balaoBottom - 25;
+        const teclaEX = this.balaoDireita - 30;
+        const teclaEY = this.balaoBase - 25;
 
-        this.iconeTeclaE.setPosition(x, y);
+        this.iconeTeclaE.setPosition(teclaEX, teclaEY);
     }
 
     // Desenha o balão graficamente
@@ -323,31 +323,31 @@ class desfecho extends Phaser.Scene {
     desenharBalao(x, y, largura, altura, nomeFalante) {
         this.balaoGrafico.clear();
 
-        const left = x - largura / 2;
-        const top = y - altura / 2;
-        const right = x + largura / 2;
-        const middleY = y;
-        const bottom = y + altura / 2;
+        const esquerda = x - largura / 2;
+        const topo = y - altura / 2;
+        const direita = x + largura / 2;
+        const meioY = y;
+        const base = y + altura / 2;
         const corBalao = this.obterCorBalao(nomeFalante);
 
-        this.balaoLeft = left;
-        this.balaoTop = top;
-        this.balaoRight = right;
-        this.balaoBottom = bottom;
+        this.balaoEsquerda = esquerda;
+        this.balaoTopo = topo;
+        this.balaoDireita = direita;
+        this.balaoBase = base;
 
         // Estilo do balão
         this.balaoGrafico.fillStyle(corBalao, 1);
         this.balaoGrafico.lineStyle(5, 0x5c4033, 1);
 
         // Corpo principal do balão
-        this.balaoGrafico.fillRoundedRect(left, top, largura, altura, 16);
-        this.balaoGrafico.strokeRoundedRect(left, top, largura, altura, 16);
+        this.balaoGrafico.fillRoundedRect(esquerda, topo, largura, altura, 16);
+        this.balaoGrafico.strokeRoundedRect(esquerda, topo, largura, altura, 16);
 
         // Seta lateral apontando para a direita
         this.balaoGrafico.beginPath();
-        this.balaoGrafico.moveTo(right, middleY - 12);
-        this.balaoGrafico.lineTo(right + 22, middleY);
-        this.balaoGrafico.lineTo(right, middleY + 12);
+        this.balaoGrafico.moveTo(direita, meioY - 12);
+        this.balaoGrafico.lineTo(direita + 22, meioY);
+        this.balaoGrafico.lineTo(direita, meioY + 12);
         this.balaoGrafico.closePath();
         this.balaoGrafico.fillPath();
         this.balaoGrafico.strokePath();

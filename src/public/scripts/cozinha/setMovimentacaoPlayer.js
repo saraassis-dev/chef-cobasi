@@ -1,7 +1,7 @@
 function settarMovimentacaoPlayer(scene) {
     scene.input.keyboard.createCursorKeys();
 
-    createCharacterAnimations(scene);
+    criarAnimacaoPersonagens(scene);
 
     settarPersonagensCena(scene, scene.scale.width, scene.scale.height);
 

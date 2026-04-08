@@ -1,5 +1,5 @@
 // preload dos elementos de instrução e interface
-function preloadInstrusoesMiniGame(scene) {
+function carregarInstrucoesMiniGame(scene) {
     scene.load.image('seta', 'assets/icons/seta.png'); // carrega imagem da seta de navegação
     scene.load.image('teclaA', 'assets/icons/teclaA.png'); // carrega imagem da tecla A
     scene.load.image('teclaD', 'assets/icons/teclaD.png'); // carrega imagem da tecla D
@@ -20,7 +20,7 @@ const escalaSetHover = 0.78; // escala usada ao passar o mouse
 // Define o delay do botão baseado no tipo de ração
 
 
-function obterDelayInstrucaoMiniGame() {
+function tempoInstrucoesMiniGame() {
     const tipoRacaoAtual = gameState.tipoRacaoAtual;
     
     // Standard: 3 segundos de bloqueio
@@ -31,7 +31,7 @@ function obterDelayInstrucaoMiniGame() {
     return 0; // sem delay
 }
 
-function criarBotaoVoltarMiniGame(scene) {
+function criarBotaoVoltarCozinha(scene) {
     const width = scene.scale.width; // largura da tela
     const height = scene.scale.height; // altura da tela
 
@@ -55,7 +55,7 @@ function criarBotaoVoltarMiniGame(scene) {
     scene.botaoVoltar.on('pointerdown', () => {
         if (!scene.jogoIniciado) {
             if (scene.paginaInstrucaoAtual === 1) { // se estiver na primeira página das instruções
-                mostrarPaginaFuncionamentoMiniGame(scene); // avança para segunda página
+                mostrarProximasIntrucoesMiniGame(scene); // avança para segunda página
             } else {
                 iniciarJogoMiniGame(scene); // inicia o mini game
             }
@@ -92,10 +92,11 @@ function criarBotaoVoltarMiniGame(scene) {
         }
     });
 
-    liberarBotaoVoltarMiniGame(scene, obterDelayInstrucaoMiniGame()); // libera o botão após alguns segundos
+    comecarBotaoMiniGame(scene, tempoInstrucoesMiniGame()); // libera o botão após alguns segundos
 }
 
-function liberarBotaoVoltarMiniGame(scene, delay = 0) { // define delay padrão como 0
+function comecarBotaoMiniGame(scene, delay = 0) { //
+    // define delay padrão como 0
     if (!scene.botaoVoltar) return;
 
     // estado inicial (vermelho e desativado)
@@ -341,7 +342,7 @@ function criarTelaInstrucaoMiniGame(scene) {
 }
 
 // MOSTRAR PAGINA 2 DAS INSTRUCOES
-function mostrarPaginaFuncionamentoMiniGame(scene) {
+function mostrarProximasIntrucoesMiniGame(scene) {
     scene.paginaInstrucaoAtual = 2; // muda para a segunda página
     scene.botaoVoltar.setScale(escalaSetaNormal);
 
@@ -366,7 +367,7 @@ function mostrarPaginaFuncionamentoMiniGame(scene) {
     scene.iconTronco.setVisible(true);
     scene.iconEnergia.setVisible(true);
 
-    liberarBotaoVoltarMiniGame(scene, obterDelayInstrucaoMiniGame()); // libera botão novamente após atraso
+    comecarBotaoMiniGame(scene, tempoInstrucoesMiniGame()); // libera botão novamente após atraso
 }
 
 // INICIAR JOGO
@@ -477,7 +478,7 @@ function iniciarFimDeJogoMiniGame(scene) {
     scene.velocidadeLateral = 0; // interrompe movimento lateral
     scene.proximoSpawn = Infinity; // impede novos spawns
 
-    pararTweensHud(scene.hud); // para animações da HUD
+    pararAnimacaoHud(scene.hud); // para animações da HUD
 
     if (scene.timerVelocidade) {
         scene.timerVelocidade.remove(false); // remove timer de lentidão se existir
