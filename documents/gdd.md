@@ -590,13 +590,7 @@ Com essas três fases, o jogador percorre uma jornada completa sobre nutrição 
 
 ## 3.7. Mecânicas do jogo 
 
-Nesta seção, serão apresentadas as mecânicas do jogo, que correspondem ao conjunto de funcionalidades responsáveis por assegurar
-seu funcionamento conforme o planejado pelos desenvolvedores. Essas mecânicas englobam a movimentação do personagem e as interações com 
-o ambiente e objetos, além do diálogo com a atendente (NPC), elementos que influenciam diretamente a jogabilidade.
-Nesse sentido, o jogador poderá utilizar as clássicas teclas "W", "A", "S" e "D" para navegar livremente e explorar 
-os cenários: o jardim, o hall, os corredores da Cobasi, a cozinha e o minigame. Dentro desses ambientes, será possível realizar 
-ações diretas por meio da tecla "E", que funcionará como o botão principal para interagir com os elementos desejados e iniciar conversas.
-
+Nesta seção, são apresentadas as mecânicas do jogo, responsáveis por definir não apenas as ações do jogador, mas também como o sistema responde a essas interações. As mecânicas envolvem movimentação, interação com objetos e NPCs, preparo de ração e funcionamento do minigame, elementos centrais da jogabilidade. Nesse sentido, o jogador utiliza as teclas "W", "A", "S" e "D" para se movimentar pelos cenários (jardim, hall, corredores, cozinha e minigame). A tecla "E" permite interagir com objetos, coletar ingredientes e iniciar diálogos com a atendente (NPC). O mouse é utilizado para selecionar os botões e avançar telas.
 
 | Mecânicas | Comandos | Ação | 
 |----------|----------|----------|
