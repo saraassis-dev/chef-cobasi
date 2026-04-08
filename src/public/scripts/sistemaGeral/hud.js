@@ -51,20 +51,24 @@ function preloadHudEnergia(scene) {
 
 // CRIAÇÃO DA HUD
 function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia'], statusBase = statusPetCompleto) {
-
     // CONFIGURAÇÃO FINAL DA HUD
     const configFinal = { ...statusHudConfig, ...config } // mistura config padrão com config personalizada
 
     // CONTAINER PRINCIPAL DA HUD
     const container = scene.add.container(0, 0) // container que agrupa toda a HUD
 
+    // CALCULA A ALTURA DINÂMICA DO FUNDO
+    // (número de status + 1 linha para ração) * espaço + padding superior/inferior
+    const numItens = statusVisiveis.length + 1;
+    const alturaFinal = (numItens * configFinal.espacoEntreStatus) + 90;
+
     // Adiciona o novo fundo de madeira (imagem hudBackground)
     const fundoHud = scene.add.image(
         configFinal.posicaoInicialX - 55,
         configFinal.posicaoInicialY - 60,
         'hudBackground'
-    )
-        .setOrigin(0, 0);
+    ).setOrigin(0, 0)
+        .setDisplaySize(350, alturaFinal);
 
     container.add(fundoHud) // adiciona fundo ao container
 

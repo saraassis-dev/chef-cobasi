@@ -17,7 +17,8 @@ class miniGame extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundo', 'assets/ambient/parados/miniGame/fundoMinigame.png'); // fundo do mini game
+        this.load.image('pontuacaoBackground', 'assets/pontuacaoBackground.png') // fundo de madeira
+        this.load.image('fundoMinigame', 'assets/ambient/parados/miniGame/fundoMinigame.png'); // fundo do mini game
         this.load.image('tronco', 'assets/ambient/parados/miniGame/tronco.png'); // obstaculo tronco
         this.load.image('pedra', 'assets/ambient/parados/miniGame/pedra.png'); // obstaculo pedra
         this.load.image('arbusto', 'assets/ambient/parados/arbusto.png'); // obstaculo arbusto
@@ -39,7 +40,7 @@ class miniGame extends Phaser.Scene {
 
         Som.tocarGame(); // toca musica ao iniciar a cena
 
-        this.fundo = this.add.tileSprite(0, 0, width, height, 'fundo') // cria fundo infinito
+        this.fundo = this.add.tileSprite(0, 0, width, height, 'fundoMinigame') // cria fundo infinito
             .setOrigin(0, 0) // origem no canto superior esquerdo
             .setScrollFactor(0); // fixa na câmera
 
@@ -102,16 +103,21 @@ class miniGame extends Phaser.Scene {
         }
         // PONTUACAO
         // Define as coordenadas centrais onde o placar vai ficar na tela
-        const xPlacar = 140;
-        const yPlacar = 155;
+        const xPlacar = 12;
+        const yPlacar = 220;
 
-        this.containerPontuacao = this.add.container(xPlacar, yPlacar);
+        this.containerPontuacao = this.add.container(xPlacar, yPlacar).setDepth(1000);
 
         this.fundoPontuacao = this.add.graphics(); // cria fundo visual do placar
 
-        this.fundoPontuacao.fillStyle(0x000000, 0.4); // cor e transparência do fundo
-        this.fundoPontuacao.fillRoundedRect(-220 / 2, -50 / 2, 220, 50, 15);
-        this.fundoPontuacao.setScrollFactor(0).setDepth(999); // fixa na câmera e ajusta profundidade
+        // Adiciona o novo fundo de madeira (imagem hudBackground)
+        this.fundoPontuacao = this.add.image(
+            0,
+            0,
+            'pontuacaoBackground'
+        ).setOrigin(0)
+            .setScrollFactor(0)
+            .setScale(1.66, 1.2); // Aumenta o comprimento em 50% e a altura 20%
 
         this.pontuacao = 0; // pontuacao atual
         this.distanciaAndada = 0; // distancia acumulada
@@ -119,11 +125,19 @@ class miniGame extends Phaser.Scene {
         this.pontosPorDistancia = 1; // pontos ganhos por ciclo de distancia
 
         // texto do placar
-        this.placar = this.add.text(0, 0, `Pontos: ${this.pontuacao}`, {
-            fontFamily: 'pixel-font',
-            fontSize: '22px',
-            fill: '#ffffff'
-        }).setScrollFactor(0).setDepth(1000).setOrigin(0.5);
+        this.placar = this.add.text(
+            this.fundoPontuacao.displayWidth / 2 - 65,
+            32, // Ajustado para o centro visual da madeira (fundo)
+            `Pontos: ${this.pontuacao}`,
+            {
+                fontFamily: 'pixel-font',
+                fontSize: '22px',
+                align: 'left',
+                fill: '#000000'
+            }
+        ).setScrollFactor(0)
+            .setDepth(1000)
+            .setOrigin(0.5);
 
         // Adiciona os elementos ao Container
         this.containerPontuacao.add([this.fundoPontuacao, this.placar]);
@@ -132,10 +146,8 @@ class miniGame extends Phaser.Scene {
         this.objetosCenario = []; // array que guarda todos os objetos ativos do cenário
 
         // COLISAO COM OBSTACULO E COLETAVEIS
-        // No Matter, em vez de overlap(),
-        // você escuta o evento global de colisão do mundo
+        // No Matter, em vez de overlap(), o sistema escuta o evento global de colisão do mundo
         this.matter.world.on('collisionstart', (event) => {
-
             // Não processa colisão se o jogo não estiver em andamento
             if (this.jogoEncerrado || this.fimDeJogoIniciando || !this.jogoIniciado) return;
 
@@ -294,7 +306,6 @@ class miniGame extends Phaser.Scene {
 
     // CRIAÇÃO DE OBJETOS DO CENÁRIO
     criarObjetoCenario(yPersonalizado = null) {
-
         // lista base de tipos de objetos
         const tiposObjetos = ['pedra', 'tronco', 'arbusto'];
 
