@@ -51,7 +51,7 @@ class DialogBox {
         this.keyE = scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E, false);
     }
 
-    startDialog(messages, onComplete = null) {
+    comecarDialogo(messages, onComplete = null) {
         // Remove digitação anterior, se existir
         if (this.timerDigitacao) {
             this.timerDigitacao.remove(false);
@@ -64,11 +64,10 @@ class DialogBox {
         this.currentMessageIndex = 0;
         this.container.setVisible(true);
         this.overlay.setVisible(true);
-        this.showNextMessage();
+        this.proximaMensagem();
     }
 
-    showNextMessage() {
-        // Enquanto houver falas pendentes, prepara a próxima mensagem
+    proximaMensagem() {
         if (this.currentMessageIndex < this.messages.length) {
             const message = this.messages[this.currentMessageIndex]; 
             this.textoCompleto = message;
@@ -166,7 +165,7 @@ class DialogBox {
         this.currentMessageIndex = 0;
         this.container.setVisible(true);
         this.overlay.setVisible(true);
-        this.showNextMessage();
+        this.proximaMensagem();
     }
 
     update() {
@@ -174,7 +173,7 @@ class DialogBox {
         if (this.overlay.visible && Phaser.Input.Keyboard.JustDown(this.keyE)) {
             // Só avança se o texto já terminou de digitar
             if (!this.textoDigitando) {
-                this.showNextMessage();
+                this.proximaMensagem();
             }
         }
     }

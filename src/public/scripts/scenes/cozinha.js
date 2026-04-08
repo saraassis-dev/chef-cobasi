@@ -21,7 +21,7 @@ class cozinha extends Phaser.Scene {
 
     // Precarrega os assets para a cena
     preload() {
-        mostrarTelaLoadingEnquantoImagensNaoCarregadas(this);
+        motrarLoadingEnquantoImagensNaoCarregam(this);
 
         this.load.image('cozinha', 'assets/ambient/parados/cozinha/cozinha.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png');
@@ -45,9 +45,9 @@ class cozinha extends Phaser.Scene {
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
         this.load.image('geladeira', 'assets/ambient/parados/cozinha/geladeira.png');
 
-        preloadCharacters(this);
+        carregarPersonagens(this);
         carregarAssetsCozinha(this);
-        preloadHudAll(this);
+        carregarHudTodos(this);
     }
 
     // Cria a cena, adicionando os elementos visuais, personagens e colisoes
@@ -244,7 +244,7 @@ class cozinha extends Phaser.Scene {
 
         // MOVIMENTAÇÃO 
         this.input.keyboard.createCursorKeys();
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
         settarPersonagensCena(this, this.scale.width, this.scale.height);
 
         this.keys = configControls(this);
@@ -629,11 +629,11 @@ class cozinha extends Phaser.Scene {
                 this.player.play('frontIdle', true);
             }
         } else {
-            listeningControls(this.player, null, this.keys);
+            controleMovimentacaoGeral(this.player, null, this.keys);
         }
 
         // Destranca o armário cujo tipo bate com a ração atual, caso ainda esteja trancado.
-        // Feito ANTES do checkSair para garantir que o unlock não bloqueie outras lógicas.
+        // Feito ANTES do checarSaiuCena para garantir que o unlock não bloqueie outras lógicas.
         this.grupoInterativos.forEach(elemento => {
             if (
                 elemento instanceof ArmarioInterativo &&
@@ -645,7 +645,7 @@ class cozinha extends Phaser.Scene {
         });
 
         // Cada objeto checa sua própria zona de saída
-        this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
+        this.grupoInterativos.forEach(obj => obj.checarSaiuCena(this.player));
 
         if (this.exclamacaoOrientacao && this.exclamacaoOrientacao.visible) {
             // Faz a exclamação flutuar
@@ -669,7 +669,7 @@ class cozinha extends Phaser.Scene {
 
         // Exibe as mensagens no DialogBox, e ao finalizar, atualiza a linha atual no gameState para avançar a narrativa
         if (mensagens.length > 0) {
-            this.textoInstrucao.startDialog(mensagens, () => {
+            this.textoInstrucao.comecarDialogo(mensagens, () => {
                 gameState.linhaAtual += mensagens.length;
                 this.dialogoFinalizado = true;
                 if (onComplete) onComplete();

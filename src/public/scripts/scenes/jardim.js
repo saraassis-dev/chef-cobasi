@@ -12,13 +12,13 @@ class jardim extends Phaser.Scene {
         this.load.image("exclamacao", "assets/icons/exclamacao.png");
 
         // Carrega player e pet dinamicamente com base no que foi escolhido
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     // Cria a cena, adicionando o fundo, os obstáculos, player e o pet
     create() {
         // Cria as animações do player e do pet a partir do controls.js
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
 
         // Configura as teclas puxando a função do controls.js
         this.keys = configControls(this);

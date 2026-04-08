@@ -25,9 +25,9 @@ class miniGame extends Phaser.Scene {
         this.load.image('rato', 'assets/ambient/parados/miniGame/rato.png'); // coletavel rato
         this.load.image('osso', 'assets/ambient/parados/miniGame/osso.png'); // coletavel osso
 
-        preloadInstrusoesMiniGame(this); // carrega imagens das instrucoes e game over
-        preloadCharacterMiniGame(this); // carrega sprites e configs dos pets
-        preloadHudEnergia(this); // carrega HUD de energia
+        carregarInstrucoesMiniGame(this); // carrega imagens das instrucoes e game over
+        carregarPersonagemMiniGame(this); // carrega sprites e configs dos pets
+        carregarHudEnergia(this); // carrega HUD de energia
     }
 
     // Cria os objetos e define as animações
@@ -74,7 +74,7 @@ class miniGame extends Phaser.Scene {
         // Coloca uma label no corpo para identificar colisões
         this.pet.body.label = 'pet';
 
-        createCharacterAnimationsMiniGame(this); // cria animações do pet
+        criarAnimacaoMiniGame(this); // cria animações do pet
         this.pet.play('petIdleMiniGame'); // toca animação idle, parado
 
         this.petEstaVermelho = false; // controla efeito visual de dano
@@ -90,13 +90,13 @@ class miniGame extends Phaser.Scene {
 
         switch (tipoRacaoAtual) {
             case 'standard':
-                statusDuranteGameStandard(this, null);
+                quedaEnergiaStandard(this, null);
                 break;
             case 'premium':
-                statusDuranteGamePremium(this, null);
+                quedaEnergiaPremium(this, null);
                 break;
             case 'superPremium':
-                statusDuranteGameSuperPremium(this, null);
+                quedaEnergiaSuperPremium(this, null);
                 break;
             default:
                 break;
@@ -301,7 +301,7 @@ class miniGame extends Phaser.Scene {
 
         // Ui de instrucao
         criarGameOverMiniGame(this);
-        criarBotaoVoltarMiniGame(this);
+        criarBotaoVoltarCozinha(this);
         criarTelaInstrucaoMiniGame(this);
     }
 

@@ -1,4 +1,4 @@
-function getSelecaoInfos(scene) {
+function infoSelecao(scene) {
     // Busca os nomes salvos e aplica um fallback caso algo não tenha sido definido
     scene.nomePlayer = gameState.playerName || "Você";
     scene.nomePet = gameState.petName || "Pet";

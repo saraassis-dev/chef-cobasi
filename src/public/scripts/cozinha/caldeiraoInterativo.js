@@ -14,11 +14,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
             elementoInterativoPosY: -50,
             podeInteragir: true,
 
-            onInteragir: () => this.toggleCaldeirao()
+            onInteragir: () => this.interagirCaldeirao()
         });
 
         this.ingredientesColocados = 0;
-        this.totalExigido = 5; // Valor padrão, pode ser ajustado com setTotalIngredientes
+        this.totalExigido = 5; // Valor padrão, pode ser ajustado com totalIngredientes
 
         // Sequência visual do caldeirão
         this.texturasCaldeirao = [
@@ -42,8 +42,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
         }
     }
 
-    // Lógica para quando o player interage com o caldeirão
-    toggleCaldeirao() {
+    interagirCaldeirao() {
         const player = this.scene.player ? this.scene.player : null;
 
         // Se o player estiver com ingrediente, coloca no caldeirão
@@ -133,7 +132,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
         if (this.ingredientesColocados === 0 && typeof ingredientes !== 'undefined') {
             const tipoReceita = this.scene.racaoAtual.tipo;
             const qtdExigida = ingredientes.filter(i => i.armario === tipoReceita).length;
-            this.setTotalIngredientes(qtdExigida);
+            this.totalIngredientes(qtdExigida);
         }
 
         this.ingredientesColocados++;
@@ -238,8 +237,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
         }
     }
 
-    // Permite ajustar o total de ingredientes exigidos para a receita atual, baseado na contagem real dos ingredientes necessários
-    setTotalIngredientes(total) {
+    totalIngredientes(total) {
         this.totalExigido = total > 0 ? total : 1;
     }
 }

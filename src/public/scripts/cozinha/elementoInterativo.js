@@ -82,7 +82,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
     }
 
     // Método para ser chamado no UPDATE da cena
-    checkSair(player) {
+    checarSaiuCena(player) {
         if (!this.scene || !this.active) return; // Segurança caso o objeto tenha sido destruído
 
         if (this.playerPerto && !this.scene.physics.overlap(player, this.hitbox)) {

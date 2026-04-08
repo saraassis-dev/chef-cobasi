@@ -77,16 +77,16 @@ class TutorialHud {
             this.scene.player.body.setVelocity(0);
         }
 
-        this.showStep();
+        this.mostrarInstrucoes();
     }
 
-    showStep() {
+    mostrarInstrucoes() {
         if (this.currentStep < this.steps.length) {
             const step = this.steps[this.currentStep];
             this.textoMsg.setText(step.texto);
 
             // Atualiza a posição do spotlight
-            this.updateSpotlight(step.y);
+            this.focarHud(step.y);
 
             // Atualiza a posição da caixa de texto
             const posY = step.y;
@@ -100,11 +100,11 @@ class TutorialHud {
                 ease: 'Power2'
             });
         } else {
-            this.finish();
+            this.fimInstrucoes();
         }
     }
 
-    updateSpotlight(targetY) {
+    focarHud(targetY) {
         const { width, height } = this.scene.scale;
 
         // Limpa e redesenha o overlay escuro
@@ -142,7 +142,7 @@ class TutorialHud {
         this.overlay.strokeRoundedRect(focusX - 3, focusY - 3, focusW + 6, focusH + 6, 12);
     }
 
-    finish() {
+    fimInstrucoes() { //
         this.overlay.setVisible(false);
         this.containerMsg.setVisible(false);
         if (this.onComplete) {
@@ -154,7 +154,7 @@ class TutorialHud {
         // Só processa a tecla E se o tutorial estiver ativo (overlay visível)
         if (this.overlay.visible && Phaser.Input.Keyboard.JustDown(this.keyE)) {
             this.currentStep++;
-            this.showStep();
+            this.mostrarInstrucoes();
         }
     }
 }

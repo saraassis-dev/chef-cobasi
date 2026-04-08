@@ -15,7 +15,7 @@ class ArmarioInterativo extends ElementoInterativo {
             zonaW: 255,
             zonaH: 340,
             podeInteragir: !dadosArmario.estaTrancado,
-            onInteragir: () => this.toggleArmario()
+            onInteragir: () => this.interagirArmario()
         });
 
         // Salva os dados do armário para uso futuro (como tipo, estado aberto/fechado, etc.)
@@ -26,7 +26,7 @@ class ArmarioInterativo extends ElementoInterativo {
         scene.physics.add.collider(scene.player, this.sprite);
     }
 
-    toggleArmario() {
+    interagirArmario() {
         // Se já estiver aberto, fecha ou manda os ingredientes para a bancada
         if (this.dados.estaAberto) {
             if (this.dados.ingredientesJaColetados) { 
@@ -53,7 +53,7 @@ class ArmarioInterativo extends ElementoInterativo {
                 if (anim.key === 'openCupboard' && frame.progress >= 0.8 && !this.dados.ingredientesJaColetados && esteArmarioEhOAtual) {
                     this.sprite.off('animationupdate');
                     this.scene.racaoAtual.armario = this;
-                    cozinhaAddIngredientesNaCena(this.scene, this.scene.racaoAtual);
+                    adicionarIngredientesCena(this.scene, this.scene.racaoAtual);
 
                     // Marca que os ingredientes já foram coletados para não permitir coletar novamente
                     this.dados.jaCozinhado = false;

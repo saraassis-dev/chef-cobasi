@@ -31,7 +31,7 @@ const carregarAssetsCozinha = (scene) => {
 }
 
 // Adiciona os ingredientes na cena
-const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
+const adicionarIngredientesCena = (scene, racaoAtual) => {
     scene.grupoIngredientesInseridos = [];
 
     // Pega as posições padrões no armário para inserção dos ingredientes
@@ -81,8 +81,7 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
     }
 }
 
-// Remove os ingredientes atuais da cena
-const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
+const removerIngredientesCena = (scene, racaoAtual) => {
     if (scene.grupoIngredientesInseridos) {
         scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy()); // remove ingredientes atuais
         scene.grupoIngredientesInseridos = [];

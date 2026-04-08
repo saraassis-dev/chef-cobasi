@@ -13,7 +13,7 @@ class introducaoNarrativa extends Phaser.Scene {
 
         //Carrega as spritesheets de animação
         // Carrega player e pet usando o mesmo sistema do resto do jogo
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     // Cria a cena, adicionando o fundo, as nuvens e os personagens
@@ -23,7 +23,7 @@ class introducaoNarrativa extends Phaser.Scene {
 
         // Toca o som da loja ao entrar na cena
         Som.tocarLoja(); // toca som ao entrar na cena
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
 
         // Fundo da cena
         this.add.image(width / 2, height / 2, 'fundoCobasiExpandida')

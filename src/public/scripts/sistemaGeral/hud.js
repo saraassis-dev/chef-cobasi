@@ -30,7 +30,7 @@ const statusPetEnergia = {
 
 
 // PRELOAD DA HUD
-function preloadHudAll(scene) {
+function carregarHudTodos(scene) {
     scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
     scene.load.image('iconStandard', 'assets/icons/iconStandard.png') // carrega racao standard
     scene.load.image('iconPremium', 'assets/icons/iconPremium.png') // carrega racao premium
@@ -40,7 +40,7 @@ function preloadHudAll(scene) {
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega ícone de energia
 }
 
-function preloadHudEnergia(scene) {
+function carregarHudEnergia(scene) {
     scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
     scene.load.image('iconStandard', 'assets/icons/iconStandard') // carrega racao standard
     scene.load.image('iconPremium', 'assets/icons/iconPremium') // carrega racao premium
@@ -55,7 +55,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     const configFinal = { ...statusHudConfig, ...config } // mistura config padrão com config personalizada
 
     // CONTAINER PRINCIPAL DA HUD
-    const container = scene.add.container(0, 0) // container que agrupa toda a HUD
+    const containerHud = scene.add.container(0, 0) // container que agrupa toda a HUD
 
     // CALCULA A ALTURA DINÂMICA DO FUNDO
     // (número de status + 1 linha para ração) * espaço + padding superior/inferior
@@ -70,11 +70,11 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     ).setOrigin(0, 0)
         .setDisplaySize(350, alturaFinal);
 
-    container.add(fundoHud) // adiciona fundo ao container
+    containerHud.add(fundoHud) // adiciona fundo ao container
 
     // OBJETO DE CONTROLE DA HUD
     const hud = {
-        container: container,
+        container: containerHud,
         config: configFinal,
         icones: {},
         barras: {},
@@ -129,7 +129,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
             statusBase[chaveStatus] // valor inicial do status
         )
 
-        container.add([icone, fundoBarra, preenchimentoBarra]) // adiciona elementos ao container
+        containerHud.add([icone, fundoBarra, preenchimentoBarra]) // adiciona elementos ao container
 
         hud.icones[chaveStatus] = icone // salva ícone no objeto hud
         hud.barras[chaveStatus] = fundoBarra // salva fundo da barra
@@ -185,14 +185,14 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     ).setOrigin(0, 0.5)
 
     // ADICIONA O ÍCONE E O TEXTO AO CONTAINER
-    container.add([iconeTipoRacao, labelTipoRacao])
+    containerHud.add([iconeTipoRacao, labelTipoRacao])
 
     // CONFIGURAÇÃO DE FIXAÇÃO NA CÂMERA
     if (configFinal.fixaNaCamera) {
-        container.setScrollFactor(0) // fixa HUD na câmera
+        containerHud.setScrollFactor(0) // fixa HUD na câmera
     }
 
-    container.setDepth(999) // define profundidade da HUD
+    containerHud.setDepth(999) // define profundidade da HUD
 
     return hud // retorna objeto completo da HUD
 }
@@ -249,9 +249,9 @@ function desenharPreenchimentoBarra(
     if (valorSeguro <= 0) return;
 
     // AJUSTE: Recuamos 2 pixels para não sobrepor a borda
-    const offset = 2;
-    const larguraDisponivel = largura - (offset * 2);
-    const alturaDisponivel = altura - (offset * 2);
+    const deslocamento = 2;
+    const larguraDisponivel = largura - (deslocamento * 2);
+    const alturaDisponivel = altura - (deslocamento * 2);
     const larguraPreenchimento = (valorSeguro / 100) * larguraDisponivel;
 
     graphics.fillStyle(cor, 1)
@@ -272,8 +272,8 @@ function desenharPreenchimentoBarra(
 
     // desenha barra arredondada normalmente
     graphics.fillRoundedRect(
-        posicaoX + offset,               // Move um pouco para a direita
-        (posicaoY - altura / 2) + offset, // Move um pouco para baixo
+        posicaoX + deslocamento,               // Move um pouco para a direita
+        (posicaoY - altura / 2) + deslocamento, // Move um pouco para baixo
         larguraPreenchimento,
         alturaDisponivel,
         raioSeguro
@@ -352,8 +352,7 @@ function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
     })
 }
 
-// FUNÇÃO PARA PARAR TODOS OS TWEENS DE STATUS ATIVOS (ÚTIL PARA CENAS QUE REINICIAM O STATUS DO PET, POR EXEMPLO)
-function pararTweensHud(hud) {
+function pararAnimacaoHud(hud) {
     if (!hud || !hud.tweensStatus) return
 
     for (const nomeStatus in hud.tweensStatus) {
@@ -405,16 +404,16 @@ function statusCheioEnergia() {
 // DRENAGEM POR TIPO DE RAÇÃO
 
 // Standard
-function statusDuranteGameStandard(scene, hud = null) {
+function quedaEnergiaStandard(scene, hud = null) {
     scene.perdaEnergiaPorSegundo = 100 / 20 // energia total acaba em 20 segundos
 }
 
 // Premium
-function statusDuranteGamePremium(scene, hud = null) {
+function quedaEnergiaPremium(scene, hud = null) {
     scene.perdaEnergiaPorSegundo = 100 / 40 // energia total acaba em 40 segundos
 }
 
 // Super Premium
-function statusDuranteGameSuperPremium(scene, hud = null) {
+function quedaEnergiaSuperPremium(scene, hud = null) {
     scene.perdaEnergiaPorSegundo = 100 / 60 // energia total acaba em 60 segundos
 }
