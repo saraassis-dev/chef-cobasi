@@ -1227,7 +1227,7 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 | ------ | ------ |
 |    Nome do testador    |  Davi Araújo |
 |  Faixa etária  | 19-21       | 
-| Com frequência você joga?  |        | 
+| Com frequência você joga?  |Joga três vezes ou mais| 
 | O jogo foi frustrante?   |Joga ao menos uma vez por semana | 
 |O jogo foi muito irritante?  |Discordo totalmente  |
 |O jogo foi muito entediante?  |Discordo totalmente  |
@@ -1287,7 +1287,7 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 | ------ | ------ |
 |    Nome do testador    |  Henrique Araújo   |
 |  Faixa etária  | 19-21       | 
-| Com frequência você joga?  |oga três vezes por semana ou mais| 
+| Com frequência você joga?  |Joga três vezes por semana ou mais| 
 | O jogo foi frustrante?   |Discordo parcialmente | 
 |O jogo foi muito irritante?  |Discordo parcialmente  |
 |O jogo foi muito entediante?  |Discordo parcialmente  |
@@ -1439,7 +1439,7 @@ Arrumar colisões, pet está travando em alguns móveis.|
 
 ### 5.2.1.3 Análise das respostas e principais conclusões
 
-Agora com todos os 5 registros, aqui está a seção corrigida e completa:
+Agora com todos os registros, aqui está a seção corrigida e completa:
 
 ## 5.2.1.3 Análise das respostas e principais conclusões
 
