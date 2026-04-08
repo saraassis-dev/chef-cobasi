@@ -1589,7 +1589,7 @@ computadores gerou algumas incompatibilidades em celulares, limitando parte da e
 - Acessibilidade: O jogo em sua versão atual ainda precisa de adaptações para atender completamente aos 
 requisitos de acessibilidade para diferentes públicos.
 
-[INSERIR PONTO A MELHORAR 3, ex: Ritmo dos diálogos, balanceamento, etc.]
+- Maior variedade de minigames: Adicionar novos métodos para o teste de rações.
 
 **Plano de ações para melhorias futuras**:
 
@@ -1609,11 +1609,11 @@ evitar qualquer desistência do tutor por falta de interesse.
 Ainda que a primeira entrega se concentre na introdução do tutor ao universo nutricional e na mecânica
 da cozinha, o projeto possui um código altamente manutenível pensado para expansões.
 
-Como trabalhos futuros, prevê-se a criação de [INSERIR IDEIAS FUTURAS, ex: novas fases focadas em outros
-animais como gatos ou aves, novos minigames de cuidados pet, etc.]. Outras ideias incluem a integração
-direta do jogo com o próprio aplicativo mobile da Cobasi, permitindo que os cupons sejam resgatados 
-automaticamente no carrinho de compras, transformando o jogo em uma ferramenta estratégica definitiva
-de fidelização e vendas.
+Como trabalhos futuros, prevê-se a criação de sistema de seleção de raças tanto para gatos quanto para
+cachorros e adesão de sistema de customização do personagem próprio e do pet. Além disso um sistema de
+cuidados para pet, como opção de banho, adesão de novos minigames e tornando o jogo menos repetitivo.
+Por fim acredito que um sistema de culinária mais imerso, onde o próprio tutor meche a ração dentro da
+panela e verifica se ela está pronta.
 
 
 # <a name="c7"></a>7. Referências
