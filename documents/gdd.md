@@ -9,7 +9,7 @@
 
 - [Beatriz da Silva Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
 - [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
-- [Felipe Weisman Rabinovich](www.linkedin.com/in/felipe-rabinovich-916b013ba)
+- [Felipe Weisman Rabinovich](https://www.linkedin.com/in/felipe-rabinovich/)
 - [Guilherme Bassetti D'Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
 - [Isabella Cristhini Ferreira de Assis](https://www.linkedin.com/in/isabella-cristhini-284a22265)
 - [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
