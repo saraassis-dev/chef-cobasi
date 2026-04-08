@@ -38,16 +38,19 @@ const AudioManager = {
     audio.play().catch(() => { });
   },
 
+// Atalhos para efeitos sonoros usados no jogo
   tocarAu(latido) {
     const audio = new Audio(latido);
     audio.play().catch(() => { });
   },
 
+  // Toca miado de gato
   tocarMiau(somGato) {
     const audio = new Audio(somGato);
     audio.play().catch(() => { });
   },
 
+  // Toca som de "plim" para ações como entrar em tela cheia
   tocarPlim(panelaCheia) {
     const audio = new Audio(panelaCheia);
     audio.play().catch(() => { });

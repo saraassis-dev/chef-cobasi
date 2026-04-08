@@ -21,9 +21,11 @@ class introducaoNarrativa extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
+        // Toca o som da loja ao entrar na cena
         Som.tocarLoja(); // toca som ao entrar na cena
         createCharacterAnimations(this);
 
+        // Fundo da cena
         this.add.image(width / 2, height / 2, 'fundoCobasiExpandida')
             .setDisplaySize(width, height);
 

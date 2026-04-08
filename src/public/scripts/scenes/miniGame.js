@@ -1,4 +1,4 @@
-// Código em desenvolvimento - Sprint 4 e 5
+// Cena do Mini Game - Corrida Infinita
 
 class miniGame extends Phaser.Scene {
     constructor() {
@@ -211,6 +211,7 @@ class miniGame extends Phaser.Scene {
                         this.timerLento.remove(false);
                     }
 
+                    // Depois de 1 segundo, volta a velocidade ao normal
                     this.timerLento = this.time.delayedCall(1000, () => {
                         if (this.jogoEncerrado || this.fimDeJogoIniciando) return;
                         this.velocidadeBase = this.velocidadeBaseNormal;

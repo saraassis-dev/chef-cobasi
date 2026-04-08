@@ -1,3 +1,4 @@
+// Classe base para elementos interativos na cozinha, como fogão, pia, geladeira, etc.
 class ElementoInterativo extends Phaser.GameObjects.Container {
     constructor(scene, x, y, config) {
         super(scene, x, y);
@@ -22,6 +23,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
             ...config
         }
 
+        // Variáveis de controle de interação
         this.playerPerto = false;
         this.podeInteragir = config.podeInteragir !== undefined ? config.podeInteragir : true;
         this.onInteragir = config.onInteragir;
@@ -70,6 +72,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
         scene.physics.add.overlap(scene.player, this.hitbox, this.aoEntrar, null, this);
     }
 
+    // Método chamado quando o player entra na zona de interação
     aoEntrar() {
         if (!this.playerPerto && this.podeInteragir) {
             this.playerPerto = true;

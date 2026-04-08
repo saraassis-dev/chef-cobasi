@@ -1,3 +1,4 @@
+// Cena do Jardim - Tutorial de Movimentação
 class jardim extends Phaser.Scene {
     constructor() {
         super({ key: 'jardim' });
@@ -94,6 +95,7 @@ class jardim extends Phaser.Scene {
             .setDepth(900)
             .setVisible(false);
 
+            // Animação de flutuação da exclamação
         this.tweens.add({
             targets: this.exclamacaoSaida,
             y: this.height * 0.47,
@@ -143,6 +145,7 @@ class jardim extends Phaser.Scene {
         this.physics.add.collider(this.pet, this.hitboxObstaculos);
     }
 
+    // Função para atualizar o texto e avançar o passo do tutorial
     update() {
         if (this.passoTutorial < 4) {
             this.player.setVelocity(0); // Para o player se nao apertar a tecla certa
@@ -203,6 +206,7 @@ class jardim extends Phaser.Scene {
             // Libera o modo livre depois do tutorial
             this.player.setVelocity(0);
 
+            // Exibe a mensagem de modo livre apenas na primeira vez que chegar aqui
             if (!this.mensagemModoLivreExibida) {
                 this.mensagemModoLivreExibida = true; // Trava para repetir diversas vezes
 
@@ -290,6 +294,7 @@ class jardim extends Phaser.Scene {
             this.textoInstrucao.setText(novoTexto);
             this.temporizadorIniciado = false;
 
+            // Se for a mensagem final, deixa um tempo maior para ler e depois esconde o texto
             if (finalizou) {
                 this.time.delayedCall(3000, () => {
                     this.textoInstrucao.setVisible(false);

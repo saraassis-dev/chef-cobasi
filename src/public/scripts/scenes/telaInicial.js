@@ -48,10 +48,12 @@ class telaInicial extends Phaser.Scene {
         this.botaoInicio.setTint(0x999999); // escurece no hover
         });
 
+        // Remove o tint quando o mouse sair do botão
         this.botaoInicio.on('pointerout', () => {
             this.botaoInicio.clearTint();
         });
 
+        // Evento de clique do botão, que inicia o jogo
         this.botaoInicio.on('pointerdown', () => {
             Som.tocarLoja(); // toca após clique do usuário
 
@@ -87,6 +89,7 @@ class telaInicial extends Phaser.Scene {
                 .setScale(config.scale)
                 .setFlip(config.flipX, false);
 
+                // Anima a nuvem para se mover horizontalmente de um lado a outro da tela, com duração e delay configuráveis
             this.tweens.add({
                 targets: nuvem,
                 x: config.destinoX,
