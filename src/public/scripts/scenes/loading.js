@@ -14,7 +14,6 @@ class loading extends Phaser.Scene {
         // Padrao do tamanho da tela 1920x1080
         const { width, height } = this.scale;
 
-        // Mantém a identidade visual da seleção
         // Salva a imagem na variável 'fundo'
         this.add.image(0, 0, 'fundo').setDisplaySize(width, height).setOrigin(0, 0);
 

@@ -1,6 +1,4 @@
 // CONFIG PADRÃO DA HUD
-
-
 const statusHudConfig = {
     posicaoInicialX: 70, // posição inicial no eixo X
     posicaoInicialY: 80, // posição inicial no eixo Y
@@ -18,7 +16,6 @@ const statusHudConfig = {
 
 
 // STATUS BASE DO PET
-
 // Para cenas completas
 const statusPetCompleto = {
     vida: 25, // valor inicial de vida
@@ -33,7 +30,6 @@ const statusPetEnergia = {
 
 
 // PRELOAD DA HUD
-
 function preloadHudAll(scene) {
     scene.load.image('iconStandard', 'assets/icons/iconStandard.png') // carrega racao standard
     scene.load.image('iconPremium', 'assets/icons/iconPremium.png') // carrega racao premium
@@ -52,7 +48,6 @@ function preloadHudEnergia(scene) {
 
 
 // CRIAÇÃO DA HUD
-
 function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia'], statusBase = statusPetCompleto) {
 
     // CONFIGURAÇÃO FINAL DA HUD
@@ -63,16 +58,15 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
 
     const fundoHud = scene.add.graphics() // gráfico de fundo da HUD
 
-    // calcula altura do fundo conforme quantidade de status
-    const alturaFundo = 80 + statusVisiveis.length * configFinal.espacoEntreStatus
+    // Calcula altura do fundo conforme quantidade de status
+    const alturaFundo = 100 + statusVisiveis.length * configFinal.espacoEntreStatus
 
     fundoHud.fillStyle(0x000000, 0.4) // define cor e transparência do fundo
     fundoHud.fillRoundedRect(
         configFinal.posicaoInicialX - 40, // posição X do fundo
         configFinal.posicaoInicialY - 40, // posição Y do fundo
         220, // largura do fundo
-        alturaFundo, // altura do fundo
-        15 // arredondamento do fundo
+        alturaFundo // altura do fundo
     )
 
     container.add(fundoHud) // adiciona fundo ao container
@@ -98,7 +92,6 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
 
     // CRIAÇÃO DOS STATUS VISÍVEIS
     statusVisiveis.forEach((chaveStatus, indice) => {
-
         const posicaoY = configFinal.posicaoInicialY + indice * configFinal.espacoEntreStatus // calcula posição vertical do status
 
         const icone = scene.add.image(
@@ -106,8 +99,8 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
             posicaoY, // posição Y do ícone
             mapaStatus[chaveStatus] // textura do ícone
         )
-        .setOrigin(0.5) // centraliza origem
-        .setScale(configFinal.escalaIcone) // aplica escala
+            .setOrigin(0.5) // centraliza origem
+            .setScale(configFinal.escalaIcone) // aplica escala
 
         const fundoBarra = scene.add.graphics() // cria fundo da barra
 
@@ -147,9 +140,9 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
 
     // MAPA QUE CONVERTE O VALOR INTERNO EM TEXTO VISÍVEL
     const mapaTextoRacao = {
-        standard: 'Ração Standard',
-        premium: 'Ração Premium',
-        superPremium: 'Ração Super \n Premium'
+        standard: 'Standard',
+        premium: 'Premium',
+        superPremium: 'Super \n Premium'
     }
 
     // MAPA QUE CONVERTE O TIPO DE RAÇÃO EM TEXTURA
@@ -171,16 +164,16 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     // CRIA O ÍCONE DO TIPO DE RAÇÃO
     const iconeTipoRacao = scene.add.image(
         configFinal.posicaoInicialX, // mesmo X dos outros ícones
-        posicaoYTipoRacao, // fica abaixo da última HUD
+        posicaoYTipoRacao + 10, // fica abaixo da última HUD
         texturaIconeRacao // textura do ícone
     )
-    .setOrigin(0.5) // centraliza origem
-    .setScale(configFinal.escalaIconeRacao)
+        .setOrigin(0.5) // centraliza origem
+        .setScale(configFinal.escalaIconeRacao)
 
     // CRIA O TEXTO DO TIPO DE RAÇÃO
     const labelTipoRacao = scene.add.text(
         configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone, // alinha com o começo das barras
-        posicaoYTipoRacao - 12, // pequeno ajuste visual para centralizar com o ícone
+        posicaoYTipoRacao - 2, // pequeno ajuste visual para centralizar com o ícone
         textoTipoRacao, // texto exibido
         {
             fontFamily: 'pixel-font',
@@ -282,7 +275,6 @@ function desenharPreenchimentoBarra(
 
 
 // DEFINE COR CONFORME VALOR
-
 function pegarCorStatus(valor) {
     if (valor >= 70) {
         return 0x16a34a // verde para valor alto
@@ -297,7 +289,6 @@ function pegarCorStatus(valor) {
 
 
 // REDESENHA UM STATUS
-
 function redesenharHudStatus(scene, hud, nomeStatus, valor) {
     const valorVisual = Math.max(0, valor)
     const cor = pegarCorStatus(valorVisual)
@@ -316,7 +307,6 @@ function redesenharHudStatus(scene, hud, nomeStatus, valor) {
 
 
 // ATUALIZA UM STATUS COM ANIMAÇÃO
-
 function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
     const valorFinal = Phaser.Math.Clamp(novoValor, 0, 100)
     const valorInicial = hud.valoresAnimados[nomeStatus]
@@ -328,7 +318,7 @@ function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
         return
     }
 
-    // mata tween anterior desse status
+    // Mata tween anterior desse status
     if (hud.tweensStatus[nomeStatus]) {
         hud.tweensStatus[nomeStatus].stop()
         hud.tweensStatus[nomeStatus] = null

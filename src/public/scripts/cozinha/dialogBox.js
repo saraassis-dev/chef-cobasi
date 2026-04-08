@@ -24,7 +24,7 @@ class DialogBox {
 
         // 1. Criar o fundo da caixa
         // Usamos uma posição inicial que será atualizada no showNextMessage
-        this.container = scene.add.container(0, scene.scale.height / 2).setDepth(1000).setVisible(false);
+        this.container = scene.add.container(scene.scale.width, scene.scale.height / 2).setDepth(1000).setVisible(false);
 
         this.background = scene.add.graphics();
 
