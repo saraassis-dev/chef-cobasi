@@ -6,7 +6,7 @@ class loading extends Phaser.Scene {
     // precarrega as imagens para a tela de carregamento
     preload() {
         this.load.image('fundoLoading', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
-        this.load.image('logo', 'assets/icons/logoCobasiChef.png');
+        this.load.image('logo', 'assets/icons/logoNova.png');
     }
 
     // cria a cena de carregamento
