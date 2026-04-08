@@ -60,7 +60,7 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
     // CALCULA A ALTURA DINÂMICA DO FUNDO
     // (número de status + 1 linha para ração) * espaço + padding superior/inferior
     const numItens = statusVisiveis.length + 1;
-    const alturaFinal = (numItens * configFinal.espacoEntreStatus) + 90;
+    const alturaFinal = (numItens * configFinal.espacoEntreStatus) + 110;
 
     // Adiciona o novo fundo de madeira (imagem hudBackground)
     const fundoHud = scene.add.image(
