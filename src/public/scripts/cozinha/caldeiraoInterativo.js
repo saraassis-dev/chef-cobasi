@@ -165,18 +165,19 @@ class CaldeiraoInterativo extends ElementoInterativo {
             this.iconeE.setVisible(false);
             AudioManager.tocarPlim('assets/sons/panelaCheia.mp3');
 
+            // Define a linha de conclusão e quantas linhas exibir com base no tipo de ração atual
             switch (this.scene.racaoAtual.tipo) {
                 case 'standard':
-                    linhaConclusao = 9;   // "Parabéns!! Você produziu uma ração standard!"
-                    linhasParaExibir = 3; // Linhas 9, 10 e 11
+                    linhaConclusao = 9;   
+                    linhasParaExibir = 3; 
                     break;
                 case 'premium':
-                    linhaConclusao = 21;  // "Parabéns, X!! Você produziu uma ração premium!"
-                    linhasParaExibir = 2; // Linhas 21 e 22
+                    linhaConclusao = 21;  
+                    linhasParaExibir = 2; 
                     break;
                 case 'superPremium':
-                    linhaConclusao = 34;  // "Parabéns!! Você acabou de produzir uma ração super premium!"
-                    linhasParaExibir = 1; // Linha 34
+                    linhaConclusao = 34;  
+                    linhasParaExibir = 1; 
                     break;
                 default:
                     linhaConclusao = 9;
