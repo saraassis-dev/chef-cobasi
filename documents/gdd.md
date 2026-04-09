@@ -609,6 +609,7 @@ no uso da cozinha para a criação de ração e no atendimento feito pela NPC da
 
 
 ## 3.8. Implementação Matemática de Animação/Movimento
+[Código de Matemática](https://git.inteli.edu.br/graduacao/2026-1a/t25/g04/-/blob/main/src/public/scripts/cozinha/matematica.js?ref_type=heads)
 
 A movimentação de elementos no jogo foi implementada com base em modelos clássicos da cinemática, especificamente o Movimento Uniforme (MU) e o Movimento Uniformemente Variado (MUV).
 
@@ -722,6 +723,18 @@ Durante a execução, os valores das variáveis são exibidos no `console.log`, 
 - Posição nos eixos (`sx` e `sy`)
 
 Dessa forma, é possível observar claramente o comportamento tanto do Movimento Uniforme (MU) quanto do Movimento Uniformemente Variado (MUV), visualizando como tempo, velocidade, aceleração e posição variam conforme o tempo evolui.
+
+<p align="center"><em>Inicio do Console</em></p>
+
+<p align="center">
+  <img src="documents/assets/fotoConsoleMat1.png" width="500">
+</p>
+
+<p align="center"><em>Final do Console</em></p>
+
+<p align="center">
+  <img src="documents/assets/fotoConsoleMat2.png" width="500">
+</p>
 
 ---
 
