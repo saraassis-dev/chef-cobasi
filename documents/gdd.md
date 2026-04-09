@@ -44,7 +44,7 @@
 
 ### 1.1.1. Contexto da indústria
 
-A indústria pet no Brasil é a terceira maior do mundo e apresenta crescimento constante, impulsionado pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, além de marketplaces como Amazon e Mercado Livre, e e-commerces especializados como Petlove. As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
+A indústria pet no Brasil é a terceira maior do mundo, segundo a ABEMPET,  e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de marketplaces como Amazon e Mercado Livre, e e-commerces especializados como Petlove.  As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter
 
