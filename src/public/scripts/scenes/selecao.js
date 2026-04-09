@@ -265,12 +265,12 @@ class selecaoPet extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.image('fundoPet', './assets/ambient/parados/selecao/cobasiEmbacada.png');
+        this.load.image('fundoPet', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
-        this.load.image('cachorroSelecao', './assets/personagens/parados/cachorroSelecao.png');
-        this.load.image('gatoSelecao', './assets/personagens/parados/gatoSelecao.png');
-        this.load.image('textoPet', './assets/ambient/parados/selecao/selecionePet.png');
-        this.load.image('seta', './assets/icons/seta.png');
+        this.load.image('cachorroSelecao', 'assets/personagens/parados/cachorroSelecao.png');
+        this.load.image('gatoSelecao', 'assets/personagens/parados/gatoSelecao.png');
+        this.load.image('textoPet', 'assets/ambient/parados/selecao/selecionePet.png');
+        this.load.image('seta', 'assets/icons/seta.png');
     }
 
     create() {
