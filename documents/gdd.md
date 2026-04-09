@@ -1116,6 +1116,8 @@ O principal desafio técnico desta sprint foi a resolução de conflitos acumula
 
 A reformulação da HUD da cozinha apresentou um desafio simultaneamente técnico e de design. O redesenho do painel de receita no formato de embalagem de ração exigiu a reconstrução de componentes visuais já integrados à lógica do método atualizarPainelReceita(), mantendo a funcionalidade de checklist dinâmico sem a necessidade de reescrever a lógica central. Nesse novo modelo, os itens deixam de ser riscados e passam a ter sua cor alterada para verde à medida que os ingredientes são adicionados. Da mesma forma, a adição das exclamações sobre os alimentos da bancada demandou a criação de um sistema de sinalização desacoplado da lógica de coleta, garantindo que os indicadores desapareçam corretamente a cada ingrediente coletado, sem interferir nos eventos de overlap já configurados via physics.add.overlap.
 
+Por se tratar da sprint final, o MVP foi concluído e passou por um processo completo de revisão e validação. Foram realizados ajustes finais, testes de integração e verificação dos principais fluxos do jogo, assegurando estabilidade, coerência entre as funcionalidades implementadas e alinhamento com os objetivos definidos para o produto.
+
 # <a name="c5"></a>5. Testes
 
 ## 5.1. Casos de Testes
