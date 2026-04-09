@@ -2,15 +2,23 @@ const Som = {
   atual: null, // guarda a música de fundo que está tocando no momento
 
   tocar(arquivo) {
-    // Se já existir trilha tocando, interrompe antes de iniciar a nova
+    // Se o som solicitado já estiver tocando, não faz nada (evita reiniciar e flood de rede)
+    if (this.atual && this.atual.src.endsWith(arquivo)) {
+      return;
+    }
+
+    // Se já existir trilha tocando uma música diferente, interrompe antes de iniciar a nova
     if (this.atual) {
       this.atual.pause();
       this.atual.currentTime = 0;
     }
+
     // Cria um novo áudio em loop para a cena atual
     this.atual = new Audio(arquivo);
     this.atual.loop = true;
     this.atual.volume = 0.5;
+
+    // Tenta tocar e captura erros (como o de interação do usuário)
     this.atual.play().catch(() => { });
   },
 
@@ -38,7 +46,7 @@ const AudioManager = {
     audio.play().catch(() => { });
   },
 
-// Atalhos para efeitos sonoros usados no jogo
+  // Atalhos para efeitos sonoros usados no jogo
   tocarAu(latido) {
     const audio = new Audio(latido);
     audio.play().catch(() => { });
