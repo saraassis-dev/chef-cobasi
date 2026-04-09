@@ -159,15 +159,6 @@ class DialogBox {
         this.overlay.setVisible(visible);
     }
 
-    setText(message) {
-        // Permite exibir uma única mensagem usando o mesmo fluxo do diálogo completo
-        this.messages = [message];
-        this.currentMessageIndex = 0;
-        this.container.setVisible(true);
-        this.overlay.setVisible(true);
-        this.proximaMensagem();
-    }
-
     update() {
         // Só processa a tecla E se o diálogo estiver ativo
         if (this.overlay.visible && Phaser.Input.Keyboard.JustDown(this.keyE)) {

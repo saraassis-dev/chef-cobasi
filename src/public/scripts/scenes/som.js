@@ -14,21 +14,10 @@ const Som = {
     this.atual.play().catch(() => { });
   },
 
-  parar() {
-    // Limpa completamente a referência para evitar sobreposição entre cenas
-    if (this.atual) {
-      this.atual.pause();
-      this.atual.currentTime = 0;
-      this.atual = null;
-    }
-  },
-
-
   // Atalhos para as trilhas já usadas ao longo do jogo
   tocarFundo() { this.tocar('assets/sons/fundoCenas.mp3'); },
   tocarLoja() { this.tocar('assets/sons/fundoLoja.mp3'); },
   tocarGame() { this.tocar('assets/sons/fundoMinigame.mp3'); },
-  tocarDesfecho() { this.tocar('assets/sons/fundoDesfecho.mp3'); },
 };
 
 const AudioManager = {
