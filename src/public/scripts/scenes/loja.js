@@ -20,6 +20,7 @@ class loja extends Phaser.Scene {
         this.load.image('prateleiraEntrada', 'assets/ambient/parados/loja/prateleiraEntrada.png');
         this.load.image('prateleiraPremium', 'assets/ambient/parados/loja/prateleiraPremium.png');
         this.load.image('prateleiraSuperPremium', 'assets/ambient/parados/loja/prateleiraSuperPremium.png');
+        this.load.image('setaBranca', 'assets/icons/arrow-right.png');
 
         carregarPersonagens(this);
     }
