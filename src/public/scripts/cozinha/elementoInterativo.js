@@ -45,6 +45,15 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
             .setDepth(2);
         this.add(this.iconeE);
 
+        // Ícone de exclamação para o tutorial
+        // Inicialmente invisível e acima do objeto
+        this.exclamacao = scene.add.image(0, -60, 'exclamacao')
+            .setScale(0.22)
+            .setVisible(false)
+            .setDepth(20);
+        this.add(this.exclamacao);
+        this.tweenExclamacao = null;
+
         // Se você passar valores no config, ele usa. Se não, usa o tamanho do asset.
         const width = config.colW || this.sprite.width;
         const height = config.colH || this.sprite.height;
@@ -89,6 +98,33 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
             this.playerPerto = false;
             if (this.iconeE) this.iconeE.setVisible(false);
             if (this.scene.elementoAlvo === this) this.scene.elementoAlvo = null;
+        }
+    }
+
+    // Exibe ou esconde a exclamação com animação de flutuação
+    exibirExclamacao(visible) {
+        if (!this.exclamacao) return;
+
+        this.exclamacao.setVisible(visible);
+
+        if (visible) {
+            // Se já tiver um tween rodando, não cria outro
+            if (this.tweenExclamacao) return;
+
+            this.tweenExclamacao = this.scene.tweens.add({
+                targets: this.exclamacao,
+                y: -75, // Flutua um pouco para cima
+                duration: 800,
+                yoyo: true,
+                repeat: -1,
+                ease: 'Sine.easeInOut'
+            });
+        } else {
+            if (this.tweenExclamacao) {
+                this.tweenExclamacao.stop();
+                this.tweenExclamacao = null;
+                this.exclamacao.y = -60; // Reseta posição
+            }
         }
     }
 }

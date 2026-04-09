@@ -22,7 +22,7 @@ const escalaSetHover = 0.78; // escala usada ao passar o mouse
 
 function tempoInstrucoesMiniGame() {
     const tipoRacaoAtual = gameState.tipoRacaoAtual;
-    
+
     // Standard: 3 segundos de bloqueio
     if (tipoRacaoAtual === 'standard') {
         return 3000; // 3 segundos
@@ -60,35 +60,12 @@ function criarBotaoVoltarCozinha(scene) {
                 iniciarJogoMiniGame(scene); // inicia o mini game
             }
         } else if (scene.jogoEncerrado) {
+            // Proteção contra múltiplos cliques rápidos apenas na transição final
+            if (scene.transicaoIniciadaVoltar) return;
+            scene.transicaoIniciadaVoltar = true;
 
-            // Percorre todos os objetos visuais do cenário (obstáculos + coletáveis)
-            scene.objetosCenario.forEach(obj => {
-                if (!obj) return; // segurança para evitar erro
-
-                // Se o objeto tiver uma hitbox separada (caso do osso, pedra, arbusto)
-                if (obj.hitboxMatter) {
-                    scene.matter.world.remove(obj.hitboxMatter); // remove a hitbox do mundo físico
-                }
-
-                // Se for um objeto Matter direto (caso do rato ou tronco)
-                else if (obj.body) {
-                    scene.matter.world.remove(obj.body); // remove o body do mundo físico
-                }
-
-                // Remove o sprite/visual da tela
-                if (obj.destroy) {
-                    obj.destroy();
-                }
-            });
-
-            // Limpa os arrays de controle
-            scene.hitboxObstaculos = []; // limpa referências de hitboxes de obstáculos
-            scene.hitboxColetaveis = []; // limpa referências de hitboxes de coletáveis
-            scene.objetosCenario = [];   // limpa todos os objetos ativos da cena
-
-            // Reinicia a cena indo para a cozinha
-            scene.scene.stop('miniGame');
             scene.scene.start('cozinha');
+            scene.scene.stop('miniGame');
         }
     });
 

@@ -17,11 +17,11 @@ class IngredienteInterativo extends ElementoInterativo {
             zonaH: 100,
             elementoInterativoPosX: 40,
             elementoInterativoPosY: -45,
-            podeInteragir: dadosIngrediente.interagivel,
-            onInteragir: () => this.interagirIngredientes()
+            podeInteragir: dadosIngrediente.interagivel
         });
 
-        // Salva os dados do ingrediente para uso futuro (como descrição, tipo, etc.)
+        this.onInteragir = () => this.toggleIngrediente();
+
         this.dados = dadosIngrediente; // standard, premium, etc.
         this.textura = textura;
 
@@ -34,6 +34,11 @@ class IngredienteInterativo extends ElementoInterativo {
         this.on('destroy', () => {
             if (this.scene) {
                 this.scene.events.off('update', this.update, this);
+
+                // Remove do grupo de ingredientes inseridos da cena para manter o tutorial sincronizado
+                if (this.scene.grupoIngredientesInseridos) {
+                    this.scene.grupoIngredientesInseridos = this.scene.grupoIngredientesInseridos.filter(item => item !== this);
+                }
             }
         });
     }

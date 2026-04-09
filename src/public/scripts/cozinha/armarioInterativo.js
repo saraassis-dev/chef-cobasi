@@ -14,11 +14,11 @@ class ArmarioInterativo extends ElementoInterativo {
             // INTERACAO (Area para o "E" aparecer)
             zonaW: 255,
             zonaH: 340,
-            podeInteragir: !dadosArmario.estaTrancado,
-            onInteragir: () => this.interagirArmario()
+            podeInteragir: !dadosArmario.estaTrancado
         });
 
-        // Salva os dados do armário para uso futuro (como tipo, estado aberto/fechado, etc.)
+        this.onInteragir = () => this.toggleArmario();
+
         this.dados = dadosArmario;
         this.xPos = dadosArmario.xPos;
         this.yPos = dadosArmario.yPos;
@@ -26,23 +26,29 @@ class ArmarioInterativo extends ElementoInterativo {
         scene.physics.add.collider(scene.player, this.sprite);
     }
 
-    interagirArmario() {
+    toggleArmario() {
+        // Se estiver rodando uma animação, ignora novos cliques para evitar bugs de corrida
+        if (this.sprite.anims.isPlaying) {
+            return;
+        }
+
         // Se já estiver aberto, fecha ou manda os ingredientes para a bancada
         if (this.dados.estaAberto) {
             if (this.dados.ingredientesJaColetados) { 
                 this.sprite.play('closeCupboard', true); // animação de fechar o armário
                 this.dados.estaAberto = false;
             } else {
-                mudarPosicaoIngredientes(this.scene); // move os ingredientes para a bancada, mas mantém o armário aberto
-                this.dados.ingredientesJaColetados = true;
+                // Só permite coletar se os ingredientes já foram criados na cena
+                if (this.scene.grupoIngredientesInseridos && this.scene.grupoIngredientesInseridos.length > 0) {
+                    mudarPosicaoIngredientes(this.scene);
+                    this.dados.ingredientesJaColetados = true;
+                }
             }
         } else {
             this.sprite.play('openCupboard', true); // animação de abrir o armário
             this.dados.estaAberto = true;
 
-            if (this.scene.exclamacaoOrientacao) {
-                this.scene.exclamacaoOrientacao.setVisible(false); // esconde a seta do tutorial
-            }
+            this.exibirExclamacao(false); // esconde a seta do tutorial
 
             // Espera a animação quase terminar para liberar os ingredientes
             this.sprite.on('animationupdate', (anim, frame) => {

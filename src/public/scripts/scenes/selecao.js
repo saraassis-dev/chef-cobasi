@@ -334,6 +334,9 @@ class selecaoPet extends Phaser.Scene {
         });
 
         this.botaoProximo.on('pointerdown', () => {
+            if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+            this.transicaoIniciada = true;
+
             const nomeDigitado = this.inputNomePet.getChildByName('nameField').value;
 
             AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
@@ -344,7 +347,7 @@ class selecaoPet extends Phaser.Scene {
             gameState.petName = nomeDigitado;
 
             this.scene.stop('selecaoPet');
-            this.scene.start('jardim');
+            this.scene.start('cozinha');
         });
 
         // Efeito de piscar no botão avançar

@@ -12,10 +12,10 @@ class CaldeiraoInterativo extends ElementoInterativo {
             zonaH: 100,
             elementoInterativoPosX: 0,
             elementoInterativoPosY: -50,
-            podeInteragir: true,
-
-            onInteragir: () => this.interagirCaldeirao()
+            podeInteragir: true
         });
+
+        this.onInteragir = () => this.toggleCaldeirao();
 
         this.ingredientesColocados = 0;
         this.totalExigido = 5; // Valor padrão, pode ser ajustado com totalIngredientes
@@ -33,6 +33,8 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
     // Sobrescreve a entrada na área para filtrar quando o ícone "E" deve aparecer
     aoEntrar() {
+        if (!this.scene) return;
+
         const temIngrediente = this.scene.player && this.scene.player.ingredienteSegurado;
         const prontoParaPet = this.ingredientesColocados === this.totalExigido;
 
@@ -42,8 +44,10 @@ class CaldeiraoInterativo extends ElementoInterativo {
         }
     }
 
-    interagirCaldeirao() {
-        const player = this.scene.player ? this.scene.player : null;
+    toggleCaldeirao() {
+        if (!this.scene || !this.scene.player) return;
+
+        const player = this.scene.player;
 
         // Se o player estiver com ingrediente, coloca no caldeirão
         if (player && player.ingredienteSegurado) {
@@ -56,11 +60,6 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 this.scene.tigela.setTexture('tigelaCheia');
 
                 gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
-
-                // Atualiza o painel visual da cozinha com a nova Ração pra construir
-                if (typeof this.scene.atualizarPainelReceita === 'function') {
-                    this.scene.atualizarPainelReceita();
-                }
 
                 const destinoX = this.scene.tigela.x - 85;
                 const destinoY = this.scene.tigela.y - 20;
