@@ -609,7 +609,8 @@ no uso da cozinha para a criação de ração e no atendimento feito pela NPC da
 
 
 ## 3.8. Implementação Matemática de Animação/Movimento
-[Código de Matemática](https://git.inteli.edu.br/graduacao/2026-1a/t25/g04/-/blob/main/src/public/scripts/cozinha/matematica.js?ref_type=heads)
+[Código de matemática](https://git.inteli.edu.br/graduacao/2026-1a/t25/g04/-/blob/main/src/public/scripts/cozinha/matematica.js?ref_type=heads)
+[Parte do código que esta usando matemática](https://git.inteli.edu.br/graduacao/2026-1a/t25/g04/-/blob/main/src/public/scripts/scenes/cozinha.js?ref_type=heads#L264)
 
 A movimentação de elementos no jogo foi implementada com base em modelos clássicos da cinemática, especificamente o Movimento Uniforme (MU) e o Movimento Uniformemente Variado (MUV).
 
