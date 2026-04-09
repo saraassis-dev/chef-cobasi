@@ -67,10 +67,6 @@ class loja extends Phaser.Scene {
         // Adiciona a exclamacao na porta com animacao de flutuacao
         this.exclamacaoPorta = this.add.image(width * 0.145, height * 0.06, 'exclamacao').setScale(0.35);
 
-         // Adiciona a seta e setDepth garante que a seta sempre fica por cima
-        this.setaAmarela = this.add.image(0, 0, 'setaAmarela').setScale(0.09).setDepth(10);
-       
-
         this.tweens.add({
             targets: this.exclamacaoPorta,
             y: height * 0.08,
@@ -79,6 +75,10 @@ class loja extends Phaser.Scene {
             yoyo: true,
             ease: 'Sine.inOut'
         });
+
+        // Adiciona a seta e setDepth garante que a seta sempre fica por cima
+        this.setaAmarela = this.add.image(0, 0, 'setaAmarela').setScale(0.09).setDepth(10);
+
 
         // Personagens comecam fora da tela
         // pet
@@ -154,29 +154,27 @@ class loja extends Phaser.Scene {
     update() {
         controleMovimentacaoGeral(this.player, this.pet, this.keys);
 
-    // Posição do alvo (exclamação da porta)
-    const targetX = this.exclamacaoPorta.x;
-    const targetY = this.exclamacaoPorta.y;
+         // Posição do alvo (exclamação da porta)
+        const targetX = this.exclamacaoPorta.x;
+        const targetY = this.exclamacaoPorta.y;
 
-    // Calcula o ângulo entre o player e o alvo
-    const angle = Phaser.Math.Angle.Between(
-        this.player.x, this.player.y,
-        targetX, targetY
-    );
+        // Calcula o ângulo entre o player e o alvo
+        const angle = Phaser.Math.Angle.Between(
+            this.player.x, this.player.y,
+            targetX, targetY
+        );
 
-    // Distância acima do player onde a seta aparece (em pixels)
-    const offsetDistance = 130;
+        // Distância acima do player onde a seta aparece (em pixels)
+        const offsetDistance = 130;
 
-    // Posiciona a seta um pouco acima do player, apontando para o alvo
-    this.setaAmarela.x = this.player.x;
-    this.setaAmarela.y = this.player.y - offsetDistance;
+        // Posiciona a seta um pouco acima do player, apontando para o alvo
+        this.setaAmarela.x = this.player.x;
+        this.setaAmarela.y = this.player.y - offsetDistance;
 
-    // Rotaciona a seta para apontar em direção à exclamação
-    this.setaAmarela.setRotation(angle);
+        // Rotaciona a seta para apontar em direção à exclamação
+        this.setaAmarela.setRotation(angle);
 
-    // A imagem aponta para baixo por padrão, então usamos esse comando para zerar o angulo de 90graus.
-    this.setaAmarela.setRotation(angle - Math.PI / 2);
-}
-
+        // A imagem aponta para baixo por padrão, então usamos esse comando para zerar o angulo de 90graus.
+        this.setaAmarela.setRotation(angle - Math.PI / 2);
     }
-
+}
