@@ -1,23 +1,21 @@
 // CONFIG PADRÃO DA HUD
-
-
 const statusHudConfig = {
-    posicaoInicialX: 70, // posição inicial no eixo X
+    posicaoInicialX: 80, // posição inicial no eixo X
     posicaoInicialY: 80, // posição inicial no eixo Y
     espacoEntreStatus: 60, // espaço vertical entre cada status
+    escalaIconeRacao: 0.16, // escala dos ícones de racao
     escalaIcone: 0.3, // escala dos ícones
     distanciaBarraDoIcone: 40, // distância horizontal entre ícone e barra
-    larguraBarra: 100, // largura padrão da barra
+    larguraBarra: 150, // largura padrão da barra
     alturaBarra: 20, // altura padrão da barra
     raioBarra: 10, // arredondamento das barras
-    corFundoBarra: 0xffffff, // cor de fundo da barra
+    corFundoBarra: 0x9C6A3A, // cor de fundo da barra
     corBordaBarra: 0x222222, // cor da borda da barra
     fixaNaCamera: true // define se a HUD fica fixa na câmera
 }
 
 
 // STATUS BASE DO PET
-
 // Para cenas completas
 const statusPetCompleto = {
     vida: 25, // valor inicial de vida
@@ -32,47 +30,51 @@ const statusPetEnergia = {
 
 
 // PRELOAD DA HUD
-
-function preloadHudAll(scene) {
+function carregarHudAssets(scene) {
+    scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
+    scene.load.image('iconStandard', 'assets/icons/iconStandard.png') // carrega racao standard
+    scene.load.image('iconPremium', 'assets/icons/iconPremium.png') // carrega racao premium
+    scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium.png') // carrega racao super premium
     scene.load.image('iconeVida', 'assets/icons/vida.png') // carrega ícone de vida
     scene.load.image('iconeFome', 'assets/icons/fome.png') // carrega ícone de fome
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega ícone de energia
 }
 
-function preloadHudEnergia(scene) {
+function carregarHudEnergia(scene) {
+    scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
+    scene.load.image('iconStandard', 'assets/icons/iconStandard') // carrega racao standard
+    scene.load.image('iconPremium', 'assets/icons/iconPremium') // carrega racao premium
+    scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium') // carrega racao super premium
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega apenas ícone de energia
 }
 
 
 // CRIAÇÃO DA HUD
-
 function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia'], statusBase = statusPetCompleto) {
-
     // CONFIGURAÇÃO FINAL DA HUD
     const configFinal = { ...statusHudConfig, ...config } // mistura config padrão com config personalizada
 
     // CONTAINER PRINCIPAL DA HUD
-    const container = scene.add.container(0, 0) // container que agrupa toda a HUD
+    const containerHud = scene.add.container(0, 0) // container que agrupa toda a HUD
 
-    const fundoHud = scene.add.graphics() // gráfico de fundo da HUD
+    // CALCULA A ALTURA DINÂMICA DO FUNDO
+    // (número de status + 1 linha para ração) * espaço + padding superior/inferior
+    const numItens = statusVisiveis.length + 1;
+    const alturaFinal = (numItens * configFinal.espacoEntreStatus) + 110;
 
-    // calcula altura do fundo conforme quantidade de status
-    const alturaFundo = 80 + (statusVisiveis.length - 1) * configFinal.espacoEntreStatus 
+    // Adiciona o novo fundo de madeira (imagem hudBackground)
+    const fundoHud = scene.add.image(
+        configFinal.posicaoInicialX - 55,
+        configFinal.posicaoInicialY - 60,
+        'hudBackground'
+    ).setOrigin(0, 0)
+        .setDisplaySize(350, alturaFinal);
 
-    fundoHud.fillStyle(0x000000, 0.4) // define cor e transparência do fundo
-    fundoHud.fillRoundedRect(
-        configFinal.posicaoInicialX - 40, // posição X do fundo
-        configFinal.posicaoInicialY - 40, // posição Y do fundo
-        220, // largura do fundo
-        alturaFundo, // altura do fundo
-        15 // arredondamento do fundo
-    )
-
-    container.add(fundoHud) // adiciona fundo ao container
+    containerHud.add(fundoHud) // adiciona fundo ao container
 
     // OBJETO DE CONTROLE DA HUD
     const hud = {
-        container: container,
+        container: containerHud,
         config: configFinal,
         icones: {},
         barras: {},
@@ -91,7 +93,6 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
 
     // CRIAÇÃO DOS STATUS VISÍVEIS
     statusVisiveis.forEach((chaveStatus, indice) => {
-
         const posicaoY = configFinal.posicaoInicialY + indice * configFinal.espacoEntreStatus // calcula posição vertical do status
 
         const icone = scene.add.image(
@@ -99,8 +100,8 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
             posicaoY, // posição Y do ícone
             mapaStatus[chaveStatus] // textura do ícone
         )
-        .setOrigin(0.5) // centraliza origem
-        .setScale(configFinal.escalaIcone) // aplica escala
+            .setOrigin(0.5) // centraliza origem
+            .setScale(configFinal.escalaIcone) // aplica escala
 
         const fundoBarra = scene.add.graphics() // cria fundo da barra
 
@@ -128,20 +129,70 @@ function criarHud(scene, config = {}, statusVisiveis = ['vida', 'fome', 'energia
             statusBase[chaveStatus] // valor inicial do status
         )
 
-        container.add([icone, fundoBarra, preenchimentoBarra]) // adiciona elementos ao container
+        containerHud.add([icone, fundoBarra, preenchimentoBarra]) // adiciona elementos ao container
 
         hud.icones[chaveStatus] = icone // salva ícone no objeto hud
         hud.barras[chaveStatus] = fundoBarra // salva fundo da barra
         hud.preenchimentos[chaveStatus] = preenchimentoBarra // salva preenchimento da barra
         hud.valoresAnimados[chaveStatus] = statusBase[chaveStatus] // salva valor inicial animado
     })
+    // DEFINE O TIPO DE RAÇÃO ATUAL SALVO NO GAME STATE
+    const tipoRacaoAtual = gameState.tipoRacaoAtual || 'standard'
+
+    // MAPA QUE CONVERTE O VALOR INTERNO EM TEXTO VISÍVEL
+    const mapaTextoRacao = {
+        standard: 'Standard',
+        premium: 'Premium',
+        superPremium: 'Super\nPremium'
+    }
+
+    // MAPA QUE CONVERTE O TIPO DE RAÇÃO EM TEXTURA
+    const mapaIconeRacao = {
+        standard: 'iconStandard',
+        premium: 'iconPremium',
+        superPremium: 'iconSuperPremium'
+    }
+
+    // TEXTO FINAL QUE SERÁ MOSTRADO
+    const textoTipoRacao = mapaTextoRacao[tipoRacaoAtual];
+
+    // ÍCONE FINAL QUE SERÁ MOSTRADO
+    const texturaIconeRacao = mapaIconeRacao[tipoRacaoAtual];
+
+    // POSIÇÃO Y DA NOVA LINHA, FICANDO EMBAIXO DA ÚLTIMA HUD
+    const posicaoYTipoRacao = configFinal.posicaoInicialY + statusVisiveis.length * configFinal.espacoEntreStatus
+
+    // CRIA O ÍCONE DO TIPO DE RAÇÃO
+    const iconeTipoRacao = scene.add.image(
+        configFinal.posicaoInicialX, // mesmo X dos outros ícones
+        posicaoYTipoRacao + 10, // fica abaixo da última HUD
+        texturaIconeRacao // textura do ícone
+    )
+        .setOrigin(0.5) // centraliza origem
+        .setScale(configFinal.escalaIconeRacao)
+
+    // CRIA O TEXTO DO TIPO DE RAÇÃO
+    const labelTipoRacao = scene.add.text(
+        configFinal.posicaoInicialX + configFinal.distanciaBarraDoIcone, // alinha com o começo das barras
+        posicaoYTipoRacao + 10, // alinhado a caixa de texto com o centro vertical do ícone
+        textoTipoRacao, // texto exibido
+        {
+            fontFamily: 'pixel-font',
+            fontSize: tipoRacaoAtual == 'superPremium' ? '22px' : '26px',
+            color: '#000000',
+            align: 'left' // altera o alinhamento do texto para esquerda
+        }
+    ).setOrigin(0, 0.5)
+
+    // ADICIONA O ÍCONE E O TEXTO AO CONTAINER
+    containerHud.add([iconeTipoRacao, labelTipoRacao])
 
     // CONFIGURAÇÃO DE FIXAÇÃO NA CÂMERA
     if (configFinal.fixaNaCamera) {
-        container.setScrollFactor(0) // fixa HUD na câmera
+        containerHud.setScrollFactor(0) // fixa HUD na câmera
     }
 
-    container.setDepth(999) // define profundidade da HUD
+    containerHud.setDepth(999) // define profundidade da HUD
 
     return hud // retorna objeto completo da HUD
 }
@@ -195,14 +246,18 @@ function desenharPreenchimentoBarra(
     graphics.clear()
 
     const valorSeguro = Phaser.Math.Clamp(valor, 0, 100)
-    const larguraPreenchimento = valorSeguro / 100 * largura
+    if (valorSeguro <= 0) return;
 
-    if (larguraPreenchimento <= 0) return
+    // AJUSTE: Recuamos 2 pixels para não sobrepor a borda
+    const deslocamento = 2;
+    const larguraDisponivel = largura - (deslocamento * 2);
+    const alturaDisponivel = altura - (deslocamento * 2);
+    const larguraPreenchimento = (valorSeguro / 100) * larguraDisponivel;
 
     graphics.fillStyle(cor, 1)
 
     // impede o raio de ficar maior que a barra suporta
-    const raioSeguro = Math.min(raio, larguraPreenchimento / 2, altura / 2)
+    const raioSeguro = Math.min(raio, larguraPreenchimento / 2, alturaDisponivel / 2)
 
     // se a barra estiver muito pequena, desenha retângulo normal
     if (larguraPreenchimento < altura) {
@@ -215,18 +270,18 @@ function desenharPreenchimentoBarra(
         return
     }
 
+    // desenha barra arredondada normalmente
     graphics.fillRoundedRect(
-        posicaoX,
-        posicaoY - altura / 2,
+        posicaoX + deslocamento,               // Move um pouco para a direita
+        (posicaoY - altura / 2) + deslocamento, // Move um pouco para baixo
         larguraPreenchimento,
-        altura,
+        alturaDisponivel,
         raioSeguro
-    )
+    );
 }
 
 
 // DEFINE COR CONFORME VALOR
-
 function pegarCorStatus(valor) {
     if (valor >= 70) {
         return 0x16a34a // verde para valor alto
@@ -241,7 +296,6 @@ function pegarCorStatus(valor) {
 
 
 // REDESENHA UM STATUS
-
 function redesenharHudStatus(scene, hud, nomeStatus, valor) {
     const valorVisual = Math.max(0, valor)
     const cor = pegarCorStatus(valorVisual)
@@ -260,7 +314,6 @@ function redesenharHudStatus(scene, hud, nomeStatus, valor) {
 
 
 // ATUALIZA UM STATUS COM ANIMAÇÃO
-
 function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
     const valorFinal = Phaser.Math.Clamp(novoValor, 0, 100)
     const valorInicial = hud.valoresAnimados[nomeStatus]
@@ -272,7 +325,7 @@ function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
         return
     }
 
-    // mata tween anterior desse status
+    // Mata tween anterior desse status
     if (hud.tweensStatus[nomeStatus]) {
         hud.tweensStatus[nomeStatus].stop()
         hud.tweensStatus[nomeStatus] = null
@@ -299,7 +352,7 @@ function atualizarHudStatus(scene, hud, nomeStatus, novoValor) {
     })
 }
 
-function pararTweensHud(hud) {
+function pararAnimacaoHud(hud) {
     if (!hud || !hud.tweensStatus) return
 
     for (const nomeStatus in hud.tweensStatus) {
@@ -331,6 +384,7 @@ function statusVazioCompleto() {
     statusPetCompleto.energia = 25 // define energia baixa
 }
 
+// função para definir todos os status como cheio, útil para cenas que reiniciam o status do pet
 function statusCheioCompleto() {
     statusPetCompleto.vida = 100 // define vida cheia
     statusPetCompleto.fome = 100 // define fome cheia
@@ -342,6 +396,7 @@ function statusVazioEnergia() {
     statusPetEnergia.energia = 25 // define energia baixa
 }
 
+// função para definir energia como cheia, útil para cenas que reiniciam o status do pet
 function statusCheioEnergia() {
     statusPetEnergia.energia = 100 // define energia cheia
 }
@@ -349,16 +404,16 @@ function statusCheioEnergia() {
 // DRENAGEM POR TIPO DE RAÇÃO
 
 // Standard
-function statusDuranteGameStandard(scene, hud = null) {
+function quedaEnergiaStandard(scene, hud = null) {
     scene.perdaEnergiaPorSegundo = 100 / 20 // energia total acaba em 20 segundos
 }
 
 // Premium
-function statusDuranteGamePremium(scene, hud = null) {
+function quedaEnergiaPremium(scene, hud = null) {
     scene.perdaEnergiaPorSegundo = 100 / 40 // energia total acaba em 40 segundos
 }
 
 // Super Premium
-function statusDuranteGameSuperPremium(scene, hud = null) {
+function quedaEnergiaSuperPremium(scene, hud = null) {
     scene.perdaEnergiaPorSegundo = 100 / 60 // energia total acaba em 60 segundos
 }

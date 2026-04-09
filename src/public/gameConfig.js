@@ -10,19 +10,81 @@ const gameState = {
     tamanhoTelaX: 1920,
     tamanhoTelaY: 1080,
 
-    player: getValidPlayer('mulherPreta'),
-    playerName: 'Jogador',
-    pet: getValidPet('cachorro'),
-    petName: 'Pet',
+    player: getValidPlayer('mulherPreta'), // personagem padrão caso algo dê errado na seleção
+    playerName: 'Jogador', // nome padrão caso algo dê errado na seleção
+    pet: getValidPet('cachorro'), // pet padrão caso algo dê errado na seleção
+    petName: 'Pet', 
 
+    // Tipo de ração atual, usado para determinar qual ração o jogador tem disponível na cozinha e no mini-game
     tipoRacaoAtual: 'standard',
     superPremiumConcluida: false,
-    jogoIniciado: true,
     linhaAtual: 0
 };
 
+// Função para limpar as animações e texturas dos personagens, usada ao resetar o jogo para evitar bugs visuais
+function limparCacheDosPersonagens(scene) {
+    if (!scene) return;
+
+    const animacoes = [
+        'frontIdle',
+        'walkDown',
+        'backIdle',
+        'walkUp',
+        'rightIdle',
+        'walkRight',
+        'petIdle',
+        'petWalk',
+        'petIdleMiniGame',
+        'petWalkMiniGame'
+    ];
+
+    // As texturas são removidas para garantir que as novas seleções de personagem e pet sejam carregadas corretamente sem sobreposição de sprites antigos
+    const texturas = ['player', 'pet', 'petCostas'];
+
+    animacoes.forEach((key) => {
+        if (scene.anims && scene.anims.exists(key)) {
+            scene.anims.remove(key);
+        }
+    });
+
+    texturas.forEach((key) => {
+        if (!scene.textures || !scene.textures.exists(key)) return;
+
+        if (typeof scene.textures.remove === 'function') {
+            scene.textures.remove(key);
+            return;
+        }
+
+        if (typeof scene.textures.removeKey === 'function') {
+            scene.textures.removeKey(key);
+        }
+    });
+}
+
+// Função para resetar os gameStates para os valores iniciais e recarregar os assets
+function resetGameState(scene) {
+    gameState.player = getValidPlayer('mulherPreta');
+    gameState.playerName = 'Jogador';
+
+    gameState.pet = getValidPet('cachorro');
+    gameState.petName = 'Pet';
+
+    gameState.tipoRacaoAtual = 'standard';
+    gameState.superPremiumConcluida = false;
+    gameState.linhaAtual = 0;
+
+    limparCacheDosPersonagens(scene); // Limpa as animações e texturas para evitar bugs visuais ao resetar o jogo
+
+    // Para a cena de desfecho
+    scene.scene.stop('desfecho');
+
+    // Navega para a tela inicial
+    scene.scene.start('telaInicial');
+}
+
 // Carrega as configurações do jogo
 const loadGame = () => {
+    // Configuração central do Phaser usada por todas as cenas
     const config = {
         type: Phaser.AUTO,
         pixelArt: true,
@@ -43,7 +105,7 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: false,
+                debug: false, // deixa as hitboxes ocultas em execução normal
                 gravity: { y: 0 }
             }
         },
@@ -64,7 +126,7 @@ const loadGame = () => {
         ]
     };
 
-    const game = new Phaser.Game(config);
+    const game = new Phaser.Game(config); // instancia o jogo com a ordem definida acima
 
     return game;
 };

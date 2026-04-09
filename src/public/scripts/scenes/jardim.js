@@ -1,3 +1,4 @@
+// Cena do Jardim - Tutorial de Movimentação
 class jardim extends Phaser.Scene {
     constructor() {
         super({ key: 'jardim' });
@@ -8,19 +9,24 @@ class jardim extends Phaser.Scene {
         this.load.image("jardim", "assets/ambient/parados/jardim/fundoJardim.png");
         this.load.image("arvore", "assets/ambient/parados/arvore.png");
         this.load.image("arbusto", "assets/ambient/parados/arbusto.png");
+        this.load.image("exclamacao", "assets/icons/exclamacao.png");
 
         // Carrega player e pet dinamicamente com base no que foi escolhido
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     // Cria a cena, adicionando o fundo, os obstáculos, player e o pet
     create() {
         // Cria as animações do player e do pet a partir do controls.js
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
+
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
 
         // Configura as teclas puxando a função do controls.js
         this.keys = configControls(this);
 
+        // Salva width e height para reutilizar no tutorial
         // Coloca o fundo
         this.width = this.scale.width;
         this.height = this.scale.height;
@@ -49,6 +55,7 @@ class jardim extends Phaser.Scene {
         this.player.body.setSize(45, 20);
         this.player.body.setOffset(80, 160);
 
+        // Deixa os dois parados antes do tutorial
         // Define animacoes iniciais paradas
         this.player.play('frontIdle');
         this.pet.play('petIdle');
@@ -84,6 +91,22 @@ class jardim extends Phaser.Scene {
         this.add.image(this.width * 0.59, this.height * 0.15, 'arbusto').setDisplaySize(140, 140);
         this.add.image(this.width * 0.59, this.height * 0.2, 'arbusto').setDisplaySize(140, 140);
         this.add.image(this.width * 0.59, this.height * 0.25, 'arbusto').setDisplaySize(140, 140);
+
+        // Indicador visual da saida para a proxima cena
+        this.exclamacaoSaida = this.add.image(this.width * 0.95, this.height * 0.5, 'exclamacao')
+            .setScale(0.35)
+            .setDepth(900)
+            .setVisible(false);
+
+            // Animação de flutuação da exclamação
+        this.tweens.add({
+            targets: this.exclamacaoSaida,
+            y: this.height * 0.47,
+            duration: 1500,
+            repeat: -1,
+            yoyo: true,
+            ease: 'Sine.inOut'
+        });
 
 
         // Configuracao do Tutorial
@@ -125,6 +148,7 @@ class jardim extends Phaser.Scene {
         this.physics.add.collider(this.pet, this.hitboxObstaculos);
     }
 
+    // Função para atualizar o texto e avançar o passo do tutorial
     update() {
         if (this.passoTutorial < 4) {
             this.player.setVelocity(0); // Para o player se nao apertar a tecla certa
@@ -182,8 +206,10 @@ class jardim extends Phaser.Scene {
 
         // MODO LIVRE (Apos o Tutorial)
         else if (this.passoTutorial >= 4) {
+            // Libera o modo livre depois do tutorial
             this.player.setVelocity(0);
 
+            // Exibe a mensagem de modo livre apenas na primeira vez que chegar aqui
             if (!this.mensagemModoLivreExibida) {
                 this.mensagemModoLivreExibida = true; // Trava para repetir diversas vezes
 
@@ -191,6 +217,8 @@ class jardim extends Phaser.Scene {
                     this.textoInstrucao.setText("Siga pela direita para continuar.");
                     this.textoInstrucao.setVisible(true); // Faz o texto reaparecer
                 });
+
+                this.exclamacaoSaida.setVisible(true);
             }
 
             // Animacoes do modo livre APENAS para o Player (O Pet age sozinho lá embaixo)
@@ -217,6 +245,9 @@ class jardim extends Phaser.Scene {
 
             // TRANSICAO DE CENA (Quando encostar na borda direita)
             if (this.player.x >= this.width - 100) {
+                if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+                this.transicaoIniciada = true;
+
                 this.scene.stop('jardim');
                 this.scene.start('introducaoNarrativa');
             }
@@ -260,6 +291,7 @@ class jardim extends Phaser.Scene {
     mudarTextoEPasso(novoTexto, finalizou = false) {
         if (this.temporizadorIniciado) return;
 
+        // Impede avançar mais de uma etapa por vez
         this.temporizadorIniciado = true;
 
         // Define um tempo de leitura ate passar para a proxima tarefa  
@@ -268,6 +300,7 @@ class jardim extends Phaser.Scene {
             this.textoInstrucao.setText(novoTexto);
             this.temporizadorIniciado = false;
 
+            // Se for a mensagem final, deixa um tempo maior para ler e depois esconde o texto
             if (finalizou) {
                 this.time.delayedCall(3000, () => {
                     this.textoInstrucao.setVisible(false);

@@ -1,37 +1,39 @@
 const ingredientes = [
     // Standard
-    { nome: 'milhoMoido', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoStandard/milhoMoido.png', armario: 'standard' },
-    { nome: 'fareloSoja', nomeExibicao: 'Farelo de Soja', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloSoja.png', armario: 'standard' },
-    { nome: 'fareloOsso', nomeExibicao: 'Farelo de Osso', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloOsso.png', armario: 'standard' },
-    { nome: 'farinhaVisserasFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/FarinhaVisserasDeFrango.png', armario: 'standard' },
-    { nome: 'acucar', nomeExibicao: 'Açúcar', path: 'assets/ambient/moveis/cozinha/racaoStandard/acucar.png', armario: 'standard' },
-    { nome: 'gorduraFrango', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/gorduraFrango.png', armario: 'standard' },
+    { nome: 'milhoMoidoStandard', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoStandard/milhoMoido.png', armario: 'standard', escala: 1.5  },
+    { nome: 'fareloSojaStandard', nomeExibicao: 'Farelo de Soja', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloSoja.png', armario: 'standard', escala: 1.5 },
+    { nome: 'fareloOssoStandard', nomeExibicao: 'Farelo de Osso', path: 'assets/ambient/moveis/cozinha/racaoStandard/fareloOsso.png', armario: 'standard', escala: 1.5 },
+    { nome: 'farinhaViscerasFrangoStandard', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/farinhaViscerasFrango.png', armario: 'standard', escala: 1.5 },
+    { nome: 'acucarStandard', nomeExibicao: 'Açúcar', path: 'assets/ambient/moveis/cozinha/racaoStandard/acucar.png', armario: 'standard' },
+    { nome: 'gorduraFrangoStandard', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoStandard/gorduraFrango.png', armario: 'standard', escala: 0.8 },
 
     // Premium
-    { nome: 'milhoMoidoPremium', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium' },
-    { nome: 'gorduraFrangoPremium', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium' },
+    { nome: 'milhoMoidoPremium', nomeExibicao: 'Milho Moído', path: 'assets/ambient/moveis/cozinha/racaoPremium/milhoMoido.png', armario: 'premium', escala: 1.5 },
+    { nome: 'gorduraFrangoPremium', nomeExibicao: 'Gordura de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/gorduraFrango.png', armario: 'premium', escala: 0.8 },
     { nome: 'fibrasPremium', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoPremium/fibras.png', armario: 'premium' },
-    { nome: 'farinhaVisserasFrangoPremium', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaVisserasFrango.png', armario: 'premium' },
-    { nome: 'fareloCarnePremium', nomeExibicao: 'Farelo de Carne', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium' },
+    { nome: 'farinhaViscerasFrangoPremium', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoPremium/farinhaViscerasFrango.png', armario: 'premium', escala: 1.5 },
+    { nome: 'fareloCarnePremium', nomeExibicao: 'Farelo de Carne', path: 'assets/ambient/moveis/cozinha/racaoPremium/fareloCarne.png', armario: 'premium', escala: 1.5 },
 
     // Super Premium
-    { nome: 'carne', nomeExibicao: 'Carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
-    { nome: 'farinhaVisserasDeFrango', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaVisserasFrango.png', armario: 'superPremium' },
-    { nome: 'fibras', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
-    { nome: 'mirtilo', nomeExibicao: 'Mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
-    { nome: 'salmaoCobasi', nomeExibicao: 'Salmão', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
-    { nome: 'vitaminas', nomeExibicao: 'Vitaminas', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/vitamina.png', armario: 'superPremium' }
+    { nome: 'carneSuperPremium', nomeExibicao: 'Carne', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/carne.png', armario: 'superPremium' },
+    { nome: 'farinhaViscerasFrangoSuperPremium', nomeExibicao: 'Farinha de Vísceras de Frango', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/farinhaViscerasFrango.png', armario: 'superPremium', escala: 1.5 },
+    { nome: 'fibrasSuperPremium', nomeExibicao: 'Fibras', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/fibras.png', armario: 'superPremium' },
+    { nome: 'mirtiloSuperPremium', nomeExibicao: 'Mirtilo', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/mirtilo.png', armario: 'superPremium' },
+    { nome: 'salmaoCobasiSuperPremium', nomeExibicao: 'Salmão', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/salmaoCobasi.png', armario: 'superPremium' },
+    { nome: 'vitaminasSuperPremium', nomeExibicao: 'Vitaminas', path: 'assets/ambient/moveis/cozinha/racaoSuperPremium/vitamina.png', armario: 'superPremium' }
 ];
 
+// Função para carregar os ingredientes na fase da cozinha
 const carregarAssetsCozinha = (scene) => {
     ingredientes.forEach(item => {
-        scene.load.image(item.nome, item.path); // Usando
+        scene.load.image(item.nome, item.path); // carrega cada ingrediente pelo nome
     });
 }
 
 // Adiciona os ingredientes na cena
-const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
+const adicionarIngredientesCena = (scene, racaoAtual) => {
     scene.grupoIngredientesInseridos = [];
+
     // Pega as posições padrões no armário para inserção dos ingredientes
     const ingredientesPosicoesIniciais = [
         { x: racaoAtual.armario.xPos - 85, y: racaoAtual.armario.yPos - 25 },
@@ -58,28 +60,31 @@ const cozinhaAddIngredientesNaCena = (scene, racaoAtual) => {
             {
                 xPos: ingredientesPosicoesIniciais[index].x,
                 yPos: ingredientesPosicoesIniciais[index].y,
-                interagivel: false
+                interagivel: false,
+                escala: ingredientesAtuais[index].escala || 1,
             }
         );
 
+        // Inicialmente, os ingredientes começam invisíveis e depois aparecem suavemente
+        novoIngredienteInterativo.setAlpha(0);
         scene.grupoIngredientesInseridos.push(novoIngredienteInterativo);
         scene.grupoInterativos.push(novoIngredienteInterativo);
     }
 
-    scene.tweens.add({
-        targets: [scene.spriteMilho, scene.spriteFareloOsso, scene.spriteFareloSoja, scene.spriteAcucar, scene.spriteFarinhaVisserasFrango],
-        alpha: 1,
-        duration: 200
-    });
+    // Faz os ingredientes aparecerem suavemente
+    if (scene.grupoIngredientesInseridos.length > 0) {
+        scene.tweens.add({
+            targets: scene.grupoIngredientesInseridos,
+            alpha: 1,
+            duration: 200
+        });
+    }
 }
 
-const cozinhaRemoveIngredientesNaCena = (scene, racaoAtual) => {
-    if (scene.spriteMilho) {
-        scene.spriteMilho.destroy();
-        scene.spriteFareloOsso.destroy();
-        scene.spriteFareloSoja.destroy();
-        scene.spriteAcucar.destroy();
-        scene.spriteFarinhaVisserasFrango.destroy();
+const removerIngredientesCena = (scene, racaoAtual) => {
+    if (scene.grupoIngredientesInseridos) {
+        scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy()); // remove ingredientes atuais
+        scene.grupoIngredientesInseridos = [];
     }
 }
 
@@ -100,11 +105,21 @@ const mudarPosicaoIngredientes = (scene) => {
         for (let index = 0; index < scene.grupoIngredientesInseridos.length; index++) {
             const ingrediente = scene.grupoIngredientesInseridos[index];
 
+            // Move o ingrediente para a posição correspondente na bancada
             ingrediente
                 .setPosition(ingredientesPosicoesBancada[index].x, ingredientesPosicoesBancada[index].y)
                 .setDepth(4)
                 .setScale(1.3);
-            ingrediente.tornarInteragivel();
+            ingrediente.podeInteragir = false;
+
+            if (ingrediente.iconeE) {
+                ingrediente.iconeE.setVisible(false);
+            }
+        }
+
+        // Ativa a próxima etapa do tutorial da cozinha
+        if (typeof scene.iniciarSequenciaIngredientes === 'function') {
+            scene.iniciarSequenciaIngredientes();
         }
     }
 }

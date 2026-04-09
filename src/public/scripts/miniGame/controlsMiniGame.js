@@ -1,5 +1,7 @@
 //      PRELOAD
-function preloadCharacterMiniGame(scene) {
+function carregarPersonagemMiniGame(scene) {
+    limparCacheDosPersonagens(scene);
+
     // Valores padrão corrigidos conforme os arquivos existentes
     // Pega os valores direto do gameState
     const petEscolhido = gameState.pet;
@@ -12,14 +14,14 @@ function preloadCharacterMiniGame(scene) {
 }
 
 //      ANIMAÇÕES
-function createCharacterAnimationsMiniGame(scene) {
+function criarAnimacaoMiniGame(scene) {
 
     // ANIMAÇÕES DO PET
 
     // Frame 1 = parado
     if (!scene.anims.exists('petIdleMiniGame')) {
         scene.anims.create({
-            key: 'petIdleMiniGame',
+            key: 'petIdleMiniGame', // Animação de idle do pet para o mini-game, usando a spritesheet 'petCostas'
             frames: [{ key: 'petCostas', frame: 1 }],
             frameRate: 1,
             repeat: -1
@@ -29,8 +31,8 @@ function createCharacterAnimationsMiniGame(scene) {
     // Frames andando
     if (!scene.anims.exists('petWalkMiniGame')) {
         scene.anims.create({
-            key: 'petWalkMiniGame',
-            frames: scene.anims.generateFrameNumbers('petCostas', { frames: [0, 1, 2, 1] }),
+            key: 'petWalkMiniGame', // Animação de caminhada do pet para o mini-game, usando a spritesheet 'petCostas'
+            frames: scene.anims.generateFrameNumbers('petCostas', { frames: [0, 1, 2, 1] }), // Animação de caminhada usando os frames 0, 1 e 2
             frameRate: 8,
             repeat: -1
         });

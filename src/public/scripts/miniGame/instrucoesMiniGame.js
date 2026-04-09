@@ -1,5 +1,5 @@
 // preload dos elementos de instrução e interface
-function preloadInstrusoesMiniGame(scene) {
+function carregarInstrucoesMiniGame(scene) {
     scene.load.image('seta', 'assets/icons/seta.png'); // carrega imagem da seta de navegação
     scene.load.image('teclaA', 'assets/icons/teclaA.png'); // carrega imagem da tecla A
     scene.load.image('teclaD', 'assets/icons/teclaD.png'); // carrega imagem da tecla D
@@ -17,7 +17,21 @@ function preloadInstrusoesMiniGame(scene) {
 const escalaSetaNormal = 0.7; // escala padrão do botão
 const escalaSetHover = 0.78; // escala usada ao passar o mouse
 
-function criarBotaoVoltarMiniGame(scene) {
+// Define o delay do botão baseado no tipo de ração
+
+
+function tempoInstrucoesMiniGame() {
+    const tipoRacaoAtual = gameState.tipoRacaoAtual;
+
+    // Standard: 3 segundos de bloqueio
+    if (tipoRacaoAtual === 'standard') {
+        return 3000; // 3 segundos
+    }
+    // Premium e SuperPremium: 0 segundos
+    return 0; // sem delay
+}
+
+function criarBotaoVoltarCozinha(scene) {
     const width = scene.scale.width; // largura da tela
     const height = scene.scale.height; // altura da tela
 
@@ -41,25 +55,25 @@ function criarBotaoVoltarMiniGame(scene) {
     scene.botaoVoltar.on('pointerdown', () => {
         if (!scene.jogoIniciado) {
             if (scene.paginaInstrucaoAtual === 1) { // se estiver na primeira página das instruções
-                mostrarPaginaFuncionamentoMiniGame(scene); // avança para segunda página
+                mostrarProximasIntrucoesMiniGame(scene); // avança para segunda página
             } else {
                 iniciarJogoMiniGame(scene); // inicia o mini game
             }
         } else if (scene.jogoEncerrado) {
-            // limpa obstáculos e coletáveis da cena
-            scene.hitboxObstaculos.clear(true, true);
-            scene.hitboxColetaveis.clear(true, true);
-            scene.objetosCenario = []; // esvazia array de objetos ativos
+            // Proteção contra múltiplos cliques rápidos apenas na transição final
+            if (scene.transicaoIniciadaVoltar) return;
+            scene.transicaoIniciadaVoltar = true;
 
-            scene.scene.stop('miniGame');
             scene.scene.start('cozinha');
+            scene.scene.stop('miniGame');
         }
     });
 
-    liberarBotaoVoltarMiniGame(scene, 5000); // libera o botão após alguns segundos
+    comecarBotaoMiniGame(scene, tempoInstrucoesMiniGame()); // libera o botão após alguns segundos
 }
 
-function liberarBotaoVoltarMiniGame(scene, delay = 5000) {
+function comecarBotaoMiniGame(scene, delay = 0) { //
+    // define delay padrão como 0
     if (!scene.botaoVoltar) return;
 
     // estado inicial (vermelho e desativado)
@@ -77,7 +91,7 @@ function liberarBotaoVoltarMiniGame(scene, delay = 5000) {
         // volta ao normal
         scene.botaoVoltar.setScale(escalaSetaNormal);
         scene.botaoVoltar.clearTint(); // remove coloração vermelha
-        
+
         scene.botaoVoltar.setInteractive({
             useHandCursor: true,  // mostra cursor de clique
             pixelPerfect: true, // ativa clique pixel perfect
@@ -110,7 +124,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.1,
         'INSTRUÇÕES',
         {
-            fontSize: '128px',
+            fontSize: '90px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -122,10 +136,10 @@ function criarTelaInstrucaoMiniGame(scene) {
     // cria subtítulo da página de controles
     scene.textoMovimento = scene.add.text(
         width * 0.5,
-        height * 0.2,
+        height * 0.25,
         'CONTROLES',
         {
-            fontSize: '90px',
+            fontSize: '75px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -152,7 +166,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.66,
         'MOVER PARA A ESQUERDA',
         {
-            fontSize: '64px',
+            fontSize: '45px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -165,7 +179,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.66,
         'MOVER PARA A DIREITA',
         {
-            fontSize: '64px',
+            fontSize: '45px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -191,10 +205,10 @@ function criarTelaInstrucaoMiniGame(scene) {
     // cria título da segunda página
     scene.textoFuncionamentoTitulo = scene.add.text(
         width * 0.5,
-        height * 0.2,
+        height * 0.21,
         'FUNCIONAMENTO',
         {
-            fontSize: '90px',
+            fontSize: '75px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -205,10 +219,10 @@ function criarTelaInstrucaoMiniGame(scene) {
     // cria texto do objetivo de coleta
     scene.textoFuncionamentoColetavel = scene.add.text(
         width * 0.73,
-        height * 0.3,
+        height * 0.34,
         `COLETE O MÁXIMO DE ${pet}`,
         {
-            fontSize: '64px',
+            fontSize: '50px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font',
@@ -216,18 +230,18 @@ function criarTelaInstrucaoMiniGame(scene) {
         }
     ).setOrigin(0.5).setDepth(6001).setScrollFactor(0).setVisible(false);
 
-    if (pet === 'OSSOS'){
+    if (pet === 'OSSOS') {
         // cria ícone do osso para cachorro
         scene.iconColetavel = scene.add.image(
             width * 0.75,
-            height * 0.48,
+            height * 0.5,
             'iconOsso'
         ).setScale(4).setDepth(6001).setScrollFactor(0).setVisible(false);
     } else {
         // cria ícone do rato para gato
         scene.iconColetavel = scene.add.image(
             width * 0.73,
-            height * 0.42,
+            height * 0.44,
             'iconRato'
         ).setScale(1.2).setDepth(6001).setScrollFactor(0).setVisible(false);
     }
@@ -239,7 +253,7 @@ function criarTelaInstrucaoMiniGame(scene) {
         height * 0.55,
         `ANTES QUE A BARRA \nDE ENERGIA ACABE`,
         {
-            fontSize: '64px',
+            fontSize: '50px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font',
@@ -249,19 +263,19 @@ function criarTelaInstrucaoMiniGame(scene) {
 
     // cria ícone da energia
     scene.iconEnergia = scene.add.image(
-            width * 0.73,
-            height * 0.68,
-            'iconEnergia'
+        width * 0.73,
+        height * 0.7,
+        'iconEnergia'
     ).setScale(0.7).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // OBSTACULOS
     // cria texto sobre os obstáculos
     scene.textoFuncionamentoObstaculos = scene.add.text(
         width * 0.27,
-        height * 0.3,
+        height * 0.34,
         `DESVIE DOS OBSTACULOS`,
         {
-            fontSize: '64px',
+            fontSize: '50px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font',
@@ -271,23 +285,23 @@ function criarTelaInstrucaoMiniGame(scene) {
 
     // cria ícone do arbusto
     scene.iconArbusto = scene.add.image(
-            width * 0.17,
-            height * 0.5,
-            'iconArbusto'
+        width * 0.17,
+        height * 0.5,
+        'iconArbusto'
     ).setScale(1).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // cria ícone da pedra
     scene.iconPedra = scene.add.image(
-            width * 0.37,
-            height * 0.5,
-            'iconPedra'
+        width * 0.37,
+        height * 0.5,
+        'iconPedra'
     ).setScale(1).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // cria ícone do tronco
     scene.iconTronco = scene.add.image(
-            width * 0.27,
-            height * 0.7,
-            'iconTronco'
+        width * 0.27,
+        height * 0.7,
+        'iconTronco'
     ).setScale(2.5).setDepth(6001).setScrollFactor(0).setVisible(false);
 
     // cria texto para iniciar o jogo
@@ -305,7 +319,7 @@ function criarTelaInstrucaoMiniGame(scene) {
 }
 
 // MOSTRAR PAGINA 2 DAS INSTRUCOES
-function mostrarPaginaFuncionamentoMiniGame(scene) {
+function mostrarProximasIntrucoesMiniGame(scene) {
     scene.paginaInstrucaoAtual = 2; // muda para a segunda página
     scene.botaoVoltar.setScale(escalaSetaNormal);
 
@@ -330,7 +344,7 @@ function mostrarPaginaFuncionamentoMiniGame(scene) {
     scene.iconTronco.setVisible(true);
     scene.iconEnergia.setVisible(true);
 
-    liberarBotaoVoltarMiniGame(scene, 5000); // libera botão novamente após atraso
+    comecarBotaoMiniGame(scene, tempoInstrucoesMiniGame()); // libera botão novamente após atraso
 }
 
 // INICIAR JOGO
@@ -347,7 +361,7 @@ function iniciarJogoMiniGame(scene) {
     if (scene.iconeTeclaD) scene.iconeTeclaD.setVisible(false);
     if (scene.textoTeclaA) scene.textoTeclaA.setVisible(false);
     if (scene.textoTeclaD) scene.textoTeclaD.setVisible(false);
-    
+
     if (scene.textoInstrucao) scene.textoInstrucao.setVisible(false);
     if (scene.textoFuncionamentoTitulo) scene.textoFuncionamentoTitulo.setVisible(false);
     if (scene.textoFuncionamentoColetavel) scene.textoFuncionamentoColetavel.setVisible(false);
@@ -392,7 +406,7 @@ function criarGameOverMiniGame(scene) {
         height / 2,
         '',
         {
-            fontSize: '128px',
+            fontSize: '90px',
             fill: '#ffffff',
             align: 'center',
             fontFamily: 'pixel-font'
@@ -441,7 +455,7 @@ function iniciarFimDeJogoMiniGame(scene) {
     scene.velocidadeLateral = 0; // interrompe movimento lateral
     scene.proximoSpawn = Infinity; // impede novos spawns
 
-    pararTweensHud(scene.hud); // para animações da HUD
+    pararAnimacaoHud(scene.hud); // para animações da HUD
 
     if (scene.timerVelocidade) {
         scene.timerVelocidade.remove(false); // remove timer de lentidão se existir
@@ -459,10 +473,12 @@ function iniciarFimDeJogoMiniGame(scene) {
         scene.pet.anims.stop();
     }
 
+    // desativa física do pet e objetos para evitar interações após o fim do jogo
     if (scene.pet && scene.pet.body) {
         scene.pet.body.enable = false;
     }
 
+    // Percorre todos os objetos do cenário para desativar suas físicas e evitar interações após o fim do jogo
     scene.objetosCenario.forEach(obj => {
         if (obj.body) obj.body.enable = false;
     });

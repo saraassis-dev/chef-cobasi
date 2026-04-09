@@ -15,14 +15,15 @@ class hallCobasi extends Phaser.Scene {
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
 
         // Carrega as spritesheets dos personagens definidas no controls.js
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     // Cria os elementos da cena
     create() {
-
-        Som.tocarLoja(); // Toca ao entrar na cena
-
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+        
+        // Recupera os nomes escolhidos para o diálogo
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
         this.nomePet = gameState.petName;
@@ -109,7 +110,7 @@ class hallCobasi extends Phaser.Scene {
         this.player.body.setOffset(80, 160);
 
         // Cria as animações dos personagens apenas uma vez
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
 
         // Inicia o player parado para frente e o pet na animacao idle correta
         this.player.play('frontIdle');
@@ -121,9 +122,10 @@ class hallCobasi extends Phaser.Scene {
         // Zona invisível ao redor do NPC para detectar proximidade
         this.npcHitbox = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
         this.physics.add.existing(this.npcHitbox, true);
-        
+
         this.playerPertoNPC = false;
 
+        // Detecta quando o player chega perto do NPC
         this.physics.add.overlap(this.player, this.npcHitbox, () => {
             this.playerPertoNPC = true;
 
@@ -206,18 +208,15 @@ class hallCobasi extends Phaser.Scene {
 
         // Início do dialogo principal da cena
         this.dialogo = [
-            { nome: "Atendente", texto: `Bem-vindos à primeira loja da Cobasi! Fico feliz que vieram! Preparados para conhecer um pouco mais sobre as rações?` },
-            { nome: this.nomePlayer, texto: `Estamos curiosos para entender melhor sobre as rações. Afinal, existem tantas opções nas lojas.` },
+            { nome: "Atendente", texto: `Bem-vindos à Cobasi! Fico feliz que vieram! Como vocês podem ver, temos diversas opções de rações nas prateleiras, sendo assim, escolhe uma pode gerar dúvidas, não é?` },
+            { nome: this.nomePlayer, texto: `Com certeza! Viemos justamente para entender melhor como escolher.` },
             { nome: this.nomePet, texto: somPet1 },
-            { nome: "Atendente", texto: `Pois é! Quando entramos em uma loja pet, encontramos várias marcas e tipos de ração. Mas você já reparou que elas geralmente se dividem em três categorias principais?` },
-            { nome: this.nomePlayer, texto: `Três categorias? Eu não sabia disso.` },
-            { nome: "Atendente", texto: `Sim! De forma geral, as rações são classificadas como standard, premium e super premium.` },
-            { nome: "Atendente", texto: `Cada uma dessas categorias foi desenvolvida para atender diferentes preferências e necessidades de alimentação dos pets.` },
+            { nome: "Atendente", texto: `Perfeito! Basicamente, as rações se dividem em três categorias para atender diferentes necessidades dos pets: standard, premium e super premium.` },
             { nome: this.nomePet, texto: somPet2 },
-            { nome: "Atendente", texto: `Lá do fundo da loja existe um espaço especial onde vocês podem viver uma pequena experiência para entender melhor essas diferenças.` },
-            { nome: "Atendente", texto: `Sigam por aquela porta para prosseguir na experiência.` },
+            { nome: "Atendente", texto: `Para vocês entenderem as diferenças na prática, sigam por aquela porta no fundo da loja. A experiência vai começar!` },
             { nome: this.nomePet, texto: somPet2, acao: "irParaCozinha" }
         ];
+
 
         // Controla qual linha do dialogo esta sendo exibida
         this.linhaAtual = 0;
@@ -242,16 +241,20 @@ class hallCobasi extends Phaser.Scene {
         // Controle da digitação do texto
 
         this.textoCompletoAtual = ""; // guarda a fala completa atual
+        this.nomeFalanteAtual = null; // guarda quem esta falando na fala atual
         this.textoDigitando = false;  // informa se o texto está sendo digitado
         this.timerDigitacao = null;   // timer da digitação
         this.velocidadeTexto = 35;  // quanto menor, mais rapido o texto aparece
+        this.larguraBalaoAtual = 420;
+        this.alturaBalaoAtual = 140;
 
+        // Controle do piscar da tecla E
         // Controle para fazer o icone E piscar
         this.podePiscarE = false;
         this.tempoPiscaE = 0;
 
         // Cria a tecla de interação
-        let teclaInteracao = this.input.keyboard.addKey('E');
+        let teclaInteracao = this.input.keyboard.addKey('E', false);
 
         // Evento ao apertar a tecla E
         teclaInteracao.on('down', () => {
@@ -290,11 +293,12 @@ class hallCobasi extends Phaser.Scene {
     // Atualiza fala e acoes
     atualizarTextoEChecarAcoes() {
 
+        // Busca a fala atual do roteiro
         // Pega a fala atual do roteiro
         let fala = this.dialogo[this.linhaAtual];
 
         // Verifica se o nome de quem fala é o nome do seu pet
-        if (fala.nome === this.nomePet) {
+        if (this.ehFalantePet(fala.nome)) {
             if (this.tipoPet === 'gato') {
                 AudioManager.tocarMiau('assets/sons/somGato.mp3');
             } else {
@@ -304,7 +308,9 @@ class hallCobasi extends Phaser.Scene {
 
         // Monta o texto completo com nome + fala
         const textoFinal = fala.nome + ":\n" + fala.texto;
+        this.nomeFalanteAtual = fala.nome;
         this.textoCompletoAtual = textoFinal;
+        this.definirTamanhoBalao(textoFinal);
 
         // Limpa o texto antes de começar a digitar
         this.textoBalao.setText('');
@@ -324,6 +330,9 @@ class hallCobasi extends Phaser.Scene {
         if (fala.acao === "irParaCozinha") {
             // Quando chegar nessa parte, ativa a transicao para a proxima cena ao tocar a porta
             this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+                if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+                this.transicaoIniciada = true;
+
                 this.scene.stop('hallCobasi');
                 this.scene.start('loja');
             }, null, this);
@@ -370,6 +379,20 @@ class hallCobasi extends Phaser.Scene {
     }
     //    Balao de fala
 
+    definirTamanhoBalao(textoCompleto) {
+        const textoAnterior = this.textoBalao.text;
+
+        // Mede o texto para ajustar o tamanho do balão
+        this.textoBalao.setText(textoCompleto);
+        this.textoBalao.setWordWrapWidth(380, true);
+
+        this.larguraBalaoAtual = Math.max(420, this.textoBalao.width + 80);
+        this.alturaBalaoAtual = Math.max(140, this.textoBalao.height + 60);
+
+        this.textoBalao.setText(textoAnterior);
+        this.textoBalao.setWordWrapWidth(380, true);
+    }
+
     // Define a posicao do balao de acordo com o personagem que esta falando
     // Define a posicao do balao de acordo com o personagem que está falando
     posicionarBalao(nomeFalante) {
@@ -383,16 +406,16 @@ class hallCobasi extends Phaser.Scene {
             ajusteY = -10; // Ajuste especifico: deixa o balao um pouco mais para baixo so para o atendente
         } else if (nomeFalante === this.nomePlayer) {
             personagem = this.player;
-        } else if (nomeFalante === this.nomePet) {
+        } else if (this.ehFalantePet(nomeFalante)) {
             personagem = this.pet;
         } else {
             // Caso seja "Sistema" ou outro nome, usa o player como referencia
             personagem = this.player;
         }
 
-        // Define tamanho minimo do balao com base no tamanho do texto
-        const largura = Math.max(420, this.textoBalao.width + 80);
-        const altura = Math.max(140, this.textoBalao.height + 60);
+        // Mantém o tamanho do balão estável durante toda a fala
+        const largura = this.larguraBalaoAtual;
+        const altura = this.alturaBalaoAtual;
 
         // Posiciona o balao a esquerda do personagem
         const distanciaX = 300;
@@ -402,24 +425,49 @@ class hallCobasi extends Phaser.Scene {
         const y = personagem.y + ajusteY;
 
         // Desenha o balao na posição calculada
-        this.desenharBalao(x, y, largura, altura);
+        this.desenharBalao(x, y, largura, altura, nomeFalante);
 
         // Posiciona o texto no centro do balao
         this.textoBalao.setPosition(x, y);
     }
 
+    //cor dos balões dependendo de quem fala
+    obterCorBalao(nomeFalante) {
+        if (nomeFalante === "Atendente") {
+            return 0x1f4d3a;   //verde escuro para o atendente
+        }
+
+        if (nomeFalante === this.nomePlayer) {
+            return 0x1f3f6b; //azul escuro para o jogador
+        }
+
+        if (this.ehFalantePet(nomeFalante)) {
+            return 0xc25e00; //laranja mais escuro para o pet no Hall Cobasi
+        }
+
+        return 0x1f1f1f;
+    }
+
+    // Identifica as falas do pet sem depender apenas do nome exibido
+    ehFalantePet(nomeFalante) {
+        return nomeFalante === this.nomePet
+            || nomeFalante === 'pet'
+            || nomeFalante === 'gato'
+            || nomeFalante === 'cachorro';
+    }
 
     // Desenha o balao graficamente
-    desenharBalao(x, y, largura, altura) {
+    desenharBalao(x, y, largura, altura, nomeFalante) {
         this.balaoGrafico.clear();
 
         const left = x - largura / 2;
         const top = y - altura / 2;
         const right = x + largura / 2;
         const middleY = y;
+        const corBalao = this.obterCorBalao(nomeFalante);
 
         // Estilo do balao
-        this.balaoGrafico.fillStyle(0x1f1f1f, 0.95);
+        this.balaoGrafico.fillStyle(corBalao, 0.95);
         this.balaoGrafico.lineStyle(3, 0xffffff, 1);
 
         // Corpo principal do balao
@@ -438,6 +486,7 @@ class hallCobasi extends Phaser.Scene {
 
     // Esconde o balao e reseta controles do dialogo
     esconderBalao() {
+        // Remove o timer atual da digitação
         if (this.timerDigitacao) {
             this.timerDigitacao.remove(false);
             this.timerDigitacao = null;
@@ -447,6 +496,7 @@ class hallCobasi extends Phaser.Scene {
         this.balaoGrafico.setVisible(false);
         this.textoBalao.setVisible(false);
 
+        this.nomeFalanteAtual = null;
         this.textoDigitando = false;
         this.podePiscarE = false;
         this.letraE.setVisible(false);
@@ -472,11 +522,12 @@ class hallCobasi extends Phaser.Scene {
         }
 
         // Se o balao estiver aberto, ele acompanha o personagem que fala
-        if (this.balaoGrafico.visible && this.dialogo[this.linhaAtual]) {
-            this.posicionarBalao(this.dialogo[this.linhaAtual].nome);
+        if (this.balaoGrafico.visible && this.nomeFalanteAtual) {
+            this.posicionarBalao(this.nomeFalanteAtual);
         }
 
+        // Atualiza a movimentação normal da cena
         // Atualiza movimentacao do player e do pet usando controls.js
-        listeningControls(this.player, this.pet, this.keys);
+        controleMovimentacaoGeral(this.player, this.pet, this.keys);
     }
 }

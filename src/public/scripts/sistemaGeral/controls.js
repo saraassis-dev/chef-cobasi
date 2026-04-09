@@ -2,7 +2,9 @@
 const defaultVelocity = 300;
 
 //      PRELOAD
-function preloadCharacters(scene) {
+function carregarPersonagens(scene) {
+    limparCacheDosPersonagens(scene);
+
     // Valores padrão corrigidos conforme os arquivos existentes
     // Pega os valores direto do gameState
     const playerEscolhido = gameState.player;
@@ -23,7 +25,7 @@ function preloadCharacters(scene) {
 
 
 //      ANIMAÇÕES
-function createCharacterAnimations(scene) {
+function criarAnimacaoPersonagens(scene) {
     // ANIMAÇÕES DO PLAYER
     // Verifica se a animação já existe para evitar recriação
     if (!scene.anims.exists('frontIdle')) {
@@ -119,12 +121,12 @@ function configControls(scene) {
         down: Phaser.Input.Keyboard.KeyCodes.S,
         left: Phaser.Input.Keyboard.KeyCodes.A,
         right: Phaser.Input.Keyboard.KeyCodes.D
-    });
+    }, false);
 }
 
 
 //   AJUSTE DIAGONAL
-function normalizeVelocity(vx, vy, speed) {
+function normalizarVelocidade(vx, vy, speed) {
     // Se estiver andando na diagonal
     if (vx !== 0 && vy !== 0) {
 
@@ -281,7 +283,7 @@ function animParado(player) {
 
 
 // MOVIMENTO + ANIMAÇÃO
-function listeningControls(player, pet, keys) {
+function controleMovimentacaoGeral(player, pet, keys) {
     // Zera completamente a velocidade do player antes de calcular o novo movimento
     // Isso evita que ele continue se movendo sozinho entre frames
     player.setVelocity(0);
@@ -315,7 +317,7 @@ function listeningControls(player, pet, keys) {
     // SE O PLAYER ESTÁ SE MOVENDO
     if (movingHorizontal || movingVertical) {
         // Normaliza velocidade para evitar que diagonal fique mais rápida
-        const velocity = normalizeVelocity(dirX, dirY, defaultVelocity);
+        const velocity = normalizarVelocidade(dirX, dirY, defaultVelocity);
 
         // Aplica velocidade ao player
         player.setVelocity(velocity.vx, velocity.vy);
@@ -355,7 +357,7 @@ function listeningControls(player, pet, keys) {
 }
 
 //   SO O PLAYER GANHA MOVIMENTACAO
-function listeningControlsPlayer(player, keys) {
+function controleMovimentacaoPlayer(player, keys) {
     // Zera velocidade atual
     player.setVelocity(0);
 
@@ -370,7 +372,7 @@ function listeningControlsPlayer(player, keys) {
     else if (keys.down.isDown) dirY = 1;
 
     if (dirX !== 0 || dirY !== 0) {
-        const velocidade = normalizeVelocity(dirX, dirY, velocidadePadrao);
+        const velocidade = normalizarVelocidade(dirX, dirY, velocidadePadrao);
         player.setVelocity(velocidade.vx, velocidade.vy);
 
         if (dirX !== 0) {
@@ -387,7 +389,7 @@ function listeningControlsPlayer(player, keys) {
 }
 
 // Move personagem para direita
-function moveRight(player, pet) {
+function moverDireita(player, pet) {
     // Aplica velocidade positiva no eixo X
     player.setVelocityX(defaultVelocity);
 
@@ -407,7 +409,7 @@ function moveRight(player, pet) {
 
 
 // Move personagem para esquerda
-function moveLeft(player, pet) {
+function moverEsquerda(player, pet) {
     // Velocidade negativa no eixo X
     player.setVelocityX(-defaultVelocity);
 
@@ -427,7 +429,7 @@ function moveLeft(player, pet) {
 
 
 // Move personagem para cima
-function moveUp(player, pet) {
+function moverCima(player, pet) {
     // Velocidade negativa no eixo Y
     player.setVelocityY(-defaultVelocity);
 
@@ -445,7 +447,7 @@ function moveUp(player, pet) {
 
 
 // Move personagem para baixo
-function moveDown(player, pet) {
+function moverBaixo(player, pet) {
     // Velocidade positiva no eixo Y
     player.setVelocityY(defaultVelocity);
 

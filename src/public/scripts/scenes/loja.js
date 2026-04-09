@@ -8,7 +8,7 @@ class loja extends Phaser.Scene {
     // precarrega os assets para a cena
     preload() {
         this.load.image('piso', 'assets/ambient/parados/backgroundLoja.png');
-        this.load.image('armarioDeEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
+        this.load.image('armarioEntrada', 'assets/ambient/parados/loja/armarioEntrada.png');
         this.load.image('armarioPremium', 'assets/ambient/parados/loja/armarioPremium.png');
         this.load.image('armarioSuperPremium', 'assets/ambient/parados/loja/armarioSuperPremium.png');
         this.load.image('planta', 'assets/ambient/parados/planta.png');
@@ -17,26 +17,37 @@ class loja extends Phaser.Scene {
         this.load.image('exclamacao', 'assets/icons/exclamacao.png');
         this.load.image('aquario', 'assets/ambient/parados/loja/aquario.png');
         this.load.image('brinquedos', 'assets/ambient/parados/loja/estanteLoja.png');
+        this.load.image('prateleiraEntrada', 'assets/ambient/parados/loja/prateleiraEntrada.png');
+        this.load.image('prateleiraPremium', 'assets/ambient/parados/loja/prateleiraPremium.png');
+        this.load.image('prateleiraSuperPremium', 'assets/ambient/parados/loja/prateleiraSuperPremium.png');
+        this.load.image('setaAmarela', 'assets/icons/setaAmarela.png');
 
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     // cria a cena, adicionando os elementos visuais, personagens e colisoes
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+        
         const { width, height } = this.scale;
 
-        Som.tocarLoja(); // toca som ao entrar na cena
-
+        // Monta o cenário principal da loja
         // adiciona o fundo da loja
         this.add.image(width / 2, height / 2, 'piso').setDisplaySize(width, height);
 
         // adiciona os assets da estante
-        this.add.image(width * 0.48, height * 0.5, 'armarioDeEntrada').setDisplaySize(500, 800);
-        this.add.image(width * 0.67, height * 0.5, 'armarioPremium').setDisplaySize(500, 800);
-        this.add.image(width * 0.86, height * 0.5, 'armarioSuperPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.47, height * 0.55, 'armarioEntrada').setDisplaySize(500, 800);
+        this.add.image(width * 0.66, height * 0.55, 'armarioPremium').setDisplaySize(500, 800);
+        this.add.image(width * 0.85, height * 0.55, 'armarioSuperPremium').setDisplaySize(500, 800);
+
+        // adiciona os assets da prateleira
+        this.add.image(width * 0.538, height * 0.1, 'prateleiraEntrada').setDisplaySize(300, 200);
+        this.add.image(width * 0.67, height * 0.1, 'prateleiraPremium').setDisplaySize(300, 207);
+        this.add.image(width * 0.8, height * 0.1, 'prateleiraSuperPremium').setDisplaySize(300, 200);
 
         // adiciona o asset dos brinquedos (estante central)
-        this.add.image(width * 0.30, height * 0.52, 'brinquedos').setScale(0.22);
+        this.add.image(width * 0.285, height * 0.52, 'brinquedos').setScale(0.22);
 
         // adiciona o asset do aquario
         this.add.image(width * 0.05, height * 0.55, 'aquario').setScale(0.9);
@@ -68,6 +79,10 @@ class loja extends Phaser.Scene {
             ease: 'Sine.inOut'
         });
 
+        // Adiciona a seta e setDepth garante que a seta sempre fica por cima
+        this.setaAmarela = this.add.image(0, 0, 'setaAmarela').setScale(0.09).setDepth(10);
+
+
         // Personagens comecam fora da tela
         // pet
         this.pet = this.physics.add.sprite(width * 0.85, height * 0.9, 'pet').setScale(0.6);
@@ -83,7 +98,7 @@ class loja extends Phaser.Scene {
         this.player.body.setSize(45, 20);
         this.player.body.setOffset(80, 160);
 
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
 
         this.player.play('frontIdle');
         this.pet.play('petIdle');
@@ -94,9 +109,12 @@ class loja extends Phaser.Scene {
         this.obstaculos = this.physics.add.staticGroup();
 
         // ARMÁRIOS
-        this.obstaculos.add(this.add.zone(width * 0.48, height * 0.5, 165, 600).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.67, height * 0.5, 165, 600).setOrigin(0.5));
-        this.obstaculos.add(this.add.zone(width * 0.86, height * 0.5, 165, 600).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.47, height * 0.55, 165, 600).setOrigin(0.5)); // armário standard
+        this.obstaculos.add(this.add.zone(width * 0.66, height * 0.55, 165, 600).setOrigin(0.5)); // armário premium
+        this.obstaculos.add(this.add.zone(width * 0.85, height * 0.55, 165, 600).setOrigin(0.5)); // armário super premium
+
+        // Prateleiras
+        this.obstaculos.add(this.add.zone(width * 0.67, height * 0.15, 750, 50).setOrigin(0.5));
 
         // PLANTAS
         this.obstaculos.add(this.add.zone(width * 0.95, height * 0.1, 120, 150).setOrigin(0.5)); // planta superior direito
@@ -108,7 +126,7 @@ class loja extends Phaser.Scene {
         this.obstaculos.add(this.add.zone(width * 0.34, height * 0.1, 390, 100).setOrigin(0.5));
 
         // BRINQUEDOS
-        this.obstaculos.add(this.add.zone(width * 0.30, height * 0.55, 250, 270).setOrigin(0.5));
+        this.obstaculos.add(this.add.zone(width * 0.285, height * 0.55, 250, 270).setOrigin(0.5));
 
         // AQUÁRIO
         this.obstaculos.add(this.add.zone(width * 0.05, height * 0.55, 140, 185).setOrigin(0.5));
@@ -123,7 +141,11 @@ class loja extends Phaser.Scene {
         this.hitboxPorta = this.add.zone(width * 0.15, height * 0.108, 140, 100).setOrigin(0.5);
         this.physics.add.existing(this.hitboxPorta, true);
 
+        // Ao tocar a porta, vai para a cozinha
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+            if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+            this.transicaoIniciada = true;
+
             this.scene.stop('loja');
             this.scene.start('cozinha');
         }, null, this);
@@ -131,7 +153,31 @@ class loja extends Phaser.Scene {
         this.keys = configControls(this);
     }
 
+    // função de update, que é chamada a cada frame, para atualizar a lógica da cena, como movimentação dos personagens e interações
     update() {
-        listeningControls(this.player, this.pet, this.keys);
+        controleMovimentacaoGeral(this.player, this.pet, this.keys);
+
+         // Posição do alvo (exclamação da porta)
+        const targetX = this.exclamacaoPorta.x;
+        const targetY = this.exclamacaoPorta.y;
+
+        // Calcula o ângulo entre o player e o alvo
+        const angle = Phaser.Math.Angle.Between(
+            this.player.x, this.player.y,
+            targetX, targetY
+        );
+
+        // Distância acima do player onde a seta aparece (em pixels)
+        const offsetDistance = 130;
+
+        // Posiciona a seta um pouco acima do player, apontando para o alvo
+        this.setaAmarela.x = this.player.x;
+        this.setaAmarela.y = this.player.y - offsetDistance;
+
+        // Rotaciona a seta para apontar em direção à exclamação
+        this.setaAmarela.setRotation(angle);
+
+        // A imagem aponta para baixo por padrão, então usamos esse comando para zerar o angulo de 90graus.
+        this.setaAmarela.setRotation(angle - Math.PI / 2);
     }
 }

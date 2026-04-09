@@ -4,28 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Phaser é carregado via CDN antes dos scripts do projeto -->
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
     <title>Cobasi Chef</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="assets/logoCobasiChef.ico" />
+    <link rel="shortcut icon" href="assets/logoNova.ico" />
 </head>
 
 <body>
+    <!-- Classes e componentes reutilizados pelas cenas -->
     <script src="scripts/cozinha/elementoInterativo.js"></script>
     <script src="scripts/cozinha/armarioInterativo.js"></script>
     <script src="scripts/cozinha/ingredienteInterativo.js"></script>
     <script src="scripts/cozinha/caldeiraoInterativo.js"></script>
     <script src="scripts/scenes/som.js"></script>
 
+    <!-- Sistemas gerais usados em diferentes partes do jogo -->
     <script src="scripts/sistemaGeral/controls.js"></script>
     <script src="scripts/miniGame/controlsMiniGame.js"></script>
     <script src="scripts/sistemaGeral/hud.js"></script>
     <script src="scripts/sistemaGeral/loadAssets.js"></script>
     <script src="scripts/sistemaGeral/armario.js"></script>
+    <script src="scripts/sistemaGeral/loadManager.js"></script>
     <script src="scripts/cozinha/matematica.js"></script>
     <script src="scripts/miniGame/instrucoesMiniGame.js"></script>
     <script src="scripts/cozinha/dialogBox.js"></script>
+    <script src="scripts/sistemaGeral/tutorialHud.js"></script>
 
+    <!-- Fluxo principal das cenas do jogo -->
     <script src="scripts/scenes/loading.js"></script>
     <script src="scripts/scenes/telaInicial.js"></script>
     <script src="scripts/scenes/selecao.js"></script>
@@ -37,6 +43,7 @@
     <script src="scripts/scenes/miniGame.js"></script>
     <script src="scripts/scenes/cutsceneFinal.js"></script>
 
+    <!-- Configuração global e utilitários compartilhados -->
     <script src="gameConfig.js"></script>
     <script src="scripts/sistemaGeral/global.js"></script>
 </body>

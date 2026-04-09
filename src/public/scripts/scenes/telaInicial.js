@@ -19,6 +19,7 @@ class telaInicial extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
+        // Monta a tela inicial
         // fundo cobrindo toda a tela
         this.fundo = this.add.image(0, 0, 'telaInicio')
             .setDisplaySize(width, height)
@@ -44,22 +45,23 @@ class telaInicial extends Phaser.Scene {
 
         // Eventos do Botão
         this.botaoInicio.on('pointerover', () => {
-        this.botaoInicio.setTint(0x999999);
+        this.botaoInicio.setTint(0x999999); // escurece no hover
         });
 
+        // Remove o tint quando o mouse sair do botão
         this.botaoInicio.on('pointerout', () => {
-        this.botaoInicio.clearTint();
+            this.botaoInicio.clearTint();
         });
 
+        // Evento de clique do botão, que inicia o jogo
         this.botaoInicio.on('pointerdown', () => {
+            Som.tocarLoja(); // toca após clique do usuário
 
-        Som.tocarLoja(); // toca após clique do usuário
-
-        AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
-        this.scene.stop('telaInicial');
-        this.scene.start('selecaoPersonagem');
+            AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
+            this.scene.stop('telaInicial');
+            this.scene.start('selecaoPersonagem');
         });
-        
+
         // lista com as configurações das animações das nuvens (posições relativas)
         const configsNuvens = [
             { x: width * 0.2, y: height * 0.02, scale: 0.60, flipX: false, destinoX: width + 50, duration: 42000, ease: 'Linear', nuvemName: 'nuvem1' },
@@ -79,6 +81,7 @@ class telaInicial extends Phaser.Scene {
             { x: width + 350, y: height * 0.01, scale: 0.40, flipX: true, destinoX: -50, duration: 30000, delay: 31000, ease: 'Linear', nuvemName: 'nuvem1' },
         ];
 
+        // Cria as nuvens animadas
         // Cria cada nuvem e anima ela de uma ponta à outra da tela
         configsNuvens.forEach(config => {
             const nuvem = this.add.sprite(config.x, config.y, config.nuvemName)
@@ -86,6 +89,7 @@ class telaInicial extends Phaser.Scene {
                 .setScale(config.scale)
                 .setFlip(config.flipX, false);
 
+                // Anima a nuvem para se mover horizontalmente de um lado a outro da tela, com duração e delay configuráveis
             this.tweens.add({
                 targets: nuvem,
                 x: config.destinoX,

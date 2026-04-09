@@ -8,6 +8,8 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
+        motrarLoadingEnquantoImagensNaoCarregam(this);
+
         this.load.image('fundoSelecao', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
         this.load.image('mulherPretaSelecao', 'assets/personagens/parados/mulherPretaSelecao.png');
@@ -21,10 +23,20 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Cria os objetos e define as animações
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+
         const width = this.scale.width;   // largura do jogo
         const height = this.scale.height;  // altura do jogo
 
         Som.tocarLoja();
+
+        // Garante que a letra E continue disponível para os inputs HTML mesmo após reiniciar o jogo
+        this.input.keyboard.removeCapture('E');
+        this.input.keyboard.removeCapture('W');
+        this.input.keyboard.removeCapture('A');
+        this.input.keyboard.removeCapture('S');
+        this.input.keyboard.removeCapture('D');
 
         // Fundo cobrindo toda a tela
         this.imagemFundo = this.add.image(0, 0, 'fundoSelecao')
@@ -48,6 +60,7 @@ class selecaoPersonagem extends Phaser.Scene {
 
         this.indiceAtual = 0;
 
+        // Campo DOM para digitar o nome do player
         // Input de texto para nome
         this.inputNomePlayer = this.add.dom(width / 2, height * 0.74).createFromHTML(`
             <input
@@ -183,6 +196,7 @@ class selecaoPersonagem extends Phaser.Scene {
         this.botaoProximo.on('pointerdown', () => {
             const nomeDigitado = this.inputNomePlayer.getChildByName('nameField').value;
 
+            // Salva a escolha atual
             gameState.player = personagens[this.indiceAtual].id;
             gameState.playerName = nomeDigitado;
 
@@ -200,7 +214,7 @@ class selecaoPersonagem extends Phaser.Scene {
     }
 
     update() {
-        const isInputValido = () => {
+        const validarNome = () => { //
             const inputLimpo = this.inputNomePlayer.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
         };
@@ -215,7 +229,7 @@ class selecaoPersonagem extends Phaser.Scene {
             this.botaoProximo.disableInteractive();
         };
 
-        if (isInputValido()) {
+        if (validarNome()) {
             if (this.botaoProximo.isTinted === true)
                 ativarBotaoProximo();
         } else {
@@ -226,12 +240,13 @@ class selecaoPersonagem extends Phaser.Scene {
     // Função que faz todos os personagens rodarem
     atualizarCarrossel(lista) {
         const total = lista.length;
-        const idxEsq = (this.indiceAtual - 1 + total) % total;
-        const idxDir = (this.indiceAtual + 1) % total;
+        const indexEsquerdo = (this.indiceAtual - 1 + total) % total;
+        const indexDireito = (this.indiceAtual + 1) % total;
 
-        this.spriteOpcaoEsquerda.setTexture(lista[idxEsq].key);
+        // Atualiza as três posições do carrossel
+        this.spriteOpcaoEsquerda.setTexture(lista[indexEsquerdo].key);
         this.spriteOpcaoCentro.setTexture(lista[this.indiceAtual].key);
-        this.spriteOpcaoDireita.setTexture(lista[idxDir].key);
+        this.spriteOpcaoDireita.setTexture(lista[indexDireito].key);
 
         // Animação de "pulo" no personagem central
         this.tweens.add({
@@ -259,9 +274,13 @@ class selecaoPet extends Phaser.Scene {
     }
 
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+
         const width = this.scale.width;
         const height = this.scale.height;
 
+        // Reaproveita a tela de seleção para o pet
         // Fundo cobrindo toda a tela
         this.add.image(0, 0, 'fundoPet')
             .setDisplaySize(width, height)
@@ -293,20 +312,20 @@ class selecaoPet extends Phaser.Scene {
 
         // Cria os sprites dos pets
         dadosPets.forEach((pet, index) => {
-            let sprite = this.physics.add.sprite(pet.x, height * 0.44, pet.key);
-            sprite.setInteractive({ useHandCursor: true });
-            sprite.body.allowGravity = false;
+            let spritePet = this.physics.add.sprite(pet.x, height * 0.44, pet.key);
+            spritePet.setInteractive({ useHandCursor: true });
+            spritePet.body.allowGravity = false;
 
-            sprite.petIndex = index;
+            spritePet.petIndex = index;
 
             // EVENTO de clique no pet (seleção)
-            sprite.on('pointerdown', () => {
-                this.indiceAtual = sprite.petIndex;
+            spritePet.on('pointerdown', () => {
+                this.indiceAtual = spritePet.petIndex;
                 this.atualizarDestaque();
                 AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
             });
 
-            this.petsSprites.push(sprite);
+            this.petsSprites.push(spritePet);
         });
 
         // Botão para avançar para a próxima cena
@@ -323,10 +342,14 @@ class selecaoPet extends Phaser.Scene {
         });
 
         this.botaoProximo.on('pointerdown', () => {
+            if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+            this.transicaoIniciada = true;
+
             const nomeDigitado = this.inputNomePet.getChildByName('nameField').value;
 
             AudioManager.tocarEfeito('assets/sons/clickBotao.mp3');
 
+            // Salva o pet escolhido
             const selecionado = dadosPets[this.indiceAtual];
             gameState.pet = selecionado.id;
             gameState.petName = nomeDigitado;
@@ -345,7 +368,7 @@ class selecaoPet extends Phaser.Scene {
     }
 
     update() {
-        const isInputValido = () => {
+        const validarNome = () => {
             const inputLimpo = this.inputNomePet.getChildByName('nameField').value.replace(/[^\p{L}\p{N}]/gu, '');
             return inputLimpo.length > 0;
         };
@@ -360,7 +383,7 @@ class selecaoPet extends Phaser.Scene {
             this.botaoProximo.disableInteractive();
         };
 
-        if (isInputValido()) {
+        if (validarNome()) {
             if (this.botaoProximo.isTinted === true)
                 ativarBotaoProximo();
         } else {
@@ -370,17 +393,19 @@ class selecaoPet extends Phaser.Scene {
 
     // Função para atualizar o destaque visual do pet selecionado
     atualizarDestaque() {
-        this.petsSprites.forEach((sprite, index) => {
+        this.petsSprites.forEach((spritePet, index) => {
             if (index === this.indiceAtual) {
-                sprite.setScale(1.7);
-                sprite.clearTint();
+                // O pet selecionado fica em destaque
+                spritePet.setScale(1.7);
+                spritePet.clearTint();
 
                 this.tweens.add({
-                    targets: sprite, scale: 1.4, duration: 100, yoyo: true
+                    targets: spritePet, scale: 1.4, duration: 100, yoyo: true
                 });
             } else {
-                sprite.setScale(1);
-                sprite.setTint(0x444444);
+                // Os outros pets ficam apagados
+                spritePet.setScale(1);
+                spritePet.setTint(0x444444);
             }
         });
     }

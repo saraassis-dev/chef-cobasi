@@ -7,11 +7,11 @@ class desfecho extends Phaser.Scene {
 
     preload() {
         // Carrega o asset da imagem de fundo
-        this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoaDesfecho.png');
+        this.load.image('fundoDesfecho', 'assets/ambient/parados/desfecho/fundoDesfecho.png');
         this.load.image('teclaE', 'assets/icons/teclaE.png')
 
         // Load player e pet
-        preloadCharacters(this);
+        carregarPersonagens(this);
     }
 
     create() {
@@ -96,7 +96,7 @@ class desfecho extends Phaser.Scene {
         this.textoBalao = this.add.text(0, 0, '', {
             fontSize: '22px', // Controla o tamanho da letra
             fontFamily: 'Arial',
-            color: '#2b2b2b',
+            color: '#ffffff',
             align: 'left',
             wordWrap: { width: 380, useAdvancedWrap: true }, // Controla a largura do texto
             lineSpacing: 8
@@ -124,6 +124,7 @@ class desfecho extends Phaser.Scene {
 
             if (!this.balaoGrafico.visible) return;
 
+            // Se o texto ainda estiver sendo digitado, completa ele imediatamente ao invés de avançar a fala
             if (this.textoDigitando) {
                 if (this.timerDigitacao) {
                     this.timerDigitacao.remove(false);
@@ -137,6 +138,7 @@ class desfecho extends Phaser.Scene {
                 return;
             }
 
+            // Avança para a próxima fala
             this.linhaAtual++;
 
             if (this.linhaAtual < this.dialogo.length) {
@@ -177,8 +179,7 @@ class desfecho extends Phaser.Scene {
 
         // Evento de clique no botão para voltar ao início
         this.fundoBotaoVoltar.on('pointerdown', () => {
-            this.scene.stop('desfecho');
-            this.scene.start('telaInicial');
+            resetGameState(this);
         });
 
         // Tornando o botao interagível
@@ -188,6 +189,7 @@ class desfecho extends Phaser.Scene {
             this.fundoBotaoVoltar.setFillStyle(0xe0e0e0);
         });
 
+        // Remove o efeito de hover quando o mouse sair do botão
         this.fundoBotaoVoltar.on('pointerout', () => {
             this.fundoBotaoVoltar.setFillStyle(0xffa500);
         });
@@ -239,6 +241,7 @@ class desfecho extends Phaser.Scene {
             this.timerDigitacao = null;
         }
 
+        // Guarda o estado de digitação para controle de avanço do diálogo
         this.textoDigitando = true;
         this.iconeTeclaE.setVisible(false);
 
@@ -285,53 +288,71 @@ class desfecho extends Phaser.Scene {
         }
 
         // Posiciona o balao acima de quem esta falando
-        const x = personagemFalando.x - 420;
-        const y = personagemFalando.y - 150;
+        const balaoX = personagemFalando.x - 420;
+        const balaoY = personagemFalando.y - 150;
 
         // Desenha o balao
-        this.desenharBalao(x, y, largura, altura);
+        this.desenharBalao(balaoX, balaoY, largura, altura, nomeFalante);
 
         // Posiciona o texto
-        this.textoBalao.setPosition(x, y);
+        this.textoBalao.setPosition(balaoX, balaoY);
 
         this.posicionarTeclaE();
     }
 
     posicionarTeclaE() {
-        const x = this.balaoRight - 30;
-        const y = this.balaoBottom - 25;
+        const teclaEX = this.balaoDireita - 30;
+        const teclaEY = this.balaoBase - 25;
 
-        this.iconeTeclaE.setPosition(x, y);
+        this.iconeTeclaE.setPosition(teclaEX, teclaEY);
     }
 
     // Desenha o balão graficamente
-    desenharBalao(x, y, largura, altura) {
+    obterCorBalao(nomeFalante) {
+        if (nomeFalante === "Atendente") {
+            return 0x1f4d3a;
+        }
+
+        if (nomeFalante === this.nomePlayer) {
+            return 0x1f3f6b;
+        }
+
+        if (nomeFalante === this.nomePet) {
+            return 0x00a7a7;
+        }
+
+        return 0xf6f1e8;
+    }
+
+    // Desenha o balão graficamente
+    desenharBalao(x, y, largura, altura, nomeFalante) {
         this.balaoGrafico.clear();
 
-        const left = x - largura / 2;
-        const top = y - altura / 2;
-        const right = x + largura / 2;
-        const middleY = y;
-        const bottom = y + altura / 2;
+        const esquerda = x - largura / 2;
+        const topo = y - altura / 2;
+        const direita = x + largura / 2;
+        const meioY = y;
+        const base = y + altura / 2;
+        const corBalao = this.obterCorBalao(nomeFalante);
 
-        this.balaoLeft = left;
-        this.balaoTop = top;
-        this.balaoRight = right;
-        this.balaoBottom = bottom;
+        this.balaoEsquerda = esquerda;
+        this.balaoTopo = topo;
+        this.balaoDireita = direita;
+        this.balaoBase = base;
 
         // Estilo do balão
-        this.balaoGrafico.fillStyle(0xf6f1e8, 1);
+        this.balaoGrafico.fillStyle(corBalao, 1);
         this.balaoGrafico.lineStyle(5, 0x5c4033, 1);
 
         // Corpo principal do balão
-        this.balaoGrafico.fillRoundedRect(left, top, largura, altura, 16);
-        this.balaoGrafico.strokeRoundedRect(left, top, largura, altura, 16);
+        this.balaoGrafico.fillRoundedRect(esquerda, topo, largura, altura, 16);
+        this.balaoGrafico.strokeRoundedRect(esquerda, topo, largura, altura, 16);
 
         // Seta lateral apontando para a direita
         this.balaoGrafico.beginPath();
-        this.balaoGrafico.moveTo(right, middleY - 12);
-        this.balaoGrafico.lineTo(right + 22, middleY);
-        this.balaoGrafico.lineTo(right, middleY + 12);
+        this.balaoGrafico.moveTo(direita, meioY - 12);
+        this.balaoGrafico.lineTo(direita + 22, meioY);
+        this.balaoGrafico.lineTo(direita, meioY + 12);
         this.balaoGrafico.closePath();
         this.balaoGrafico.fillPath();
         this.balaoGrafico.strokePath();
@@ -344,6 +365,7 @@ class desfecho extends Phaser.Scene {
             this.timerDigitacao = null;
         }
 
+        // Reseta o estado de digitação e esconde os elementos do balão
         this.balaoGrafico.clear();
         this.balaoGrafico.setVisible(false);
         this.textoBalao.setVisible(false);
@@ -364,6 +386,7 @@ class desfecho extends Phaser.Scene {
             ease: 'Sine.Out'
         });
 
+        // Faz o painel escurecer suavemente e depois mostra o texto de Fim de Jogo e o botão para voltar ao início
         this.tweens.add({
             targets: this.painelFinal,
             alpha: 0.65,

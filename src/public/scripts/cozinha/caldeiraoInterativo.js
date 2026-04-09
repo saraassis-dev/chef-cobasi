@@ -1,3 +1,4 @@
+// Caldeirão Interativo - Gerencia a lógica de colocar ingredientes, atualizar a visual do caldeirão e interagir com o pet
 class CaldeiraoInterativo extends ElementoInterativo {
     constructor(scene, x, y, textura) {
         super(scene, x, y, {
@@ -11,15 +12,15 @@ class CaldeiraoInterativo extends ElementoInterativo {
             zonaH: 100,
             elementoInterativoPosX: 0,
             elementoInterativoPosY: -50,
-            podeInteragir: true,
-
-            onInteragir: () => this.toggleCaldeirao()
+            podeInteragir: true
         });
 
-        this.ingredientesColocados = 0;
-        this.totalExigido = 5; // Valor padrão, pode ser ajustado com setTotalIngredientes
+        this.onInteragir = () => this.toggleCaldeirao();
 
-        // Sequência de evolução visual do caldeirão (índices 0 a 5 = 6 imagens)
+        this.ingredientesColocados = 0;
+        this.totalExigido = 5; // Valor padrão, pode ser ajustado com totalIngredientes
+
+        // Sequência visual do caldeirão
         this.texturasCaldeirao = [
             'caldeirao_0', // vazia
             'caldeirao_1', // um
@@ -32,6 +33,8 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
     // Sobrescreve a entrada na área para filtrar quando o ícone "E" deve aparecer
     aoEntrar() {
+        if (!this.scene) return;
+
         const temIngrediente = this.scene.player && this.scene.player.ingredienteSegurado;
         const prontoParaPet = this.ingredientesColocados === this.totalExigido;
 
@@ -42,8 +45,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
     }
 
     toggleCaldeirao() {
-        const player = this.scene.player || null;
+        if (!this.scene || !this.scene.player) return;
 
+        const player = this.scene.player;
+
+        // Se o player estiver com ingrediente, coloca no caldeirão
         if (player && player.ingredienteSegurado) {
             this.colocarIngrediente(player);
         } else {
@@ -55,15 +61,10 @@ class CaldeiraoInterativo extends ElementoInterativo {
 
                 gameState.tipoRacaoAtual = this.scene.racaoAtual.tipo;
 
-                // Atualiza o painel visual da cozinha com a nova Ração pra construir
-                if (typeof this.scene.atualizarPainelReceita === 'function') {
-                    this.scene.atualizarPainelReceita();
-                }
-
                 const destinoX = this.scene.tigela.x - 85;
                 const destinoY = this.scene.tigela.y - 20;
 
-                // Validação: garantir que o pet existe antes de usar
+                // Garante que o pet exista antes de animar
                 if (!this.scene.pet || !this.scene.pet.active) return;
 
                 this.scene.pet.play('petIdle', true);
@@ -72,33 +73,52 @@ class CaldeiraoInterativo extends ElementoInterativo {
                 this.scene.pet.setScale(this.scene.pet.escalaAndando);
                 this.scene.pet.play('petWalk', true);
 
-                    this.scene.tweens.add({
-                        targets: this.scene.pet,
-                        x: destinoX,
-                        y: destinoY,
-                        duration: 3000,
-                        ease: 'Linear',
-                        onComplete: () => {
-                            this.scene.pet.setScale(this.scene.pet.escalaAndando);
-                            this.scene.pet.play('petIdle', true);
+                this.scene.tweens.add({
+                    targets: this.scene.pet,
+                    x: destinoX,
+                    y: destinoY,
+                    duration: 3000,
+                    ease: 'Linear',
+                    onComplete: () => {
+                        this.scene.pet.setScale(this.scene.pet.escalaAndando);
+                        this.scene.pet.play('petIdle', true);
 
-                            if (typeof this.scene.atualizarStatusPorRacao === 'function') {
-                                this.scene.atualizarStatusPorRacao();
+                        if (typeof this.scene.atualizarStatusPorRacao === 'function') {
+                            this.scene.atualizarStatusPorRacao();
+                        }
+
+                        // Simula o tempo de comer (1 segundo)
+                        this.scene.time.delayedCall(1000, () => {
+                            // Esvazia a tigela
+                            if (this.scene.tigela && this.scene.tigela.active) {
+                                this.scene.tigela.setTexture('tigelaVazia');
                             }
 
-                            this.scene.time.delayedCall(1000, () => {
-                                if (this.scene.tigela && this.scene.tigela.active) {
-                                    this.scene.tigela.setTexture('tigelaVazia');
-                                }
-                            });
+                            // Após comer, inicia o efeito de fade-out e o movimento para baixo
+                            this.scene.cameras.main.fadeOut(1000, 0, 0, 0);
 
-                            this.scene.time.delayedCall(2500, () => {
-                                if (this.scene.scene.isActive('cozinha')) {
-                                    this.scene.scene.start('miniGame');
+                            // Desabilita a física para o pet atravessar as paredes/limites
+                            if (this.scene.pet.body) {
+                                this.scene.pet.body.setEnable(false);
+                            }
+
+                            this.scene.pet.play('petWalk', true);
+
+                            this.scene.tweens.add({
+                                targets: this.scene.pet,
+                                y: this.scene.scale.height + 150, // Move para fora da tela (para baixo)
+                                duration: 1500,
+                                ease: 'Linear',
+                                onComplete: () => {
+                                    // Quando o pet sair da tela e o fade terminar, troca de cena
+                                    if (this.scene.scene.isActive('cozinha')) {
+                                        this.scene.scene.start('miniGame');
+                                    }
                                 }
                             });
-                        }
-                    });
+                        });
+                    }
+                });
 
                 // Reseta a contagem do caldeirão para a próxima receita
                 this.ingredientesColocados = 0;
@@ -111,11 +131,12 @@ class CaldeiraoInterativo extends ElementoInterativo {
         if (this.ingredientesColocados === 0 && typeof ingredientes !== 'undefined') {
             const tipoReceita = this.scene.racaoAtual.tipo;
             const qtdExigida = ingredientes.filter(i => i.armario === tipoReceita).length;
-            this.setTotalIngredientes(qtdExigida);
+            this.totalIngredientes(qtdExigida);
         }
 
         this.ingredientesColocados++;
 
+        // Calcula qual imagem do caldeirão deve aparecer
         // Regra de três para imagens:
         // Math.floor garante que a imagem mude progressivamente nos degraus de 0 a 5.
         // Se totalExigido == 5, os índices vão ser: 1, 2, 3, 4, 5.
@@ -168,8 +189,18 @@ class CaldeiraoInterativo extends ElementoInterativo {
             // Chama a função para ler as próximas linhas da conclusão
             if (typeof this.scene.exibirProximoDialogo === 'function') {
                 this.scene.exibirProximoDialogo(linhasParaExibir);
+
+                if (this.scene.racaoAtual.tipo === 'standard') {
+                    // Mostra tutorial do HUD dos Status do PET
+                    this.tutorialHudStatus = [
+                        { texto: `A barra de coração representa a vitalidade do seu pet.` },
+                        { texto: `A barra de fome representa o nível de saciedade do seu pet.` },
+                        { texto: `A terceira barra representa a energia/disposição do seu pet.` },
+                    ];
+                }
             }
 
+            // Reativa o caldeirão após a fala de conclusão
             this.scene.time.addEvent({
                 delay: 1500,
                 callback: () => {
@@ -193,9 +224,11 @@ class CaldeiraoInterativo extends ElementoInterativo {
         // Destrói o ingrediente (remove do jogo)
         player.ingredienteSegurado.destroy();
         player.ingredienteSegurado = null;
+        if (typeof this.scene.aoColocarIngredienteNoCaldeirao === 'function') {
+            this.scene.aoColocarIngredienteNoCaldeirao();
+        }
 
-        // Como o player agora está sem ingrediente, esconde o ícone "E" 
-        // e reseta o estado de proximidade para que o filtro do aoEntrar() possa rodar novamente
+        // Reseta a interação para o próximo uso do caldeirão
         this.iconeE.setVisible(false);
         this.playerPerto = false;
         if (this.scene.elementoAlvo === this) {
@@ -203,7 +236,7 @@ class CaldeiraoInterativo extends ElementoInterativo {
         }
     }
 
-    setTotalIngredientes(total) {
+    totalIngredientes(total) {
         this.totalExigido = total > 0 ? total : 1;
     }
 }
