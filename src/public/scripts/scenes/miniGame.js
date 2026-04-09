@@ -34,6 +34,9 @@ class miniGame extends Phaser.Scene {
 
     // Cria os objetos e define as animações
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+        
         // Reset da trava de transição (evita que o botão fique preso do minijogo anterior)
         this.transicaoIniciadaVoltar = false;
 

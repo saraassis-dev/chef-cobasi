@@ -81,13 +81,6 @@ const adicionarIngredientesCena = (scene, racaoAtual) => {
     }
 }
 
-const removerIngredientesCena = (scene, racaoAtual) => {
-    if (scene.grupoIngredientesInseridos) {
-        scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy()); // remove ingredientes atuais
-        scene.grupoIngredientesInseridos = [];
-    }
-}
-
 // Move os ingredientes atuais para a bancada
 const mudarPosicaoIngredientes = (scene) => {
     // array de posições pré-definidas para posicionamento na bancada
@@ -122,4 +115,19 @@ const mudarPosicaoIngredientes = (scene) => {
             scene.iniciarSequenciaIngredientes();
         }
     }
+}
+
+// Função para precarregar todos os áudios do jogo
+const carregarAudios = (scene) => {
+    // Trilhas sonoras (Músicas de fundo)
+    scene.load.audio('assets/sons/fundoCenas.mp3', 'assets/sons/fundoCenas.mp3');
+    scene.load.audio('assets/sons/fundoLoja.mp3', 'assets/sons/fundoLoja.mp3');
+    scene.load.audio('assets/sons/fundoMinigame.mp3', 'assets/sons/fundoMinigame.mp3');
+    scene.load.audio('assets/sons/fundoDesfecho.mp3', 'assets/sons/fundoDesfecho.mp3');
+
+    // Efeitos sonoros
+    scene.load.audio('assets/sons/clickBotao.mp3', 'assets/sons/clickBotao.mp3');
+    scene.load.audio('assets/sons/latido.mp3', 'assets/sons/latido.mp3');
+    scene.load.audio('assets/sons/somGato.mp3', 'assets/sons/somGato.mp3');
+    scene.load.audio('assets/sons/panelaCheia.mp3', 'assets/sons/panelaCheia.mp3');
 }

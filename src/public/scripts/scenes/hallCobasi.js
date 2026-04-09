@@ -20,6 +20,9 @@ class hallCobasi extends Phaser.Scene {
 
     // Cria os elementos da cena
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+        
         // Recupera os nomes escolhidos para o diálogo
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
@@ -47,7 +50,7 @@ class hallCobasi extends Phaser.Scene {
         // Fundo da cena
         this.add.image(width / 2, height / 2, 'fundoHall').setDisplaySize(width, height);
 
-        this.npc = this.add.image(width * 0.485, height * 0.18, 'npcAtendente').setScale(0.2);
+        this.npcSprite = this.add.image(width * 0.485, height * 0.18, 'npcAtendente').setScale(0.2);
 
         // icone da tecla E, inicialmente invisivel
         this.letraE = this.add.image(width * 0.52, height * 0.16, 'teclaE')
@@ -117,7 +120,7 @@ class hallCobasi extends Phaser.Scene {
         this.keys = configControls(this);
 
         // Zona invisível ao redor do NPC para detectar proximidade
-        this.npcHitbox = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
+        this.npcHitbox = this.add.zone(this.npcSprite.x, this.npcSprite.y + 100, 100, 350).setOrigin(0.5);
         this.physics.add.existing(this.npcHitbox, true);
 
         this.playerPertoNPC = false;
@@ -399,7 +402,7 @@ class hallCobasi extends Phaser.Scene {
         let ajusteY = -40;
 
         if (nomeFalante === "Atendente") {
-            personagem = this.npc;
+            personagem = this.npcSprite;
             ajusteY = -10; // Ajuste especifico: deixa o balao um pouco mais para baixo so para o atendente
         } else if (nomeFalante === this.nomePlayer) {
             personagem = this.player;

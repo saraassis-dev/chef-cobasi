@@ -23,6 +23,9 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Cria os objetos e define as animações
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+
         const width = this.scale.width;   // largura do jogo
         const height = this.scale.height;  // altura do jogo
 
@@ -262,6 +265,9 @@ class selecaoPet extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
+        this.load.audio('fundoLoja', 'assets/sons/fundoLoja.mp3');
+        this.load.audio('fundoCenas', 'assets/sons/fundoCenas.mp3');
+
         this.load.image('fundoPet', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
         this.load.image('cachorroSelecao', 'assets/personagens/parados/cachorroSelecao.png');
@@ -271,6 +277,9 @@ class selecaoPet extends Phaser.Scene {
     }
 
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+
         const width = this.scale.width;
         const height = this.scale.height;
 

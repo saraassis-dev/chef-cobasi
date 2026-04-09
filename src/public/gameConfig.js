@@ -13,7 +13,7 @@ const gameState = {
     player: getValidPlayer('mulherPreta'), // personagem padrão caso algo dê errado na seleção
     playerName: 'Jogador', // nome padrão caso algo dê errado na seleção
     pet: getValidPet('cachorro'), // pet padrão caso algo dê errado na seleção
-    petName: 'Pet', 
+    petName: 'Pet',
 
     // Tipo de ração atual, usado para determinar qual ração o jogador tem disponível na cozinha e no mini-game
     tipoRacaoAtual: 'standard',
@@ -105,7 +105,7 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: true, // deixa as hitboxes ocultas em execução normal
+                debug: false, // deixa as hitboxes ocultas em execução normal
                 gravity: { y: 0 }
             }
         },
@@ -132,4 +132,4 @@ const loadGame = () => {
 };
 
 // Inicia o jogo assim que todos os scripts forem carregados
-const gameScene = loadGame();
+var gameScene = loadGame();

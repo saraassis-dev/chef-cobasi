@@ -1,16 +1,3 @@
-function infoSelecao(scene) {
-    // Busca os nomes salvos e aplica um fallback caso algo não tenha sido definido
-    scene.nomePlayer = gameState.playerName || "Você";
-    scene.nomePet = gameState.petName || "Pet";
-    let tipoPet = gameState.pet || "cachorro";
-
-    return {
-        nomePlayer: scene.nomePlayer, // nome do jogador
-        nomePet: scene.nomePet, // nome do pet
-        tipoPet: tipoPet // tipo do pet (cachorro ou gato)
-    };
-}
-
 function settarPersonagensCena(scene, width, height) {
     // Cria o pet já com física habilitada para colisões e movimentação
     // Cria o pet na cena com física usando a key nova carregada no controls.js
