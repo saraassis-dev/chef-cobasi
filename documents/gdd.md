@@ -1591,6 +1591,8 @@ requisitos de acessibilidade para diferentes públicos.
 
 - Maior variedade de minigames: Adicionar novos métodos para o teste de rações.
 
+- Máquinas de estados finitos (organizar melhor o código)
+
 **Plano de ações para melhorias futuras**:
 
 - Otimização responsiva: Ampliar os testes de responsividade e adaptar as interfaces e controles para 
@@ -1602,7 +1604,8 @@ de deficiências (visuais, motoras, etc.).
 - Foco no Engajamento Prolongado: Ajustar o ritmo das informações e criar minigames complementares para 
 evitar qualquer desistência do tutor por falta de interesse.
 
-- Máquinas de estados finitos (organizar melhor o código)
+- Máquinas de estados finitos: Ajustar sitema de estrutura do código para ele ficar exepcionalmente
+organizado
 
 **Ideias para o futuro**:
 
