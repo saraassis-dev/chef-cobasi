@@ -238,6 +238,9 @@ class jardim extends Phaser.Scene {
 
             // TRANSICAO DE CENA (Quando encostar na borda direita)
             if (this.player.x >= this.width - 100) {
+                if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+                this.transicaoIniciada = true;
+
                 this.scene.stop('jardim');
                 this.scene.start('introducaoNarrativa');
             }

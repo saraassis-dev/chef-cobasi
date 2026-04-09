@@ -32,6 +32,9 @@ class miniGame extends Phaser.Scene {
 
     // Cria os objetos e define as animações
     create() {
+        // Reset da trava de transição (evita que o botão fique preso do minijogo anterior)
+        this.transicaoIniciadaVoltar = false;
+
         const width = this.scale.width; // largura da tela
         const height = this.scale.height; // altura da tela
 

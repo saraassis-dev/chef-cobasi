@@ -1,6 +1,7 @@
 class cozinha extends Phaser.Scene {
     constructor() {
         super({ key: 'cozinha' });
+        console.log("Cozinha: Constructor executado");
 
         // Ordem de progressão das rações — usada para determinar quais armários desbloquear
         this.progressaoRacao = ['standard', 'premium', 'superPremium'];
@@ -14,44 +15,55 @@ class cozinha extends Phaser.Scene {
         this.racaoAtual = { tipo: tipoInicial, armario: null };
         this.superPremiumConcluida = false;
         this.ingredienteTutorial = null;
-        this.exclamacaoBaseY = 0;
         this.mostrouTutorialIngrediente = false;
         this.mostrouTutorialPanela = false;
     }
 
     // Precarrega os assets para a cena
     preload() {
-        mostrarTelaLoadingEnquantoImagensNaoCarregadas(this);
+        console.log("Cozinha: Preload iniciado");
+        try {
+            mostrarTelaLoadingEnquantoImagensNaoCarregadas(this);
 
-        this.load.image('cozinha', 'assets/ambient/parados/cozinha/cozinha.png');
-        this.load.image('teclaE', 'assets/icons/teclaE.png');
-        this.load.spritesheet('armario', 'assets/ambient/parados/cozinha/armarioSpritesheet.png', {
-            frameWidth: 500, // Largura total 1000 / 2 colunas
-            frameHeight: 500 // Altura total 1000 / 2 linhas
-        });
-        this.load.image('backgroundLoja', 'assets/ambient/parados/backgroundLoja.png');
-        this.load.image('bancada', 'assets/ambient/parados/cozinha/bancada.png');
-        this.load.image('caldeirao_0', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoVazia.png');
-        this.load.image('caldeirao_1', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoUm.png');
-        this.load.image('caldeirao_2', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoDois.png');
-        this.load.image('caldeirao_3', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoTres.png');
-        this.load.image('caldeirao_4', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoQuatro.png');
-        this.load.image('caldeirao_5', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoCinco.png');
-        this.load.image('tigelaVazia', 'assets/ambient/moveis/cozinha/poteRacaoVazia.png');
-        this.load.image('tigelaCheia', 'assets/ambient/moveis/cozinha/poteRacaoCheia.png');
-        this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
-        this.load.image('cachorroSentado', 'assets/personagens/parados/cachorroSelecao.png');
-        this.load.image('gatoSentado', 'assets/personagens/parados/gatoSelecao.png');
-        this.load.image('exclamacao', 'assets/icons/exclamacao.png');
-        this.load.image('geladeira', 'assets/ambient/parados/cozinha/geladeira.png');
+            this.load.image('cozinha', 'assets/ambient/parados/cozinha/cozinha.png');
+            this.load.image('teclaE', 'assets/icons/teclaE.png');
+            this.load.spritesheet('armario', 'assets/ambient/parados/cozinha/armarioSpritesheet.png', {
+                frameWidth: 500, // Largura total 1000 / 2 colunas
+                frameHeight: 500 // Altura total 1000 / 2 linhas
+            });
+            this.load.image('backgroundLoja', 'assets/ambient/parados/backgroundLoja.png');
+            this.load.image('bancada', 'assets/ambient/parados/cozinha/bancada.png');
+            this.load.image('caldeirao_0', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoVazia.png');
+            this.load.image('caldeirao_1', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoUm.png');
+            this.load.image('caldeirao_2', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoDois.png');
+            this.load.image('caldeirao_3', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoTres.png');
+            this.load.image('caldeirao_4', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoQuatro.png');
+            this.load.image('caldeirao_5', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoCinco.png');
+            this.load.image('tigelaVazia', 'assets/ambient/moveis/cozinha/poteRacaoVazia.png');
+            this.load.image('tigelaCheia', 'assets/ambient/moveis/cozinha/poteRacaoCheia.png');
+            this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
+            this.load.image('cachorroSentado', 'assets/personagens/parados/cachorroSelecao.png');
+            this.load.image('gatoSentado', 'assets/personagens/parados/gatoSelecao.png');
+            this.load.image('exclamacao', 'assets/icons/exclamacao.png');
+            this.load.image('geladeira', 'assets/ambient/parados/cozinha/geladeira.png');
 
-        preloadCharacters(this);
-        carregarAssetsCozinha(this);
-        preloadHudAll(this);
+            preloadCharacters(this);
+            carregarAssetsCozinha(this);
+            preloadHudAll(this);
+            console.log("Cozinha: Preload finalizado com sucesso");
+        } catch (e) {
+            console.error("Cozinha: Erro crítico no preload", e);
+        }
     }
 
     // Cria a cena, adicionando os elementos visuais, personagens e colisoes
     create() {
+        console.log("Cozinha: Iniciando create()");
+        // Reset visual da câmera (corrige o black screen ao voltar do minigame)
+        if (this.cameras && this.cameras.main) {
+            this.cameras.main.fadeIn(1000, 0, 0, 0);
+        }
+
         const { width, height } = this.scale;
         Som.tocarFundo(); // toca ao entrar na cena
 
@@ -75,7 +87,7 @@ class cozinha extends Phaser.Scene {
         this.bancada = this.add.image(width / 2 * 1.505, height * 0.65, 'bancada')
             .setDepth(3)
             .setDisplaySize(1000, 800)
-            //.setScale(0.30);
+        //.setScale(0.30);
 
         this.add.image(width * 0.83, height / 5.3, 'geladeira')
             .setDepth(3)
@@ -199,7 +211,7 @@ class cozinha extends Phaser.Scene {
                 this.tutorialHud.start();
             });
         } else if (this.racaoAtual.tipo === 'premium' && (gameState.linhaAtual >= 9 && gameState.linhaAtual <= 12)) {
-            // Retorno do Minigame Standard: Mostra Feedback (Etapa 12)
+            // Retorno do Minigame Standard: Mostra Feedback + Intro Premium (Etapas 12, 13, 14, 15)
             gameState.linhaAtual = 12;
             this.exibirProximoDialogo(3);
         } else if (this.racaoAtual.tipo === 'superPremium' && (gameState.linhaAtual >= 21 && gameState.linhaAtual <= 24)) {
@@ -224,8 +236,6 @@ class cozinha extends Phaser.Scene {
             frameRate: 5,
             repeat: 0
         });
-
-        this.criarExclamacao();
 
         this.anims.create({
             key: 'closeCupboard',
@@ -310,7 +320,12 @@ class cozinha extends Phaser.Scene {
             this.grupoInterativos.push(armario);
         });
 
+        // this.elementoAlvo = null;
+
         // Evento de clique do botão de interação "E"
+        // Remove tecla anterior para evitar acumulo de listeners ao reiniciar a cena
+        // this.input.keyboard.removeKey('E');
+
         let teclaInteracao = this.input.keyboard.addKey('E', false);
         teclaInteracao.on('down', () => {
             // Se o diálogo estiver visível, não permite interagir (avança o diálogo com E no DialogBox)
@@ -510,35 +525,11 @@ class cozinha extends Phaser.Scene {
         atualizarHudCompleta(this, this.hud);
     }
 
-    criarExclamacao() {
-        this.exclamacaoOrientacao = this.add.image(0, 0, 'exclamacao')
-            .setScale(0.22)
-            .setDepth(20)
-            .setVisible(false);
-    }
-
-    mostrarExclamacao(x, y) {
-        if (!this.exclamacaoOrientacao) return;
-
-        this.exclamacaoBaseY = y;
-        this.exclamacaoOrientacao.setPosition(x, y).setVisible(true);
-
-    }
-
-    esconderExclamacao() {
-        if (this.exclamacaoOrientacao) {
-            this.exclamacaoOrientacao.setVisible(false);
-        }
-    }
-
     mostrarExclamacaoArmario() {
-        if (!this.racaoAtual.armario) return;
+        if (!this.racaoAtual.armario || this.racaoAtual.tipo !== 'standard') return;
 
-        // Mostra a exclamação no armário atual
-        this.mostrarExclamacao(
-            this.racaoAtual.armario.xPos - 10,
-            this.racaoAtual.armario.yPos - 170
-        );
+        // Mostra a exclamação no armário atual usando o sistema novo
+        this.racaoAtual.armario.exibirExclamacao(true);
     }
 
     iniciarSequenciaIngredientes() {
@@ -560,32 +551,44 @@ class cozinha extends Phaser.Scene {
 
     ativarTutorialIngrediente() {
         if (!this.grupoIngredientesInseridos || this.grupoIngredientesInseridos.length === 0) {
-            this.ingredienteTutorial = null;
-            this.esconderExclamacao();
             return;
         }
 
-        // Usa o primeiro ingrediente como alvo do tutorial
-        this.ingredienteTutorial = this.grupoIngredientesInseridos[0];
-        this.mostrarExclamacao(this.ingredienteTutorial.x, this.ingredienteTutorial.y - 55);
+        // Só mostra exclamações se a ração for do tipo standard (tutorial)
+        if (this.racaoAtual.tipo !== 'standard') return;
+
+        // Mostra a exclamação em TODOS os ingredientes na bancada
+        this.grupoIngredientesInseridos.forEach(ingrediente => {
+            ingrediente.exibirExclamacao(true);
+        });
     }
 
     aoPegarIngrediente(ingrediente) {
-        if (!ingrediente || this.mostrouTutorialIngrediente || ingrediente !== this.ingredienteTutorial) {
+        if (!ingrediente) {
             return;
         }
 
-        this.mostrouTutorialIngrediente = true;
-        this.mostrarExclamacao(this.caldeirao.x, this.caldeirao.y - 120);
+        // Esconde as exclamações de todos os outros ingredientes que sobraram na bancada
+        if (this.grupoIngredientesInseridos) {
+            this.grupoIngredientesInseridos.forEach(item => {
+                item.exibirExclamacao(false);
+            });
+        }
+
+        // Só mostra a exclamação no caldeirão se a ração for do tipo standard (tutorial)
+        if (this.racaoAtual.tipo === 'standard' && this.caldeirao) {
+            this.caldeirao.exibirExclamacao(true);
+        }
     }
 
     aoColocarIngredienteNoCaldeirao() {
-        if (!this.mostrouTutorialPanela) {
-            // Depois da primeira inserção, encerra o tutorial visual
-            this.mostrouTutorialPanela = true;
-            this.ingredienteTutorial = null;
-            this.esconderExclamacao();
+        // Depois da inserção, encerra o tutorial visual do caldeirão temporariamente
+        if (this.caldeirao) {
+            this.caldeirao.exibirExclamacao(false);
         }
+
+        // Reativa as exclamações nos ingredientes que sobraram na bancada para continuar o processo
+        this.ativarTutorialIngrediente();
     }
 
     update() {
@@ -620,11 +623,6 @@ class cozinha extends Phaser.Scene {
 
         // Cada objeto checa sua própria zona de saída
         this.grupoInterativos.forEach(obj => obj.checkSair(this.player));
-
-        if (this.exclamacaoOrientacao && this.exclamacaoOrientacao.visible) {
-            // Faz a exclamação flutuar
-            this.exclamacaoOrientacao.y = this.exclamacaoBaseY + Math.sin(this.time.now / 180) * 10;
-        }
 
         this.textoInstrucao.update();
         this.tutorialHud.update();

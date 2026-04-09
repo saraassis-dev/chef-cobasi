@@ -28,8 +28,6 @@ class loja extends Phaser.Scene {
     create() {
         const { width, height } = this.scale;
 
-        Som.tocarLoja(); // toca som ao entrar na cena
-
         // Monta o cenário principal da loja
         // adiciona o fundo da loja
         this.add.image(width / 2, height / 2, 'piso').setDisplaySize(width, height);
@@ -137,6 +135,9 @@ class loja extends Phaser.Scene {
 
         // Ao tocar a porta, vai para a cozinha
         this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+            if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+            this.transicaoIniciada = true;
+
             this.scene.stop('loja');
             this.scene.start('cozinha');
         }, null, this);

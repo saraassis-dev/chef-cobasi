@@ -20,9 +20,6 @@ class hallCobasi extends Phaser.Scene {
 
     // Cria os elementos da cena
     create() {
-
-        Som.tocarLoja(); // Toca ao entrar na cena
-
         // Recupera os nomes escolhidos para o diálogo
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
@@ -122,7 +119,7 @@ class hallCobasi extends Phaser.Scene {
         // Zona invisível ao redor do NPC para detectar proximidade
         this.npcHitbox = this.add.zone(this.npc.x, this.npc.y + 100, 100, 350).setOrigin(0.5);
         this.physics.add.existing(this.npcHitbox, true);
-        
+
         this.playerPertoNPC = false;
 
         // Detecta quando o player chega perto do NPC
@@ -207,7 +204,7 @@ class hallCobasi extends Phaser.Scene {
         this.physics.add.collider(this.pet, this.hitboxObstaculos);
 
         // Início do dialogo principal da cena
-        this.dialogo = [ 
+        this.dialogo = [
             { nome: "Atendente", texto: `Bem-vindos à Cobasi! Fico feliz que vieram! Como vocês podem ver, temos diversas opções de rações nas prateleiras, sendo assim, escolhe uma pode gerar dúvidas, não é?` },
             { nome: this.nomePlayer, texto: `Com certeza! Viemos justamente para entender melhor como escolher.` },
             { nome: this.nomePet, texto: somPet1 },
@@ -328,6 +325,9 @@ class hallCobasi extends Phaser.Scene {
         if (fala.acao === "irParaCozinha") {
             // Quando chegar nessa parte, ativa a transicao para a proxima cena ao tocar a porta
             this.physics.add.overlap(this.player, this.hitboxPorta, () => {
+                if (this.transicaoIniciada) return; // Não deixa disparar a troca de cena várias vezes
+                this.transicaoIniciada = true;
+
                 this.scene.stop('hallCobasi');
                 this.scene.start('loja');
             }, null, this);
