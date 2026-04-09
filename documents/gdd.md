@@ -1782,5 +1782,6 @@ panela e verifica se ela está pronta.
 
 - VEJA. Brasil possui hoje a terceira maior população de pets do mundo de acordo com a ABINPET. Veja, 2025. Disponível em: https://veja.abril.com.br/comportamento/a-revolucao-dos-bichos-brasil-possui-hoje-a-terceira-maior-populacao-de-pets-do-mundo/. Acesso em: 24 out. 2025.
 
+- PENTÂMERA. Efeito sonoro de latido. Cedido para uso no projeto mediante autorização, 2026.
 # <a name="c8"></a>Anexos
 
