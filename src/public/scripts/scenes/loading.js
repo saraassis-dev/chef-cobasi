@@ -36,7 +36,7 @@ class loading extends Phaser.Scene {
         // Depois de 2 segundos a cena para e troca para a proxima (apenas se for a tela de splash inicial)
         this.time.delayedCall(2000, () => {
             this.scene.stop('loading');
-            this.scene.start('loja');
+            this.scene.start('telaInicial');
         });
     }
 }
