@@ -609,6 +609,8 @@ no uso da cozinha para a criação de ração e no atendimento feito pela NPC da
 
 
 ## 3.8. Implementação Matemática de Animação/Movimento
+- [Código de matemática](https://git.inteli.edu.br/graduacao/2026-1a/t25/g04/-/blob/main/src/public/scripts/cozinha/matematica.js?ref_type=heads)
+- [Parte do código que esta usando matemática](https://git.inteli.edu.br/graduacao/2026-1a/t25/g04/-/blob/main/src/public/scripts/scenes/cozinha.js?ref_type=heads#L264)
 
 A movimentação de elementos no jogo foi implementada com base em modelos clássicos da cinemática, especificamente o Movimento Uniforme (MU) e o Movimento Uniformemente Variado (MUV).
 
@@ -722,6 +724,18 @@ Durante a execução, os valores das variáveis são exibidos no `console.log`, 
 - Posição nos eixos (`sx` e `sy`)
 
 Dessa forma, é possível observar claramente o comportamento tanto do Movimento Uniforme (MU) quanto do Movimento Uniformemente Variado (MUV), visualizando como tempo, velocidade, aceleração e posição variam conforme o tempo evolui.
+
+<p align="center"><em>Inicio do Console</em></p>
+
+<p align="center">
+  <img src="documents/assets/fotoConsoleMat1.png" width="500">
+</p>
+
+<p align="center"><em>Final do Console</em></p>
+
+<p align="center">
+  <img src="documents/assets/fotoConsoleMat2.png" width="500">
+</p>
 
 ---
 
@@ -1000,7 +1014,123 @@ Para próxima sprint esperamos fazer as melhorias necessárias após os testes d
 
 ## 4.5. Revisão do MVP
 
+Na Sprint 5, os esforços da equipe foram direcionados para o refinamento técnico e visual do MVP, consolidando o produto para os testes de usabilidade realizados na Cobasi. O trabalho desta etapa abrangeu a correção de bugs e colisões em todas as cenas, a padronização do código, a reestruturação das pastas do projeto e melhorias diretas na experiência de jogo. Com essas implementações, a sprint contribuiu para o aprimoramento de seis requisitos funcionais já implementados: refinamos as instruções ao jogador com sinalizações contextuais em cada ambiente (RF2), consolidamos a narrativa com redução e maior fluidez da cena do hall (RF4), aprimoramos a interface HUD com tutorial de status e redesign da receita na cozinha (RF9), estabilizamos o funcionamento das três fases de cozinha (RF10), calibramos a velocidade e a HUD do minigame de sobrevivência (RF11) e fortalecemos o feedback educativo nutricional por meio de sinalizações nos alimentos interativos (RF12).
 
+### 4.5.1  Descrição concreta do que foi entregue 
+
+_Correção de colisões e bugs (consolidando RF10 e RF11)_: As detecções de colisão foram revisadas e corrigidas em todas as cenas do jogo, eliminando comportamentos inesperados que comprometiam tanto a progressão pelas fases de cozinha quanto a jogabilidade do minigame. A sprint também contemplou a resolução de erros de diferentes níveis de gravidade, desde falhas visuais pontuais como o fundo do minigame até inconsistências de estado no gameState , garantindo maior estabilidade ao longo de toda a experiência.
+_Padronização e reestruturação do código_: Todas as variáveis e classes do projeto foram renomeadas para o português, promovendo consistência interna e facilitando a manutenção colaborativa. A porcentagem de comentários nos arquivos foi ajustada para atender aos padrões de documentação.
+_Ajustes visuais e de interface (atendendo ao RF1 e RF2)_Correção: A logo foi atualizada e integrada à tela de loading, reforçando a identidade visual do produto a cada transição entre cenas. Os balões de diálogo da cena do hall tiveram suas cores individualizadas por personagem, tornando a leitura das falas mais intuitiva e alinhada à identidade visual do jogo. O design das cenas de cozinha e minigame foi recriado e reposicionado para melhor aproveitamento do espaço visual. A fonte pixelizada foi substituída por uma versão mais legível, mantendo a estética em pixel art exigida pelo RNF2.
+_Melhorias na experiência de jogo (atendendo ao RF2, RF9 e RF12)_: A tela de loading passou a funcionar de forma real, exibindo progresso proporcional ao carregamento dos assets de cada cena, atendendo ao RNF5 de transições suaves. A velocidade do minigame foi calibrada para oferecer uma curva de desafio mais adequada ao público-alvo, refinando o atendimento ao RF11. Um tutorial dos status da HUD foi adicionado à cena da cozinha, orientando o jogador sobre os indicadores de vitalidade, energia, fome e absorção definidos pelo RF9. A narrativa da cena do hall foi reduzida para tornar a introdução mais ágil, fortalecendo a coerência narrativa do RF4. Sinalizações visuais de orientação foram inseridas nas cenas do jardim, loja e cozinha  uma exclamação sobre o personagem no jardim indica o deslocamento para a direita, uma seta na loja guia o jogador até a porta de acesso à cozinha, e exclamações sobre os alimentos na bancada da cozinha sinalizam os ingredientes coletáveis, reforçando o RF2 de instruções claras sobre as mecânicas. O painel de receita da cozinha foi redesenhado no formato de embalagem de ração, reforçando o contexto educativo da cena e a identidade do produto sendo preparado. A HUD de status do pet no minigame também foi atualizada, apresentando os indicadores de forma mais clara e visualmente integrada ao ambiente da corrida
+
+### 4.5.2 Evidências visuais
+
+<strong>Nova Tela de carregamento</strong></p>
+
+Demonstra a tela de loading funcional exibida a cada transição de cena, com barra de progresso proporcional ao carregamento real dos assets e a logo atualizada do jogo.
+
+<p align="center">
+  <img src="documents/assets/logoNova.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+
+<strong>Orientação cena do jardim</strong></p>
+
+ Exibe o indicador visual em forma de exclamação posicionado sobre o personagem na cena do jardim, sinalizando ao jogador que ele deve se deslocar para o lado direito da tela para avançar na jornada.
+
+<p align="center">
+  <img src="documents/assets/exclamacaoJardim.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Diferenciação dos balões dos personagens</strong></p>
+
+Exibe a diferenciação cromática dos balões de fala na cena do hall, permitindo ao jogador identificar visualmente qual personagem está se comunicando em cada momento da narrativa.
+
+
+<strong>Balão Atendente</strong></p>
+
+<p align="center">
+  <img src="documents/assets/balaoAtendente.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Balão Tutor</strong></p>
+
+<p align="center">
+  <img src="documents/assets/balaoTutor.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Balão Pet</strong></p>
+
+<p align="center">
+  <img src="documents/assets/balaoPet.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Seta para direcionar o jogador na cena da loja</strong></p>
+
+Exibe uma seta na tela da loja para direcionar o jogador a porta que leva para a cozinha.
+
+<p align="center">
+  <img src="documents/assets/setaCozinha.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+<strong>Tutorial dos status da HUD na cozinha</strong></p>
+
+Apresenta a tela de explicação dos elementos da HUD exibida ao início da cena da cozinha, descrevendo ao jogador o significado dos indicadores de vitalidade, energia, fome e absorção antes da interação com os ingredientes.
+
+<p align="center">
+  <img src="documents/assets/hud.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+<strong>Painel de receita no formato de embalagem de ração</strong></p>
+
+Ilustra o redesign do painel de receita da cozinha, agora apresentado no formato de embalagem de ração, reforçando o contexto educativo da cena e a identidade visual do produto sendo preparado.
+
+<p align="center">
+  <img src="documents/assets/embalagem.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>Exclamações nos alimentos da bancada</strong></p>
+
+Exibe os indicadores visuais em forma de exclamação posicionados sobre os alimentos interativos da bancada na cozinha, sinalizando ao jogador quais ingredientes podem ser coletados e orientando a sequência de montagem da receita.
+
+<p align="center">
+  <img src="documents/assets/alimentos.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+<strong>HUD de status do pet atualizada no minigame</strong></p>
+
+Demonstra a interface de exibição dos atributos do pet durante o minigame após a atualização, com indicadores de status mais claros e visualmente integrados ao ambiente da corrida.
+
+<p align="center">
+  <img src="documents/assets/hudMinigame.png" width="700">
+</p>
+<p align="center"><em>Fonte: Material produzido pelos autores, 2026.</em></p>
+
+
+
+### 4.5.3 Dificuldades e Soluções
+
+O principal desafio técnico desta sprint foi a resolução de conflitos acumulados ao longo do desenvolvimento, decorrentes da integração de múltiplas cenas produzidas paralelamente nas sprints anteriores. A coexistência de variáveis com nomenclaturas em português e inglês exigiu um esforço adicional de padronização para garantir maior clareza e consistência no código, especialmente em fluxos de navegação mais complexos, como a transição da cena da cozinha para o minigame e o correto restabelecimento do gameState. O diagnóstico foi dificultado pela natureza intermitente de alguns comportamentos, que não se manifestavam em execuções isoladas de cada cena. Como solução, foi realizada a padronização completa da nomenclatura, aliada a uma revisão sistemática cena a cena, permitindo rastrear e corrigir os conflitos de forma organizada, sem introduzir novas regressões.
+
+A reformulação da HUD da cozinha apresentou um desafio simultaneamente técnico e de design. O redesenho do painel de receita no formato de embalagem de ração exigiu a reconstrução de componentes visuais já integrados à lógica do método atualizarPainelReceita(), mantendo a funcionalidade de checklist dinâmico sem a necessidade de reescrever a lógica central. Nesse novo modelo, os itens deixam de ser riscados e passam a ter sua cor alterada para verde à medida que os ingredientes são adicionados. Da mesma forma, a adição das exclamações sobre os alimentos da bancada demandou a criação de um sistema de sinalização desacoplado da lógica de coleta, garantindo que os indicadores desapareçam corretamente a cada ingrediente coletado, sem interferir nos eventos de overlap já configurados via physics.add.overlap.
+
+O principal desafio técnico desta sprint foi a resolução de conflitos acumulados ao longo do desenvolvimento, decorrentes da integração de múltiplas cenas produzidas paralelamente nas sprints anteriores. A coexistência de variáveis com nomenclaturas em português e inglês exigiu um esforço adicional de padronização para garantir maior clareza e consistência no código, especialmente em fluxos de navegação mais complexos, como a transição da cena da cozinha para o minigame e o correto restabelecimento do gameState. O diagnóstico foi dificultado pela natureza intermitente de alguns comportamentos, que não se manifestavam em execuções isoladas de cada cena. Como solução, foi realizada a padronização completa da nomenclatura, aliada a uma revisão sistemática cena a cena, permitindo rastrear e corrigir os conflitos de forma organizada, sem introduzir novas regressões.
+
+A reformulação da HUD da cozinha apresentou um desafio simultaneamente técnico e de design. O redesenho do painel de receita no formato de embalagem de ração exigiu a reconstrução de componentes visuais já integrados à lógica do método atualizarPainelReceita(), mantendo a funcionalidade de checklist dinâmico sem a necessidade de reescrever a lógica central. Nesse novo modelo, os itens deixam de ser riscados e passam a ter sua cor alterada para verde à medida que os ingredientes são adicionados. Da mesma forma, a adição das exclamações sobre os alimentos da bancada demandou a criação de um sistema de sinalização desacoplado da lógica de coleta, garantindo que os indicadores desapareçam corretamente a cada ingrediente coletado, sem interferir nos eventos de overlap já configurados via physics.add.overlap.
+
+Por se tratar da sprint final, o MVP foi concluído e passou por um processo completo de revisão e validação. Foram realizados ajustes finais, testes de integração e verificação dos principais fluxos do jogo, assegurando estabilidade, coerência entre as funcionalidades implementadas e alinhamento com os objetivos definidos para o produto.
 
 # <a name="c5"></a>5. Testes
 
@@ -1094,7 +1224,7 @@ Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, amplia
 | ------ | ------ |
 |    Nome do testador    |     Davi Silva  |
 |    Nome do aplicador   |   Mateus Tognola |
-|  Faixa etária  |        | 36+
+|  Faixa etária  | 36+       | 
 | Com que frequência você joga videogames?   |Joga três vezes ou mais vezes por semana| 
 | Conseguiu iniciar o jogo? | Sim | 
 |Conseguiu progredir no jogo?  | Sim | 
@@ -1295,7 +1425,7 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 |Os controles do jogo atrapalham ao jogar?|Discordo parcialmente |
 |Qual foi o melhor momento do jogo? |As explicações sobre o que cada ingrediente faz |
 |Qual foi o pior momento do jogo? |O diálogo do hall |
-|Foi necessário ajudar o jogador? | |
+|Foi necessário ajudar o jogador? |Não |
 |Comentário e sugestões|Mensagem do jardim para a direita está rápida|
 
 
@@ -1326,9 +1456,7 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 |Você recomendaria este jogo para outras pessoas?|Sim |  
 |Foi necessário ajudar o jogador?|Não |
 |Tem animal de estimação?   | Sim  |
-|Comentários Finais e Sugestões|Legendas estão muito rápidas, há pouco tempo para ler (tecla e), aumentar o tamanho da letra nas caixas de texto.
-Troca de cenário corte seco (fazer um Fade entre cozinha e minigame)
-Arrumar colisões, pet está travando em alguns móveis.|
+|Comentários Finais e Sugestões|Troca de cenário corte seco (fazer um Fade entre cozinha e minigame) Arrumar colisões, pet está travando em alguns móveis.|
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
@@ -1505,9 +1633,11 @@ Maria Lima (público-alvo) sugeriu diferenciar visualmente o diálogo de instru�
 
 ### 5.2.1.3.4 Conclusões gerais
 
-O jogo apresenta uma proposta bem recebida pelo público testado, com alta taxa de aprovação em diversão, intenção de recomendação e acessibilidade geral todos os 15 testadores conseguiram iniciar e progredir no jogo. O fato de o jogo ter funcionado para perfis tão distintos, de não-gamers adultos da Cobasi a estudantes universitários com experiência em jogos, é um indicativo positivo da proposta.
+O jogo apresenta uma proposta bem recebida pelo público testado, com alta taxa de aprovação em diversão, intenção de recomendação e acessibilidade geral, visto que todos os 15 testadores conseguiram iniciar e progredir no jogo. O fato de o jogo ter funcionado para perfis tão distintos, de não-gamers adultos da Cobasi a estudantes universitários com experiência em jogos, é um indicativo positivo da proposta.
 
 O problema mais crítico e transversal é a **cena da loja**, que concentra o maior número de reclamações sobre falta de orientação e problemas técnicos de colisão. Em segundo lugar, os **problemas com textos e diálogos** velocidade das legendas, volume de conteúdo escrito e competição com o áudio formam um conjunto de issues que afetam a experiência em todos os perfis testados e comprometem especialmente a acessibilidade para não-gamers, que compõem parte central do público-alvo da Cobasi. O **bug do balão de diálogo** foi sinalizado por três testadores independentes e deve ser corrigido com prioridade. Os problemas de **colisão**, o **balanceamento do minigame** e as **transições de cena** representam ajustes técnicos e de polimento que, uma vez resolvidos, elevariam significativamente a percepção de qualidade do produto final.
+
+Dessa forma, os resultados dos testes não apenas validam a base do jogo como funcional e bem aceita, mas também fornecem direcionamentos claros e fundamentados para as próximas etapas de desenvolvimento, garantindo uma evolução orientada à experiência do usuário.
 
 
 ### 5.2.2 Melhorias
@@ -1621,19 +1751,31 @@ panela e verifica se ela está pronta.
 
 # <a name="c7"></a>7. Referências
 
-- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. São Paulo, 27 jan. 2026. Disponível em: . Acesso em: 24 fev. 2026.
-- AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, DF, 10 dez. 2025. Disponível em: . Acesso em: 24 fev. 2026.
-- ALVES, Fábio. Gamification: como criar experiências engajadoras e motivadoras. São Paulo: Saraiva, 2015.
-- CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. São Paulo, [2024 ou 2025]. Disponível em: . Acesso em: 17 mar. 2026.
-- CÃES E GATOS. Setor pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: . Acesso em: 24 fev. 2026.
-- COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: . Acesso em: 24 fev. 2026.
-- COMAC – COMISSÃO DE ANIMAIS DE COMPANHIA. Pesquisa Radar Pet: perfil dos tutores e pets no Brasil. São Paulo: SINDAN, 2024. Disponível em: . Acesso em: 25 fev. 2026.
-- DETERDING, Sebastian et al. From game design elements to gamefulness. In: Proceedings of the 15th International Academic MindTrek Conference. Tampere: ACM, 2011. p. 9–15.
-- INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. São Paulo, 10 dez. 2025. Disponível em: . Acesso em: 24 fev. 2026.
-- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: . Acesso em: 25 fev. 2026.
-- PROJECT MANAGEMENT INSTITUTE. Guia PMBOK®: um guia para o conjunto de conhecimentos em gerenciamento de projetos. 7. ed. Newtown Square: Project Management Institute, 2021.
-- SINDAN. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: . Acesso em: 25 fev. 2026.
-- STANDISH GROUP. CHAOS Report: software project failure. Boston: Standish Group, 2020.
+- ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
+
+- AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
+
+- ALVES, F. Gamification: Como criar experiências engajadoras e motivadoras. São Paulo: Editora Saraiva, 2015.
+
+- CÃES & GATOS. Humanização dos pets: fatores sociais explicam vínculo cada vez mais profundo com cães e gatos. Portal Cães & Gatos, São Paulo, [2024/2025]. Disponível em: https://caesegatos.com.br/humanizacao-dos-pets/. Acesso em: 17 mar. 2026.
+
+- CÃES E GATOS. Setor Pet encerra 2024 com faturamento de R$ 75,4 bilhões e crescimento de 9,6%. Portal Cães e Gatos, São Paulo, 2 abr. 2025. Disponível em: https://caesegatos.com.br/setor-pet-encerra-2024-com-faturamento-de-r-754-bilhoes-e-crescimento-de-96/. Acesso em: 24 fev. 2026.
+
+- COBASI. Cobasi é Great Place to Work em 2024. Blog da Cobasi, São Paulo, 21 ago. 2024. Disponível em: https://blog.cobasi.com.br/great-place-to-work/. Acesso em: 24 fev. 2026.
+
+- COMAC – Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
+
+- DETERDING, S. et al. From Game Design Elements to Gamefulness. In: MindTrek, 2011.
+
+- INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
+
+- INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html. Acesso em: 25 fev. 2026.
+
+- PROJECT MANAGEMENT INSTITUTE (PMI). Guia PMBOK®. 2021.
+
+- SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
+
+- STANDISH GROUP. CHAOS Report: Software Project Failure. 2020.
 
 # <a name="c8"></a>Anexos
 
