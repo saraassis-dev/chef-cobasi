@@ -1168,43 +1168,45 @@ Por se tratar da sprint final, o MVP foi concluído e passou por um processo com
 | 23 | O personagem estar no ambiente interno da Cobasi | O jogador mover o personagem pelo cenário | O personagem se movimenta livremente usando W, A, S e D |
 | 24 | O personagem estar no ambiente interno da Cobasi | O jogador tentar interagir com prateleiras ou objetos | Nenhuma interação ocorre (função exclusiva de movimentação) |
 | 25 | O personagem estar no ambiente interno da Cobasi | O jogador mover o personagem até a porta da cozinha | O personagem atravessa o ponto de transição e entra na cozinha |
-| 26 | O personagem entrar na cozinha pela primeira vez | O jogador observar o cenário | A cozinha exibe bancada, panela e os três armários corretamente |
-| 27 | O personagem estar na cozinha | O jogador mover o personagem até o primeiro armário | O personagem atinge a área de interação do armário |
-| 28 | O personagem estar próximo ao primeiro armário | O jogador pressionar a tecla E | A animação de abertura do armário é executada |
-| 29 | O personagem estar com o armário aberto | O jogador pressionar a tecla E novamente | Os ingredientes do armário aparecem sobre o balcão |
-| 30 | O personagem estar próximo aos ingredientes | O jogador pressionar a tecla E sobre um item | O personagem segura o ingrediente selecionado |
-| 31 | O personagem estar segurando um ingrediente | O jogador verificar a interface (UI) | A descrição da função do ingrediente aparece na tela |
-| 32 | O personagem estar segurando um ingrediente | O jogador aproximar-se da panela e pressionar E | O ingrediente é depositado na panela |
-| 33 | O personagem estar preparando a ração | O jogador adicionar ingredientes sequencialmente | O nível visual de preenchimento da panela aumenta |
-| 34 | O personagem adicionar todos os itens necessários | O jogador verificar o estado da panela | A panela indica que a ração está pronta (visual ou aviso) |
-| 35 | O personagem estar com a ração pronta | O jogador pressionar a tecla E na panela | A ração é transferida para o pote do pet |
-| 36 | A ração estar no pote | O jogador aguardar a reação do pet | O pet caminha até o pote e inicia a animação de comer |
-| 37 | O pet terminar de comer | O jogador verificar a HUD de status | A HUD atualiza os atributos baseada no tipo de ração consumida |
-| 38 | O pet terminar a refeição | O jogador aguardar a transição automática | O jogo carrega a tela de instruções do minigame |
-| 39 | O personagem estar na primeira tela de instruções | O jogador tentar clicar na seta antes do tempo programado | A seta permanece vermelha e o clique é ignorado |
-| 40 | O tempo mínimo de instrução passar (seta branca) | O jogador clicar na seta branca | O jogo avança para a segunda tela de instruções |
-| 41 | O personagem estar na segunda tela de instruções | O jogador clicar na seta branca após o tempo mínimo | O minigame de corrida/coleta é iniciado |
-| 42 | O personagem estar no minigame | O jogador usar as teclas A e D para mover o pet | O pet desloca-se lateralmente para desviar ou coletar |
-| 43 | O pet estar em movimento no minigame | O jogador colidir com pedra, arbusto ou tronco | A barra de energia do pet sofre uma redução imediata |
-| 44 | O pet estar em movimento no minigame | O jogador coletar o item específico (Rato para gato/Osso para cão) | A pontuação do jogador é incrementada |
-| 45 | O minigame estar em execução | O jogador observar a barra de energia com o tempo | A energia diminui gradualmente conforme a duração da corrida |
-| 46 | A energia do pet chegar a zero | O jogador observar o encerramento | O minigame para e o jogo processa o resultado final |
-| 47 | O minigame ser encerrado | O jogador verificar a tela de pontuação | A pontuação total acumulada é exibida de forma clara |
-| 48 | A tela de pontuação ser finalizada | O jogador aguardar a transição automática | O personagem e o pet retornam para o cenário da cozinha |
-| 49 | O personagem estar novamente na cozinha | O jogador interagir com o segundo armário (E) | O armário abre e disponibiliza ingredientes para a ração Premium |
-| 50 | O personagem estar com ingredientes Premium | O jogador repetir o processo de preparo e alimentação | A ração Premium é produzida e o pet inicia o segundo minigame |
-| 51 | O segundo minigame ser finalizado | O jogador aguardar o retorno automático | O personagem e o pet retornam à cozinha para a fase final |
-| 52 | O personagem estar na cozinha após a fase 2 | O jogador interagir com o terceiro armário (E) | O armário abre e libera ingredientes para a ração Super Premium |
-| 53 | O personagem estar com ingredientes Super Premium | O jogador completar o preparo da ração | A ração Super Premium é finalizada e o terceiro minigame ocorre |
-| 54 | O terceiro minigame ser finalizado | O jogador aguardar a transição de volta | O personagem e o pet retornam à cozinha para o encerramento |
-| 55 | O personagem concluir as três rações | O jogador aguardar o início da cena final | O personagem inicia automaticamente o diálogo de conclusão |
-| 56 | O personagem estar no diálogo final | O jogador pressionar a tecla E para avançar as falas | As caixas de texto progridem até a última fala do personagem |
-| 57 | O diálogo final ser concluído | O jogador aguardar o efeito visual | Um efeito de "fade out" (escurecimento) é aplicado na tela |
-| 58 | O efeito de fade finalizar | O jogador observar a nova tela | A tela de desfecho/epílogo é carregada com sucesso |
-| 59 | O personagem estar na tela de desfecho | O jogador pressionar a tecla E | O texto de encerramento da narrativa avança |
-| 60 | O texto de desfecho terminar | O jogador pressionar a tecla E | O jogo transiciona para a tela de Créditos/Final |
-| 61 | O personagem estar na tela final | O jogador verificar os botões da interface | A mensagem de "Fim de Jogo" aparece junto ao botão de reiniciar |
-| 62 | O personagem estar na tela final | O jogador clicar no botão de reiniciar | O jogo limpa o progresso atual e retorna para a tela inicial |
+| 26 | O personagem entrar na cozinha pela primeira vez | O jogador observar o cenário | A tela congela e aparecem instruções iniciais sobre o preparo da ração |
+| 27 | As instruções da cozinha estarem ativas | O jogador pressionar a tecla E para avançar os textos | As instruções progridem até serem completamente exibidas |
+| 28 | Todas as instruções da cozinha serem concluídas | O jogador pressionar E na última instrução | A tela é desbloqueada e o jogador recupera o controle do personagem |
+| 29 | O personagem estar na cozinha após as instruções | O jogador observar os ingredientes no cenário | Pontos de exclamação aparecem sobre os alimentos indicando interação |
+| 30 | O personagem estar na cozinha com controle liberado | O jogador mover-se até o primeiro armário e pressionar E | A animação de abertura do armário é executada |
+| 31 | O personagem estar com o armário aberto | O jogador pressionar a tecla E novamente | Os ingredientes do armário aparecem sobre o balcão |
+| 32 | O personagem estar próximo aos ingredientes | O jogador pressionar a tecla E sobre um item | O personagem segura o ingrediente selecionado |
+| 33 | O personagem estar segurando um ingrediente | O jogador verificar a interface (UI) | A descrição da função do ingrediente aparece na tela |
+| 34 | O personagem estar segurando um ingrediente | O jogador aproximar-se da panela e pressionar E | O ingrediente é depositado na panela |
+| 35 | O personagem estar preparando a ração | O jogador adicionar ingredientes sequencialmente | O nível visual de preenchimento da panela aumenta |
+| 36 | O personagem adicionar todos os itens necessários | O jogador verificar o estado da panela | A panela indica que a ração está pronta (visual ou aviso) |
+| 37 | O personagem estar com a ração pronta | O jogador pressionar a tecla E na panela | A ração é transferida para o pote do pet |
+| 38 | A ração estar no pote | O jogador aguardar a reação do pet | O pet caminha até o pote e inicia a animação de comer |
+| 39 | O pet terminar de comer | O jogador verificar a HUD de status | A HUD atualiza os atributos baseada no tipo de ração consumida |
+| 40 | O pet terminar a refeição | O jogador aguardar a transição automática | O jogo carrega a tela de instruções do minigame |
+| 41 | O personagem estar na primeira tela de instruções | O jogador tentar clicar na seta antes do tempo programado | A seta permanece vermelha e o clique é ignorado |
+| 42 | O tempo mínimo de instrução passar (seta branca) | O jogador clicar na seta branca | O jogo avança para a segunda tela de instruções |
+| 43 | O personagem estar na segunda tela de instruções | O jogador clicar na seta branca após o tempo mínimo | O minigame de corrida/coleta é iniciado |
+| 44 | O personagem estar no minigame | O jogador usar as teclas A e D para mover o pet | O pet desloca-se lateralmente para desviar ou coletar |
+| 45 | O pet estar em movimento no minigame | O jogador colidir com pedra, arbusto ou tronco | A barra de energia do pet sofre uma redução imediata |
+| 46 | O pet estar em movimento no minigame | O jogador coletar o item específico (Rato para gato/Osso para cão) | A pontuação do jogador é incrementada |
+| 47 | O minigame estar em execução | O jogador observar a barra de energia com o tempo | A energia diminui gradualmente conforme a duração da corrida |
+| 48 | A energia do pet chegar a zero | O jogador observar o encerramento | O minigame para e o jogo processa o resultado final |
+| 49 | O minigame ser encerrado | O jogador verificar a tela de pontuação | A pontuação total acumulada é exibida de forma clara |
+| 50 | A tela de pontuação ser finalizada | O jogador aguardar a transição automática | O personagem e o pet retornam para o cenário da cozinha |
+| 51 | O personagem estar novamente na cozinha | O jogador interagir com o segundo armário (E) | O armário abre e disponibiliza ingredientes para a ração Premium |
+| 52 | O personagem estar com ingredientes Premium | O jogador repetir o processo de preparo e alimentação | A ração Premium é produzida e o pet inicia o segundo minigame |
+| 53 | O segundo minigame ser finalizado | O jogador aguardar o retorno automático | O personagem e o pet retornam à cozinha para a fase final |
+| 54 | O personagem estar na cozinha após a fase 2 | O jogador interagir com o terceiro armário (E) | O armário abre e libera ingredientes para a ração Super Premium |
+| 55 | O personagem estar com ingredientes Super Premium | O jogador completar o preparo da ração | A ração Super Premium é finalizada e o terceiro minigame ocorre |
+| 56 | O terceiro minigame ser finalizado | O jogador aguardar a transição de volta | O personagem e o pet retornam à cozinha para o encerramento |
+| 57 | O personagem concluir as três rações | O jogador aguardar o início da cena final | O personagem inicia automaticamente o diálogo de conclusão |
+| 58 | O personagem estar no diálogo final | O jogador pressionar a tecla E para avançar as falas | As caixas de texto progridem até a última fala do personagem |
+| 59 | O diálogo final ser concluído | O jogador aguardar o efeito visual | Um efeito de "fade out" (escurecimento) é aplicado na tela |
+| 60 | O efeito de fade finalizar | O jogador observar a nova tela | A tela de desfecho/epílogo é carregada com sucesso |
+| 61 | O personagem estar na tela de desfecho | O jogador pressionar a tecla E | O texto de encerramento da narrativa avança |
+| 62 | O texto de desfecho terminar | O jogador pressionar a tecla E | O jogo transiciona para a tela de Créditos/Final |
+| 63 | O personagem estar na tela final | O jogador verificar os botões da interface | A mensagem de "Fim de Jogo" aparece junto ao botão de reiniciar |
+| 64 | O personagem estar na tela final | O jogador clicar no botão de reiniciar | O jogo limpa o progresso atual e retorna para a tela inicial |
 
 <div align="center">
   <p>Feito pela própria equipe (2026)</p>
