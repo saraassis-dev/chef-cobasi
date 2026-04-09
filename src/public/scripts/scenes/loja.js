@@ -26,6 +26,9 @@ class loja extends Phaser.Scene {
 
     // cria a cena, adicionando os elementos visuais, personagens e colisoes
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+        
         const { width, height } = this.scale;
 
         // Monta o cenário principal da loja

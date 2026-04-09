@@ -20,6 +20,9 @@ class jardim extends Phaser.Scene {
         // Cria as animações do player e do pet a partir do controls.js
         criarAnimacaoPersonagens(this);
 
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+
         // Configura as teclas puxando a função do controls.js
         this.keys = configControls(this);
 

@@ -20,7 +20,7 @@ class IngredienteInterativo extends ElementoInterativo {
             podeInteragir: dadosIngrediente.interagivel
         });
 
-        this.onInteragir = () => this.toggleIngrediente();
+        this.onInteragir = () => this.mudarEstadoIngrediente();
 
         this.dados = dadosIngrediente; // standard, premium, etc.
         this.textura = textura;
@@ -68,7 +68,7 @@ class IngredienteInterativo extends ElementoInterativo {
         }
     }
 
-    interagirIngredientes() {
+    mudarEstadoIngrediente() {
         // Se o próprio ingrediente já estiver sendo segurado, não faz nada
         if (this.segurandoIngrediente) return;
 

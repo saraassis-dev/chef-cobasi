@@ -20,6 +20,9 @@ class hallCobasi extends Phaser.Scene {
 
     // Cria os elementos da cena
     create() {
+        // Cancela a transição se já tiver sido iniciada (proteção contra bugs de clique rápido)
+        this.transicaoIniciada = false;
+        
         // Recupera os nomes escolhidos para o diálogo
         // Recupera informações salvas no gameState
         this.nomePlayer = gameState.playerName;
