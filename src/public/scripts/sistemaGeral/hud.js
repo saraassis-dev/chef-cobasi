@@ -42,9 +42,9 @@ function carregarHudAssets(scene) {
 
 function carregarHudEnergia(scene) {
     scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
-    scene.load.image('iconStandard', 'assets/icons/iconStandard') // carrega racao standard
-    scene.load.image('iconPremium', 'assets/icons/iconPremium') // carrega racao premium
-    scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium') // carrega racao super premium
+    scene.load.image('iconStandard', 'assets/icons/iconStandard.png') // carrega racao standard
+    scene.load.image('iconPremium', 'assets/icons/iconPremium.png') // carrega racao premium
+    scene.load.image('iconSuperPremium', 'assets/icons/iconSuperPremium.png') // carrega racao super premium
     scene.load.image('iconeEnergia', 'assets/icons/energia.png') // carrega apenas ícone de energia
 }
 
