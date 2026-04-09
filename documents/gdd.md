@@ -1633,9 +1633,11 @@ Maria Lima (público-alvo) sugeriu diferenciar visualmente o diálogo de instru�
 
 ### 5.2.1.3.4 Conclusões gerais
 
-O jogo apresenta uma proposta bem recebida pelo público testado, com alta taxa de aprovação em diversão, intenção de recomendação e acessibilidade geral todos os 15 testadores conseguiram iniciar e progredir no jogo. O fato de o jogo ter funcionado para perfis tão distintos, de não-gamers adultos da Cobasi a estudantes universitários com experiência em jogos, é um indicativo positivo da proposta.
+O jogo apresenta uma proposta bem recebida pelo público testado, com alta taxa de aprovação em diversão, intenção de recomendação e acessibilidade geral, visto que todos os 15 testadores conseguiram iniciar e progredir no jogo. O fato de o jogo ter funcionado para perfis tão distintos, de não-gamers adultos da Cobasi a estudantes universitários com experiência em jogos, é um indicativo positivo da proposta.
 
 O problema mais crítico e transversal é a **cena da loja**, que concentra o maior número de reclamações sobre falta de orientação e problemas técnicos de colisão. Em segundo lugar, os **problemas com textos e diálogos** velocidade das legendas, volume de conteúdo escrito e competição com o áudio formam um conjunto de issues que afetam a experiência em todos os perfis testados e comprometem especialmente a acessibilidade para não-gamers, que compõem parte central do público-alvo da Cobasi. O **bug do balão de diálogo** foi sinalizado por três testadores independentes e deve ser corrigido com prioridade. Os problemas de **colisão**, o **balanceamento do minigame** e as **transições de cena** representam ajustes técnicos e de polimento que, uma vez resolvidos, elevariam significativamente a percepção de qualidade do produto final.
+
+Dessa forma, os resultados dos testes não apenas validam a base do jogo como funcional e bem aceita, mas também fornecem direcionamentos claros e fundamentados para as próximas etapas de desenvolvimento, garantindo uma evolução orientada à experiência do usuário.
 
 
 ### 5.2.2 Melhorias
