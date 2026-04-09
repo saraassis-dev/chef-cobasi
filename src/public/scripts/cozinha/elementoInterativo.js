@@ -47,7 +47,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
 
         // Ícone de exclamação para o tutorial
         // Inicialmente invisível e acima do objeto
-        this.exclamacao = scene.add.image(0, -60, 'exclamacao')
+        this.exclamacao = scene.add.image(-10, -60, 'exclamacao')
             .setScale(0.22)
             .setVisible(false)
             .setDepth(20);

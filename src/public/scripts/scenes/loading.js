@@ -8,6 +8,9 @@ class loading extends Phaser.Scene {
     preload() {
         this.load.image('fundoLoading', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
         this.load.image('logo', 'assets/icons/logoNova.png');
+
+        // Precarrega todos os áudios do jogo
+        carregarAudios(this);
     }
 
     // cria a cena de carregamento
