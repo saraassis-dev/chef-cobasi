@@ -21,7 +21,7 @@ class introducaoNarrativa extends Phaser.Scene {
         const width = this.scale.width;
         const height = this.scale.height;
 
-        createCharacterAnimations(this);
+        criarAnimacaoPersonagens(this);
 
         // Fundo da cena
         this.add.image(width / 2, height / 2, 'fundoCobasiExpandida')

@@ -105,7 +105,7 @@ const loadGame = () => {
         physics: {
             default: 'arcade',
             arcade: {
-                debug: false, // deixa as hitboxes ocultas em execução normal
+                debug: true, // deixa as hitboxes ocultas em execução normal
                 gravity: { y: 0 }
             }
         },

@@ -30,7 +30,7 @@ const statusPetEnergia = {
 
 
 // PRELOAD DA HUD
-function carregarHudTodos(scene) {
+function carregarHudAssets(scene) {
     scene.load.image('hudBackground', 'assets/hudBackground2.png') // fundo de madeira
     scene.load.image('iconStandard', 'assets/icons/iconStandard.png') // carrega racao standard
     scene.load.image('iconPremium', 'assets/icons/iconPremium.png') // carrega racao premium

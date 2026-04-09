@@ -17,6 +17,8 @@ class miniGame extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
+        motrarLoadingEnquantoImagensNaoCarregam(this);
+
         this.load.image('pontuacaoBackground', 'assets/pontuacaoBackground.png') // fundo de madeira
         this.load.image('fundoMinigame', 'assets/ambient/parados/miniGame/fundoMinigame.png'); // fundo do mini game
         this.load.image('tronco', 'assets/ambient/parados/miniGame/tronco.png'); // obstaculo tronco

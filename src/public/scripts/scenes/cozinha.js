@@ -20,13 +20,7 @@ class cozinha extends Phaser.Scene {
 
     // Precarrega os assets para a cena
     preload() {
-<<<<<<< HEAD
-        motrarLoadingEnquantoImagensNaoCarregam(this);
-=======
         try {
-            mostrarTelaLoadingEnquantoImagensNaoCarregadas(this);
->>>>>>> lucas
-
             this.load.image('cozinha', 'assets/ambient/parados/cozinha/cozinha.png');
             this.load.image('teclaE', 'assets/icons/teclaE.png');
             this.load.spritesheet('armario', 'assets/ambient/parados/cozinha/armarioSpritesheet.png', {
@@ -49,18 +43,12 @@ class cozinha extends Phaser.Scene {
             this.load.image('exclamacao', 'assets/icons/exclamacao.png');
             this.load.image('geladeira', 'assets/ambient/parados/cozinha/geladeira.png');
 
-<<<<<<< HEAD
-        carregarPersonagens(this);
-        carregarAssetsCozinha(this);
-        carregarHudTodos(this);
-=======
-            preloadCharacters(this);
+            carregarPersonagens(this);
             carregarAssetsCozinha(this);
-            preloadHudAll(this);
+            carregarHudAssets(this);
         } catch (e) {
             console.error("Cozinha: Erro crítico no preload", e);
         }
->>>>>>> lucas
     }
 
     // Cria a cena, adicionando os elementos visuais, personagens e colisoes
@@ -85,24 +73,24 @@ class cozinha extends Phaser.Scene {
             .setDisplaySize(width, height)
             .setOrigin(0, 0);
 
-            // Adiciona o armário correspondente ao tipo de ração atual
+        // Adiciona o armário correspondente ao tipo de ração atual
         this.letraE = this.add.image(160, 100, 'teclaE')
             .setVisible(false)
             .setScale(0.4)
             .setDepth(200);
 
-            // Configura o armário com base no tipo da ração atual
+        // Configura o armário com base no tipo da ração atual
         this.bancada = this.add.image(width / 2 * 1.505, height * 0.65, 'bancada')
             .setDepth(3)
             .setDisplaySize(1000, 800)
         //.setScale(0.30);
 
-            // Configura o caldeirão
-        this.add.image(width * 0.83, height / 5.3, 'geladeira')
-            .setDepth(3)
+        // Configura a geladeira
+        this.geladeira = this.physics.add.staticImage(width * 0.83, height / 5.3, 'geladeira')
+            .setDepth(0)
             .setScale(0.6);
 
-            // Configura o caldeirão
+        // Configura o caldeirão
         this.camaCao = this.add.image(width * 0.1, height * 0.5, 'camaCao').setDepth(0);
 
         this.hud = criarHud(this, {}, ['vida', 'fome', 'energia'], statusPetCompleto);
@@ -191,14 +179,14 @@ class cozinha extends Phaser.Scene {
             .setDepth(2000)
             .setVisible(false);
 
-            // Fundo do painel de descrição
+        // Fundo do painel de descrição
         const bgDesc = this.add.rectangle(20, 0, 500, 200, 0x000000, 0.7)
             .setStrokeStyle(3, 0xffffff);
 
         this.iconDescricao = this.add.image(-170, 0, '...') // Placeholder inicial
             .setScale(0.15);
 
-            // Texto do painel de descrição
+        // Texto do painel de descrição
         this.textoDescricao = this.add.text(-120, 0, '', {
             fontSize: '14px',
             fontFamily: 'pixel-font',
@@ -293,10 +281,13 @@ class cozinha extends Phaser.Scene {
         this.physics.add.existing(this.cozinhaHitbox, true);
         this.physics.add.collider(this.player, this.cozinhaHitbox);
 
+        this.geladeira.setSize(170, 300);
+        this.geladeira.setOffset(165, 95);
+        this.physics.add.collider(this.player, this.geladeira);
+
         this.caldeirao = new CaldeiraoInterativo(this, width / 2 * 1.1, height * 0.84, 'caldeirao_0');
         this.caldeirao.setDepth(4);
         this.grupoInterativos.push(this.caldeirao);
-
 
         // Calcula o índice do tipo atual na progressão para definir quais armários iniciam trancados.
         // Um armário fica trancado apenas se seu tipo vem DEPOIS do tipo atual na progressão.

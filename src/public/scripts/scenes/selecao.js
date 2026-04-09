@@ -8,6 +8,8 @@ class selecaoPersonagem extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
+        motrarLoadingEnquantoImagensNaoCarregam(this);
+
         this.load.image('fundoSelecao', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
         this.load.image('mulherPretaSelecao', 'assets/personagens/parados/mulherPretaSelecao.png');
@@ -347,7 +349,7 @@ class selecaoPet extends Phaser.Scene {
             gameState.petName = nomeDigitado;
 
             this.scene.stop('selecaoPet');
-            this.scene.start('cozinha');
+            this.scene.start('jardim');
         });
 
         // Efeito de piscar no botão avançar
