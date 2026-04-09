@@ -1,7 +1,6 @@
 class cozinha extends Phaser.Scene {
     constructor() {
         super({ key: 'cozinha' });
-        console.log("Cozinha: Constructor executado");
 
         // Ordem de progressão das rações — usada para determinar quais armários desbloquear
         this.progressaoRacao = ['standard', 'premium', 'superPremium'];
@@ -21,7 +20,6 @@ class cozinha extends Phaser.Scene {
 
     // Precarrega os assets para a cena
     preload() {
-        console.log("Cozinha: Preload iniciado");
         try {
             mostrarTelaLoadingEnquantoImagensNaoCarregadas(this);
 
@@ -50,7 +48,6 @@ class cozinha extends Phaser.Scene {
             preloadCharacters(this);
             carregarAssetsCozinha(this);
             preloadHudAll(this);
-            console.log("Cozinha: Preload finalizado com sucesso");
         } catch (e) {
             console.error("Cozinha: Erro crítico no preload", e);
         }
@@ -58,7 +55,6 @@ class cozinha extends Phaser.Scene {
 
     // Cria a cena, adicionando os elementos visuais, personagens e colisoes
     create() {
-        console.log("Cozinha: Iniciando create()");
         // Reset visual da câmera (corrige o black screen ao voltar do minigame)
         if (this.cameras && this.cameras.main) {
             this.cameras.main.fadeIn(1000, 0, 0, 0);

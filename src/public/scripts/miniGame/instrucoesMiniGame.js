@@ -53,8 +53,6 @@ function criarBotaoVoltarMiniGame(scene) {
     });
 
     scene.botaoVoltar.on('pointerdown', () => {
-        console.log("MiniGame: Botão Voltar pressionado");
-
         if (!scene.jogoIniciado) {
             if (scene.paginaInstrucaoAtual === 1) { // se estiver na primeira página das instruções
                 mostrarPaginaFuncionamentoMiniGame(scene); // avança para segunda página
