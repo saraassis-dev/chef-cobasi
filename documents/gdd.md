@@ -44,7 +44,7 @@
 
 ### 1.1.1. Contexto da indústria
 
-A indústria pet no Brasil é a terceira maior do mundo, segundo a ABEMPET,  e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de marketplaces como Amazon e Mercado Livre, e e-commerces especializados como Petlove.  As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
+A indústria pet no Brasil é a terceira maior do mundo, segundo a ABINPET,  e cresce de forma constante, impulsionada pela humanização dos animais de estimação. O mercado conta com grandes redes como Petz e Cobasi, que atuam no varejo físico e online, além de marketplaces como Amazon e Mercado Livre, e e-commerces especializados como Petlove.  As principais tendências são a venda de produtos premium, a expansão de serviços veterinários e o fortalecimento do modelo omnicanal. O setor é competitivo, com disputa por preço, escala e fidelização dos clientes.
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter
 
@@ -1777,6 +1777,8 @@ panela e verifica se ela está pronta.
 - SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
 
 - STANDISH GROUP. CHAOS Report: Software Project Failure. 2020.
+
+- VEJA. Brasil possui hoje a terceira maior população de pets do mundo de acordo com a ABINPET. Veja, 2025. Disponível em: https://veja.abril.com.br/comportamento/a-revolucao-dos-bichos-brasil-possui-hoje-a-terceira-maior-populacao-de-pets-do-mundo/. Acesso em: 24 out. 2025.
 
 # <a name="c8"></a>Anexos
 
