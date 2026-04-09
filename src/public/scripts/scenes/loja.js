@@ -20,7 +20,7 @@ class loja extends Phaser.Scene {
         this.load.image('prateleiraEntrada', 'assets/ambient/parados/loja/prateleiraEntrada.png');
         this.load.image('prateleiraPremium', 'assets/ambient/parados/loja/prateleiraPremium.png');
         this.load.image('prateleiraSuperPremium', 'assets/ambient/parados/loja/prateleiraSuperPremium.png');
-        this.load.image('setaBranca', 'assets/icons/arrow-right.png');
+        this.load.image('setaAmarela', 'assets/icons/setaAmarela.png');
 
         carregarPersonagens(this);
     }
@@ -66,6 +66,10 @@ class loja extends Phaser.Scene {
 
         // Adiciona a exclamacao na porta com animacao de flutuacao
         this.exclamacaoPorta = this.add.image(width * 0.145, height * 0.06, 'exclamacao').setScale(0.35);
+
+         // Adiciona a seta e setDepth garante que a seta sempre fica por cima
+        this.setaAmarela = this.add.image(0, 0, 'setaAmarela').setScale(0.09).setDepth(10);
+       
 
         this.tweens.add({
             targets: this.exclamacaoPorta,
@@ -149,5 +153,30 @@ class loja extends Phaser.Scene {
     // função de update, que é chamada a cada frame, para atualizar a lógica da cena, como movimentação dos personagens e interações
     update() {
         controleMovimentacaoGeral(this.player, this.pet, this.keys);
-    }
+
+    // Posição do alvo (exclamação da porta)
+    const targetX = this.exclamacaoPorta.x;
+    const targetY = this.exclamacaoPorta.y;
+
+    // Calcula o ângulo entre o player e o alvo
+    const angle = Phaser.Math.Angle.Between(
+        this.player.x, this.player.y,
+        targetX, targetY
+    );
+
+    // Distância acima do player onde a seta aparece (em pixels)
+    const offsetDistance = 130;
+
+    // Posiciona a seta um pouco acima do player, apontando para o alvo
+    this.setaAmarela.x = this.player.x;
+    this.setaAmarela.y = this.player.y - offsetDistance;
+
+    // Rotaciona a seta para apontar em direção à exclamação
+    this.setaAmarela.setRotation(angle);
+
+    // A imagem aponta para baixo por padrão, então usamos esse comando para zerar o angulo de 90graus.
+    this.setaAmarela.setRotation(angle - Math.PI / 2);
 }
+
+    }
+
