@@ -108,6 +108,20 @@ function moverElementoBidimensional(scene, elemento, posInicial, posFinal, durac
             elemento.setFlipX(false);
         }
 
+        /*
+        // LOGS PARA DEBUG
+
+        // movimento no eixo X
+        console.log(
+            `[MU - eixo X] t=${t.toFixed(2)}s | vx=${vx.toFixed(2)} | sx=${sx.toFixed(2)}`
+        );
+
+        // movimento no eixo Y
+        console.log(
+            `[MUV - eixo Y] t=${t.toFixed(2)}s | ay=${ay.toFixed(2)} | vy=${vy.toFixed(2)} | sy=${sy.toFixed(2)}`
+        );
+        */
+
         // FINALIZAÇÃO DO MOVIMENTO
         if (t >= tTotal) {
 
