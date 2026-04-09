@@ -85,7 +85,7 @@ class ElementoInterativo extends Phaser.GameObjects.Container {
     aoEntrar() {
         if (!this.playerPerto && this.podeInteragir) {
             this.playerPerto = true;
-            this.iconeE.setVisible(true); // mostra o botão de interação
+            this.iconeE.setVisible(true); 
             this.scene.elementoAlvo = this; // Avisa a cena que este é o objeto atual
         }
     }

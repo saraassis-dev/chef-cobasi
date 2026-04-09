@@ -81,13 +81,6 @@ const adicionarIngredientesCena = (scene, racaoAtual) => {
     }
 }
 
-const removerIngredientesCena = (scene, racaoAtual) => {
-    if (scene.grupoIngredientesInseridos) {
-        scene.grupoIngredientesInseridos.forEach(ingrediente => ingrediente.destroy()); // remove ingredientes atuais
-        scene.grupoIngredientesInseridos = [];
-    }
-}
-
 // Move os ingredientes atuais para a bancada
 const mudarPosicaoIngredientes = (scene) => {
     // array de posições pré-definidas para posicionamento na bancada

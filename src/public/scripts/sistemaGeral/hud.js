@@ -377,32 +377,12 @@ function atualizarHudEnergia(scene, hud) {
 
 
 // MUDANÇAS DE STATUS
-// STATUS COMPLETO
-function statusVazioCompleto() {
-    statusPetCompleto.vida = 25 // define vida baixa
-    statusPetCompleto.fome = 25 // define fome baixa
-    statusPetCompleto.energia = 25 // define energia baixa
-}
-
-// função para definir todos os status como cheio, útil para cenas que reiniciam o status do pet
-function statusCheioCompleto() {
-    statusPetCompleto.vida = 100 // define vida cheia
-    statusPetCompleto.fome = 100 // define fome cheia
-    statusPetCompleto.energia = 100 // define energia cheia
-}
-
-// STATUS SÓ ENERGIA
-function statusVazioEnergia() {
-    statusPetEnergia.energia = 25 // define energia baixa
-}
-
 // função para definir energia como cheia, útil para cenas que reiniciam o status do pet
 function statusCheioEnergia() {
     statusPetEnergia.energia = 100 // define energia cheia
 }
 
 // DRENAGEM POR TIPO DE RAÇÃO
-
 // Standard
 function quedaEnergiaStandard(scene, hud = null) {
     scene.perdaEnergiaPorSegundo = 100 / 20 // energia total acaba em 20 segundos

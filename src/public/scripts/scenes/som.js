@@ -5,7 +5,6 @@ const Som = {
   tocar(arquivo, volume = 0.5) {
     // Garante que o jogo já foi inicializado
     if (!window.gameScene || !window.gameScene.sound) {
-      console.warn("Aguardando inicialização do Phaser para tocar som:", arquivo);
       return;
     }
 

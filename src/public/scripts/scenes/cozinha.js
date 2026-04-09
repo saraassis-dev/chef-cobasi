@@ -27,27 +27,36 @@ class cozinha extends Phaser.Scene {
                 frameWidth: 500, // Largura total 1000 / 2 colunas
                 frameHeight: 500 // Altura total 1000 / 2 linhas
             });
+            // fundo, móveis e exclamacao
             this.load.image('backgroundLoja', 'assets/ambient/parados/backgroundLoja.png');
             this.load.image('bancada', 'assets/ambient/parados/cozinha/bancada.png');
+            this.load.image('exclamacao', 'assets/icons/exclamacao.png');
+            this.load.image('geladeira', 'assets/ambient/parados/cozinha/geladeira.png');
+
+            // Caldeirao
             this.load.image('caldeirao_0', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoVazia.png');
             this.load.image('caldeirao_1', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoUm.png');
             this.load.image('caldeirao_2', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoDois.png');
             this.load.image('caldeirao_3', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoTres.png');
             this.load.image('caldeirao_4', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoQuatro.png');
             this.load.image('caldeirao_5', 'assets/ambient/moveis/cozinha/caldeirao/caldeiraoCinco.png');
+
+            // coisas haver com pet
             this.load.image('tigelaVazia', 'assets/ambient/moveis/cozinha/poteRacaoVazia.png');
             this.load.image('tigelaCheia', 'assets/ambient/moveis/cozinha/poteRacaoCheia.png');
             this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
             this.load.image('cachorroSentado', 'assets/personagens/parados/cachorroSelecao.png');
             this.load.image('gatoSentado', 'assets/personagens/parados/gatoSelecao.png');
-            this.load.image('exclamacao', 'assets/icons/exclamacao.png');
-            this.load.image('geladeira', 'assets/ambient/parados/cozinha/geladeira.png');
+            
+            // fundos dos paineis de receita
+            this.load.image('fundoListaStandard', 'assets/ambient/parados/cozinha/fundoListaStandard.png');
+            this.load.image('fundoListaPremium', 'assets/ambient/parados/cozinha/fundoListaPremium.png');
+            this.load.image('fundoListaSuperPremium', 'assets/ambient/parados/cozinha/fundoListaSuperPremium.png');
 
             carregarPersonagens(this);
             carregarAssetsCozinha(this);
             carregarHudAssets(this);
         } catch (e) {
-            console.error("Cozinha: Erro crítico no preload", e);
         }
     }
 
@@ -424,8 +433,8 @@ class cozinha extends Phaser.Scene {
         // Já a super premium tem status muito melhores mesmo sem ter sido concluída, para dar um gostinho do que vem pela frente e incentivar o jogador a avançar.
         else if (this.racaoAtual.tipo === 'superPremium') {
             if (this.superPremiumConcluida) {
-                statusPetCompleto.vida = 90;
-                statusPetCompleto.fome = 90;
+                statusPetCompleto.vida = 100;
+                statusPetCompleto.fome = 100;
                 statusPetCompleto.energia = 100;
             } else {
                 statusPetCompleto.vida = 65;
@@ -451,68 +460,111 @@ class cozinha extends Phaser.Scene {
 
         this.painelReceita = this.add.container(startX, startY).setDepth(100);
 
-        // Formataçao do Titulo
-        let nomeRacao = this.racaoAtual.tipo.charAt(0).toUpperCase() + this.racaoAtual.tipo.slice(1);
-        if (nomeRacao === 'SuperPremium') nomeRacao = 'Super Premium';
-
-        const titulo = this.add.text(160, 30, `Ração ${nomeRacao}`, {
-            fontFamily: 'Arial',
-            fontSize: '24px',
-            color: '#ffffff',
-            align: 'center'
-        }).setOrigin(0.5, 0.5);
+        // fundo do painel de descrição do ingrediente, que muda conforme o tipo da ração atual
+        let fundoLista;
+        if (this.racaoAtual.tipo == 'standard') {
+            fundoLista = 'fundoListaStandard';
+        } else if (this.racaoAtual.tipo == 'premium') {
+            fundoLista = 'fundoListaPremium';
+        } else if (this.racaoAtual.tipo == 'superPremium') {
+            fundoLista = 'fundoListaSuperPremium';
+        }
 
         // Fundo do painel 
-        const bg = this.add.rectangle(0, 0, 320, 80, 0x000000, 0.6).setOrigin(0, 0);
-        this.painelReceita.add([bg, titulo]);
+        const bg = this.add.image(0, 0, fundoLista)
+            .setOrigin(0, 0)
+            .setScale(4.7)
+            .setAlpha(0.9);
+
+        this.painelReceita.add([bg]);
         // Lista de Ingredientes
         if (typeof ingredientes !== 'undefined') {
-            const itensRacao = ingredientes.filter(i => i.armario === this.racaoAtual.tipo);
+            const itensRacao = ingredientes.filter(i => i.armario === this.racaoAtual.tipo); // Filtra os ingredientes para pegar apenas os da ração atual
 
-            // Define a posição inicial para os ingredientes, e o espaçamento entre eles
-            let offsetY = 80;
-            const espacamentoEntreItens = 65;
+            // Configurações de layout para os itens da lista
+            const painelLargura = bg.displayWidth;
+            const margemEsquerdaPainel = 55;
+            const margemDireitaPainel = 62;
+            const colunaIconeX = margemEsquerdaPainel;
+            const colunaTextoX = 92;
+            const topoLista = 102;
+            const espacamentoEntreItens = 6;
+            const alturaMinimaLinha = 20; // Altura mínima entre uma linha e outra
+            const larguraTexto = Math.max(120, painelLargura - colunaTextoX - margemDireitaPainel); // quebra automatica do texto, mínimo de 120px
+            const larguraMaximaIcone = 70;
+            const alturaMaximaIcone = 70;
+
+            // Define a posição inicial da lista
+            let offsetY = topoLista;
 
             // Para cada ingrediente da ração atual, adiciona o ícone e o nome ao painel de receita
             itensRacao.forEach(item => {
                 const escalaBase = 0.08;
                 const escalaFinal = escalaBase * (item.escala || 1);
-                let img = this.add.image(30, offsetY, item.nome).setScale(escalaFinal).setOrigin(0, 0.5);
 
-                // Como agora tem 'nomeExibicao', não precisa-se mais do replace complexo
+                // Usa o nome do ingrediente para carregar a imagem
+                let img = this.add.image(colunaIconeX, 0, item.nome)
+                    .setScale(escalaFinal)
+                    .setOrigin(0, 0.5);
+
+                // Ajusta a escala do ícone para caiber dentro das dimensões
+                const ajusteIcone = Math.min(
+                    1,
+                    larguraMaximaIcone / img.displayWidth,
+                    alturaMaximaIcone / img.displayHeight
+                );
+
+                // Aplica o ajuste de escala ao ícone
+                img.setScale(img.scaleX * ajusteIcone, img.scaleY * ajusteIcone);
+
+                // Ajusta a posição X dos ícones especificos
+                if (item.nome === 'fareloCarnePremium') {
+                    img.x -= 10;
+                } else if (item.nome === 'fareloOssoStandard' || item.nome === 'fareloSojaStandard') {
+                    img.x -= 10;
+                }
+
+                // Usa o nome de exibição se existir, caso contrário, usa o nome do ingrediente
                 let nomeParaMostrar = item.nomeExibicao || item.nome;
 
-                // Controla a quebra de linha manualmente usando '\n' no nomeExibicao, para evitar quebras em lugares estranhos. Se não tiver '\n', o wordWrap do Phaser cuida disso automaticamente.
-                let txt = this.add.text(80, offsetY, nomeParaMostrar, {
-                    fontFamily: 'Arial',
-                    fontSize: '22px',
-                    color: '#dddddd',
-                    padding: { x: 5, y: 5 },
-                    wordWrap: { width: 200, useAdvancedWrap: true }, // Controla a largura do texto
-                    lineSpacing: 8
-                }).setOrigin(0, 0.5);
+                // Posicao do texto no painel
+                let txt = this.add.text(colunaTextoX, 0, nomeParaMostrar, {
+                    fontFamily: 'pixel-font',
+                    fontSize: '17px',
+                    color: '#000000',
+                    padding: { x: 5, y: 5 }, // separacao entre o texto e a borda do fundo do item
+                    wordWrap: { width: larguraTexto, useAdvancedWrap: true }, // quebra automática do texto
+                }).setOrigin(0, 0);
+
+                // Calcula a altura necessária para o item
+                const alturaTexto = txt.height;
+                const alturaItem = Math.max(alturaMinimaLinha, alturaTexto);
+
+                // Centraliza verticalmente o ícone e o texto dentro do espaço definido para o item
+                txt.y = offsetY + (alturaItem - alturaTexto) / 2;
+                img.y = offsetY + alturaItem / 2;
 
                 // Armazena a referência para a manipulação de cor de checklist
                 this.textosIngredientes[item.nome] = txt;
                 this.painelReceita.add([img, txt]);
 
-                offsetY += espacamentoEntreItens;
+                offsetY += alturaItem + espacamentoEntreItens;
             });
 
-            bg.height = offsetY + 20; // Ajuste automático de altura
+            // Ajusta a altura do painel de receita para acomodar todos os itens, se necessário
+            const alturaMinimaPainel = bg.displayHeight;
+            const alturaNecessaria = offsetY + 20;
+            if (alturaNecessaria > alturaMinimaPainel) {
+                bg.setDisplaySize(bg.displayWidth, alturaNecessaria);
+            }
         }
     }
 
+    // Marca um ingrediente como usado riscando o nome no painel de receita
     riscarIngrediente(nomeIngrediente) {
         if (this.textosIngredientes && this.textosIngredientes[nomeIngrediente]) {
             let txtObj = this.textosIngredientes[nomeIngrediente];
-
-            // Evita repetir o check no mesmo ingrediente
-            // Verifica se já tem o checkmark Se não, coloca o símbolo de validado, pinta de verde, e desenha um "risco" (strikethrough) sobreposto.
-            if (!txtObj.text.startsWith('✅')) {
-                txtObj.setText('✅ ' + txtObj.text);
-                txtObj.setColor('#55ff55');
-            }
+            txtObj.setColor('#309830');
         }
     }
 
@@ -531,8 +583,8 @@ class cozinha extends Phaser.Scene {
         }
         // Já a super premium tem status muito melhores mesmo sem ter sido concluída, para dar um gostinho do que vem pela frente e incentivar o jogador a avançar.
         else if (this.racaoAtual.tipo === 'superPremium') {
-            statusPetCompleto.vida = 90;
-            statusPetCompleto.fome = 90;
+            statusPetCompleto.vida = 100;
+            statusPetCompleto.fome = 100;
             statusPetCompleto.energia = 100;
         }
 
