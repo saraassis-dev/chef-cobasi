@@ -561,16 +561,11 @@ class cozinha extends Phaser.Scene {
         }
     }
 
+    // Marca um ingrediente como usado riscando o nome no painel de receita
     riscarIngrediente(nomeIngrediente) {
         if (this.textosIngredientes && this.textosIngredientes[nomeIngrediente]) {
             let txtObj = this.textosIngredientes[nomeIngrediente];
-
-            // Evita repetir o check no mesmo ingrediente
-            // Verifica se já tem o checkmark Se não, coloca o símbolo de validado, pinta de verde, e desenha um "risco" (strikethrough) sobreposto.
-            if (!txtObj.text.startsWith('✅')) {
-                txtObj.setText('✅ ' + txtObj.text);
-                txtObj.setColor('#55ff55');
-            }
+            txtObj.setColor('#309830');
         }
     }
 
