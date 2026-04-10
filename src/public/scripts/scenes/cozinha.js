@@ -47,7 +47,7 @@ class cozinha extends Phaser.Scene {
             this.load.image('camaCao', 'assets/ambient/parados/hall/camaCao.png');
             this.load.image('cachorroSentado', 'assets/personagens/parados/cachorroSelecao.png');
             this.load.image('gatoSentado', 'assets/personagens/parados/gatoSelecao.png');
-            
+
             // fundos dos paineis de receita
             this.load.image('fundoListaStandard', 'assets/ambient/parados/cozinha/fundoListaStandard.png');
             this.load.image('fundoListaPremium', 'assets/ambient/parados/cozinha/fundoListaPremium.png');
@@ -236,7 +236,7 @@ class cozinha extends Phaser.Scene {
             });
         } else {
             // Caso já tenha passado dos diálogos iniciais desta fase, esconde a caixa
-            this.textoInstrucao.setVisible(false);
+            this.textoInstrucao.exibir(false);
         }
 
         // Animações
@@ -342,7 +342,7 @@ class cozinha extends Phaser.Scene {
         let teclaInteracao = this.input.keyboard.addKey('E', false);
         teclaInteracao.on('down', () => {
             // Se o diálogo estiver visível, não permite interagir (avança o diálogo com E no DialogBox)
-            if (this.textoInstrucao && this.textoInstrucao.container && this.textoInstrucao.container.visible) {
+            if (this.textoInstrucao && this.textoInstrucao.caixa && this.textoInstrucao.caixa.visible) {
                 return;
             }
 
@@ -663,7 +663,7 @@ class cozinha extends Phaser.Scene {
 
     update() {
         // Pausa o movimento se o diálogo estiver visível
-        if (this.textoInstrucao && this.textoInstrucao.container && this.textoInstrucao.container.visible) {
+        if (this.textoInstrucao && this.textoInstrucao.caixa && this.textoInstrucao.caixa.visible) {
             // Garante que o player pare de se mover visualmente
             if (this.player.body.velocity.x !== 0 || this.player.body.velocity.y !== 0) {
                 this.player.body.setVelocity(0);
