@@ -68,20 +68,99 @@ Além de educar, o jogo fortalece a conexão emocional entre tutor e pet, associ
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>documents</b>: contém o GDD (Game Development Document) e demais materiais de planejamento e pesquisa.
-- <b>src/public</b>: pasta principal de execução do jogo.
-  - <b>assets</b>: arquivos de mídia (imagens, sons e sprites).
-  - <b>scripts</b>: lógica de programação organizada em cenas e sistemas gerais.
-- <b>.gitlab-ci.yml</b>: configurações de publicação automatizada no GitLab Pages.
-- <b>README.md</b>: documento principal de apresentação do projeto.
+```text
+.
+├── documents/                # Materiais de planejamento e pesquisa (GDD)
+│   ├── assets/               # Imagens e referências para documentação
+│   └── gdd.md                # Game Development Document principal
+├── src/                      # Código fonte do projeto
+│   └── public/               # Pasta principal de execução
+│       ├── assets/           # Arquivos de mídia do jogo
+│       │   ├── ambient/      # Cenários e objetos estáticos
+│       │   ├── fonts/        # Fontes personalizadas (pixel-font)
+│       │   ├── icons/        # Ícones de UI (tecla E, exclamação)
+│       │   ├── personagens/  # Spritesheets de heróis e pets
+│       │   └── sons/         # Músicas e efeitos sonoros (.mp3)
+│       ├── scripts/          # Lógica de programação (Phaser 3)
+│       │   ├── cozinha/      # Componentes e lógica da cena principal (cozinha)
+│       │   ├── miniGame/     # Mecânicas da cena do miniGame
+│       │   ├── scenes/       # Definições de todas as cenas do jogo
+│       │   └── sistemaGeral/ # Funções compartilhadas e carregadores
+│       ├── gameConfig.js     # Configuração principal do motor Phaser
+│       └── index.html        # Ponto de entrada do jogo (arquivo HTML)
+├── .gitlab-ci.yml            # Pipeline de deploy automatizado (GitLab Pages)
+└── README.md                 # Documentação principal da solução
+```
 
 ## 🔧 Como executar o código
 
-1. Faça o clone do repositório em sua máquina local.
-2. Certifique-se de que possui um navegador moderno instalado (Chrome, Firefox ou Edge).
-3. Navegue até o diretório `src/public/`.
-4. Abra o arquivo `index.html` no seu navegador.
-   - **Dica**: Para evitar problemas de carregamento de assets (CORS), recomenda-se utilizar a extensão **Live Server** (VS Code) ou outro servidor local simples como o `http-server` (Node.js).
+### Preparação do ambiente
+Antes de começar, certifique-se de que possui um navegador moderno (Chrome, Firefox ou Edge) e siga os passos abaixo:
+
+
+**1. Instale o VS Code**
+
+Baixe e instale o editor de texto Visual Studio Code:
+🔗 [https://code.visualstudio.com/download](https://code.visualstudio.com/download)
+
+> ⚠️ **Importante:** Durante a instalação, certifique-se de selecionar a opção "aparecer opção de abrir com git bash"
+
+---
+
+**2. Instale o Git**
+
+O Git é o controlador do sistema de versionamento (GitHub/GitLab). Baixe e instale:
+🔗 [https://git-scm.com/downloads](https://git-scm.com/downloads)
+
+> ⚠️ **Importante:** Durante a instalação, certifique-se de marcar a opção **"Git Bash Here"** para que ela apareça no menu de contexto do Windows.
+
+---
+
+
+**3. Instale um compilador**
+
+Recomenda-se utilizar o Live Server como compilador para rodar o jogo localmente:
+
+---
+
+
+
+### Execução do código
+**1. Copie o URL do repositório**
+1. No GitLab, clique no botão **"Clone"** e copie o link em **"Clone with HTTPS"** clicando no ícone de cópia ao lado da URL.
+
+
+**2. Clone o repositório no seu computador**
+   1. Navegue até a pasta onde deseja salvar o projeto no **Explorador de Arquivos**
+   2. Clique com o **botão direito do mouse** → **"Mostrar mais opções"** → **"Open Git Bash here"**
+   3. No terminal do Git Bash, digite o comando abaixo (substituindo a URL):
+
+```bash
+git clone <URL_DO_REPOSITÓRIO_COPIADA>
+```
+
+   4. Certifique-se de estar na branch **main**:
+
+```bash
+git checkout main
+```
+
+   5. Feche o terminal do Git Bash.
+
+---
+
+**3. Abra o projeto no ambiente de desenvolvimento (VS Code)**
+   1. Abra o **VS Code**
+   2. Vá em **Arquivo → Abrir Pasta** e navegue até o diretório `src/public/` dentro do repositório clonado
+
+---
+
+**4. Rode o jogo**
+
+   1. No painel de arquivos do VS Code, clique com o **botão direito** sobre `index.html`
+   2. Selecione **"Open with Live Server"**
+      > O navegador abrirá automaticamente com o jogo rodando em `http://localhost:5500`.
+
 
 ## 🛠️ Construído com
 Foi utilizado diversas ferramentas e stacks na produção do jogo como:
@@ -95,6 +174,10 @@ Foi utilizado diversas ferramentas e stacks na produção do jogo como:
 
 ## 🗃 Histórico de lançamentos
 
+* 1.0.0 - 10/04/2026
+    * Reajustes técnicos, visuais e funcionais do sistema geral
+    * Ajustes de erros e bugs
+    * Refinamentos finais
 * 0.4.0 - 26/03/2026
     * Implementação da lógica de cozinha, reconhecimento de armários e HUD de status.
 * 0.3.0 - 15/03/2026
