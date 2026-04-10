@@ -1,24 +1,26 @@
 # Inteli - Instituto de Tecnologia e Liderança 
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="documents/assets/logoInteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=30% height=30%></a>
+<a href= "https://www.inteli.edu.br/"><img src="documents/other/logoInteli__1_.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=30% height=30%></a>
 </p>
 <br>
 
 # Cobasi Chef: A Receita do Afeto
 [Clique aqui para jogar o Cobasi Chef!](https://graduacao.pages.git.inteli.edu.br/2026-1a/t25/g04/)
 
+
+
 ## Grupo 04 Patas
 
 ## 👨‍🎓 Integrantes: 
 - [Beatriz da Silva Queiroz](https://www.linkedin.com/in/beatrizqueiroz2909/)
 - [Eduardo Totti Thomé](https://www.linkedin.com/in/eduardototti/)
-- [Felipe Rabinovich](https://www.linkedin.com/in/felipe-rabinovich-6899b8214/)
-- [Guilherme D`Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
-- [Isabella Assis](https://www.linkedin.com/in/isabella-assis-75170a2b9/)
+- [Felipe Weisman Rabinovich](https://www.linkedin.com/in/felipe-rabinovich-6899b8214/)
+- [Guilherme Bassetti D'Elia](https://www.linkedin.com/in/guilherme-d-elia-251855272/)
+- [Isabella Cristhini Ferreira de Assis](https://www.linkedin.com/in/isabella-assis-75170a2b9/)
 - [Lucas Bianchezzi Oliveira](https://www.linkedin.com/in/lucasb-oliveira/)
-- [Mateus Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
-- [Sara Nunes](https://www.linkedin.com/in/saranunesdeassis/)
+- [Mateus Ramirez Tognola](https://www.linkedin.com/in/mateus-tognola-a908b73b6/)
+- [Sara Nunes de Assis](https://www.linkedin.com/in/saranunesdeassis/)
 
 ## 👩‍🏫 Professores:
 ### Orientador(a) 
