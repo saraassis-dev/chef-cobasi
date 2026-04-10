@@ -51,7 +51,7 @@ Além de educar, o jogo fortalece a conexão emocional entre tutor e pet, associ
 - Aumentar a consciência na tomada de decisão de compra
 - Criar uma experiência interativa e emocional com a marca
 
-## Cenas
+## 🎬 Cenas
 1. Loading
 2. Menu(tela inicial)
 3. Configuração de personagem
@@ -123,9 +123,8 @@ Recomenda-se utilizar o Live Server como compilador para rodar o jogo localmente
 
 <img src="documents/other/liveServer.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%>
 
----
 
-
+<br>
 
 ### Execução do código
 **1. Copie o URL do repositório**
