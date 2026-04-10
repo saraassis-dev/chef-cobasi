@@ -80,8 +80,8 @@ class ArmarioInterativo extends ElementoInterativo {
             case 'standard':
                 return;
             case 'premium':
-                linhaInicial = 13;
-                quantidadeLinhas = 3;
+                linhaInicial = 15;
+                quantidadeLinhas = 1;
                 break;
             case 'superPremium':
                 linhaInicial = 25;
