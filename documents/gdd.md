@@ -1579,8 +1579,6 @@ jogadores frequentes até pessoas que nunca haviam jogado. Essa diversidade foi 
 
 ### 5.2.1.3 Análise das respostas e principais conclusões
 
-Agora com todos os registros, aqui está a seção corrigida e completa:
-
 
 ### 5.2.1.3.1 Contexto e perfil dos testes
 
