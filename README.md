@@ -121,6 +121,8 @@ O Git é o controlador do sistema de versionamento (GitHub/GitLab). Baixe e inst
 
 Recomenda-se utilizar o Live Server como compilador para rodar o jogo localmente:
 
+<img src="documents/other/liveServer.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%>
+
 ---
 
 
