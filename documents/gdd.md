@@ -554,7 +554,7 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 | Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | abrindo o ármario | produzir ração |
 | Carne  |   <img src="documents/assets/CARNE.png" width="100">  | abrindo o ármario | produzir ração |
 | Açúcar |   <img src="documents/assets/acucar.png" width="100">  | abrindo o ármario | produzir ração |
-| Milho moído |   <img src="documents/assets/milhoMoidoOficial.png" width="100">  | abrindo o ármario | produzir ração |
+| Milho moído |   <img src="documents/assets/milhoMoidoOfical.png" width="100">  | abrindo o ármario | produzir ração |
 | Farinha de vísceras |   <img src="documents/assets/visceras.png" width="100">  | abrindo o ármario | produzir ração |
 | Gordura de frango |   <img src="documents/assets/gordura.png" width="100">  | abrindo o ármario | produzir ração |
 | Fibras |   <img src="documents/assets/fibras.png" width="100">  | abrindo o ármario | produzir ração |
