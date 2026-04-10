@@ -547,14 +547,14 @@ Dentre os itens coletáveis ou que podem ser carregados pelo usuário estão os 
 
 | Item | Ilustração | Meios de obtenção | Função |
 |----------|----------|-----------|---------|
-| Farelo de carne |  <img src="documents/assets/fareloCarne.png" width="100">  | abrindo o ármario | produzir ração |
-| Farelo de osso |   <img src="documents/assets/fareloOsso.png" width="100">  | abrindo o ármario | produzir ração |
-| Farelo de soja |   <img src="documents/assets/fareloSoja.png" width="100">  | abrindo o ármario | produzir ração |
+| Farelo de carne |  <img src="documents/assets/fareloCarneOficial.png" width="100">  | abrindo o ármario | produzir ração |
+| Farelo de osso |   <img src="documents/assets/fareloOssoOficial.png" width="100">  | abrindo o ármario | produzir ração |
+| Farelo de soja |   <img src="documents/assets/fareloSojaOficial.png" width="100">  | abrindo o ármario | produzir ração |
 | Farinha |   <img src="documents/assets/farinhaCobasi.png" width="100">  |abrindo o ármario | produzir ração |
 | Salmão |   <img src="documents/assets/salmaoCobasi.png" width="100">  | abrindo o ármario | produzir ração |
 | Carne  |   <img src="documents/assets/CARNE.png" width="100">  | abrindo o ármario | produzir ração |
 | Açúcar |   <img src="documents/assets/acucar.png" width="100">  | abrindo o ármario | produzir ração |
-| Milho moído |   <img src="documents/assets/milhoMoido.png" width="100">  | abrindo o ármario | produzir ração |
+| Milho moído |   <img src="documents/assets/milhoMoidoOficial.png" width="100">  | abrindo o ármario | produzir ração |
 | Farinha de vísceras |   <img src="documents/assets/visceras.png" width="100">  | abrindo o ármario | produzir ração |
 | Gordura de frango |   <img src="documents/assets/gordura.png" width="100">  | abrindo o ármario | produzir ração |
 | Fibras |   <img src="documents/assets/fibras.png" width="100">  | abrindo o ármario | produzir ração |
