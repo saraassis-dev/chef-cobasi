@@ -314,7 +314,7 @@ Aumentar a compreensão dos tutores sobre os benefícios de ingredientes nobres 
 6 | O jogo deverá ter uma atendente (NPC) que vai convidar o tutor a descobrir o processo de rações
 7 | O jogo deverá informar e conscientizar o tutor sobre os tipos de rações: de entrada, premium e super premium
 8 | O jogo deverá disponibilizar uma mecânica de "Cozinha" onde o usuário interage com ingredientes (farelos, carnes, vitaminas) para produzir três tipos de ração.
-9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia, fome e absorção (fezes)
+9 | O jogo deverá ter uma interface (HUD) com vitalidade, energia e fome 
 10| O jogo deverá ter três fases correspondentes aos tipos de ração, que será criada nas cozinhas
 11| O jogo deverá ter um minigame ao fim de cada fase onde o jogador controla o pet desviando de obstáculos; a pontuação aumenta com o tempo de sobrevivência e a energia diminui a cada colisão, sendo a perda por impacto proporcionalmente menor conforme a qualidade da ração (Standard > Premium > Super Premium)
 12| O jogo deverá dar um feedback educativo a cada fase, permitindo a visualização das qualidades nutricionais de cada ração
@@ -1020,8 +1020,11 @@ Na Sprint 5, os esforços da equipe foram direcionados para o refinamento técni
 ### 4.5.1  Descrição concreta do que foi entregue 
 
 _Correção de colisões e bugs (consolidando RF10 e RF11)_: As detecções de colisão foram revisadas e corrigidas em todas as cenas do jogo, eliminando comportamentos inesperados que comprometiam tanto a progressão pelas fases de cozinha quanto a jogabilidade do minigame. A sprint também contemplou a resolução de erros de diferentes níveis de gravidade, desde falhas visuais pontuais como o fundo do minigame até inconsistências de estado no gameState , garantindo maior estabilidade ao longo de toda a experiência.
+
 _Padronização e reestruturação do código_: Todas as variáveis e classes do projeto foram renomeadas para o português, promovendo consistência interna e facilitando a manutenção colaborativa. A porcentagem de comentários nos arquivos foi ajustada para atender aos padrões de documentação.
+
 _Ajustes visuais e de interface (atendendo ao RF1 e RF2)_Correção: A logo foi atualizada e integrada à tela de loading, reforçando a identidade visual do produto a cada transição entre cenas. Os balões de diálogo da cena do hall tiveram suas cores individualizadas por personagem, tornando a leitura das falas mais intuitiva e alinhada à identidade visual do jogo. O design das cenas de cozinha e minigame foi recriado e reposicionado para melhor aproveitamento do espaço visual. A fonte pixelizada foi substituída por uma versão mais legível, mantendo a estética em pixel art exigida pelo RNF2.
+
 _Melhorias na experiência de jogo (atendendo ao RF2, RF9 e RF12)_: A tela de loading passou a funcionar de forma real, exibindo progresso proporcional ao carregamento dos assets de cada cena, atendendo ao RNF5 de transições suaves. A velocidade do minigame foi calibrada para oferecer uma curva de desafio mais adequada ao público-alvo, refinando o atendimento ao RF11. Um tutorial dos status da HUD foi adicionado à cena da cozinha, orientando o jogador sobre os indicadores de vitalidade, energia, fome e absorção definidos pelo RF9. A narrativa da cena do hall foi reduzida para tornar a introdução mais ágil, fortalecendo a coerência narrativa do RF4. Sinalizações visuais de orientação foram inseridas nas cenas do jardim, loja e cozinha  uma exclamação sobre o personagem no jardim indica o deslocamento para a direita, uma seta na loja guia o jogador até a porta de acesso à cozinha, e exclamações sobre os alimentos na bancada da cozinha sinalizam os ingredientes coletáveis, reforçando o RF2 de instruções claras sobre as mecânicas. O painel de receita da cozinha foi redesenhado no formato de embalagem de ração, reforçando o contexto educativo da cena e a identidade do produto sendo preparado. A HUD de status do pet no minigame também foi atualizada, apresentando os indicadores de forma mais clara e visualmente integrada ao ambiente da corrida
 
 ### 4.5.2 Evidências visuais
@@ -1647,7 +1650,7 @@ Dessa forma, os resultados dos testes não apenas validam a base do jogo como fu
 
 Com base nos resultados dos testes de jogabilidade realizados nos três contextos (Cobasi, Inteli e público-alvo), foram identificados pontos de melhoria, todos implementados na versão atual do projeto. As melhorias estão organizadas por prioridade.
 
-### Pioridade alta
+### Prioridade alta
 
 1. Cena da loja — orientação ao jogador
 Problema identificado: A cena da loja foi o ponto de maior confusão em todos os grupos de teste. Três testadores da Cobasi apontaram diretamente a falta de orientação nessa cena, e um testador do Inteli reportou problemas de colisão nos armários.
@@ -1681,7 +1684,7 @@ Melhoria implementada: O volume da trilha sonora foi reduzido durante cenas com 
 Problema identificado: Maria Lima (público-alvo) e Moara Souza (Cobasi) sinalizaram dificuldade em distinguir diálogos de instrução de jogo das falas narrativas das personagens.
 Melhoria implementada: Foi criada uma diferenciação visual clara entre os dois tipos de diálogo, utilizando elementos distintos de cor, ícone ou formato de balão para separar instruções de mecânica de falas narrativas das personagens.
 
-### Pioridade baixa 
+### Prioridade baixa 
 
 8. Transições de cena
 Problema identificado: Julia Barbosa (público-alvo) apontou que a troca entre a cena da cozinha e o minigame ocorria com corte seco, prejudicando a percepção de qualidade da produção.
@@ -1698,7 +1701,7 @@ meio de uma experiência gamificada, interativa e coerente com a visão de merca
 
   A primeira fase do jogo focada na interação na loja e na mecânica de cozinha foi concluída e 
 testada, permitindo analisar o comportamento dos jogadores diante dos diálogos e escolhas. Nos testes
-realizados, a avaliação média obtida foi de 4, frente a uma meta de 5. 
+realizados, a avaliação média obtida foi de 9, frente a uma meta de 10. 
 Os dados indicam que a experiência, impulsionada pelo conhecimento adquirido, foi 
 bem recebida pelo público-alvo, validando o potencial da proposta para os próximos passos de 
 desenvolvimento.
@@ -1756,6 +1759,8 @@ que exigirão atenção e reflexos do tutor para evitar falhas.
 
 # <a name="c7"></a>7. Referências
 
+- ABEMPET. ndústria Pet cresce 11,6%em 2023 em relação a 2022. Abempet, São Paulo, 12 jan. 2024. Disponível em: https://abempet.org.br/2024/01/industria-pet-cresce-116em-2023-em-relacao-a-2022/. Acesso em: 25 mar. 2026.
+
 - ACELERA VAREJO. Setor pet cresce em faturamento, mas enfrenta crise de gestão e alta rotatividade. Acelera Varejo, São Paulo, 27 jan. 2026. Disponível em: https://www.aceleravarejo.com.br/home-destaque/setor-pet-cresce-em-faturamento-mas-enfrenta-crise/. Acesso em: 24 fev. 2026.
 
 - AGÊNCIA BRASIL. Cade aprova fusão entre Petz e Cobasi com restrições. Brasília, 10 dez. 2025. Disponível em: https://agenciabrasil.ebc.com.br/economia/noticia/2025-12/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes. Acesso em: 24 fev. 2026.
@@ -1770,20 +1775,15 @@ que exigirão atenção e reflexos do tutor para evitar falhas.
 
 - COMAC – Comissão de Animais de Companhia. Pesquisa Radar Pet: Perfil dos tutores e pets no Brasil. SINDAN, 2024. Disponível em: https://sindan.org.br/radar-pet/. Acesso em: 25 fev. 2026.
 
-- DETERDING, S. et al. From Game Design Elements to Gamefulness. In: MindTrek, 2011.
-
 - INFOMONEY. Cade aprova fusão entre Petz e Cobasi com acordo que prevê desinvestimento. InfoMoney, São Paulo, 10 dez. 2025. Disponível em: https://www.infomoney.com.br/mercados/cade-aprova-fusao-entre-petz-e-cobasi-com-restricoes/. Acesso em: 24 fev. 2026.
 
 - INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Censo Demográfico 2022. Rio de Janeiro: IBGE, 2022. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censodemografico-2022.html. Acesso em: 25 fev. 2026.
 
-- PROJECT MANAGEMENT INSTITUTE (PMI). Guia PMBOK®. 2021.
-
 - SINDAN – Sindicato Nacional da Indústria de Produtos para Saúde Animal. Qual tipo de tutor de animais de estimação você é? São Paulo, abr. 2024. Disponível em: https://sindan.org.br/noticias/qual-tipo-de-tutor-de-animais-de-estimacao-voce-e/. Acesso em: 25 fev. 2026.
-
-- STANDISH GROUP. CHAOS Report: Software Project Failure. 2020.
 
 - VEJA. Brasil possui hoje a terceira maior população de pets do mundo de acordo com a ABINPET. Veja, 2025. Disponível em: https://veja.abril.com.br/comportamento/a-revolucao-dos-bichos-brasil-possui-hoje-a-terceira-maior-populacao-de-pets-do-mundo/. Acesso em: 24 out. 2025.
 
 - PENTÂMERA. Efeito sonoro de latido. Cedido para uso no projeto mediante autorização, 2026.
-# <a name="c8"></a>Anexos
 
+# <a name="c8"></a>Anexos
+Não se aplica.
