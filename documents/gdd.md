@@ -1690,33 +1690,45 @@ Melhoria implementada: Foi implementado um efeito de fade nas transições entre
 
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros 
-O desenvolvimento e a validação do jogo educativo para a Cobasi demonstraram sólido alinhamento com os objetivos definidos no planejamento deste documento. A proposta de engajar os tutores, conscientizá-los sobre a importância da nutrição pet (diferenciando as categorias Standard, Premium e Super Premium) e contribuir para decisões de compra mais qualificadas foi atendida por meio de uma experiência gamificada, interativa e coerente com a visão de mercado da Cobasi.
+  O desenvolvimento e a validação do jogo educativo para a Cobasi demonstraram sólido alinhamento
+com os objetivos definidos no planejamento deste documento. A proposta de engajar os tutores, 
+conscientizá-los sobre a importância da nutrição pet (diferenciando as categorias Standard, 
+Premium e Super Premium) e contribuir para decisões de compra mais qualificadas foi atendida por
+meio de uma experiência gamificada, interativa e coerente com a visão de mercado da Cobasi.
 
   A primeira fase do jogo focada na interação na loja e na mecânica de cozinha foi concluída e 
 testada, permitindo analisar o comportamento dos jogadores diante dos diálogos e escolhas. Nos testes
-realizados, a avaliação média obtida foi de [INSERIR NOTA], frente a uma meta de [INSERIR META]. 
+realizados, a avaliação média obtida foi de 4, frente a uma meta de 5. 
 Os dados indicam que a experiência, impulsionada pelo conhecimento adquirido, foi 
 bem recebida pelo público-alvo, validando o potencial da proposta para os próximos passos de 
 desenvolvimento.
 
 **Pontos fortes**:
 
-- Autenticidade e imersão: O design produzido inteiramente à mão agregou valor estético ao projeto, garantindo originalidade e mantendo os jogadores envolvidos.
+- Autenticidade e imersão: O design produzido inteiramente à mão agregou valor estético ao projeto,
+garantindo originalidade e mantendo os jogadores envolvidos.
 
-- Aprendizado prático e valor agregado: A forma como a conscientização nutricional foi embutida no gameplay educou os tutores de forma lúdica, gerando impacto direto no interesse por rações de maior qualidade.
+- Aprendizado prático e valor agregado: A forma como a conscientização nutricional foi embutida no
+gameplay educou os tutores de forma lúdica, gerando impacto direto no interesse por rações de maior
+qualidade.
 
-- Código estruturado e manutenível: A escolha de tecnologias (JavaScript e Phaser) e o foco em boas práticas resultaram em uma estrutura estável e de fácil modificação para a empresa parceira.
+- Código estruturado e manutenível: A escolha de tecnologias (JavaScript e Phaser) e o foco em
+ boas práticas resultaram em uma estrutura estável e de fácil modificação para a empresa parceira.
 
 
 **Pontos a melhorar**:
 
-- Compatibilidade com dispositivos móveis: Conforme mapeado nos riscos do projeto, o foco inicial em computadores gerou algumas incompatibilidades em celulares, limitando parte da experiência mobile.
+- Compatibilidade com dispositivos móveis: Conforme mapeado nos riscos do projeto, o foco inicial em
+ computadores gerou algumas incompatibilidades em celulares, limitando parte da experiência mobile.
 
-- Acessibilidade: O jogo em sua versão atual ainda requer adaptações para atender completamente aos requisitos de acessibilidade para diferentes públicos.
+- Acessibilidade: O jogo em sua versão atual ainda requer adaptações para atender completamente aos
+ requisitos de acessibilidade para diferentes públicos.
 
-- Maior variedade de minigames: A adição de novos métodos para o teste de rações tornaria a experiência menos repetitiva.
+- Maior variedade de minigames: A adição de novos métodos para o teste de rações tornaria a experiência
+ menos repetitiva.
 
-- Organização do código com máquinas de estados finitos: A reestruturação do código por meio desse padrão aumentaria a manutenibilidade e a clareza do fluxo de estados do jogo.
+- Organização do código com máquinas de estados finitos: A reestruturação do código por meio desse 
+padrão aumentaria a manutenibilidade e a clareza do fluxo de estados do jogo.
 
 
 **Plano de ações para melhorias futuras**:
@@ -1735,7 +1747,12 @@ organizado
 
 **Ideias para o futuro**:
 
-Como trabalhos futuros, prevê-se a expansão das mecânicas de personalização, adicionando opções de customização visual tanto para o avatar do tutor quanto para o pet. Propõe-se também a adição de novos minigames para diversificar a jogabilidade e mitigar a repetitividade. Por fim, sugere-se o aprimoramento do sistema de culinária, tornando-o mais imersivo e estratégico. Nessa nova versão o jogador lidará com um aumento de dificuldade através da introdução de 'ingredientes intrusos' (não pertencentes à receita), que exigirão atenção e reflexos do tutor para evitar falhas.
+  Como trabalhos futuros, prevê-se a expansão das mecânicas de personalização, adicionando opções de
+customização visual tanto para o avatar do tutor quanto para o pet. Propõe-se também a adição de novos
+minigames para diversificar a jogabilidade e mitigar a repetitividade. Por fim, sugere-se o aprimoramento
+do sistema de culinária, tornando-o mais imersivo e estratégico. Nessa nova versão o jogador lidará com
+um aumento de dificuldade através da introdução de 'ingredientes intrusos' (não pertencentes à receita),
+que exigirão atenção e reflexos do tutor para evitar falhas.
 
 # <a name="c7"></a>7. Referências
 
