@@ -1225,6 +1225,7 @@ Casos de teste são cenários definidos para validar o funcionamento das mecâni
 
 Como parte do nosso processo de pesquisa, realizamos um teste de guerrilha nas dependências da empresa Cobasi, aplicando uma metodologia de observação passiva: sem revelar o objetivo do jogo e sem interferir na dinâmica natural dos participantes. Abordamos os participantes de forma espontânea, convidando-os a experimentar o jogo sem apresentações elaboradas ou contextualizações sobre a proposta. Não informamos regras, objetivos ou qualquer indicação de como o jogo deveria ser jogado. A ideia foi captar reações reais, observar como pessoas de diferentes perfis interpretavam as mecânicas e identificar barreiras de compreensão que talvez não fossem visíveis para quem já conhece o projeto.
 Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, ampliando nossa compreensão sobre a experiência do jogador em diferentes contextos e perfis de público.
+De forma geral, foi possível observar que os testadores com menor experiência em jogos tenderam a ler todos os elementos da tela antes de interagir, adotando uma postura mais cautelosa. Já o testador com maior frequência de jogo navegou com mais confiança e rapidez. A cena da loja foi o momento em que mais testadores demonstraram hesitação visível antes de agir, mesmo sem verbalizar dúvida diretamente ao aplicador.
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
@@ -1332,6 +1333,7 @@ Os feedbacks coletados nesse ambiente trouxeram um olhar externo valioso, amplia
 
 Durante a aula de UX na faculdade no dia 30 de março, realizamos uma sessão de teste de usabilidade e jogabilidade do nosso jogo com um grupo de playtesters recrutados entre os próprios colegas presentes. O objetivo da atividade foi coletar dados e feedbacks genuínos sobre a experiência de jogo, sem qualquer interferência externa que pudesse comprometer a autenticidade das reações.
 Para garantir a integridade dos resultados, adotamos uma abordagem de observação passiva: não informamos aos participantes qual era o objetivo do jogo, nem fornecemos instruções ou dicas durante a sessão. Essa decisão foi intencional, já que queríamos observar como cada jogador interpretava a proposta, navegava pelas mecânicas e reagia aos desafios de forma orgânica, sem que o nosso olhar ou interferência alterassem o comportamento natural deles.
+De modo geral, os testadores com experiência em jogos exploraram ativamente os limites da interface, testando colisões e mecânicas de forma deliberada. Os sem experiência prévia foram mais cuidadosos, lendo os textos com mais atenção, embora alguns tenham pulado partes do conteúdo escrito ao se deparar com volumes maiores de texto. O minigame foi o momento de maior engajamento visível entre todos os participantes.
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
@@ -1437,6 +1439,15 @@ Para garantir a integridade dos resultados, adotamos uma abordagem de observaç�
 
 
 ### 5.2.1.2 Registro dos testes com público-alvo
+
+Os testes com público-alvo foram realizados presencialmente na faculdade e escritório da Cobasi, o critério de seleção foi possuir cachorro ou gato, característica central do público-alvo do jogo desenvolvido para a Cobasi. Todos os 5 participantes confirmaram ter animal de 
+estimação, garantindo que as percepções coletadas refletem a realidade de quem convive diariamente com pets. As sessões ocorreram no 
+computador dos próprios aplicadores, e os testadores jogaram de forma autônoma, sem interferência ou orientação durante a sessão
+ assim como nos testes de guerrilha, a intenção foi observar a experiência de forma orgânica. O grupo foi composto por perfis variados como: 
+ estudantes de Ciência da Computação, Sistemas de Informação e Administração, com níveis distintos de experiência com videogames, desde
+jogadores frequentes até pessoas que nunca haviam jogado. Essa diversidade foi intencional, pois permitiu avaliar se o jogo funciona tanto
+ para tutores de pets familiarizados com jogos digitais quanto para aqueles sem esse hábito, refletindo a pluralidade do público que a 
+ Cobasi atende em suas lojas.
 
 | Nome/Questão | Resposta |
 | ------ | ------ |
