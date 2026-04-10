@@ -71,7 +71,7 @@ A entrada de novos competidores no varejo pet em escala nacional enfrenta barrei
 
 ### 1.1.2. Análise SWOT 
 
-**Forças (Strenghts)**
+**Forças (Strengths)**
 
 A Cobasi tem como principal diferencial a integração entre canais físicos e digitais, favorecendo uma logística ágil, melhor controle de estoques e prazos de entregas reduzidos. Isso eleva a satisfação dos clientes e sua competitividade no varejo pet. Ademais, a empresa apresenta uma marca consolidada, ampla variedade de produtos e marcas próprias, que oferecem margens superiores às de produtos de terceiros, por eliminarem intermediários e aumentarem o controle sobre precificação e posicionamento. O reconhecimento como Great Place to Work evidencia práticas eficientes de gestão de pessoas, fortalecendo sua imagem institucional e capacidade de atrair profissionais qualificados (COBASI, 2024).
 
@@ -79,7 +79,7 @@ A Cobasi tem como principal diferencial a integração entre canais físicos e d
 
 A fusão entre Cobasi e Petz, aprovada com restrições pelo Cade, representa uma oportunidade estratégica relevante, ao possibilitar ganhos de escala, maior eficiência logística e fortalecimento da operação nacional, ampliando o poder de negociação com fornecedores (AGÊNCIA BRASIL, 2025; INFOMONEY, 2025). Paralelamente, o crescimento consistente do setor pet, que alcançou faturamento de R$ 75,4 bilhões em 2024, indica um cenário favorável para expansão territorial e diversificação de serviços, como clínicas veterinárias e centros de estética animal, ampliando o portfólio da empresa (CÃES E GATOS, 2025).
 
-**Fraquezas (Weakness)**
+**Fraquezas (Weaknesses)**
 
 Entre os principais desafios internos da Cobasi, destacam-se questões relacionadas à gestão de pessoas, especialmente a alta rotatividade de funcionários e as escalas intensas de trabalho, fatores que podem comprometer a qualidade do atendimento e a estabilidade operacional (ACELERA VAREJO, 2026). Soma-se a isso a dependência crescente de sistemas tecnológicos para integrar os estoques físicos e digitais, aumentando a vulnerabilidade a falhas logísticas. Além disso, o processo de integração organizacional decorrente da fusão com a Petz exige alinhamento estratégico, cultural e operacional, representando um desafio relevante para a eficiência administrativa (AGÊNCIA BRASIL, 2025).
 
@@ -161,7 +161,7 @@ Um serious game acessível via navegador em plataformas desktop e mobile, sem ne
 
 | Dor/Ganho do cliente | Elemento do Jogo que Responde |
 | ------ | ------ |
-| Confusão entre categorias de ração | Desejo de sentir-se um tutor responsável |
+| Confusão entre categorias de ração | Progressão sequencial pelas três fases (Standard, Premium e Super Premium) com comparação visual dos resultados no HUD. |
 | Dificuldade com termos técnicos dos rótulos       |  Ingredientes visuais e nomeados no minigame de culinária      |
 | Ausência de resultado visível no curto prazo       |   HUD com barras nutricionais em tempo real      |
 | Dependência do atendimento especializado      |  Aprendizado autônomo e verificado pelo questionário pós-jogo      |
@@ -830,7 +830,7 @@ Com essas implementações, atendemos a três requisitos funcionais: estruturamo
 ### 4.3.1. Descrição concreta do que foi entregue
 
 Realizamos refinamentos no design das telas desenvolvidas anteriormente, como a alteração da cor da fonte (de branco para preto) com o objetivo de melhorar a legibilidade e a acessibilidade visual. Além disso, atualizamos os assets gráficos dos pets e aplicamos correções estruturais no código para otimizar o desempenho do jogo. O diálogo entre NPC e player foi estruturado no código por meio de arrays de objetos no código, e a renderização do balão de fala é feita em tempo real sobrepondo elementos na DOM/Canvas via this.add.graphics().
-Em relação a classes desenvolvidas foram feitas as cenas jardim, introdução a narrativa e loja da Cobasi. Importante ressaltar que a classe hall Cobasi foi refatorada e melhor desenvolvida durante essa sprint também. Além disso, o controls.js foi implementado nas cenas necessárias e lapidado para funcionar perfeitamente com as mecânicas do jogo.
+Em relação a classes desenvolvidas foram feitas as cenas jardim, introdução a narrativa e loja da Cobasi. Importante ressaltar que a classe hall Cobasi foi refatorada e melhor desenvolvida durante essa sprint também. Além disso, o controls.js foi implementado nas cenas necessárias e refinado para funcionar perfeitamente com as mecânicas do jogo.
 Para tornar a jogabilidade mais polida, implementámos uma função de normalização de velocidade (normalizeVelocity), utilizando cálculos matemáticos (Math.SQRT1_2) para evitar que o personagem se movesse mais rápido ao andar na diagonal.
 Desenvolvemos uma lógica matemática de perseguição (petSeguindo), onde o sistema calcula continuamente a distância entre o tutor e o animal através do teorema de Pitágoras. Definimos zonas de limite (startFollowDistance e stopFollowDistance) para que o pet comece a seguir o jogador suavemente e pare ao aproximar-se, além de tratar colisões com obstáculos para evitar que o animal fique preso no cenário.
 
