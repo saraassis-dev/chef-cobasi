@@ -116,3 +116,18 @@ const mudarPosicaoIngredientes = (scene) => {
         }
     }
 }
+
+// Função para precarregar todos os áudios do jogo
+const carregarAudios = (scene) => {
+    // Trilhas sonoras (Músicas de fundo)
+    scene.load.audio('assets/sons/fundoCenas.mp3', 'assets/sons/fundoCenas.mp3');
+    scene.load.audio('assets/sons/fundoLoja.mp3', 'assets/sons/fundoLoja.mp3');
+    scene.load.audio('assets/sons/fundoMinigame.mp3', 'assets/sons/fundoMinigame.mp3');
+    scene.load.audio('assets/sons/fundoDesfecho.mp3', 'assets/sons/fundoDesfecho.mp3');
+
+    // Efeitos sonoros
+    scene.load.audio('assets/sons/clickBotao.mp3', 'assets/sons/clickBotao.mp3');
+    scene.load.audio('assets/sons/latido.mp3', 'assets/sons/latido.mp3');
+    scene.load.audio('assets/sons/somGato.mp3', 'assets/sons/somGato.mp3');
+    scene.load.audio('assets/sons/panelaCheia.mp3', 'assets/sons/panelaCheia.mp3');
+}
