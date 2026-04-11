@@ -9,9 +9,9 @@ const Som = {
     }
   },
 
-  tocar(cena, arquivo, volume = 0.5) {
+  tocar(cenaInserida, arquivo, volume = 0.5) {
     // Se passar a cena na função, registra automaticamente
-    if (cena) this.registrar(cena);
+    if (cenaInserida) this.registrar(cenaInserida);
 
     // Usa a referência global que o registrar() atualizou
     const cena = window.gameScene;
@@ -64,10 +64,10 @@ const Som = {
   },
 
   // Atalhos para as trilhas já usadas ao longo do jogo
-  tocarFundo(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoCenas', vol); },
-  tocarLoja(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoLoja', vol); },
-  tocarGame(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoMinigame', vol); },
-  tocarDesfecho(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoDesfecho', vol); },
+  tocarFundo(cenaInserida, vol = 0.5) { this.tocar(cenaInserida, 'audio_fundoCenas', vol); },
+  tocarLoja(cenaInserida, vol = 0.5) { this.tocar(cenaInserida, 'audio_fundoLoja', vol); },
+  tocarGame(cenaInserida, vol = 0.5) { this.tocar(cenaInserida, 'audio_fundoMinigame', vol); },
+  tocarDesfecho(cenaInserida, vol = 0.5) { this.tocar(cenaInserida, 'audio_fundoDesfecho', vol); },
 };
 
 const AudioManager = {
