@@ -9,21 +9,20 @@ const Som = {
     }
   },
 
-  tocar(arquivo, volume = 0.5) {
+  tocar(cena, arquivo, volume = 0.5) {
     // Se passar a cena na função, registra automaticamente
     if (cena) this.registrar(cena);
 
     // Usa a referência global que o registrar() atualizou
-    const scene = window.gameScene;
+    const cena = window.gameScene;
 
     // Se a cena não existe ou o áudio não está no cache, aborta para não dar erro
-    if (!scene || !scene.sound || !scene.cache.audio.exists(key)) {
-      console.warn(`Aguardando áudio ou cena: ${key}`);
+    if (!cena || !cena.sound || !cena.cache.audio.exists(arquivo)) {
       return;
     }
 
     // Garante que o jogo já foi inicializado
-    if (!scene || !scene.sound) return;
+    if (!cena || !cena.sound) return;
 
     // Se o som solicitado já estiver tocando, apenas ajusta o volume se necessário e retorna
     if (this.pathAtual === arquivo && this.atual && this.atual.isPlaying) {
@@ -65,10 +64,10 @@ const Som = {
   },
 
   // Atalhos para as trilhas já usadas ao longo do jogo
-  tocarFundo(vol = 0.5) { this.tocar('audio_fundoCenas', vol); },
-  tocarLoja(vol = 0.5) { this.tocar('audio_fundoLoja', vol); },
-  tocarGame(vol = 0.5) { this.tocar('audio_fundoMinigame', vol); },
-  tocarDesfecho(vol = 0.5) { this.tocar('audio_fundoDesfecho', vol); },
+  tocarFundo(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoCenas', vol); },
+  tocarLoja(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoLoja', vol); },
+  tocarGame(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoMinigame', vol); },
+  tocarDesfecho(cena, vol = 0.5) { this.tocar(cena, 'audio_fundoDesfecho', vol); },
 };
 
 const AudioManager = {

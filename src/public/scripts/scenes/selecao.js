@@ -29,8 +29,7 @@ class selecaoPersonagem extends Phaser.Scene {
         const width = this.scale.width;   // largura do jogo
         const height = this.scale.height;  // altura do jogo
 
-        Som.registrar(this);
-        Som.tocarLoja();
+        Som.tocarLoja(this);
 
         // Garante que a letra E continue disponível para os inputs HTML mesmo após reiniciar o jogo
         this.input.keyboard.removeCapture('E');

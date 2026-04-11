@@ -46,8 +46,7 @@ class miniGame extends Phaser.Scene {
         this.larguraCena = width; // salva largura da cena
         this.alturaCena = height; // salva altura da cena
 
-        Som.registrar(this);
-        Som.tocarGame(); // toca musica ao iniciar a cena
+        Som.tocarGame(this); // toca musica ao iniciar a cena
 
         this.fundo = this.add.tileSprite(0, 0, width, height, 'fundoMinigame') // cria fundo infinito
             .setOrigin(0, 0) // origem no canto superior esquerdo
