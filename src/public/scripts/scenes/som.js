@@ -2,10 +2,18 @@ const Som = {
   atual: null, // guarda a música de fundo (Phaser Sound object) que está tocando no momento
   pathAtual: null, // guarda o path para verificação
 
+  // Função para atualizar a cena atual automaticamente
+  registrar(cena) {
+    window.gameScene = cena;
+  },
+
   tocar(arquivo, volume = 0.5) {
     try {
+      // Usa a referência global que o registrar() atualizou
+      const scene = window.gameScene;
+
       // Garante que o jogo já foi inicializado
-      if (!window.gameScene || !window.gameScene.sound) return;
+      if (!scene || !scene.sound) return;
 
       // Se o som solicitado já estiver tocando, não faz nada
       if (this.pathAtual === arquivo && this.atual && this.atual.isPlaying) {
@@ -22,7 +30,7 @@ const Som = {
 
       // Adiciona o som precarregado e toca em loop
       // Usamos o próprio path como chave, conforme carregado no carregarAudios
-      this.atual = window.gameScene.sound.add(arquivo);
+      this.atual = scene.sound.add(arquivo);
       this.atual.play({
         loop: true,
         volume: volume

@@ -35,6 +35,7 @@ class jardim extends Phaser.Scene {
             .setOrigin(0, 0);
 
         // Som de fundo da cena
+        Som.registrar(this);
         Som.tocarLoja(0.2);
 
         // Cria o Player e o Pet usando as keys dinâmicas carregadas no controls.js
