@@ -4,40 +4,48 @@ const Som = {
 
   // Função para atualizar a cena atual automaticamente
   registrar(cena) {
-    window.gameScene = cena;
+    if (cena && cena.sound) {
+      window.gameScene = cena;
+    }
   },
 
   tocar(arquivo, volume = 0.5) {
-    try {
-      // Usa a referência global que o registrar() atualizou
-      const scene = window.gameScene;
+    // Se passar a cena na função, registra automaticamente
+    if (cena) this.registrar(cena);
 
-      // Garante que o jogo já foi inicializado
-      if (!scene || !scene.sound) return;
+    // Usa a referência global que o registrar() atualizou
+    const scene = window.gameScene;
 
-      // Se o som solicitado já estiver tocando, não faz nada
-      if (this.pathAtual === arquivo && this.atual && this.atual.isPlaying) {
-        // Opcionalmente atualiza o volume se já estiver tocando
-        this.atual.setVolume(volume);
-        return;
-      }
-
-      // Se já existir trilha tocando uma música diferente, interrompe antes de iniciar a nova
-      if (this.atual) {
-        this.atual.stop();
-        this.atual.destroy();
-      }
-
-      // Adiciona o som precarregado e toca em loop
-      // Usamos o próprio path como chave, conforme carregado no carregarAudios
-      this.atual = scene.sound.add(arquivo);
-      this.atual.play({
-        loop: true,
-        volume: volume
-      });
-      this.pathAtual = arquivo;
-    } catch (error) {
+    // Se a cena não existe ou o áudio não está no cache, aborta para não dar erro
+    if (!scene || !scene.sound || !scene.cache.audio.exists(key)) {
+      console.warn(`Aguardando áudio ou cena: ${key}`);
+      return;
     }
+
+    // Garante que o jogo já foi inicializado
+    if (!scene || !scene.sound) return;
+
+    // Se o som solicitado já estiver tocando, apenas ajusta o volume se necessário e retorna
+    if (this.pathAtual === arquivo && this.atual && this.atual.isPlaying) {
+      // Opcionalmente atualiza o volume se já estiver tocando
+      this.atual.setVolume(volume);
+      return;
+    }
+
+    // Se já existir trilha tocando uma música diferente, interrompe antes de iniciar a nova
+    if (this.atual) {
+      this.atual.stop();
+      this.atual.destroy();
+    }
+
+    // Adiciona o som precarregado e toca em loop
+    // Usamos o próprio path como chave, conforme carregado no carregarAudios
+    this.atual = scene.sound.add(arquivo);
+    this.atual.play({
+      loop: true,
+      volume: volume
+    });
+    this.pathAtual = arquivo;
   },
 
   setVolume(vol) {
@@ -57,10 +65,10 @@ const Som = {
   },
 
   // Atalhos para as trilhas já usadas ao longo do jogo
-  tocarFundo(vol = 0.5) { this.tocar('fundoCenas', vol); },
-  tocarLoja(vol = 0.5) { this.tocar('fundoLoja', vol); },
-  tocarGame(vol = 0.5) { this.tocar('fundoMinigame', vol); },
-  tocarDesfecho(vol = 0.5) { this.tocar('fundoDesfecho', vol); },
+  tocarFundo(vol = 0.5) { this.tocar('audio_fundoCenas', vol); },
+  tocarLoja(vol = 0.5) { this.tocar('audio_fundoLoja', vol); },
+  tocarGame(vol = 0.5) { this.tocar('audio_fundoMinigame', vol); },
+  tocarDesfecho(vol = 0.5) { this.tocar('audio_fundoDesfecho', vol); },
 };
 
 const AudioManager = {
