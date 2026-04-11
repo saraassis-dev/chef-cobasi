@@ -48,10 +48,10 @@ const Som = {
   },
 
   // Atalhos para as trilhas já usadas ao longo do jogo
-  tocarFundo(vol = 0.5) { this.tocar('assets/sons/fundoCenas.mp3', vol); },
-  tocarLoja(vol = 0.5) { this.tocar('assets/sons/fundoLoja.mp3', vol); },
+  tocarFundo(vol = 0.5) { this.tocar('assets/sons/fundoCenas.ogg', vol); },
+  tocarLoja(vol = 0.5) { this.tocar('assets/sons/fundoLoja.ogg', vol); },
   tocarGame(vol = 0.5) { this.tocar('assets/sons/fundoMinigame.mp3', vol); },
-  tocarDesfecho(vol = 0.5) { this.tocar('assets/sons/fundoDesfecho.mp3', vol); },
+  tocarDesfecho(vol = 0.5) { this.tocar('assets/sons/fundoDesfecho.ogg', vol); },
 };
 
 const AudioManager = {

@@ -265,9 +265,6 @@ class selecaoPet extends Phaser.Scene {
 
     // Precarrega os assets
     preload() {
-        this.load.audio('fundoLoja', 'assets/sons/fundoLoja.mp3');
-        this.load.audio('fundoCenas', 'assets/sons/fundoCenas.mp3');
-
         this.load.image('fundoPet', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
 
         this.load.image('cachorroSelecao', 'assets/personagens/parados/cachorroSelecao.png');
