@@ -8,10 +8,10 @@ class loading extends Phaser.Scene {
     preload() {
         // Carregamento dos áudios de fundo de todo o jogo
         // A 'key' (primeiro parâmetro) deve ser idêntica ao que você chama no seu objeto Som
-        this.load.audio('assets/sons/fundoCenas.ogg', 'assets/sons/fundoCenas.ogg');
-        this.load.audio('assets/sons/fundoLoja.ogg', 'assets/sons/fundoLoja.ogg');
-        this.load.audio('assets/sons/fundoMinigame.mp3', 'assets/sons/fundoMinigame.mp3');
-        this.load.audio('assets/sons/fundoDesfecho.ogg', 'assets/sons/fundoDesfecho.ogg');
+        this.load.audio('fundoCenas', 'assets/sons/fundoCenas.ogg');
+        this.load.audio('fundoLoja', 'assets/sons/fundoLoja.ogg');
+        this.load.audio('fundoMinigame', 'assets/sons/fundoMinigame.mp3');
+        this.load.audio('fundoDesfecho', 'assets/sons/fundoDesfecho.ogg');
 
         // Carregamento das imagens para a tela de carregamento
         this.load.image('fundoLoading', 'assets/ambient/parados/selecao/cobasiEmbacada.png');
