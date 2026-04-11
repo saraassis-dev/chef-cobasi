@@ -4,9 +4,10 @@ const Som = {
 
   tocar(arquivo, volume = 0.5) {
     // Garante que o jogo já foi inicializado
-    if (!window.gameScene || !window.gameScene.sound) {
-      return;
-    }
+    if (!window.gameScene || !window.gameScene.sound) return;
+
+    // Se a chave já está no cache? (Evita erro de missing from cache)
+    if (!window.gameScene.sound.cache.audio.exists(key)) return;
 
     // Se o som solicitado já estiver tocando, não faz nada
     if (this.pathAtual === arquivo && this.atual && this.atual.isPlaying) {
